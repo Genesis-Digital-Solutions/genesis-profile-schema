@@ -39,7 +39,53 @@
       "signatures": [
         "Os membros da Mesa"
       ],
-      "closing": "Nada mais havendo a tratar, o Presidente da Mesa declarou encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada pelos membros da Mesa (Estatuto das IPSS, art.º 16.º, n.º 3)."
+      "closing": "Nada mais havendo a tratar, o Presidente da Mesa declarou encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada pelos membros da Mesa (Estatuto das IPSS, art.º 16.º, n.º 3).",
+      "convocation": {
+        "law": "Estatuto das IPSS (Decreto-Lei n.º 119/83), art.º 60.º",
+        "min_days": 15,
+        "days_unit": "calendar",
+        "means": [
+          {
+            "id": "email"
+          },
+          {
+            "id": "postal_notice"
+          },
+          {
+            "id": "posting",
+            "note": {
+              "pt": "A afixação na sede acresce ao envio a cada associado (por email ou aviso postal).",
+              "en": "Posting at the head office is in addition to sending it to each member (by email or post)."
+            }
+          },
+          {
+            "id": "website"
+          }
+        ],
+        "required_contents": [
+          "date",
+          "time",
+          "location",
+          "agenda"
+        ],
+        "convened_by": [
+          "presidente da mesa",
+          "substitut"
+        ],
+        "nullity": {
+          "law": "Estatuto das IPSS (Decreto-Lei n.º 119/83), art.º 21.º-D, n.º 2",
+          "contents": [
+            "date",
+            "time",
+            "location"
+          ],
+          "convened_by": true
+        },
+        "second_call": {
+          "law": "Estatuto das IPSS (Decreto-Lei n.º 119/83), art.º 61.º, n.º 1",
+          "same_day_min_minutes": 30
+        }
+      }
     },
     {
       "id": "administracao_ipss",
@@ -90,6 +136,24 @@
       "organs": [
         "assembleia_geral_ipss"
       ]
+    }
+  ],
+  "dossier_kinds": [
+    {
+      "id": "convocatoria",
+      "label": {
+        "pt": "Convocatória",
+        "en": "Notice of meeting"
+      },
+      "extract": "convocation"
+    },
+    {
+      "id": "outro",
+      "label": {
+        "pt": "Outro documento",
+        "en": "Other document"
+      },
+      "extract": null
     }
   ]
 }

@@ -343,6 +343,16 @@ gravado com ele por um core com o pin antigo dá 400 — a v0.1.141 traz-o; esco
 **v0.1.142 (2 Nov 2026, F2.4):** cada membro ganha `email` opcional (validado com a regex do Intake, minúsculas,
 `client_write`) — para onde o espaço «Reuniões» envia a convocatória, a minuta e a ata aprovadas; nunca chega ao
 prompt nem à ata (o `municipal_config` do core descarta-o).
+**Regras da convocatória e tipos de documento do dossier (v0.1.188, 28 Nov 2026, F1a do dossier; contrato 347):**
+`minutes_convocation.py` (`check_convocation`, `check_dossier_kinds`, listas fechadas `MEANS`/`CONTENTS`/`EXTRACTORS`)
+validado ao carregar a biblioteca; `convocation` no modelo ou no órgão (o órgão sobrepõe): norma, antecedência
+(`min_days` + `days_unit` ou `min_hours`), meios admitidos com antecedência/nota próprias, conteúdo obrigatório (e o da
+extraordinária), quem convoca, nulidade (IPSS 21.º-D), palavras de unanimidade, 2.ª convocatória — valores confirmados
+no DRE a 28 Nov 2026 para condomínio, SQ, SA, AG de associação, AG de IPSS, autarquias e órgão colegial da AP; direção,
+CA, gerência e administração de IPSS SEM regra (estatutos). `dossier_kinds` em todos os modelos (`convocatoria` lida,
+`outro` só guardado). `organ_info` devolve `convocation` (None) e `dossier_kinds` ([]) — chaves novas que um core antigo
+ignora. Só o core lê (verificador SÓ de avisos); o GAIBO não lê a biblioteca.
+
 **Biblioteca de modelos de ata (v0.1.144, 3 Nov 2026, F3.6/R10; D11/D23):** `minutes_library.py` + `minutes_library/*.json`
 (`list_models()`, `get_model(id)`, `model_for_organ_type(organ_type)` — os quatro órgãos autárquicos → `autarquia`,
 `orgao_colegial` → `orgao_colegial`; cópias; cada modelo validado ao carregar). Nesta versão cada modelo traz só os
@@ -351,7 +361,7 @@ PRAZOS LEGAIS depois da reunião (`deadlines`: `id`, `label` pt/en, `law`, `from
 Lei 75/2013, Anexo I, art.º 56.º n.º 1) e a publicação (30 dias, n.º 2), em dias corridos (a lei não diz; a
 confirmar com o jurídico); o órgão da AP não tem. Prompts, validador e fórmulas migram depois (D11). Não é campo do
 perfil: não entra no `EXPOSURE` nem no registo de sugestões do Studio.
-**Tipos de reunião por dados (v0.1.146, 3 Nov 2026, F4 — decisão do Bruno):** cada modelo da biblioteca traz `family` (municipal/public/private), `regime`, `rules`, `member_term`, `outsiders`, `weight` (permilagem no condomínio, capital nas sociedades) e `organs[]` (o `id` é o `organ_type` do perfil; `preside`, `roles` = a lista fechada em PT, `signatures`, `subject` da fórmula, `closing`). Modelos novos: `condominio`, `sociedade_comercial` (AG SQ/SA, CA, gerência), `associacao`, `ipss` (deliberação reproduzida na íntegra, art.º 21.º-D). `organ_model_map()`/`organ_types()`/`organ_info()` substituem o mapa fixo; um teste prova que o `Literal` do `organ_type` e a biblioteca são os mesmos. Membros ganham `weight` (dado do cliente, nunca inventado). Prazos por órgão (`deadlines[].organs`, validados contra os órgãos do modelo; `organ_info()["deadlines"]` só traz os do órgão); o validador recusa um modelo a meio (regime sem `family`/`organs`, órgão repetido). Percurso `audio` com o caso `private_body` e `members.weight`/`members.email`. v0.1.147: `audio.meetings_quick_mode` (modo «Rápido», `client_write`) e o caso `quick` no percurso. v0.1.148: `contacts.link_meetings` (membros das reuniões ligados aos contactos, só pelo email). Pesquisa jurídica em `codigo/CONTEXT_PACK_reunioes_F4_tipos_privados.md`; falta a validação do Michel.
+**Tipos de reunião por dados (v0.1.146, 3 Nov 2026, F4 — decisão do Bruno):** cada modelo da biblioteca traz `family` (municipal/public/private), `regime`, `rules`, `member_term`, `outsiders`, `weight` (permilagem no condomínio, capital nas sociedades) e `organs[]` (o `id` é o `organ_type` do perfil; `preside`, `roles` = a lista fechada em PT, `signatures`, `subject` da fórmula, `closing`). Modelos novos: `condominio`, `sociedade_comercial` (AG SQ/SA, CA, gerência), `associacao`, `ipss` (deliberação reproduzida na íntegra, art.º 21.º-D). `organ_model_map()`/`organ_types()`/`organ_info()` substituem o mapa fixo; um teste prova que o `Literal` do `organ_type` e a biblioteca são os mesmos. Membros ganham `weight` (dado do cliente, nunca inventado). Prazos por órgão (`deadlines[].organs`, validados contra os órgãos do modelo; `organ_info()["deadlines"]` só traz os do órgão); o validador recusa um modelo a meio (regime sem `family`/`organs`, órgão repetido). Percurso `audio` com o caso `private_body` e `members.weight`/`members.email`. v0.1.147: `audio.meetings_quick_mode` (modo «Rápido», `client_write`) e o caso `quick` no percurso. v0.1.148: `contacts.link_meetings` (membros das reuniões ligados aos contactos, só pelo email). Pesquisa jurídica em `codigo/CONTEXT_PACK_reunioes_F4_tipos_privados.md`; o que for interpretação fica marcado como tal e o produto diz «confirmar» (sem validação jurídica externa desde 28 Nov 2026).
 
 ## Percursos de configuração — `module_guides.py` + `module_guides/*.json` (31 Out 2026, v0.1.140)
 

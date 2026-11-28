@@ -22,6 +22,10 @@ Campos do modelo (os da v0.1.146 são opcionais; os modelos publicados trazem-no
                   sign_each_present [as `signatures` que dão uma linha por presente — «Os sócios que participaram»], closing (PT, a frase
                   final da ata)}].
 
+Desde a v0.1.188 (F1a do dossier da reunião, 28 Nov 2026): `convocation` (regras da convocatória para o
+verificador — só avisos) e `dossier_kinds` (tipos de documento do dossier), no modelo ou no órgão; ver
+`minutes_convocation.py`. `organ_info` devolve-os (None / [] sem eles).
+
 Um prazo:
   id       — estável (o core guarda «feito» por ele);
   label    — {pt, en};
@@ -116,14 +120,25 @@ def _check_organ(o: Any, name: str) -> None:
     each = o.get("sign_each_present", [])
     if not isinstance(each, list) or any(x not in o["signatures"] for x in each):
         raise ValueError(f"{name}: `organs.{oid}.sign_each_present` tem de ser uma lista de `signatures`")
+    _check_dossier_fields(o, name, f"organs.{oid}.")
+
+
+def _check_dossier_fields(d: Dict[str, Any], name: str, prefix: str = "") -> None:
+    """`convocation` e `dossier_kinds` (v0.1.188, F1a do dossier da reunião) — opcionais, no modelo ou no órgão."""
+    from .minutes_convocation import check_convocation, check_dossier_kinds
+    if "convocation" in d:
+        check_convocation(d["convocation"], name, f"{prefix}convocation")
+    if "dossier_kinds" in d:
+        check_dossier_kinds(d["dossier_kinds"], name, f"{prefix}dossier_kinds")
 
 
 def _check_regime(doc: Dict[str, Any], name: str) -> None:
     """Os campos da v0.1.146 (opcionais; com `organs` ou `family`, os dois são obrigatórios — um modelo a meio
     nunca passa sem validar o resto)."""
     organs = doc.get("organs")
+    _check_dossier_fields(doc, name)
     if organs is None and doc.get("family") is None:
-        for k in ("regime", "rules", "member_term", "outsiders", "weight"):
+        for k in ("regime", "rules", "member_term", "outsiders", "weight", "convocation", "dossier_kinds"):
             if k in doc:
                 raise ValueError(f"{name}: `{k}` sem `family` nem `organs`")
         return
@@ -233,4 +248,6 @@ def organ_info(organ_type: Any) -> Optional[Dict[str, Any]]:
     return {**o, "model": m["id"], "family": m.get("family"), "regime": m.get("regime") or "",
             "rules": list(pick("rules", []) or []), "member_term": pick("member_term", "") or "",
             "outsiders": m.get("outsiders") or "", "weight": pick("weight", None),
-            "deadlines": [d for d in m.get("deadlines") or [] if not d.get("organs") or o["id"] in d["organs"]]}
+            "deadlines": [d for d in m.get("deadlines") or [] if not d.get("organs") or o["id"] in d["organs"]],
+            # v0.1.188 (F1a do dossier da reunião): regras da convocatória e tipos de documento — None/[] sem eles
+            "convocation": pick("convocation", None), "dossier_kinds": list(pick("dossier_kinds", []) or [])}

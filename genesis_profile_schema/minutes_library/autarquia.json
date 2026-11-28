@@ -139,5 +139,31 @@
         "Quem lavrou"
       ]
     }
+  ],
+  "convocation": {
+    "law": "Lei n.º 75/2013, art.º 53.º, n.º 2",
+    "min_days": 2,
+    "days_unit": "business",
+    "required_contents": [
+      "agenda"
+    ]
+  },
+  "dossier_kinds": [
+    {
+      "id": "convocatoria",
+      "label": {
+        "pt": "Convocatória",
+        "en": "Notice of meeting"
+      },
+      "extract": "convocation"
+    },
+    {
+      "id": "outro",
+      "label": {
+        "pt": "Outro documento",
+        "en": "Other document"
+      },
+      "extract": null
+    }
   ]
 }

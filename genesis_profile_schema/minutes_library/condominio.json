@@ -70,5 +70,63 @@
         "assembleia_condominos"
       ]
     }
+  ],
+  "convocation": {
+    "law": "Código Civil, art.º 1432.º, n.ºs 1 a 4",
+    "min_days": 10,
+    "days_unit": "calendar",
+    "means": [
+      {
+        "id": "registered_letter"
+      },
+      {
+        "id": "receipt_notice",
+        "note": {
+          "pt": "Aviso convocatório com recibo de receção assinado pelos condóminos.",
+          "en": "Notice with a receipt signed by the owners."
+        }
+      },
+      {
+        "id": "email",
+        "note": {
+          "pt": "Só a quem o pediu em assembleia anterior (com o endereço lavrado em ata) e com recibo de receção por email.",
+          "en": "Only to owners who asked for it at a previous meeting (address recorded in the minutes), with an email receipt."
+        }
+      }
+    ],
+    "required_contents": [
+      "date",
+      "time",
+      "location",
+      "agenda",
+      "unanimity_items"
+    ],
+    "unanimity_keywords": [
+      "titulo constitutivo"
+    ],
+    "unanimity_law": "Código Civil, art.º 1432.º (assuntos que exigem unanimidade assinalados na convocatória)",
+    "second_call": {
+      "law": "Código Civil, art.º 1432.º, n.ºs 6 e 7",
+      "default_days_after": 7,
+      "same_day_min_minutes": 30
+    }
+  },
+  "dossier_kinds": [
+    {
+      "id": "convocatoria",
+      "label": {
+        "pt": "Convocatória",
+        "en": "Notice of meeting"
+      },
+      "extract": "convocation"
+    },
+    {
+      "id": "outro",
+      "label": {
+        "pt": "Outro documento",
+        "en": "Other document"
+      },
+      "extract": null
+    }
   ]
 }

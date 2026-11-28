@@ -31,5 +31,41 @@
         "O Secretário"
       ]
     }
+  ],
+  "convocation": {
+    "law": "Código do Procedimento Administrativo, art.º 25.º",
+    "min_hours": 48,
+    "required_contents": [
+      "agenda"
+    ],
+    "required_contents_extraordinary": [
+      "agenda",
+      "date",
+      "time",
+      "location"
+    ],
+    "extraordinary_law": "Código do Procedimento Administrativo, art.º 24.º",
+    "second_call": {
+      "law": "Código do Procedimento Administrativo, art.º 29.º, n.º 2",
+      "min_hours_between": 24
+    }
+  },
+  "dossier_kinds": [
+    {
+      "id": "convocatoria",
+      "label": {
+        "pt": "Convocatória",
+        "en": "Notice of meeting"
+      },
+      "extract": "convocation"
+    },
+    {
+      "id": "outro",
+      "label": {
+        "pt": "Outro documento",
+        "en": "Other document"
+      },
+      "extract": null
+    }
   ]
 }

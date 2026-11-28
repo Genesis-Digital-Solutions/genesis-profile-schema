@@ -54,7 +54,26 @@
       "closing": "Nada mais havendo a tratar, foi encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada por todos os sócios que nela participaram (Código das Sociedades Comerciais, art.º 248.º, n.º 6).",
       "sign_each_present": [
         "Os sócios que participaram na reunião"
-      ]
+      ],
+      "convocation": {
+        "law": "Código das Sociedades Comerciais, art.º 248.º, n.º 3",
+        "min_days": 15,
+        "days_unit": "calendar",
+        "means": [
+          {
+            "id": "registered_letter"
+          }
+        ],
+        "required_contents": [
+          "date",
+          "time",
+          "location",
+          "agenda"
+        ],
+        "convened_by": [
+          "gerente"
+        ]
+      }
     },
     {
       "id": "assembleia_geral_sa",
@@ -86,7 +105,45 @@
         "O Presidente da Mesa",
         "O Secretário da Mesa"
       ],
-      "closing": "Nada mais havendo a tratar, o Presidente da Mesa declarou encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada pelo Presidente e pelo Secretário da Mesa (Código das Sociedades Comerciais, art.º 388.º, n.º 2)."
+      "closing": "Nada mais havendo a tratar, o Presidente da Mesa declarou encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada pelo Presidente e pelo Secretário da Mesa (Código das Sociedades Comerciais, art.º 388.º, n.º 2).",
+      "convocation": {
+        "law": "Código das Sociedades Comerciais, art.º 377.º",
+        "means": [
+          {
+            "id": "publication",
+            "min_months": 1
+          },
+          {
+            "id": "registered_letter",
+            "min_days": 21,
+            "note": {
+              "pt": "Só quando todas as ações são nominativas, se o contrato o previr.",
+              "en": "Only when all shares are registered, if the articles provide for it."
+            }
+          },
+          {
+            "id": "email",
+            "min_days": 21,
+            "note": {
+              "pt": "Só a quem deu consentimento prévio, com recibo de leitura, e com todas as ações nominativas.",
+              "en": "Only to shareholders who gave prior consent, with a read receipt, and with all shares registered."
+            }
+          }
+        ],
+        "required_contents": [
+          "date",
+          "time",
+          "location",
+          "agenda"
+        ],
+        "convened_by": [
+          "presidente da mesa"
+        ],
+        "second_call": {
+          "law": "Código das Sociedades Comerciais, art.º 383.º, n.º 4",
+          "days_between_more_than": 15
+        }
+      }
     },
     {
       "id": "conselho_administracao",
@@ -154,5 +211,23 @@
       ]
     }
   ],
-  "deadlines": []
+  "deadlines": [],
+  "dossier_kinds": [
+    {
+      "id": "convocatoria",
+      "label": {
+        "pt": "Convocatória",
+        "en": "Notice of meeting"
+      },
+      "extract": "convocation"
+    },
+    {
+      "id": "outro",
+      "label": {
+        "pt": "Outro documento",
+        "en": "Other document"
+      },
+      "extract": null
+    }
+  ]
 }

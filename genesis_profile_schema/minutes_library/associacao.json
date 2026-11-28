@@ -40,7 +40,30 @@
         "O Presidente da Mesa",
         "Os Secretários da Mesa"
       ],
-      "closing": "Nada mais havendo a tratar, o Presidente da Mesa declarou encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada nos termos dos estatutos."
+      "closing": "Nada mais havendo a tratar, o Presidente da Mesa declarou encerrada a reunião, da qual se lavrou a presente ata, que vai ser assinada nos termos dos estatutos.",
+      "convocation": {
+        "law": "Código Civil, art.º 174.º",
+        "min_days": 8,
+        "days_unit": "calendar",
+        "means": [
+          {
+            "id": "postal_notice"
+          },
+          {
+            "id": "publication",
+            "note": {
+              "pt": "Só se os estatutos o previrem.",
+              "en": "Only if the articles of association provide for it."
+            }
+          }
+        ],
+        "required_contents": [
+          "date",
+          "time",
+          "location",
+          "agenda"
+        ]
+      }
     },
     {
       "id": "direcao_associacao",
@@ -77,5 +100,23 @@
       ]
     }
   ],
-  "deadlines": []
+  "deadlines": [],
+  "dossier_kinds": [
+    {
+      "id": "convocatoria",
+      "label": {
+        "pt": "Convocatória",
+        "en": "Notice of meeting"
+      },
+      "extract": "convocation"
+    },
+    {
+      "id": "outro",
+      "label": {
+        "pt": "Outro documento",
+        "en": "Other document"
+      },
+      "extract": null
+    }
+  ]
 }
