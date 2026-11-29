@@ -1492,6 +1492,26 @@
       "help": "Shows signed-in people a «Home» screen with the areas they can open (the main assistant and the shared variants); with a single area they go straight into it. On a site without sign-in it never shows.",
       "note": "With sign-in required, people land on the Home page on arrival; with optional sign-in, after signing in. Only the main profile counts. The genai-core decides who sees each area (the front's access and the «Enter the front» role); the areas also appear in the sidebar. Phase 1: no Separate variants and no GAIBO."
     },
+    "frontend.home.title": {
+      "label": "Home page title",
+      "help": "Title at the top of the Home page, per language. Empty: the automatic greeting («Good morning», with the person's name).",
+      "note": "Home page personalisation (v0.1.189). Only the main profile counts; the fecore picks the page language, then the site's first language, then the default text."
+    },
+    "frontend.home.lead": {
+      "label": "Home page introduction",
+      "help": "Text below the title, per language. Empty: the default text, which explains that only the areas the person can access are shown.",
+      "note": "Home page personalisation (v0.1.189). Only the main profile counts."
+    },
+    "frontend.home.footer": {
+      "label": "Home page footer",
+      "help": "Text at the bottom of the Home page, per language — for example, who to ask for access to another area. Empty: the default text.",
+      "note": "Home page personalisation (v0.1.189). Only the main profile counts."
+    },
+    "frontend.home.areas": {
+      "label": "Areas on the Home page",
+      "help": "How each area appears on the Home page: name, description, icon, colour and order. It does not change who sees each area — that is each front's access.",
+      "note": "Key = area id: «base» (main profile), a variant's slug and, later, «gaibo». Empty fields = what comes from the area's profile. Icon from HOME_ICONS; colour #RRGGBB with contrast ≥ 3:1 against #FFFFFF and #172334 (the fecore's default surfaces). Order: a number ≥ 0; areas without an order go last."
+    },
     "frontend.features.showFeedbackResolution": {
       "label": "Tell people the answer was corrected",
       "help": "When someone flags an answer with 👎 and the team corrects it (linking the report to a correction), on coming back to the conversation that person sees «We corrected this answer after your report»."

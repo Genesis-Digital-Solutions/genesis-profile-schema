@@ -1492,6 +1492,26 @@
       "help": "Mostra a quem tem sessão iniciada um ecrã «Início» com as áreas que pode abrir (o assistente principal e as variantes partilhadas); com uma só área, entra diretamente nela. Num site sem login nunca aparece.",
       "note": "Com login obrigatório, quem entra cai logo no Início; com login opcional, depois de iniciar sessão. Só conta no perfil principal. Quem vê cada área decide o genai-core (o acesso da frente e o papel «Entrar na frente»); as áreas também aparecem na barra lateral. Fase 1: sem variantes Separadas nem GAIBO."
     },
+    "frontend.home.title": {
+      "label": "Título do Início",
+      "help": "Título no topo do Início, por língua. Vazio: a saudação automática («Bom dia», com o nome da pessoa).",
+      "note": "Personalização do Início (v0.1.189). Só conta no perfil principal; o fecore escolhe a língua da página e cai na primeira língua do site e depois no texto padrão."
+    },
+    "frontend.home.lead": {
+      "label": "Introdução do Início",
+      "help": "Texto por baixo do título, por língua. Vazio: o texto padrão, que explica que só aparecem as áreas a que a pessoa tem acesso.",
+      "note": "Personalização do Início (v0.1.189). Só conta no perfil principal."
+    },
+    "frontend.home.footer": {
+      "label": "Rodapé do Início",
+      "help": "Texto no fim do Início, por língua — por exemplo, a quem pedir acesso a outra área. Vazio: o texto padrão.",
+      "note": "Personalização do Início (v0.1.189). Só conta no perfil principal."
+    },
+    "frontend.home.areas": {
+      "label": "Áreas no Início",
+      "help": "Como cada área aparece no Início: nome, descrição, ícone, cor e ordem. Não muda quem vê cada área — isso é o acesso de cada frente.",
+      "note": "Chave = id da área: «base» (perfil principal), o slug de uma variante e, mais tarde, «gaibo». Campos vazios = o que vem do perfil da área. Ícone da lista HOME_ICONS; cor #RRGGBB com contraste ≥ 3:1 sobre #FFFFFF e #172334 (as superfícies por omissão do fecore). Ordem: número ≥ 0; as áreas sem ordem ficam no fim."
+    },
     "frontend.features.showFeedbackResolution": {
       "label": "Avisar que a resposta foi corrigida",
       "help": "Quando alguém assinala uma resposta com 👎 e a equipa a corrige (ligando o relatório a uma correção), ao voltar à conversa essa pessoa vê «Corrigimos esta resposta depois do seu aviso»."

@@ -305,6 +305,12 @@ EXPOSURE: Dict[str, str] = {
     "frontend.features.enableDataExport": _W,
     "frontend.features.showFeedbackResolution": _W,
     "frontend.features.enableHome": _R,   # só a Genesis liga (Bruno, 27 Nov 2026); o cliente vê
+    # Personalização do Início (v0.1.189): só aparência — quem vê cada área decide o core. O admin do cliente edita
+    # no GAIBO (Bruno, 27 Nov 2026); ícones em lista fechada e cor com contraste validado no próprio schema.
+    "frontend.home.title": _W,
+    "frontend.home.lead": _W,
+    "frontend.home.footer": _W,
+    "frontend.home.areas": _W,
     "frontend.features.enablePipelineTrace": _R,
     "frontend.features.enableShare": _W,
     "frontend.features.shareAccess": _R,   # só a Genesis muda (decisão 3 Out) — como o auth.mode

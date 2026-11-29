@@ -1098,6 +1098,7 @@ class ProfileMemory(BaseModel):
 
 
 from genesis_profile_schema.attached_inline import ProfileAttachedInline  # noqa: E402
+from genesis_profile_schema.home_page import ProfileFrontendHome  # noqa: E402
 
 
 class ProfileToolLimits(BaseModel):
@@ -2302,6 +2303,9 @@ class ProfileFrontend(BaseModel):
     # anteriores com a secção via extra="allow" continuam válidos.
     insightsPanel: Optional[ProfileFrontendInsightsPanel] = None
     features: ProfileFrontendFeatures = Field(default_factory=ProfileFrontendFeatures)
+    # Personalização do Início do cliente (v0.1.189): textos da página e, por área, nome, descrição, ícone, cor e
+    # ordem. Só conta no perfil principal; muda COMO aparece, nunca quem vê (`home_page.py`).
+    home: ProfileFrontendHome = Field(default_factory=ProfileFrontendHome)
     widget: ProfileFrontendWidget = Field(default_factory=ProfileFrontendWidget)
     # CSP extra por cliente — aplicada pelo Studio no rollout do FE.
     csp: ProfileFrontendCsp = Field(default_factory=ProfileFrontendCsp)
