@@ -1743,7 +1743,17 @@
     "frontend.starterPrompts": {
       "label": "Sugestões iniciais",
       "help": "Sugestões apresentadas no ecrã inicial. O título e a pergunta são mapas multilingues, com suporte para qualquer número de idiomas.",
-      "note": "Prompts sugeridos no ecrã inicial (4 typically). Bilíngue PT/EN."
+      "note": "Sugestões no ecrã inicial (normalmente 4), por língua; cada uma pode ter descrição e cor (v0.1.191)."
+    },
+    "frontend.starterPrompts.color": {
+      "label": "Cor do cartão",
+      "help": "A cor do ícone e do realce do cartão. Vazio = a cor da marca do site.",
+      "note": "#RRGGBB com contraste ≥ 3:1 sobre #FFFFFF e #172334 (a mesma regra das áreas do Início)."
+    },
+    "frontend.starterPrompts.description": {
+      "label": "Descrição da sugestão",
+      "help": "Uma linha curta por baixo do título. Vazio = só o título.",
+      "note": "Mapa {idioma: texto}; o Studio sugere até 90 caracteres."
     },
     "frontend.starterPrompts.iconName": {
       "label": "Ícone",

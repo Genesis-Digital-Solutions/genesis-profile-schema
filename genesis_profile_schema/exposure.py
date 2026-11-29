@@ -356,6 +356,8 @@ EXPOSURE: Dict[str, str] = {
     "frontend.privacyPolicyUrl": _W,
     "frontend.shareDefaultExpiryDays": _W,
     "frontend.shareExpiryOptionsDays": _W,
+    "frontend.starterPrompts.color": _W,
+    "frontend.starterPrompts.description": _W,
     "frontend.starterPrompts.iconName": _W,
     "frontend.starterPrompts.prompt": _W,
     "frontend.starterPrompts.title": _W,

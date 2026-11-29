@@ -1098,7 +1098,7 @@ class ProfileMemory(BaseModel):
 
 
 from genesis_profile_schema.attached_inline import ProfileAttachedInline  # noqa: E402
-from genesis_profile_schema.home_page import ProfileFrontendHome  # noqa: E402
+from genesis_profile_schema.home_page import ProfileFrontendHome, home_color_readable  # noqa: E402
 
 
 class ProfileToolLimits(BaseModel):
@@ -1947,9 +1947,26 @@ class StarterPrompt(BaseModel):
     """
     model_config = ConfigDict(extra="allow")
 
-    iconName: str = ""   # editor: picker visual (manifesto de ícones do frontend)
+    iconName: str = ""   # editor: picker visual (manifesto de ícones do frontend — todos, para haver variedade)
     title: I18nMap = Field(default_factory=dict)    # {lang:texto}
     prompt: I18nMap = Field(default_factory=dict)   # {lang:texto}
+    # v0.1.191 (29 Nov 2026, starters com cor): uma linha por baixo do título (vazio = só o título, como antes) e a
+    # cor do cartão — a MESMA regra do Início (`home_page.home_color_readable`: ≥ 3:1 sobre as superfícies clara e
+    # escura do fecore); vazio = a cor da marca do site. Sem `max_length` (regra do schema): o Studio conta.
+    description: I18nMap = Field(default_factory=dict)   # {lang:texto}
+    color: Optional[str] = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+
+    @field_validator("color", mode="before")
+    @classmethod
+    def _cor_vazia_e_nenhuma(cls, v):
+        return None if v is None or (isinstance(v, str) and not v.strip()) else v
+
+    @field_validator("color")
+    @classmethod
+    def _cor_legivel(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and not home_color_readable(v):
+            raise ValueError("cor sem contraste suficiente nos temas claro e escuro (mínimo 3:1)")
+        return v
 
     @model_validator(mode="before")
     @classmethod

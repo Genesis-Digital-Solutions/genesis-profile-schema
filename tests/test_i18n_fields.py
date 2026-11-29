@@ -26,6 +26,7 @@ def test_campos_conhecidos_sao_multilingues():
         "frontend.welcomeSubtitle",
         "frontend.starterPrompts.title",
         "frontend.starterPrompts.prompt",
+        "frontend.starterPrompts.description",
         "frontend.widget.greeting",
         "frontend.aiDisclosure.textI18n",
         "voice.greeting",

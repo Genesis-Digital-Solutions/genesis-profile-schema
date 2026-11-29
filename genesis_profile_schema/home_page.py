@@ -46,14 +46,31 @@ HOME_AREA_ID_PATTERN = r"^[a-z0-9][a-z0-9-]{0,39}$"
 GAIBO_URL_PATTERN = r"^(https://[a-z0-9-]{1,60}(?:\.[0-9]{1,3})?\.azurestaticapps\.net)?$"
 _AREA_ID = re.compile(HOME_AREA_ID_PATTERN, re.ASCII)
 
-#: Os ícones que uma área pode ter — nomes do `app-icon` do fecore (todos existem lá: há teste no fecore). Lista
-#: fechada para o Início ficar coerente e para nada fora do conjunto chegar ao browser.
+#: Os ícones que uma área (e um starter, no Studio) pode ter — TODOS os do `app-icon` do fecore, para haver
+#: variedade (29 Nov 2026, Bruno; antes eram 40), menos `home` (o do próprio botão «Início»). Os 40 de antes vêm
+#: primeiro (são os que o seletor mostra no topo). Continua uma lista FECHADA: só nomes que o fecore sabe desenhar
+#: chegam ao browser (há teste no fecore). Ícone novo no fecore = acrescentar aqui no fim.
 HOME_ICONS: Tuple[str, ...] = (
     "message-square", "messages-square", "bot", "sparkles", "inbox", "clipboard-list", "clipboard-check",
     "file-text", "file-search", "folder", "archive", "scroll-text", "mic", "headphones", "phone", "mail",
     "megaphone", "calendar", "landmark", "building", "building-2", "users", "user-check", "briefcase", "scale",
     "gavel", "shield-check", "euro", "receipt", "calculator", "chart-bar", "book-open", "graduation-cap",
-    "heart-pulse", "stethoscope", "leaf", "truck", "wrench", "map-pin", "globe",
+    "heart-pulse", "stethoscope", "leaf", "truck", "wrench", "map-pin", "globe", "panel-left", "square-pen",
+    "search", "history", "ellipsis", "pencil", "pin", "pin-off", "file-down", "trash", "copy", "refresh-ccw",
+    "rotate-ccw", "thumbs-up", "thumbs-down", "volume-1", "volume-2", "volume-off", "volume-x", "share-2",
+    "mic-off", "square", "paperclip", "arrow-up", "send", "trophy", "circle-help", "brain", "search-check",
+    "lightbulb", "cpu", "check-circle", "loader", "zap", "check", "x", "expand", "shrink", "chevron-left",
+    "chevron-right", "chevron-up", "chevron-down", "log-out", "log-in", "sun", "moon", "help", "banknote",
+    "coins", "credit-card", "wallet", "chart-line", "chart-pie", "trending-up", "trending-down", "percent",
+    "dollar-sign", "target", "award", "badge-check", "handshake", "key-round", "ruler", "hammer", "bed", "map",
+    "compass", "heart", "pill", "activity", "thermometer", "cross", "user", "user-plus", "smile", "at-sign",
+    "bell", "calendar-days", "clock", "timer", "hourglass", "folder-open", "book", "newspaper", "bookmark",
+    "database", "server", "cloud", "download", "upload", "code", "settings", "sliders-horizontal", "shield",
+    "shield-alert", "lock", "unlock", "wifi", "smartphone", "laptop", "monitor", "printer", "link", "layers",
+    "shopping-cart", "shopping-bag", "package", "store", "tag", "gift", "ticket", "plane", "car", "utensils",
+    "coffee", "umbrella", "mountain", "factory", "gauge", "plug", "battery", "flame", "droplet", "languages",
+    "flask", "atom", "star", "flag", "info", "alert-triangle", "eye", "camera", "image", "video", "music",
+    "play", "rocket", "filter", "list", "crown", "gem", "palette",
 )
 
 #: Paleta sugerida no Studio — todas passam o contraste nos dois temas (há teste). Uma cor livre também é aceite, se

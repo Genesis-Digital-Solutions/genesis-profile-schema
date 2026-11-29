@@ -1743,7 +1743,17 @@
     "frontend.starterPrompts": {
       "label": "Starter prompts",
       "help": "Suggestions shown on the home screen. Title and prompt are multilingual maps supporting any number of languages.",
-      "note": "Suggested prompts on the start screen (typically 4). Bilingual PT/EN."
+      "note": "Suggestions on the start screen (typically 4), per language; each can have a description and a colour (v0.1.191)."
+    },
+    "frontend.starterPrompts.color": {
+      "label": "Card colour",
+      "help": "The colour of the card’s icon and highlight. Empty = the site’s brand colour.",
+      "note": "#RRGGBB with contrast ≥ 3:1 on #FFFFFF and #172334 (the same rule as the home page areas)."
+    },
+    "frontend.starterPrompts.description": {
+      "label": "Suggestion description",
+      "help": "A short line under the title. Empty = the title only.",
+      "note": "A {language: text} map; the Studio suggests up to 90 characters."
     },
     "frontend.starterPrompts.iconName": {
       "label": "Icon",
