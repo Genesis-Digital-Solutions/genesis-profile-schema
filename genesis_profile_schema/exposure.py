@@ -311,6 +311,9 @@ EXPOSURE: Dict[str, str] = {
     "frontend.home.lead": _W,
     "frontend.home.footer": _W,
     "frontend.home.areas": _W,
+    # O endereço do GAIBO (v0.1.190): escreve-o o Studio a partir da instalação; o cliente não o muda — seria um link
+    # do Início para qualquer site.
+    "frontend.home.gaiboUrl": _I,
     "frontend.features.enablePipelineTrace": _R,
     "frontend.features.enableShare": _W,
     "frontend.features.shareAccess": _R,   # só a Genesis muda (decisão 3 Out) — como o auth.mode

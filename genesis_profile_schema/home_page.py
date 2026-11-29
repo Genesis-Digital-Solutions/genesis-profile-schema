@@ -36,6 +36,14 @@ HOME_AREA_BASE = "base"
 HOME_AREA_GAIBO = "gaibo"
 #: O mesmo formato dos slugs das variantes (`action_rules._FRONT_SLUG`), que também cobre `base` e `gaibo`.
 HOME_AREA_ID_PATTERN = r"^[a-z0-9][a-z0-9-]{0,39}$"
+
+#: Endereço do GAIBO do cliente para o cartão «Administração» do Início (v0.1.190, fase 2 item 2): só `https://` e o
+#: nome do servidor — sem caminho, porta, utilizador nem query (o fecore abre-o noutra janela). É o mesmo no dev e
+#: no prod (um GAIBO por cliente; na promoção só se re-associa), por isso vive no perfil. Escreve-o o Studio a partir
+#: da instalação do GAIBO; `internal` no `exposure` — o cliente não o muda (seria um link para qualquer site). Só
+#: `*.azurestaticapps.net` — o mesmo que a instalação aceita (`RE_SWA_HOST` do Studio): nem a Genesis aponta o
+#: cartão para outro site por engano (revisão de segurança de 29 Nov 2026). Domínio próprio = alargar aqui primeiro.
+GAIBO_URL_PATTERN = r"^(https://[a-z0-9-]{1,60}(?:\.[0-9]{1,3})?\.azurestaticapps\.net)?$"
 _AREA_ID = re.compile(HOME_AREA_ID_PATTERN, re.ASCII)
 
 #: Os ícones que uma área pode ter — nomes do `app-icon` do fecore (todos existem lá: há teste no fecore). Lista
@@ -130,6 +138,18 @@ class ProfileFrontendHome(BaseModel):
     lead: I18nMap = Field(default_factory=dict)
     footer: I18nMap = Field(default_factory=dict)
     areas: Dict[str, ProfileFrontendHomeArea] = Field(default_factory=dict)
+    #: Vazio = sem cartão do GAIBO. Quem o vê: quem tem «Gerir a equipa» (`team.manage`) — decide o core.
+    gaiboUrl: str = Field(default="", max_length=253, pattern=GAIBO_URL_PATTERN)
+
+    @field_validator("gaiboUrl", mode="before")
+    @classmethod
+    def _gaibo_url_normalizado(cls, v):
+        if v is None:
+            return ""
+        if isinstance(v, str):
+            v = v.strip()
+            return v[:-1].lower() if v.endswith("/") else v.lower()
+        return v
 
     @field_validator("areas")
     @classmethod

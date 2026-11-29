@@ -93,3 +93,31 @@ def test_cliente_edita_no_gaibo():
 def test_textos_sao_multilingues():
     assert {"frontend.home.title", "frontend.home.lead", "frontend.home.footer",
             "frontend.home.areas.*.name", "frontend.home.areas.*.description"} <= i18n_field_paths()
+
+
+# ── v0.1.190: o endereço do GAIBO para o cartão «Administração» ─────────────────────────────────────────────────────
+
+@pytest.mark.parametrize("url,expected", [
+    ("", ""), (None, ""), ("https://gaibo-valealto.azurestaticapps.net", "https://gaibo-valealto.azurestaticapps.net"),
+    ("  https://Gaibo-ValeAlto.azurestaticapps.net/ ", "https://gaibo-valealto.azurestaticapps.net"),
+    ("https://gaibo-valealto.2.azurestaticapps.net", "https://gaibo-valealto.2.azurestaticapps.net"),
+])
+def test_endereco_do_gaibo_aceite(url, expected):
+    assert ProfileFrontendHome.model_validate({"gaiboUrl": url}).gaiboUrl == expected
+
+
+@pytest.mark.parametrize("url", [
+    "http://gaibo.azurestaticapps.net", "javascript:alert(1)", "https://gaibo.azurestaticapps.net/admin",
+    "https://user@gaibo.azurestaticapps.net", "https://gaibo.azurestaticapps.net:8443", "https://localhost",
+    "https://gaibo.azurestaticapps.net?x=1", "https://gaibo .net", "//gaibo.net",
+    "https://backoffice.cm-valealto.pt", "https://azurestaticapps.net.evil.com", "https://xn--gaibo.azurestaticapps.net.x",
+    "https://" + "a" * 61 + ".azurestaticapps.net",
+])
+def test_endereco_do_gaibo_recusado(url):
+    with pytest.raises(ValidationError):
+        ProfileFrontendHome.model_validate({"gaiboUrl": url})
+
+
+def test_endereco_do_gaibo_so_a_genesis_escreve():
+    assert exp.exposure_of("frontend.home.gaiboUrl") == exp.INTERNAL
+    assert not exp.is_client_writable("frontend.home.gaiboUrl")

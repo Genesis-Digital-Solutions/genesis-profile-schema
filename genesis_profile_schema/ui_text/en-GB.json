@@ -1507,6 +1507,11 @@
       "help": "Text at the bottom of the Home page, per language — for example, who to ask for access to another area. Empty: the default text.",
       "note": "Home page personalisation (v0.1.189). Only the main profile counts."
     },
+    "frontend.home.gaiboUrl": {
+      "label": "GAIBO address on the Home page",
+      "help": "Address of the client's backoffice for the «Administration» card on the Home page, shown only to people who manage the team. The Studio fills it from the GAIBO installation; empty = no card.",
+      "note": "v0.1.190. Only https:// and the host name (no path). The same in dev and prod: one GAIBO per client, re-linked on promotion. Internal: the client cannot change it."
+    },
     "frontend.home.areas": {
       "label": "Areas on the Home page",
       "help": "How each area appears on the Home page: name, description, icon, colour and order. It does not change who sees each area — that is each front's access.",

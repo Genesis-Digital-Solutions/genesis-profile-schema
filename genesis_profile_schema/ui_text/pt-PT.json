@@ -1507,6 +1507,11 @@
       "help": "Texto no fim do Início, por língua — por exemplo, a quem pedir acesso a outra área. Vazio: o texto padrão.",
       "note": "Personalização do Início (v0.1.189). Só conta no perfil principal."
     },
+    "frontend.home.gaiboUrl": {
+      "label": "Endereço do GAIBO no Início",
+      "help": "Endereço do backoffice do cliente para o cartão «Administração» do Início, visível só a quem gere a equipa. Preenche-o o Studio a partir da instalação do GAIBO; vazio = sem cartão.",
+      "note": "v0.1.190. Só https:// e o nome do servidor (sem caminho). O mesmo no dev e no prod: um GAIBO por cliente, re-associado na promoção. Interno: o cliente não o muda."
+    },
     "frontend.home.areas": {
       "label": "Áreas no Início",
       "help": "Como cada área aparece no Início: nome, descrição, ícone, cor e ordem. Não muda quem vê cada área — isso é o acesso de cada frente.",
