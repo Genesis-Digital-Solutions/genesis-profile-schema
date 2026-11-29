@@ -1489,8 +1489,8 @@
     },
     "frontend.features.enableHome": {
       "label": "Home page with the client's areas",
-      "help": "Shows signed-in people a «Home» screen with the areas they can open (the main assistant and the shared variants). With a single area, they go straight into it. When off, everything stays as before.",
-      "note": "Only the main profile counts. The genai-core decides who sees each area (the front's access and the «Enter the front» role); the areas also appear in the sidebar. Phase 1: no Separate variants and no GAIBO."
+      "help": "Shows signed-in people a «Home» screen with the areas they can open (the main assistant and the shared variants); with a single area they go straight into it. On a site without sign-in it never shows.",
+      "note": "With sign-in required, people land on the Home page on arrival; with optional sign-in, after signing in. Only the main profile counts. The genai-core decides who sees each area (the front's access and the «Enter the front» role); the areas also appear in the sidebar. Phase 1: no Separate variants and no GAIBO."
     },
     "frontend.features.showFeedbackResolution": {
       "label": "Tell people the answer was corrected",

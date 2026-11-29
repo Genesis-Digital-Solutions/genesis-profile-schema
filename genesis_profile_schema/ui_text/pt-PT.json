@@ -1489,8 +1489,8 @@
     },
     "frontend.features.enableHome": {
       "label": "Início com as áreas do cliente",
-      "help": "Mostra a quem entra um ecrã «Início» com as áreas que pode abrir (o assistente principal e as variantes partilhadas). Com uma só área, entra diretamente nela. Desligado, tudo fica como antes.",
-      "note": "Só conta no perfil principal. Quem vê cada área decide o genai-core (o acesso da frente e o papel «Entrar na frente»); as áreas também aparecem na barra lateral. Fase 1: sem variantes Separadas nem GAIBO."
+      "help": "Mostra a quem tem sessão iniciada um ecrã «Início» com as áreas que pode abrir (o assistente principal e as variantes partilhadas); com uma só área, entra diretamente nela. Num site sem login nunca aparece.",
+      "note": "Com login obrigatório, quem entra cai logo no Início; com login opcional, depois de iniciar sessão. Só conta no perfil principal. Quem vê cada área decide o genai-core (o acesso da frente e o papel «Entrar na frente»); as áreas também aparecem na barra lateral. Fase 1: sem variantes Separadas nem GAIBO."
     },
     "frontend.features.showFeedbackResolution": {
       "label": "Avisar que a resposta foi corrigida",
