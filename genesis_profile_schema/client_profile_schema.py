@@ -1594,6 +1594,16 @@ class ProfileLanguage(BaseModel):
     # pior E `iso_code` vazio, em silêncio.
     # Por isso é `client_read` em exposure.py: quem o escreve somos nós.
     fallback: str = _DEFAULT_LANGUAGE_FALLBACK
+    # v0.1.192 (1 Dez 2026): traduções das respostas CURADAS (correções,
+    # entradas de Guião e de Martelos) para a língua do visitante. O core
+    # traduz na 1.ª vez que alguém pergunta noutra língua.
+    #   serve_draft      — serve logo a tradução automática (o de sempre).
+    #   require_approval — só serve a tradução que uma pessoa aprovou; até lá
+    #                      serve a formulação base com uma nota fixa da
+    #                      plataforma, e a tradução fica por aprovar no Studio
+    #                      (clientes regulados: municípios, AI Act).
+    # Omissão = o de sempre: a frota não muda sem alguém o ligar.
+    curated_translations: Literal["serve_draft", "require_approval"] = "serve_draft"
 
 
 class ProfileVoices(BaseModel):

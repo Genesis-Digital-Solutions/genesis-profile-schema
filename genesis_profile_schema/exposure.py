@@ -161,6 +161,7 @@ EXPOSURE: Dict[str, str] = {
     # ──────────────────────────────────────────────────────────────────────
     "language.aliases": _I,  # tabela de normalizacao interna
     "language.allowed": _W,
+    "language.curated_translations": _R,  # politica de governo (AI Act) decidida com a Genesis; o cliente ve-a
     "language.fallback": _R,  # NOME CANONICO que vai como instrucao ao modelo, nao um codigo ISO: quem o escreve somos nos
     "language.strategy": _W,
 

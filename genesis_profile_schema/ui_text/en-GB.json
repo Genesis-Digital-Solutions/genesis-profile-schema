@@ -2061,6 +2061,15 @@
       "help": "The languages the assistant may reply in. Leave «*» for no limit, or list codes (pt-PT, en, es). Only takes effect under the «Detect, but only within the allowed list» strategy.",
       "note": "[\"*\"] = any; or codes from LANGUAGE_CODES in genesis_profile_schema.languages (only relevant for \"restricted\"). Open list: a code from outside is accepted."
     },
+    "language.curated_translations": {
+      "label": "Translations of curated answers",
+      "help": "Curated answers (corrections, Guião, Martelos) are translated into the asker's language. With \"Only once approved\", only a translation a person approved is served; until then, the original answer goes out with a note.",
+      "note": "v0.1.192. require_approval: with no approved translation the base wording is served + a fixed platform note (no LLM); saving an entry on screen translates it at once into the enabled languages (pending approval); imports do not. Default serve_draft = the usual behaviour.",
+      "options": {
+        "serve_draft": "Serve the automatic translation at once",
+        "require_approval": "Only once approved by a person"
+      }
+    },
     "language.fallback": {
       "label": "Fallback language",
       "help": "The language the assistant answers in when it cannot follow the user's. Set by Genesis, because the value is an instruction to the model (\"Portuguese (European Portuguese - pt-PT)\") rather than a code like in Allowed languages.",

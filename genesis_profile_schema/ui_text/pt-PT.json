@@ -2061,6 +2061,15 @@
       "help": "As línguas em que o assistente pode responder. Deixe «*» para não impor limite, ou indique códigos (pt-PT, en, es). Só tem efeito na estratégia «Detetar, mas só dentro da lista permitida».",
       "note": "[\"*\"] = qualquer; ou códigos de LANGUAGE_CODES em genesis_profile_schema.languages (só relevante para \"restricted\"). Lista aberta: um código de fora é aceite."
     },
+    "language.curated_translations": {
+      "label": "Traduções das respostas curadas",
+      "help": "As respostas curadas (correções, Guião, Martelos) são traduzidas para a língua de quem pergunta. Com «Só depois de aprovadas», só se serve a tradução que uma pessoa aprovou; até lá, vai a resposta original com uma nota.",
+      "note": "v0.1.192. require_approval: sem tradução aprovada serve-se a formulação base + nota fixa da plataforma (sem LLM); ao gravar uma entrada no ecrã o core traduz logo para as línguas ativas (por aprovar); nas importações não. Omissão serve_draft = comportamento de sempre.",
+      "options": {
+        "serve_draft": "Servir logo a tradução automática",
+        "require_approval": "Só depois de aprovadas por uma pessoa"
+      }
+    },
     "language.fallback": {
       "label": "Idioma de recurso",
       "help": "A língua em que o assistente responde quando não consegue seguir a do utilizador. Definida pela Genesis, porque o valor é uma instrução para o modelo (\"Portuguese (European Portuguese - pt-PT)\") e não um código como nos Idiomas permitidos.",
