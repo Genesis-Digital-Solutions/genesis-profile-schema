@@ -3238,6 +3238,11 @@
       "label": "Categorias sugeridas",
       "help": "Categorias propostas ao assistente quando regista um pedido, para o classificar de forma consistente."
     },
+    "voice.cite_sources": {
+      "label": "Dizer a fonte das respostas",
+      "help": "O assistente diz de que documento vem cada informação e, quando não encontra fonte, não responde: diz que não tem essa informação e oferece registar o pedido ou transferir a chamada.",
+      "note": "Desligado por omissão (o de sempre). Ligado: instrução + nota nas ferramentas da KB; a ponte para o agente completo troca uma resposta sem fontes por uma abstenção falável. Independente de guardrails.allow_general_knowledge."
+    },
     "voice.deployment": {
       "label": "Deployment do modelo de voz",
       "help": "Nome do deployment Realtime, por exemplo gpt-realtime-2.1-mini."
