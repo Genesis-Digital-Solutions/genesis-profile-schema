@@ -422,6 +422,13 @@ EXPOSURE: Dict[str, str] = {
     # O PRAZO é decisão do deployer; guardar métricas sem conteúdo depois dele
     # é operação nossa (subcontratante) — o cliente vê, não altera.
     "compliance.retention.redact_on_expiry": _R,
+    # v0.1.194 (2 Dez 2026, parecer dos regimes interno/externo, R1 e R6): o regime por fonte, o tipo de
+    # responsável e o prazo do rasto interno. O cliente vê, não altera AINDA: o parecer pede que a alteração
+    # tenha motivo escrito, registo imutável e aviso ao EPD — até o GAIBO ter isso, pede-se à Genesis, que o
+    # grava no Studio com o motivo.
+    "compliance.retention.internal_audit_days": _R,
+    "compliance.subject_regime.sources": _R,
+    "compliance.subject_regime.controller_type": _R,
     "compliance.high_risk.oversight_procedure_url": _W,
     "compliance.high_risk.serious_incident_contact": _W,
     "compliance.sector": _W,

@@ -228,6 +228,26 @@
       "label": "Guardar para sempre as conversas com sessão iniciada",
       "help": "Escolha consciente de nunca apagar as conversas de utilizadores autenticados. É difícil de justificar perante o RGPD e tem de constar da informação aos titulares; ligada, o prazo em dias não conta."
     },
+    "compliance.retention.internal_audit_days": {
+      "label": "Registo de trabalho dos colaboradores (dias)",
+      "help": "Quanto tempo fica o registo de quem fez o quê, porquê e quem aprovou, pseudonimizado mesmo depois de a pessoa sair. Vazio: 3 anos (5 na Administração Pública); de 180 dias a 10 anos. Proposta a validar pelo responsável."
+    },
+    "compliance.subject_regime": {
+      "label": "Colaboradores e pessoas de fora",
+      "help": "Diz, para cada forma de entrar, se quem entra é colaborador (interno), pessoa de fora (externo) ou se há dos dois (misto). Num misto, só é colaborador quem o prova: ficha na equipa, papel do diretório do cliente ou email verificado de um domínio da equipa. Aplica-se só daqui para a frente."
+    },
+    "compliance.subject_regime.sources": {
+      "label": "Regime por forma de entrar",
+      "help": "Interno: todos os que entram assim são colaboradores. Externo (por omissão): só quem tem ficha na equipa. Misto: pessoa a pessoa. Anónimos e contas criadas pelo próprio são sempre externos; o widget nunca é misto."
+    },
+    "compliance.subject_regime.controller_type": {
+      "label": "Tipo de responsável",
+      "help": "Privado (empresa) ou público (Administração Pública). Muda o prazo por omissão do registo de trabalho: 3 ou 5 anos.",
+      "options": {
+        "private": "Privado (empresa)",
+        "public": "Público (Administração Pública)"
+      }
+    },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Procedimento de supervisão (ligação)",
       "help": "Ligação para o procedimento interno que descreve como a supervisão é feita."

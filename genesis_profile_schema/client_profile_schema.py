@@ -683,6 +683,8 @@ from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
 from genesis_profile_schema.team import ProfileTeam  # noqa: E402
 from genesis_profile_schema.action_ledger import ProfileActionLedger  # noqa: E402
+from genesis_profile_schema.subject_regime import (  # noqa: E402
+    MAX_INTERNAL_AUDIT_DAYS, MIN_INTERNAL_AUDIT_DAYS, ProfileSubjectRegime, public_source_errors)
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
 from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
@@ -2503,6 +2505,10 @@ class ProfileComplianceRetention(BaseModel):
     # exatamente como antes. Opt-in por cliente de propósito — liga-se num
     # cliente, verifica-se, e só depois na frota.
     redact_on_expiry: bool = False
+    # v0.1.194 (2 Dez 2026, parecer R6): prazo do RASTO INTERNO — o registo de trabalho dos colaboradores (quem
+    # fez, o quê, porquê, quem aprovou), contado de cada evento. None = o de omissão do tipo de responsável
+    # (`compliance.subject_regime.controller_type`: 1095 privado, 1825 público). Ver `subject_regime.py`.
+    internal_audit_days: Optional[int] = Field(default=None, ge=MIN_INTERNAL_AUDIT_DAYS, le=MAX_INTERNAL_AUDIT_DAYS)
 
 
 #: Resultado da avaliação de materialidade de uma variação (nota jurídica de
@@ -2701,6 +2707,9 @@ class ProfileCompliance(BaseModel):
         default_factory=ProfileComplianceDataSubjectRights)
     # 19 Out 2026 (v0.1.128): factos do AI Act Statement por deployment.
     statement: ProfileComplianceStatement = Field(default_factory=ProfileComplianceStatement)
+    # v0.1.194 (2 Dez 2026): regime dos titulares por fonte de identidade (externo/interno/misto) e tipo de
+    # responsável (privado/público). None = tudo externo, como sempre. Ver `subject_regime.py`.
+    subject_regime: Optional[ProfileSubjectRegime] = None
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -3540,6 +3549,22 @@ class ClientProfileSchema(BaseModel):
         if enforcing and not (self.actionRules is not None and self.actionRules.enabled is True):
             raise ValueError("pacotes de regras a aplicar exigem as Regras das ações ligadas (actionRules.enabled): "
                              + ", ".join(enforcing[:3]))
+        return self
+
+    @model_validator(mode="after")
+    def _public_sources_stay_external(self) -> "ClientProfileSchema":
+        """v0.1.194 (parecer R1): um emissor de contas criadas pelo próprio (Entra External ID / CIAM) é uma fonte
+        PÚBLICA — nunca `internal` nem `mixed` (um cliente que classificasse cidadãos como colaboradores
+        recusava-lhes o apagamento)."""
+        sr = self.compliance.subject_regime if self.compliance is not None else None
+        if sr is None or not sr.sources:
+            return self
+        auth = self.frontend.auth if self.frontend is not None else None
+        providers = [p.model_dump() for p in (auth.providers if auth is not None else [])]
+        bad = public_source_errors(sr.sources, providers, str(getattr(auth, "tenantMode", "") or ""))
+        if bad:
+            raise ValueError("compliance.subject_regime.sources: um emissor de contas criadas pelo próprio (External "
+                             "ID / CIAM) é sempre externo: " + ", ".join(b[:64] for b in bad[:3]))
         return self
 
     def to_blob_dict(self) -> dict:

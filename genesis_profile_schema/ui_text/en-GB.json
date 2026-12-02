@@ -228,6 +228,26 @@
       "label": "Keep signed-in conversations forever",
       "help": "A deliberate choice never to delete signed-in users' conversations. Hard to justify under the GDPR and it must be stated in the information to data subjects; when on, the period in days does not apply."
     },
+    "compliance.retention.internal_audit_days": {
+      "label": "Staff work record (days)",
+      "help": "How long the record of who did what, why and who approved is kept, pseudonymised even after the person leaves. Empty: 3 years (5 for public bodies); 180 days to 10 years. A proposal for the controller to validate."
+    },
+    "compliance.subject_regime": {
+      "label": "Staff and outside people",
+      "help": "For each way of signing in, says whether the people who use it are staff (internal), outside people (external) or both (mixed). In a mixed source, someone counts as staff only with proof: a team record, a role from the client directory or a verified email from a team domain. Applies from now on only."
+    },
+    "compliance.subject_regime.sources": {
+      "label": "Regime per sign-in source",
+      "help": "Internal: everyone signing in this way is staff. External (default): only people with a team record count as staff. Mixed: decided person by person. Anonymous users and self-created accounts are always external; the widget is never mixed."
+    },
+    "compliance.subject_regime.controller_type": {
+      "label": "Controller type",
+      "help": "Private (company) or public (public body). Changes the default period of the staff work record: 3 or 5 years.",
+      "options": {
+        "private": "Private (company)",
+        "public": "Public (public body)"
+      }
+    },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Oversight procedure link",
       "help": "Link to the internal procedure describing how oversight is carried out."

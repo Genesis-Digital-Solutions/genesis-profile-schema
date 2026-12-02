@@ -403,6 +403,17 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 
 `ingest.sources[i].extraction.attachments.skip_repeated_images`: uma imagem anexada que já apareceu, byte a byte, em N−1 OUTROS emails fica fora da extração (assinaturas e banners). Inteiro de 2 a 10 (os limites do core, `ingest/repeated_images.py`); ausente ou `null` = desligado, o comportamento de sempre. Booleano, texto e decimal recusados. É o ÚNICO campo de `ingest.sources[]` validado no save (`ProfileIngest._sources_skip_repeated_images`): as fontes continuam `List[Dict]` e o resto da fonte não é tocado; o erro diz a fonte (`ingest.sources[<i>]`) sem ecoar o valor. Também descrito em `IngestAttachments` (`ingest_source.py`) e no texto do passo `extraction` do percurso `ingest`. Substitui a env `INGEST_SKIP_REPEATED_IMAGES` do job, que valia para todas as fontes e não passava na promoção.
 
+## Colaboradores e pessoas de fora — `subject_regime.py` (2 Dez 2026, v0.1.194)
+`compliance.subject_regime.sources` (fonte de login → `internal`/`external`/`mixed`; chave = id do emissor,
+`widget` ou `anonymous`; ausente = externo), `compliance.subject_regime.controller_type` (`private`/`public`) e
+`compliance.retention.internal_audit_days` (180–3650; vazio = 1095 privado / 1825 público). Regras em código: os
+anónimos só externos e o widget nunca misto (validador do modelo); um emissor de contas criadas pelo próprio (issuer
+`*.ciamlogin.com`, ou `tenantMode: ciam` num `msal`) nunca interno nem misto (`ClientProfileSchema.
+_public_sources_stay_external`). As três chaves são só leitura para o cliente (`exposure`): mudar o regime precisa de
+motivo, registo e aviso ao EPD, que o GAIBO ainda não tem. Funções de leitura (`source_regime`, `internal_audit_days`,
+`internal_days_warnings`, `is_public_provider`) nunca levantam — o core usa-as com import preguiçoso e funciona com um
+pin anterior (sem fontes declaradas, 1095 dias).
+
 ## Checklist: acrescentar um campo
 
 1. **Modelo** — o campo em `client_profile_schema.py`, com tipo, default seguro
