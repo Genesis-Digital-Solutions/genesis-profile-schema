@@ -2928,8 +2928,9 @@ class ProfileVoice(BaseModel):
     # um município, «cada resposta identifica a fonte; sem base suficiente,
     # abster-se»). Ligado, a voz diz de que documento vem a informação e, sem
     # fonte, não responde: diz que não tem a informação e oferece registar o
-    # pedido ou transferir; a ponte para o agente completo troca uma resposta
-    # sem fontes por essa abstenção. Interruptor PRÓPRIO, desligado por
+    # pedido ou transferir; com o agente completo, diz os nomes das fontes que
+    # ele devolve (precisa de `response.show_sources`; o travão contra conteúdo
+    # sem fonte nesse caminho é o grounding do agente). Interruptor PRÓPRIO, desligado por
     # omissão: o `guardrails.allow_general_knowledge` é False por omissão e
     # ligar isto por ele mudava a voz de todos os clientes.
     cite_sources: StrictBool = False

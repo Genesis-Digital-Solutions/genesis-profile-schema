@@ -3241,7 +3241,7 @@
     "voice.cite_sources": {
       "label": "State the source of answers",
       "help": "The assistant says which document each piece of information comes from and, when it finds no source, does not answer: it says it does not have that information and offers to log the request or transfer the call.",
-      "note": "Off by default (the usual behaviour). On: instruction + note in the KB tools; the bridge to the full agent replaces an answer without sources with a spoken abstention. Independent of guardrails.allow_general_knowledge."
+      "note": "Off by default (the usual behaviour). On: instruction + note in the KB tools; with the full agent, says the names of the sources it returns (needs response.show_sources on). Independent of guardrails.allow_general_knowledge."
     },
     "voice.deployment": {
       "label": "Voice model deployment",

@@ -3241,7 +3241,7 @@
     "voice.cite_sources": {
       "label": "Dizer a fonte das respostas",
       "help": "O assistente diz de que documento vem cada informação e, quando não encontra fonte, não responde: diz que não tem essa informação e oferece registar o pedido ou transferir a chamada.",
-      "note": "Desligado por omissão (o de sempre). Ligado: instrução + nota nas ferramentas da KB; a ponte para o agente completo troca uma resposta sem fontes por uma abstenção falável. Independente de guardrails.allow_general_knowledge."
+      "note": "Desligado por omissão (o de sempre). Ligado: instrução + nota nas ferramentas da KB; com o agente completo, diz os nomes das fontes que ele devolve (precisa de response.show_sources ligado). Independente de guardrails.allow_general_knowledge."
     },
     "voice.deployment": {
       "label": "Deployment do modelo de voz",
