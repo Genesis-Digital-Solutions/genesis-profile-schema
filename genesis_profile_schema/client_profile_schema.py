@@ -1396,6 +1396,9 @@ class ProfileMCPSigning(BaseModel):
 #: confundia as duas coisas (uma regra «permitir» de um dava o outro). Verificado na frota a 19 Nov 2026: nenhum.
 RESERVED_MCP_SERVER_NAMES = frozenset({"contact"})
 
+#: Chaves de `reviewQueues` reservadas (2 Dez 2026): `routine` é o prefixo dos principais das rotinas no core.
+RESERVED_QUEUE_KEYS = frozenset({"routine"})
+
 
 class ProfileMCPServer(BaseModel):
     """Um MCP server configurado no profile do cliente."""
@@ -3427,6 +3430,17 @@ class ClientProfileSchema(BaseModel):
     # Modelo e gramática em `channels.py`. Só o perfil BASE conta.
     channels: Optional[ProfileChannels] = None
     reviewQueues: Dict[str, ProfileReviewQueue] = Field(default_factory=dict)
+
+    @field_validator("reviewQueues")
+    @classmethod
+    def _queue_key_not_reserved(cls, v: Dict[str, ProfileReviewQueue]) -> Dict[str, ProfileReviewQueue]:
+        # `routine` é o prefixo dos principais das rotinas no core (`routine:<id>`); um gatilho `x` numa
+        # fila `routine` tinha o mesmo principal (`routine:x`) que a rotina `x` — desativar um (paragem de
+        # emergência) desativava o outro. Verificado na frota a 2 Dez 2026 (perfis base): nenhuma.
+        for key in (v or {}):
+            if key in RESERVED_QUEUE_KEYS:
+                raise ValueError(f"nome de fila reservado: «{key}» é o prefixo das rotinas do agente — escolha outro")
+        return v
     # Regras por ação do agente (v0.1.109): permitir / confirmar / aprovar por
     # outra pessoa / bloquear, com limites de valor. Desligado = como antes.
     # Modelo e regras em `action_rules.py`.
