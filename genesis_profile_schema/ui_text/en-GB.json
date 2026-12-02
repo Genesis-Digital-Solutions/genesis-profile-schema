@@ -2049,7 +2049,7 @@
     },
     "ingest.sources": {
       "label": "Email ingestion sources",
-      "help": "Each source describes a mailbox and how its messages are handled. The shape is free-form, so it is not validated field by field."
+      "help": "Each source describes a mailbox and how its messages are handled. The shape is free-form, so it is not validated field by field, except for the repeated-images threshold (extraction.attachments.skip_repeated_images: a whole number from 2 to 10, or absent to turn it off)."
     },
     "language.aliases": {
       "label": "Language aliases",
@@ -2797,7 +2797,7 @@
     },
     "tool_limits.max_user_prompt_chars": {
       "label": "Character limit for a question",
-      "help": "Maximum size of a single question, in characters."
+      "help": "Maximum size of a single question, in characters. This value can only lower the limit: above the server ceiling (20,000 by default) it has no effect."
     },
     "tools": {
       "note": "Active agent tools. config is a dict per tool (passed to tool.__init__)."

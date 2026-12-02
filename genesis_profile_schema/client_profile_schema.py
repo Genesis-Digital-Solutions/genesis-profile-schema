@@ -686,6 +686,7 @@ from genesis_profile_schema.action_ledger import ProfileActionLedger  # noqa: E4
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
 from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
+from genesis_profile_schema import ingest_repeated_images as _ingest_repeated_images  # noqa: E402
 
 # Mapa key de tools.config → model tipado. Tools fora deste mapa passam sem
 # validação estrutural (estrutura aberta, como sempre).
@@ -3005,6 +3006,16 @@ class ProfileIngest(BaseModel):
     # do cliente). Normalizado como o core o lê: minúsculas, sem «@» à frente
     # nem «.» no fim. Ausente/null = nenhum (o comportamento de antes).
     internal_domains: Optional[List[str]] = Field(default=None, max_length=50)
+
+    # v0.1.193 (Dez 2026): as fontes continuam livres, menos o limiar das imagens repetidas
+    # (`extraction.attachments.skip_repeated_images`, inteiro 2..10 ou ausente) — ingest_repeated_images.py.
+    @field_validator("sources")
+    @classmethod
+    def _sources_skip_repeated_images(cls, v):
+        problems = _ingest_repeated_images.sources_problems(v)
+        if problems:
+            raise ValueError("; ".join(problems))
+        return v
 
     @field_validator("internal_domains", mode="before")
     @classmethod

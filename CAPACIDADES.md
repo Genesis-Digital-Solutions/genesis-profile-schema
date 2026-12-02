@@ -399,6 +399,10 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 
 `reviewQueues.<fila>.columnPlaceholders` (`{tabela: {coluna: texto | {língua: texto}}}`: exemplo de formato nas células vazias e editáveis, ex.: «1000 KG» na unidade do preço) e `reviewQueues.<fila>.leadColumns` (`{tabela: [colunas]}`: as colunas que abrem a tabela quando existem, a 1.ª fixa no scroll). Só ecrã, nunca valor nem gravação; ausentes = como hoje. Produtor: core `public_column_placeholders`/`public_lead_columns` → `queue_options[<fila>].column_placeholders`/`lead_columns` → fecore. Mesmas regras do core, mas aqui RECUSAM o perfil: até 5 tabelas; nomes ASCII `[A-Za-z0-9][A-Za-z0-9._-]{0,63}` (nunca `_…`); exemplos até 30 colunas × 10 línguas, texto 1–40 caracteres sem controlo nem invisíveis; `leadColumns` 1–10 colunas sem repetidas. No passo `fields` (avançado) do percurso `review_queues`.
 
+## Imagens repetidas fora da extração, por fonte — `ingest_repeated_images.py` (2 Dez 2026, v0.1.193)
+
+`ingest.sources[i].extraction.attachments.skip_repeated_images`: uma imagem anexada que já apareceu, byte a byte, em N−1 OUTROS emails fica fora da extração (assinaturas e banners). Inteiro de 2 a 10 (os limites do core, `ingest/repeated_images.py`); ausente ou `null` = desligado, o comportamento de sempre. Booleano, texto e decimal recusados. É o ÚNICO campo de `ingest.sources[]` validado no save (`ProfileIngest._sources_skip_repeated_images`): as fontes continuam `List[Dict]` e o resto da fonte não é tocado; o erro diz a fonte (`ingest.sources[<i>]`) sem ecoar o valor. Também descrito em `IngestAttachments` (`ingest_source.py`) e no texto do passo `extraction` do percurso `ingest`. Substitui a env `INGEST_SKIP_REPEATED_IMAGES` do job, que valia para todas as fontes e não passava na promoção.
+
 ## Checklist: acrescentar um campo
 
 1. **Modelo** — o campo em `client_profile_schema.py`, com tipo, default seguro

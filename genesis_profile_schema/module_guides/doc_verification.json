@@ -94,8 +94,8 @@
         "en": "Prepare the client"
       },
       "purpose": {
-        "pt": "O que o módulo precisa fora da sua configuração: a ferramenta e o ecrã ligados no assistente, o login obrigatório (cada decisão fica com o nome de quem a tomou) e quem pode fazer o quê — app roles do Entra (Leitor, Analista, Decisor, GestorEvidencia, Administrador) e, com o módulo «Casos» ligado na equipa, também os papéis da equipa.",
-        "en": "What the module needs outside its own configuration: the tool and the screen turned on in the assistant, required login (each decision carries the name of who took it) and who can do what — Entra app roles (Leitor, Analista, Decisor, GestorEvidencia, Administrador) and, with the «Cases» module on in the team, team roles as well."
+        "pt": "O que o módulo precisa fora da sua configuração: a ferramenta e o ecrã ligados no assistente, o login obrigatório (cada decisão fica com o nome de quem a tomou) com um login Microsoft que confirme a organização da pessoa (tab Autenticação), e quem pode fazer o quê — os papéis da Equipa, com o módulo «Casos» ligado em Equipa e papéis (ver, criar e trabalhar, decidir, registo de evidência, administrar). Avançado: as app roles do Entra (Leitor, Analista, Decisor, GestorEvidencia, Administrador), que continuam a valer, mas só de um emissor que é o diretório do cliente.",
+        "en": "What the module needs outside its own configuration: the tool and the screen turned on in the assistant, required login (each decision carries the name of who took it) with a Microsoft login that confirms the person's organisation (Authentication tab), and who can do what — Team roles, with the «Cases» module on in Team and roles (view, create and work, decide, evidence register, administer). Advanced: Entra app roles (Leitor, Analista, Decisor, GestorEvidencia, Administrador), which still apply, but only from an issuer that is the client's directory."
       },
       "links": [
         "tool",
@@ -283,8 +283,8 @@
         "en": "Team and roles"
       },
       "purpose": {
-        "pt": "Com o módulo «Casos» ligado na equipa, os papéis da equipa (ver, trabalhar, decidir, documentos da empresa, administrar) juntam-se às app roles do Entra, que continuam a valer.",
-        "en": "With the «Cases» module on in the team, team roles (view, work, decide, company documents, administer) add to the Entra app roles, which still apply."
+        "pt": "Com o módulo «Casos» ligado na equipa, quem pode fazer o quê dá-se pelos papéis da equipa (ver, criar e trabalhar, decidir, registo de evidência, administrar). Avançado: as app roles do Entra continuam a valer, só de um emissor que é o diretório do cliente.",
+        "en": "With the «Cases» module on in the team, who can do what is given through team roles (view, create and work, decide, evidence register, administer). Advanced: Entra app roles still apply, only from an issuer that is the client's directory."
       },
       "expects": true
     }

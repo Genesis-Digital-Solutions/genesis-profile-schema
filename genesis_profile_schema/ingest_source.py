@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 _OPEN = ConfigDict(extra="allow", populate_by_name=True)
 
@@ -92,6 +92,9 @@ class IngestAttachments(BaseModel):
     vision: Optional[Literal["off", "auto"]] = None          # omissão: off
     vision_max_pages: Optional[int] = None        # 1–10, omissão 3
     vision_dpi: Optional[int] = None              # ≥ 72, omissão 200
+    # v0.1.193: imagem já vista noutros N−1 emails fica fora da extração (assinaturas). 2–10; ausente =
+    # desligado. ÚNICO campo da fonte validado no save (ingest_repeated_images.py).
+    skip_repeated_images: Optional[StrictInt] = Field(default=None, ge=2, le=10)
 
 
 class IngestExtraction(BaseModel):
