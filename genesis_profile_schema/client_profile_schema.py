@@ -2456,9 +2456,25 @@ class ProfileComplianceHighRisk(BaseModel):
     serious_incident_contact: str = ""   # Art. 73 — reporting de incidentes graves
 
 
+from genesis_profile_schema.conversation_retention import (  # noqa: E402
+    DEFAULT_ANONYMOUS_DAYS as _RET_DEFAULT_ANON, DEFAULT_AUTHENTICATED_DAYS as _RET_DEFAULT_AUTH,
+)
+
+
 class ProfileComplianceRetention(BaseModel):
     """
-    Retenção das conversas (RGPD Art. 5(1)(e)) — em dias; 0 = sem expiração.
+    Retenção das conversas (RGPD Art. 5(1)(e)) — em dias.
+
+    v0.1.194 (R9 do parecer jurídico de 2 Dez 2026, opção A do Bruno): um 0
+    deixa de querer dizer «sem expiração» por si só. Só há «nunca» quando o
+    responsável o escolhe de forma consciente, com `conversations_<classe>_never`
+    = true (o prazo em dias é então ignorado). Um 0 SEM essa escolha é o default
+    antigo gravado pelo save e lê-se como `LEGACY_ZERO_AUTHENTICATED_DAYS` (365)
+    nos autenticados e como o default (180) nos anónimos
+    (`conversation_retention.effective_conversation_retention`; contrato em
+    CONTRATOS_ENTRE_REPOS.md).
+    Clientes novos: 180 nas duas classes.
+
     É o ÚNICO sub-bloco de `compliance` com efeito funcional: o genai-core
     escreve o `ttl` de cada documento de conversa e de mensagem a partir daqui
     (v0.1.55, Set 2026). Antes a retenção era o default do container Cosmos
@@ -2471,8 +2487,14 @@ class ProfileComplianceRetention(BaseModel):
     # v0.1.105 (decisão de 12 Out 2026): 90 → 180 dias em toda a frota, para
     # monitorização e melhoria do serviço. Os perfis já gravados têm o valor
     # explícito (o save grava os defaults) — mudam perfil a perfil.
-    conversations_anonymous_days: int = Field(default=180, ge=0)
-    conversations_authenticated_days: int = Field(default=0, ge=0)
+    conversations_anonymous_days: int = Field(default=_RET_DEFAULT_ANON, ge=0)
+    # v0.1.194: 0 → 180 (R9). O 0 gravado nos perfis antigos lê-se como 365.
+    conversations_authenticated_days: int = Field(default=_RET_DEFAULT_AUTH, ge=0)
+    # v0.1.194: «guardar para sempre» só por escolha consciente (o Studio avisa
+    # que é difícil de justificar perante o RGPD). StrictBool: um "true" em
+    # texto nunca liga isto por engano.
+    conversations_anonymous_never: StrictBool = False
+    conversations_authenticated_never: StrictBool = False
     # v0.1.68 (22 Set 2026): no fim do prazo, apagar só as PALAVRAS e guardar
     # os NÚMEROS (custo, tokens, flags de qualidade), em vez de o Cosmos apagar
     # o documento inteiro e levar o custo com ele. Ligado: o `ttl` ganha uma

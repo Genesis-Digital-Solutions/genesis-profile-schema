@@ -210,15 +210,23 @@
     },
     "compliance.retention": {
       "label": "Retenção das conversas (RGPD)",
-      "help": "Quanto tempo as conversas ficam guardadas na base de dados, em dias. O assistente aplica-o a cada conversa e mensagem que guarda. O prazo de uma conversa recomeça a cada turno novo; 0 significa sem expiração."
+      "help": "Quanto tempo as conversas ficam guardadas na base de dados, em dias. O assistente aplica-o a cada conversa e mensagem que guarda. O prazo de uma conversa recomeça a cada turno novo. Guardar para sempre só com a opção própria de cada classe; um 0 sem ela não quer dizer «nunca»."
     },
     "compliance.retention.conversations_anonymous_days": {
       "label": "Conversas anónimas (dias)",
-      "help": "Retenção para visitantes sem sessão iniciada. Por omissão 180 dias; 0 guarda para sempre."
+      "help": "Retenção para visitantes sem sessão iniciada. Por omissão 180 dias. Um 0 sem «Guardar para sempre» vale 180 dias."
     },
     "compliance.retention.conversations_authenticated_days": {
       "label": "Conversas com sessão iniciada (dias)",
-      "help": "Retenção para utilizadores autenticados, que também podem apagar o próprio histórico. Por omissão 0, ou seja sem expiração."
+      "help": "Retenção para utilizadores autenticados, que também podem apagar o próprio histórico. Por omissão 180 dias; o máximo recomendado é um ano. Um 0 sem «Guardar para sempre» é o valor antigo e vale 365 dias."
+    },
+    "compliance.retention.conversations_anonymous_never": {
+      "label": "Guardar para sempre as conversas anónimas",
+      "help": "Escolha consciente de não apagar nunca as conversas de visitantes sem sessão iniciada. É difícil de justificar perante o RGPD (limitação da conservação); com esta opção ligada, o prazo em dias não conta."
+    },
+    "compliance.retention.conversations_authenticated_never": {
+      "label": "Guardar para sempre as conversas com sessão iniciada",
+      "help": "Escolha consciente de nunca apagar as conversas de utilizadores autenticados. É difícil de justificar perante o RGPD e tem de constar da informação aos titulares; ligada, o prazo em dias não conta."
     },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Procedimento de supervisão (ligação)",

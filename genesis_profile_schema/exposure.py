@@ -416,6 +416,9 @@ EXPOSURE: Dict[str, str] = {
     # voice.transcription.retention_days, que já era só leitura.
     "compliance.retention.conversations_anonymous_days": _R,
     "compliance.retention.conversations_authenticated_days": _R,
+    # v0.1.194 (R9): «guardar para sempre» é decisão do responsável com a Genesis — só leitura.
+    "compliance.retention.conversations_anonymous_never": _R,
+    "compliance.retention.conversations_authenticated_never": _R,
     # O PRAZO é decisão do deployer; guardar métricas sem conteúdo depois dele
     # é operação nossa (subcontratante) — o cliente vê, não altera.
     "compliance.retention.redact_on_expiry": _R,

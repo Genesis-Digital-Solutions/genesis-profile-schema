@@ -210,15 +210,23 @@
     },
     "compliance.retention": {
       "label": "Conversation retention (GDPR)",
-      "help": "How long conversations are kept in the database, in days. The assistant applies this to every conversation and message it stores. A conversation's clock restarts with each new turn; 0 means never expire."
+      "help": "How long conversations are kept in the database, in days. The assistant applies this to every conversation and message it stores. A conversation's clock restarts with each new turn. Keeping forever needs each class's own option; a 0 without it does not mean “never”."
     },
     "compliance.retention.conversations_anonymous_days": {
       "label": "Anonymous conversations (days)",
-      "help": "Retention for visitors who are not signed in. Default 180 days; 0 keeps them forever."
+      "help": "Retention for visitors who are not signed in. Default 180 days. A 0 without “Keep forever” counts as 180 days."
     },
     "compliance.retention.conversations_authenticated_days": {
       "label": "Signed-in conversations (days)",
-      "help": "Retention for signed-in users, who can also delete their own history. Default 0, that is no expiry."
+      "help": "Retention for signed-in users, who can also delete their own history. Default 180 days; the recommended maximum is one year. A 0 without “Keep forever” is the old value and counts as 365 days."
+    },
+    "compliance.retention.conversations_anonymous_never": {
+      "label": "Keep anonymous conversations forever",
+      "help": "A deliberate choice never to delete conversations of visitors who are not signed in. Hard to justify under the GDPR (storage limitation); with this option on, the period in days does not apply."
+    },
+    "compliance.retention.conversations_authenticated_never": {
+      "label": "Keep signed-in conversations forever",
+      "help": "A deliberate choice never to delete signed-in users' conversations. Hard to justify under the GDPR and it must be stated in the information to data subjects; when on, the period in days does not apply."
     },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Oversight procedure link",
