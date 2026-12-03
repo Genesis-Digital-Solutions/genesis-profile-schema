@@ -1356,12 +1356,45 @@ class ProfileAudio(BaseModel):
 # MCP — Model Context Protocol
 # ─────────────────────────────────────────────────────────────────────────────
 
+#: Forma do nome do cabeçalho de `auth.type: header` (v0.1.196, passo 12 do épico, D7). A regra completa (lista de
+#: cabeçalhos recusados, segredo só `MCP-<SERVIDOR>-<PARTE>`, nunca literal) é do genai-core
+#: (`core/agent/mcp/header_auth.py`, no save e no runtime); o core tem um canário que exige esta forma igual à dele.
+MCP_HEADER_NAME_PATTERN = r"[A-Za-z][A-Za-z0-9-]{0,63}"
+_MCP_HEADER_NAME_RE = re.compile(MCP_HEADER_NAME_PATTERN, re.ASCII)
+
+
 class ProfileMCPAuth(BaseModel):
     """Auth strategy de um MCP server. Segredos por NOME de env var / KV — nunca
     literais no perfil (env-agnostic, promove dev→prod sem expor segredos)."""
     model_config = ConfigDict(extra="allow")
 
-    type: Literal["none", "bearer", "oauth2"] = "none"
+    type: Literal["none", "bearer", "oauth2", "header"] = "none"
+
+    # Cabeçalho próprio (v0.1.196, passo 12 do épico, D7): com `type: header` a chave segue no cabeçalho
+    # `header_name` (ex.: `X-API-Key`) com o valor do segredo `token_env`. Interno.
+    # ⚠️ ORDEM DE ROLLOUT (a do `signing`): o `MCPServerConfig` do core é `extra="forbid"` — escrever SÓ num core
+    # que anuncie `mcp_auth_header`; vazio = omitir a chave (o dump não a leva).
+    header_name: Optional[str] = None
+
+    @field_validator("header_name")
+    @classmethod
+    def _header_name_na_forma(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+        if v is None or v == "":
+            return None                      # vazio = ausente (um formulário que mande "" num bearer)
+        if not isinstance(v, str) or not _MCP_HEADER_NAME_RE.fullmatch(v):
+            raise ValueError("header_name: só letras sem acentos, algarismos e «-», a começar por letra (até 64)")
+        return v
+
+    @model_serializer(mode="wrap")
+    def _header_name_so_quando_existe(self, handler):
+        # Sem `header_name` a chave NÃO sai no dump: um core anterior ao passo 12 (`extra="forbid"`) recusava a
+        # config MCP inteira com um `"header_name": null` em cada servidor (o `to_blob_dict` do save).
+        dados = handler(self)
+        if isinstance(dados, dict) and (not self.header_name or self.type != "header"):
+            dados.pop("header_name", None)   # noutro tipo não serve e um core anterior recusava-o
+        return dados
 
     # Bearer
     token_env: Optional[str] = None  # preferido: nome de env var / secret KV

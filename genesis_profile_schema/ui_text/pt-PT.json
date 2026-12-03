@@ -2185,13 +2185,18 @@
     },
     "mcp.servers.auth.token_env": {
       "label": "Variável de ambiente com o token",
-      "help": "Forma preferida de indicar o token de portador (Bearer)."
+      "help": "Forma preferida de indicar o token de portador (Bearer). Com o tipo «Cabeçalho próprio» é o segredo que segue no cabeçalho, e só serve um nome MCP-<SERVIDOR>-<PARTE> deste servidor (ex.: MCP-<SERVIDOR>-API-KEY)."
     },
     "mcp.servers.auth.token_url": {
       "label": "URL do token"
     },
     "mcp.servers.auth.type": {
-      "label": "Tipo de autenticação"
+      "label": "Tipo de autenticação",
+      "help": "Nenhuma, Bearer (Authorization: Bearer), OAuth 2.1, ou Cabeçalho próprio (a chave num cabeçalho com outro nome, por exemplo X-API-Key)."
+    },
+    "mcp.servers.auth.header_name": {
+      "label": "Nome do cabeçalho",
+      "help": "Só com o tipo «Cabeçalho próprio»: o cabeçalho onde segue a chave do serviço (ex.: X-API-Key). Letras sem acentos, algarismos e «-». Não se aceitam os cabeçalhos do transporte, do protocolo MCP, da assinatura nem de encaminhamento (Host, Cookie, Content-*, Mcp-*, X-Forwarded-*…). O valor vem do segredo indicado na variável de ambiente, nunca do perfil."
     },
     "mcp.servers.enabled": {
       "label": "Servidor ativo"

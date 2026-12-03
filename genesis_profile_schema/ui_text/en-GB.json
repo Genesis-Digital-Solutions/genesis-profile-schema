@@ -2185,13 +2185,18 @@
     },
     "mcp.servers.auth.token_env": {
       "label": "Environment variable holding the token",
-      "help": "The preferred way to supply the bearer token."
+      "help": "The preferred way to supply the bearer token. With the «Custom header» type it is the secret sent in the header, and only an MCP-<SERVER>-<PART> name of this server is accepted (e.g. MCP-<SERVER>-API-KEY)."
     },
     "mcp.servers.auth.token_url": {
       "label": "Token URL"
     },
     "mcp.servers.auth.type": {
-      "label": "Authentication type"
+      "label": "Authentication type",
+      "help": "None, Bearer (Authorization: Bearer), OAuth 2.1, or Custom header (the key in a header with another name, for example X-API-Key)."
+    },
+    "mcp.servers.auth.header_name": {
+      "label": "Header name",
+      "help": "Only with the «Custom header» type: the header that carries the service key (e.g. X-API-Key). Unaccented letters, digits and «-». Transport, MCP protocol, signature and forwarding headers are not accepted (Host, Cookie, Content-*, Mcp-*, X-Forwarded-*…). The value comes from the secret named in the environment variable, never from the profile."
     },
     "mcp.servers.enabled": {
       "label": "Server enabled"

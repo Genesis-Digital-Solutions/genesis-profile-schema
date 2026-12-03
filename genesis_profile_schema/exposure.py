@@ -1008,6 +1008,7 @@ EXPOSURE: Dict[str, str] = {
     "mcp.servers.auth.scopes": _I,
     "mcp.servers.auth.token": _I,
     "mcp.servers.auth.token_env": _I,
+    "mcp.servers.auth.header_name": _I,
     "mcp.servers.auth.token_url": _I,
     "mcp.servers.auth.type": _I,
     "mcp.servers.enabled": _I,
