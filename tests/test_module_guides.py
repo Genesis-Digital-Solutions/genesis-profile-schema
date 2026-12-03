@@ -314,11 +314,11 @@ def test_verificacao_cobre_todos_os_campos_da_configuracao():
 def test_verificacao_casos_de_uso_e_o_que_esta_em_preparacao():
     g = mg.get_guide("doc_verification")
     cases = {c["key"]: c for c in g["cases"]}
-    assert set(cases) == {"bidder", "support_applications", "tender_evaluation"}
+    assert set(cases) == {"bidder", "support_applications", "urban_preliminary", "tender_evaluation"}
     assert cases["tender_evaluation"]["available"] is False and "preset" not in cases["tender_evaluation"]
     assert cases["bidder"]["available"] is True
     raw = _raw("doc_verification")
-    raw["cases"][2]["available"] = "false"
+    raw["cases"][3]["available"] = "false"
     with pytest.raises(ValueError):
         mg.ModuleGuide.model_validate(raw)
     assert g["steps"][0]["kind"] == "cases" and g["steps"][-1]["kind"] == "review"
@@ -326,22 +326,24 @@ def test_verificacao_casos_de_uso_e_o_que_esta_em_preparacao():
 
 def test_verificacao_ligacoes():
     links = {l["key"]: l for l in mg.get_guide("doc_verification")["links"]}
-    assert set(links) == {"tool", "workspace", "login", "people"}
+    assert set(links) == {"tool", "workspace", "login", "people", "email"}
     assert links["tool"]["expects"] == "verify_documents" and links["login"]["expects"] == "required"
     assert links["people"]["path"] == "team.modules.docver"
+    assert links["email"]["path"] == "channels.routes.to.module" and links["email"]["expects"] == "doc_verification"
 
 
 def test_verificacao_predefinicoes_por_caso_disponivel():
     got = {(p["case"], p["lang"]): p for p in mg.list_presets("doc_verification")}
-    assert set(got) == {(c, l) for c in ("bidder", "support_applications") for l in ("pt", "en")}
+    assert set(got) == {(c, l) for c in ("bidder", "support_applications", "urban_preliminary") for l in ("pt", "en")}
     assert got[("bidder", "pt")]["config"]["scheme"] == "concursos"
     assert got[("support_applications", "en")]["config"]["scheme"] == "fem"
+    assert got[("urban_preliminary", "pt")]["config"]["scheme"] == "rjue_pt"
     assert all(p["features"] == {"toolWorkspace": True} for p in got.values())
 
 
 def test_caso_em_preparacao_nao_tem_predefinicao():
     raw = _raw("doc_verification")
-    raw["cases"][2]["preset"] = "x"
+    raw["cases"][3]["preset"] = "x"
     with pytest.raises(ValueError, match="em preparação"):
         mg.ModuleGuide.model_validate(raw)
     doc = mg.get_preset("doc_verification", "bidder", "pt")
@@ -363,6 +365,23 @@ def test_predefinicao_de_perfil_invalida(mutate, match):
     mutate(doc)
     with pytest.raises(ValueError, match=match):
         mg._check_preset(doc, "doc_verification.support_applications.pt.json", _guides())
+
+
+def test_verificacao_caso_de_dossie_e_os_seus_passos():
+    """«Verificação liminar urbanística» (v0.1.197): esquema de dossiê `rjue_pt`; os três passos dele só aparecem com o
+    caso em uso (`show_if.case_in`) e não citam campos (o overlay vive em `rules`, campo do «Para que é?»; num caso de dossiê o Studio mostra-o nestes passos)."""
+    from genesis_profile_schema.doc_verification_dossier import NOT_DOSSIER_SCHEMES
+    g = mg.get_guide("doc_verification")
+    steps = {s["key"]: s for s in g["steps"]}
+    order = [s["key"] for s in g["steps"]]
+    assert order[:5] == ["purpose", "prepare", "matrix_decisions", "municipal_rules", "case_entry"]
+    for k in ("matrix_decisions", "municipal_rules", "case_entry"):
+        assert steps[k]["show_if"]["case_in"] == ["urban_preliminary"]
+        assert not steps[k].get("essential") and not steps[k].get("advanced") and not steps[k].get("done_if")
+    assert steps["matrix_decisions"]["level"] == "essential"
+    assert steps["case_entry"]["links"] == ["workspace", "email"]
+    preset = mg.get_preset("doc_verification", "urban_preliminary", "en")
+    assert preset["config"]["scheme"] not in NOT_DOSSIER_SCHEMES
 
 
 def test_reunioes_caso_rapido():

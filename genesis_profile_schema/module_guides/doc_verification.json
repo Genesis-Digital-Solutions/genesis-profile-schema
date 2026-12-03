@@ -43,6 +43,21 @@
       }
     },
     {
+      "key": "urban_preliminary",
+      "title": {
+        "pt": "Verificação liminar urbanística",
+        "en": "Urban-planning preliminary check"
+      },
+      "description": {
+        "pt": "Quem recebe pedidos de operações urbanísticas (licenças, comunicações prévias, informação prévia, legalizações) e faz o saneamento liminar: cada documento exigido confrontado com a lei nacional e com as normas do município, os prazos do procedimento e a proposta de seguimento, aperfeiçoamento ou rejeição, com a minuta. No ecrã: Documentos, Decisão e Histórico. Esquema de dossiê «rjue_pt»: a lei vem do backend e o município acrescenta as suas regras; a decisão é sempre de quem verifica.",
+        "en": "Whoever receives urban-planning requests (licences, prior communications, prior information, legalisations) and carries out the preliminary screening: each required document checked against the national law and the municipality's rules, the procedure deadlines and the proposal to proceed, to correct or to reject, with the draft. On screen: Documents, Decision and History. Dossier scheme «rjue_pt»: the law comes from the backend and the municipality adds its own rules; the decision always rests with the person checking."
+      },
+      "when": {
+        "pt": "Uma câmara municipal (ou quem a apoia) que verifica a instrução dos pedidos antes da apreciação técnica e quer saber, dentro do prazo do saneamento, o que falta ou tem de ser corrigido.",
+        "en": "A municipality (or whoever supports it) that checks how requests are put together before the technical appraisal and wants to know, within the screening deadline, what is missing or must be corrected."
+      }
+    },
+    {
       "key": "tender_evaluation",
       "available": false,
       "title": {
@@ -82,8 +97,8 @@
         "tools.config.verify_documents.scheme"
       ],
       "when": {
-        "pt": "Cada caso guarda o seu esquema ao nascer: mudar isto só muda os casos novos. Para fixar uma versão do esquema escolhe «fixado na versão».",
-        "en": "Each case keeps its scheme from creation: changing this only changes new cases. To pin a scheme version choose «pinned to version»."
+        "pt": "Cada caso guarda o seu esquema ao nascer: mudar isto só muda os casos novos. Para fixar uma versão do esquema escolhe «fixado na versão». Num caso de dossiê, as regras do município mudam-se nos passos «Decisões do apoio jurídico» e «Regras do município», não aqui.",
+        "en": "Each case keeps its scheme from creation: changing this only changes new cases. To pin a scheme version choose «pinned to version». In a dossier case, the municipal rules are changed in the «Legal support decisions» and «Municipal rules» steps, not here."
       }
     },
     {
@@ -106,6 +121,83 @@
       "when": {
         "pt": "O botão «Aplicar preset» liga o ecrã e, se o login já estiver configurado na tab Autenticação, torna-o obrigatório. Não apaga nada.",
         "en": "The «Apply preset» button turns the screen on and, if login is already set up in the Authentication tab, makes it required. It deletes nothing."
+      }
+    },
+    {
+      "key": "matrix_decisions",
+      "level": "essential",
+      "title": {
+        "pt": "Decisões do apoio jurídico",
+        "en": "Legal support decisions"
+      },
+      "purpose": {
+        "pt": "Nos tipos de pedido em que a lei deixa o mecanismo de correção ou a consequência «a confirmar», a decisão do apoio jurídico do município, com a origem (parecer, despacho). A lista vem do pack no backend do cliente. Enquanto uma célula ficar por decidir, os pedidos desse tipo escalam para quem verifica.",
+        "en": "For the request types where the law leaves the correction mechanism or the consequence «to confirm», the decision of the municipality's legal support, with its source (legal opinion, order). The list comes from the pack in the client's backend. While a cell is undecided, requests of that type escalate to the person checking."
+      },
+      "when": {
+        "pt": "Antes dos primeiros pedidos reais. É uma decisão jurídica: escreve-a uma pessoa, com a origem — o assistente nunca a propõe.",
+        "en": "Before the first real requests. It is a legal decision: a person writes it, with its source — the assistant never proposes it."
+      },
+      "show_if": {
+        "case_in": [
+          "urban_preliminary"
+        ]
+      }
+    },
+    {
+      "key": "municipal_rules",
+      "level": "optional",
+      "title": {
+        "pt": "Regras do município",
+        "en": "Municipal rules"
+      },
+      "purpose": {
+        "pt": "O que a norma municipal acrescenta à lei nacional: itens próprios (documentos que só o regulamento municipal pede, e em que pedidos), itens do pack que não se verificam neste circuito (com a origem da decisão), equivalências aceites entre o termo de responsabilidade e a declaração da associação profissional, regras municipais dos ficheiros e avisos de prazo mais cedo. Nunca menos exigente do que o pack.",
+        "en": "What the municipal rules add to the national law: own items (documents only the municipal regulation requires, and for which requests), pack items not checked in this process (with where the decision is), accepted equivalences between the statement of responsibility and the professional body's declaration, municipal file rules and earlier deadline warnings. Never less strict than the pack."
+      },
+      "when": {
+        "pt": "Quando o município tem regulamento ou normas de instrução próprios. Conta ao gravar o perfil, que ensaia os casos de referência e passa pela aprovação em 2 passos, se estiver ligada.",
+        "en": "When the municipality has its own regulation or submission rules. Counts when the profile is saved, which trials the reference cases and goes through the 2-step approval, if it is on."
+      },
+      "show_if": {
+        "case_in": [
+          "urban_preliminary"
+        ]
+      },
+      "examples": [
+        {
+          "pt": "Item próprio «c.ficha_estatistica»: a ficha de estatística que o regulamento municipal pede nas licenças de obras de edificação.",
+          "en": "Own item «c.ficha_estatistica»: the statistics form the municipal regulation requires for building works licences."
+        },
+        {
+          "pt": "Avisar 10 dias úteis antes do fim do saneamento (o pack avisa a 5).",
+          "en": "Warn 10 business days before the end of the screening (the pack warns at 5)."
+        }
+      ]
+    },
+    {
+      "key": "case_entry",
+      "level": "optional",
+      "title": {
+        "pt": "Como entram os pedidos",
+        "en": "How requests come in"
+      },
+      "purpose": {
+        "pt": "Dois caminhos. À mão, no ecrã do assistente: quem verifica cria o pedido e anexa os documentos entregues. Por email: uma rota da tab Canais com destino «Verificação Documental» abre um pedido por reclamar nesta frente com os anexos do email, em quarentena até alguém o reclamar (com recibo ao remetente, se ligado).",
+        "en": "Two ways. By hand, on the assistant's screen: the person checking creates the request and attaches the documents delivered. By email: a Channels route to «Document verification» opens an unclaimed request on this front with the email's attachments, quarantined until someone claims it (with a receipt to the sender, if turned on)."
+      },
+      "when": {
+        "pt": "À mão serve sempre que o ecrã está ligado. O email quando os pedidos chegam a uma caixa de correio própria: a caixa liga-se na Ingestão e a rota em Canais, no perfil principal.",
+        "en": "By hand works whenever the screen is on. Email when requests arrive in a mailbox of their own: the mailbox is connected in Ingestion and the route in Channels, in the main profile."
+      },
+      "links": [
+        "workspace",
+        "email"
+      ],
+      "show_if": {
+        "case_in": [
+          "urban_preliminary"
+        ]
       }
     },
     {
@@ -287,6 +379,21 @@
         "en": "With the «Cases» module on in the team, who can do what is given through team roles (view, create and work, decide, evidence register, administer). Advanced: Entra app roles still apply, only from an issuer that is the client's directory."
       },
       "expects": true
+    },
+    {
+      "key": "email",
+      "direction": "in",
+      "module": "channels",
+      "path": "channels.routes.to.module",
+      "expects": "doc_verification",
+      "title": {
+        "pt": "Pedidos por email",
+        "en": "Requests by email"
+      },
+      "purpose": {
+        "pt": "Uma rota da tab Canais com destino «Verificação Documental» abre um caso por reclamar a partir de cada email que lhe chega, com os anexos em quarentena.",
+        "en": "A Channels route to «Document verification» opens an unclaimed case from each email it receives, with the attachments quarantined."
+      }
     }
   ]
 }

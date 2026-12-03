@@ -378,7 +378,11 @@ do Studio (`frontend/scripts/queue-presets.mjs`, `docver-presets.mjs`) com teste
 módulo de mapa `item` (validado com o modelo do item), num de perfil `config` = o bloco `tools.config.<tool>`
 (validado com o modelo da tool). `doc_verification` (3 Nov 2026): casos «Concursos — quem concorre» (esquema
 `concursos`), «Candidaturas a apoios por formulário» (`fem`) e «quem avalia» em preparação; o que o ecrã do cliente
-mostra (separadores, registo) é do ESQUEMA no core, não do perfil.
+mostra (separadores, registo) é do ESQUEMA no core, não do perfil. **v0.1.197 (3 Dez 2026):** caso «Verificação liminar
+urbanística» (`urban_preliminary`, esquema de dossiê `rjue_pt`) com três passos só dele (`show_if.case_in`, sem campos —
+o overlay vive em `rules`, campo do «Para que é?», mas num caso de dossiê o Studio mostra-o nestes passos e o `when` do «Para que é?» di-lo): «Decisões do apoio jurídico» (essencial; matriz «a confirmar», só
+pessoas), «Regras do município» e «Como entram os pedidos» (ligações `workspace` + `email`); ligação nova `email`
+(`channels.routes.to.module` = `doc_verification`). O «feito» desses passos é do Studio (catálogo do pack no core).
 
 ## Tabelas-resumo, totais, `@same` e domínios da empresa — `queue_summaries.py` (5 Nov 2026, v0.1.157)
 
