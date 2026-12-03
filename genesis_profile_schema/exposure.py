@@ -489,6 +489,7 @@ EXPOSURE: Dict[str, str] = {
     # ──────────────────────────────────────────────────────────────────────
     "voice.aiDisclosure": _R,  # obrigacao AI Act Art. 50 no canal de voz
     "voice.category_hints": _W,
+    "voice.cite_sources": _R,  # politica de grounding da voz decidida com a Genesis; o cliente ve-a
     "voice.deployment": _I,  # deployment Azure
     "voice.enabled": _R,
     "voice.greeting": _W,

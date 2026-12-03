@@ -3266,6 +3266,11 @@
       "label": "Suggested categories",
       "help": "Categories offered to the assistant when it logs a request, so classification stays consistent."
     },
+    "voice.cite_sources": {
+      "label": "State the source of answers",
+      "help": "The assistant says which document each piece of information comes from and, when it finds no source, does not answer: it says it does not have that information and offers to log the request or transfer the call.",
+      "note": "Off by default (the usual behaviour). On: instruction + note in the KB tools; with the full agent, says the names of the sources it returns (needs response.show_sources on). Independent of guardrails.allow_general_knowledge."
+    },
     "voice.deployment": {
       "label": "Voice model deployment",
       "help": "The name of the Realtime deployment, for example gpt-realtime-2.1-mini."

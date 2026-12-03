@@ -2959,6 +2959,16 @@ class ProfileVoice(BaseModel):
     # Aviso de IA no início da chamada (EU AI Act Art. 50). Formalizado
     # v0.1.43 (era fantasma; default do core é ligado).
     aiDisclosure: bool = True
+    # Respostas com a FONTE dita em voz alta (Dez 2026; caderno de encargos de
+    # um município, «cada resposta identifica a fonte; sem base suficiente,
+    # abster-se»). Ligado, a voz diz de que documento vem a informação e, sem
+    # fonte, não responde: diz que não tem a informação e oferece registar o
+    # pedido ou transferir; com o agente completo, diz os nomes das fontes que
+    # ele devolve (precisa de `response.show_sources`; o travão contra conteúdo
+    # sem fonte nesse caminho é o grounding do agente). Interruptor PRÓPRIO, desligado por
+    # omissão: o `guardrails.allow_general_knowledge` é False por omissão e
+    # ligar isto por ele mudava a voz de todos os clientes.
+    cite_sources: StrictBool = False
     web: ProfileVoiceWeb = Field(default_factory=ProfileVoiceWeb)
     # Ponte voz → agente completo (v0.1.64). Vale para os DOIS canais.
     agent: ProfileVoiceAgent = Field(default_factory=ProfileVoiceAgent)
