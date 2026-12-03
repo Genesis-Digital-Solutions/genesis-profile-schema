@@ -210,15 +210,43 @@
     },
     "compliance.retention": {
       "label": "Conversation retention (GDPR)",
-      "help": "How long conversations are kept in the database, in days. The assistant applies this to every conversation and message it stores. A conversation's clock restarts with each new turn; 0 means never expire."
+      "help": "How long conversations are kept in the database, in days. The assistant applies this to every conversation and message it stores. A conversation's clock restarts with each new turn. Keeping forever needs each class's own option; a 0 without it does not mean “never”."
     },
     "compliance.retention.conversations_anonymous_days": {
       "label": "Anonymous conversations (days)",
-      "help": "Retention for visitors who are not signed in. Default 180 days; 0 keeps them forever."
+      "help": "Retention for visitors who are not signed in. Default 180 days. A 0 without “Keep forever” counts as 180 days."
     },
     "compliance.retention.conversations_authenticated_days": {
       "label": "Signed-in conversations (days)",
-      "help": "Retention for signed-in users, who can also delete their own history. Default 0, that is no expiry."
+      "help": "Retention for signed-in users, who can also delete their own history. Default 180 days; the recommended maximum is one year. A 0 without “Keep forever” is the old value and counts as 365 days."
+    },
+    "compliance.retention.conversations_anonymous_never": {
+      "label": "Keep anonymous conversations forever",
+      "help": "A deliberate choice never to delete conversations of visitors who are not signed in. Hard to justify under the GDPR (storage limitation); with this option on, the period in days does not apply."
+    },
+    "compliance.retention.conversations_authenticated_never": {
+      "label": "Keep signed-in conversations forever",
+      "help": "A deliberate choice never to delete signed-in users' conversations. Hard to justify under the GDPR and it must be stated in the information to data subjects; when on, the period in days does not apply."
+    },
+    "compliance.retention.internal_audit_days": {
+      "label": "Staff work record (days)",
+      "help": "How long the record of who did what, why and who approved is kept, pseudonymised even after the person leaves. Empty: 3 years (5 for public bodies); 180 days to 10 years. A proposal for the controller to validate."
+    },
+    "compliance.subject_regime": {
+      "label": "Staff and outside people",
+      "help": "For each way of signing in, says whether the people who use it are staff (internal), outside people (external) or both (mixed). In a mixed source, someone counts as staff only with proof: a team record, a role from the client directory or a verified email from a team domain. Applies from now on only."
+    },
+    "compliance.subject_regime.sources": {
+      "label": "Regime per sign-in source",
+      "help": "Internal: everyone signing in this way is staff. External (default): only people with a team record count as staff. Mixed: decided person by person. Anonymous users and self-created accounts are always external; the widget is never mixed."
+    },
+    "compliance.subject_regime.controller_type": {
+      "label": "Controller type",
+      "help": "Private (company) or public (public body). Changes the default period of the staff work record: 3 or 5 years.",
+      "options": {
+        "private": "Private (company)",
+        "public": "Public (public body)"
+      }
     },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Oversight procedure link",
@@ -2049,7 +2077,7 @@
     },
     "ingest.sources": {
       "label": "Email ingestion sources",
-      "help": "Each source describes a mailbox and how its messages are handled. The shape is free-form, so it is not validated field by field."
+      "help": "Each source describes a mailbox and how its messages are handled. The shape is free-form, so it is not validated field by field, except for the repeated-images threshold (extraction.attachments.skip_repeated_images: a whole number from 2 to 10, or absent to turn it off)."
     },
     "language.aliases": {
       "label": "Language aliases",
@@ -2797,7 +2825,7 @@
     },
     "tool_limits.max_user_prompt_chars": {
       "label": "Character limit for a question",
-      "help": "Maximum size of a single question, in characters."
+      "help": "Maximum size of a single question, in characters. This value can only lower the limit: above the server ceiling (20,000 by default) it has no effect."
     },
     "tools": {
       "note": "Active agent tools. config is a dict per tool (passed to tool.__init__)."

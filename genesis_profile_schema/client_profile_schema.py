@@ -683,9 +683,12 @@ from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
 from genesis_profile_schema.team import ProfileTeam  # noqa: E402
 from genesis_profile_schema.action_ledger import ProfileActionLedger  # noqa: E402
+from genesis_profile_schema.subject_regime import (  # noqa: E402
+    MAX_INTERNAL_AUDIT_DAYS, MIN_INTERNAL_AUDIT_DAYS, ProfileSubjectRegime, public_source_errors)
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
 from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
+from genesis_profile_schema import ingest_repeated_images as _ingest_repeated_images  # noqa: E402
 
 # Mapa key de tools.config → model tipado. Tools fora deste mapa passam sem
 # validação estrutural (estrutura aberta, como sempre).
@@ -1395,6 +1398,9 @@ class ProfileMCPSigning(BaseModel):
 #: (`contact.ask`/`contact.tell` no passo do agente, no mandato e nas regras de ação) — um servidor MCP com esse nome
 #: confundia as duas coisas (uma regra «permitir» de um dava o outro). Verificado na frota a 19 Nov 2026: nenhum.
 RESERVED_MCP_SERVER_NAMES = frozenset({"contact"})
+
+#: Chaves de `reviewQueues` reservadas (2 Dez 2026): `routine` é o prefixo dos principais das rotinas no core.
+RESERVED_QUEUE_KEYS = frozenset({"routine"})
 
 
 class ProfileMCPServer(BaseModel):
@@ -2452,9 +2458,25 @@ class ProfileComplianceHighRisk(BaseModel):
     serious_incident_contact: str = ""   # Art. 73 — reporting de incidentes graves
 
 
+from genesis_profile_schema.conversation_retention import (  # noqa: E402
+    DEFAULT_ANONYMOUS_DAYS as _RET_DEFAULT_ANON, DEFAULT_AUTHENTICATED_DAYS as _RET_DEFAULT_AUTH,
+)
+
+
 class ProfileComplianceRetention(BaseModel):
     """
-    Retenção das conversas (RGPD Art. 5(1)(e)) — em dias; 0 = sem expiração.
+    Retenção das conversas (RGPD Art. 5(1)(e)) — em dias.
+
+    v0.1.194 (R9 do parecer jurídico de 2 Dez 2026, opção A do Bruno): um 0
+    deixa de querer dizer «sem expiração» por si só. Só há «nunca» quando o
+    responsável o escolhe de forma consciente, com `conversations_<classe>_never`
+    = true (o prazo em dias é então ignorado). Um 0 SEM essa escolha é o default
+    antigo gravado pelo save e lê-se como `LEGACY_ZERO_AUTHENTICATED_DAYS` (365)
+    nos autenticados e como o default (180) nos anónimos
+    (`conversation_retention.effective_conversation_retention`; contrato em
+    CONTRATOS_ENTRE_REPOS.md).
+    Clientes novos: 180 nas duas classes.
+
     É o ÚNICO sub-bloco de `compliance` com efeito funcional: o genai-core
     escreve o `ttl` de cada documento de conversa e de mensagem a partir daqui
     (v0.1.55, Set 2026). Antes a retenção era o default do container Cosmos
@@ -2467,8 +2489,14 @@ class ProfileComplianceRetention(BaseModel):
     # v0.1.105 (decisão de 12 Out 2026): 90 → 180 dias em toda a frota, para
     # monitorização e melhoria do serviço. Os perfis já gravados têm o valor
     # explícito (o save grava os defaults) — mudam perfil a perfil.
-    conversations_anonymous_days: int = Field(default=180, ge=0)
-    conversations_authenticated_days: int = Field(default=0, ge=0)
+    conversations_anonymous_days: int = Field(default=_RET_DEFAULT_ANON, ge=0)
+    # v0.1.194: 0 → 180 (R9). O 0 gravado nos perfis antigos lê-se como 365.
+    conversations_authenticated_days: int = Field(default=_RET_DEFAULT_AUTH, ge=0)
+    # v0.1.194: «guardar para sempre» só por escolha consciente (o Studio avisa
+    # que é difícil de justificar perante o RGPD). StrictBool: um "true" em
+    # texto nunca liga isto por engano.
+    conversations_anonymous_never: StrictBool = False
+    conversations_authenticated_never: StrictBool = False
     # v0.1.68 (22 Set 2026): no fim do prazo, apagar só as PALAVRAS e guardar
     # os NÚMEROS (custo, tokens, flags de qualidade), em vez de o Cosmos apagar
     # o documento inteiro e levar o custo com ele. Ligado: o `ttl` ganha uma
@@ -2477,6 +2505,10 @@ class ProfileComplianceRetention(BaseModel):
     # exatamente como antes. Opt-in por cliente de propósito — liga-se num
     # cliente, verifica-se, e só depois na frota.
     redact_on_expiry: bool = False
+    # v0.1.194 (2 Dez 2026, parecer R6): prazo do RASTO INTERNO — o registo de trabalho dos colaboradores (quem
+    # fez, o quê, porquê, quem aprovou), contado de cada evento. None = o de omissão do tipo de responsável
+    # (`compliance.subject_regime.controller_type`: 1095 privado, 1825 público). Ver `subject_regime.py`.
+    internal_audit_days: Optional[int] = Field(default=None, ge=MIN_INTERNAL_AUDIT_DAYS, le=MAX_INTERNAL_AUDIT_DAYS)
 
 
 #: Resultado da avaliação de materialidade de uma variação (nota jurídica de
@@ -2675,6 +2707,9 @@ class ProfileCompliance(BaseModel):
         default_factory=ProfileComplianceDataSubjectRights)
     # 19 Out 2026 (v0.1.128): factos do AI Act Statement por deployment.
     statement: ProfileComplianceStatement = Field(default_factory=ProfileComplianceStatement)
+    # v0.1.194 (2 Dez 2026): regime dos titulares por fonte de identidade (externo/interno/misto) e tipo de
+    # responsável (privado/público). None = tudo externo, como sempre. Ver `subject_regime.py`.
+    subject_regime: Optional[ProfileSubjectRegime] = None
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -3012,6 +3047,16 @@ class ProfileIngest(BaseModel):
     # do cliente). Normalizado como o core o lê: minúsculas, sem «@» à frente
     # nem «.» no fim. Ausente/null = nenhum (o comportamento de antes).
     internal_domains: Optional[List[str]] = Field(default=None, max_length=50)
+
+    # v0.1.193 (Dez 2026): as fontes continuam livres, menos o limiar das imagens repetidas
+    # (`extraction.attachments.skip_repeated_images`, inteiro 2..10 ou ausente) — ingest_repeated_images.py.
+    @field_validator("sources")
+    @classmethod
+    def _sources_skip_repeated_images(cls, v):
+        problems = _ingest_repeated_images.sources_problems(v)
+        if problems:
+            raise ValueError("; ".join(problems))
+        return v
 
     @field_validator("internal_domains", mode="before")
     @classmethod
@@ -3437,6 +3482,17 @@ class ClientProfileSchema(BaseModel):
     # Modelo e gramática em `channels.py`. Só o perfil BASE conta.
     channels: Optional[ProfileChannels] = None
     reviewQueues: Dict[str, ProfileReviewQueue] = Field(default_factory=dict)
+
+    @field_validator("reviewQueues")
+    @classmethod
+    def _queue_key_not_reserved(cls, v: Dict[str, ProfileReviewQueue]) -> Dict[str, ProfileReviewQueue]:
+        # `routine` é o prefixo dos principais das rotinas no core (`routine:<id>`); um gatilho `x` numa
+        # fila `routine` tinha o mesmo principal (`routine:x`) que a rotina `x` — desativar um (paragem de
+        # emergência) desativava o outro. Verificado na frota a 2 Dez 2026 (perfis base): nenhuma.
+        for key in (v or {}):
+            if key in RESERVED_QUEUE_KEYS:
+                raise ValueError(f"nome de fila reservado: «{key}» é o prefixo das rotinas do agente — escolha outro")
+        return v
     # Regras por ação do agente (v0.1.109): permitir / confirmar / aprovar por
     # outra pessoa / bloquear, com limites de valor. Desligado = como antes.
     # Modelo e regras em `action_rules.py`.
@@ -3503,6 +3559,22 @@ class ClientProfileSchema(BaseModel):
         if enforcing and not (self.actionRules is not None and self.actionRules.enabled is True):
             raise ValueError("pacotes de regras a aplicar exigem as Regras das ações ligadas (actionRules.enabled): "
                              + ", ".join(enforcing[:3]))
+        return self
+
+    @model_validator(mode="after")
+    def _public_sources_stay_external(self) -> "ClientProfileSchema":
+        """v0.1.194 (parecer R1): um emissor de contas criadas pelo próprio (Entra External ID / CIAM) é uma fonte
+        PÚBLICA — nunca `internal` nem `mixed` (um cliente que classificasse cidadãos como colaboradores
+        recusava-lhes o apagamento)."""
+        sr = self.compliance.subject_regime if self.compliance is not None else None
+        if sr is None or not sr.sources:
+            return self
+        auth = self.frontend.auth if self.frontend is not None else None
+        providers = [p.model_dump() for p in (auth.providers if auth is not None else [])]
+        bad = public_source_errors(sr.sources, providers, str(getattr(auth, "tenantMode", "") or ""))
+        if bad:
+            raise ValueError("compliance.subject_regime.sources: um emissor de contas criadas pelo próprio (External "
+                             "ID / CIAM) é sempre externo: " + ", ".join(b[:64] for b in bad[:3]))
         return self
 
     def to_blob_dict(self) -> dict:

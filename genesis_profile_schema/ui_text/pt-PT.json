@@ -210,15 +210,43 @@
     },
     "compliance.retention": {
       "label": "Retenção das conversas (RGPD)",
-      "help": "Quanto tempo as conversas ficam guardadas na base de dados, em dias. O assistente aplica-o a cada conversa e mensagem que guarda. O prazo de uma conversa recomeça a cada turno novo; 0 significa sem expiração."
+      "help": "Quanto tempo as conversas ficam guardadas na base de dados, em dias. O assistente aplica-o a cada conversa e mensagem que guarda. O prazo de uma conversa recomeça a cada turno novo. Guardar para sempre só com a opção própria de cada classe; um 0 sem ela não quer dizer «nunca»."
     },
     "compliance.retention.conversations_anonymous_days": {
       "label": "Conversas anónimas (dias)",
-      "help": "Retenção para visitantes sem sessão iniciada. Por omissão 180 dias; 0 guarda para sempre."
+      "help": "Retenção para visitantes sem sessão iniciada. Por omissão 180 dias. Um 0 sem «Guardar para sempre» vale 180 dias."
     },
     "compliance.retention.conversations_authenticated_days": {
       "label": "Conversas com sessão iniciada (dias)",
-      "help": "Retenção para utilizadores autenticados, que também podem apagar o próprio histórico. Por omissão 0, ou seja sem expiração."
+      "help": "Retenção para utilizadores autenticados, que também podem apagar o próprio histórico. Por omissão 180 dias; o máximo recomendado é um ano. Um 0 sem «Guardar para sempre» é o valor antigo e vale 365 dias."
+    },
+    "compliance.retention.conversations_anonymous_never": {
+      "label": "Guardar para sempre as conversas anónimas",
+      "help": "Escolha consciente de não apagar nunca as conversas de visitantes sem sessão iniciada. É difícil de justificar perante o RGPD (limitação da conservação); com esta opção ligada, o prazo em dias não conta."
+    },
+    "compliance.retention.conversations_authenticated_never": {
+      "label": "Guardar para sempre as conversas com sessão iniciada",
+      "help": "Escolha consciente de nunca apagar as conversas de utilizadores autenticados. É difícil de justificar perante o RGPD e tem de constar da informação aos titulares; ligada, o prazo em dias não conta."
+    },
+    "compliance.retention.internal_audit_days": {
+      "label": "Registo de trabalho dos colaboradores (dias)",
+      "help": "Quanto tempo fica o registo de quem fez o quê, porquê e quem aprovou, pseudonimizado mesmo depois de a pessoa sair. Vazio: 3 anos (5 na Administração Pública); de 180 dias a 10 anos. Proposta a validar pelo responsável."
+    },
+    "compliance.subject_regime": {
+      "label": "Colaboradores e pessoas de fora",
+      "help": "Diz, para cada forma de entrar, se quem entra é colaborador (interno), pessoa de fora (externo) ou se há dos dois (misto). Num misto, só é colaborador quem o prova: ficha na equipa, papel do diretório do cliente ou email verificado de um domínio da equipa. Aplica-se só daqui para a frente."
+    },
+    "compliance.subject_regime.sources": {
+      "label": "Regime por forma de entrar",
+      "help": "Interno: todos os que entram assim são colaboradores. Externo (por omissão): só quem tem ficha na equipa. Misto: pessoa a pessoa. Anónimos e contas criadas pelo próprio são sempre externos; o widget nunca é misto."
+    },
+    "compliance.subject_regime.controller_type": {
+      "label": "Tipo de responsável",
+      "help": "Privado (empresa) ou público (Administração Pública). Muda o prazo por omissão do registo de trabalho: 3 ou 5 anos.",
+      "options": {
+        "private": "Privado (empresa)",
+        "public": "Público (Administração Pública)"
+      }
     },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Procedimento de supervisão (ligação)",
@@ -2049,7 +2077,7 @@
     },
     "ingest.sources": {
       "label": "Fontes de ingestão por email",
-      "help": "Cada fonte descreve uma caixa de correio e o respetivo tratamento. O conteúdo é livre, pelo que não é validado campo a campo."
+      "help": "Cada fonte descreve uma caixa de correio e o respetivo tratamento. O conteúdo é livre, pelo que não é validado campo a campo, exceto o limiar das imagens repetidas (extraction.attachments.skip_repeated_images: número inteiro de 2 a 10, ou ausente para desligar)."
     },
     "language.aliases": {
       "label": "Equivalências de idioma",
@@ -2797,7 +2825,7 @@
     },
     "tool_limits.max_user_prompt_chars": {
       "label": "Limite de caracteres da pergunta",
-      "help": "Tamanho máximo de uma pergunta, em caracteres."
+      "help": "Tamanho máximo de uma pergunta, em caracteres. Este valor só baixa o limite: acima do teto do servidor (20 000 por omissão) não tem efeito."
     },
     "tools": {
       "note": "Tools ativas no agente. config é um dicionário por tool (passa para tool.__init__)."

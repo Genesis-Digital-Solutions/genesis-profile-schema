@@ -128,7 +128,7 @@ _ID_RE = re.compile(_ID)
 _CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]")
 
 #: Esquemas da biblioteca que NÃO são de dossiê: um `dossier` neles é um engano (e partia um rollback do core).
-NOT_DOSSIER_SCHEMES = ("concursos", "fem")
+NOT_DOSSIER_SCHEMES = ("concursos", "fem", "recrutamento_publico")
 
 
 def outcome_kind(code: str) -> Optional[str]:

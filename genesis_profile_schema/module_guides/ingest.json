@@ -215,8 +215,8 @@
         "max_body_chars"
       ],
       "when": {
-        "pt": "Sem campos definidos, extraem-se os de uma encomenda. Campos obrigatórios em falta fazem repetir a leitura uma vez com OCR. Avançado: o tamanho máximo do corpo do email lido (por omissão 20 000 caracteres, nunca menos).",
-        "en": "With no fields defined, those of an order are extracted. Missing required fields make the reading repeat once with OCR. Advanced: the maximum size of the email body read (20,000 characters by default, never less)."
+        "pt": "Sem campos definidos, extraem-se os de uma encomenda. Campos obrigatórios em falta fazem repetir a leitura uma vez com OCR. Avançado: o tamanho máximo do corpo do email lido (por omissão 20 000 caracteres, nunca menos). Com anexos ligados, as imagens que se repetem em vários emails (assinaturas, banners) podem ficar fora da leitura, por fonte: desligado por omissão; não ligar em filas onde a mesma imagem reenviada é informação.",
+        "en": "With no fields defined, those of an order are extracted. Missing required fields make the reading repeat once with OCR. Advanced: the maximum size of the email body read (20,000 characters by default, never less). With attachments on, images repeated across several emails (signatures, banners) can be left out of the reading, per source: off by default; do not turn it on in queues where the same resent image is information."
       },
       "examples": [
         {

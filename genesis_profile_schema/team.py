@@ -6,8 +6,12 @@ genesis_profile_schema/team.py — Equipa e papéis do produto (v0.1.114, pack
 UM sítio para «quem pode fazer o quê» em todo o produto: o cliente define
 PAPÉIS com nomes do negócio («Aprovadores», «Revisores do Intake»), cada um
 com CAPACIDADES de qualquer módulo; as PESSOAS e o ÂMBITO de cada atribuição
-(todas as frentes ou uma variante) vivem no genai-core (membros do produto,
-ligados a `tid`+`oid`), geridos no GAIBO e no Studio pela mesma API.
+(`*` = principal e Partilhadas; `_base` = só o perfil base; ou uma frente — numa
+Separada só conta o âmbito exato dela) vivem no genai-core (membros do produto),
+geridos no GAIBO e no Studio pela mesma API. Uma ficha liga-se ao login de um
+Entra de empresa (`tid`+`oid`) ou, desde a Equipa F4 (16 Out 2026), de um emissor
+OIDC do principal marcado com `team_email_domains`, pelo email VERIFICADO de um
+desses domínios (`iss`+`sub`); o widget, o Tester e o convidado nunca ligam fichas.
 
 Simples de propósito (decisão do Bruno): os papéis vivem só no perfil BASE
 (um catálogo por cliente); a separação por variante faz-se na atribuição.
@@ -16,7 +20,9 @@ ligado = as capacidades dos papéis JUNTAM-SE ao que o módulo já tem
 configurado — exceto o Intake (16 Out 2026): ligado, conta SÓ a equipa e os
 `review.roles` dos questionários deixam de contar (a migração do Studio passa-os
 antes para os papéis). Um papel pode também aceitar papéis/grupos do Entra
-(`entra`, «Avançado») para clientes cuja TI o exija.
+(`entra`, «Avançado») para clientes cuja TI o exija: as app roles só contam de um
+emissor que é o diretório do cliente (o principal ou marcado `client_directory`),
+os grupos só num login Entra de empresa.
 
 O catálogo (`CAPABILITIES`) é a fonte de verdade das capacidades: o core
 aplica-as, o Studio e o GAIBO mostram-nas em palavras (`label`, `help`).
