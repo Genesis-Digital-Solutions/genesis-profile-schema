@@ -429,6 +429,16 @@ EXPOSURE: Dict[str, str] = {
     "compliance.retention.internal_audit_days": _R,
     "compliance.subject_regime.sources": _R,
     "compliance.subject_regime.controller_type": _R,
+    # 3 Dez 2026 (parecer do registo dos apagamentos de conversas dos colaboradores, D1): ligado por omissão; o
+    # cliente vê, não altera AINDA — desligar exige motivo e a instrução do responsável, que a Genesis grava no
+    # Studio (o core recusa a mudança sem o token do Studio, como o regime).
+    "compliance.deletion_trail.enabled": _R,
+    "compliance.deletion_trail.reason": _R,
+    "compliance.deletion_trail.workers_informed_at": _R,
+    "compliance.deletion_trail.dpo_informed_at": _R,
+    "compliance.deletion_trail.lia_done_at": _R,
+    "compliance.deletion_trail.policy_url": _R,
+    "compliance.deletion_trail.controller_instruction_ref": _R,
     "compliance.high_risk.oversight_procedure_url": _W,
     "compliance.high_risk.serious_incident_contact": _W,
     "compliance.sector": _W,

@@ -683,6 +683,7 @@ from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
 from genesis_profile_schema.team import ProfileTeam  # noqa: E402
 from genesis_profile_schema.action_ledger import ProfileActionLedger  # noqa: E402
+from genesis_profile_schema.deletion_trail import ProfileDeletionTrail  # noqa: E402
 from genesis_profile_schema.subject_regime import (  # noqa: E402
     MAX_INTERNAL_AUDIT_DAYS, MIN_INTERNAL_AUDIT_DAYS, ProfileSubjectRegime, public_source_errors)
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
@@ -2743,6 +2744,9 @@ class ProfileCompliance(BaseModel):
     # v0.1.194 (2 Dez 2026): regime dos titulares por fonte de identidade (externo/interno/misto) e tipo de
     # responsável (privado/público). None = tudo externo, como sempre. Ver `subject_regime.py`.
     subject_regime: Optional[ProfileSubjectRegime] = None
+    # 3 Dez 2026: registo de que um COLABORADOR apagou conversas (só o ato, nunca o texto). None = LIGADO por
+    # omissão, sem a informação aos trabalhadores (o Studio avisa). Ver `deletion_trail.py`.
+    deletion_trail: Optional[ProfileDeletionTrail] = None
 
 
 # ═════════════════════════════════════════════════════════════════════════════
