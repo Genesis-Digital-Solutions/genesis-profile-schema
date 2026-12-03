@@ -126,6 +126,9 @@ class IngestAgentReply(BaseModel):
     model_config = _OPEN
     enabled: Optional[bool] = None
     mode: Optional[Literal["draft", "auto"]] = None
+    # v0.1.195 (Dez 2026): o rascunho sem fonte não nasce e o email enviado diz a fonte
+    # (core `ingest/agent_reply`). Só `true` liga; ausente/false = o de sempre.
+    cite_sources: Optional[bool] = None
 
 
 class IngestReply(BaseModel):
