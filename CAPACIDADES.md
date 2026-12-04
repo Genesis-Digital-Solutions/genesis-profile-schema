@@ -407,6 +407,9 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 
 `ingest.sources[i].extraction.attachments.skip_repeated_images`: uma imagem anexada que já apareceu, byte a byte, em N−1 OUTROS emails fica fora da extração (assinaturas e banners). Inteiro de 2 a 10 (os limites do core, `ingest/repeated_images.py`); ausente ou `null` = desligado, o comportamento de sempre. Booleano, texto e decimal recusados. É o ÚNICO campo de `ingest.sources[]` validado no save (`ProfileIngest._sources_skip_repeated_images`): as fontes continuam `List[Dict]` e o resto da fonte não é tocado; o erro diz a fonte (`ingest.sources[<i>]`) sem ecoar o valor. Também descrito em `IngestAttachments` (`ingest_source.py`) e no texto do passo `extraction` do percurso `ingest`. Substitui a env `INGEST_SKIP_REPEATED_IMAGES` do job, que valia para todas as fontes e não passava na promoção.
 
+## Regime arquivístico da Administração Pública no Intake — `intake_schema.py` (4 Dez 2026, v0.1.198)
+`intake.archival_regime` (`none` por omissão = o comportamento de sempre; `public_administration` = Portaria 112/2023) e `IntakeRetention.archival` (`IntakeArchival`: `classification` com allowlist de caracteres, `destination` C/CP/E). Com a AP o `ProfileIntake` recusa um questionário sem série; a definição gravada em cada processo continua a abrir sem ela. Interno (`exposure`), ui_text PT/EN. Parecer jurídico de 4 Dez 2026 (Q5/K7).
+
 ## Colaboradores e pessoas de fora — `subject_regime.py` (2 Dez 2026, v0.1.194)
 `compliance.subject_regime.sources` (fonte de login → `internal`/`external`/`mixed`; chave = id do emissor,
 `widget` ou `anonymous`; ausente = externo), `compliance.subject_regime.controller_type` (`private`/`public`) e

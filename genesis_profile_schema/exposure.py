@@ -1106,6 +1106,9 @@ EXPOSURE: Dict[str, str] = {
     # (perguntas, textos) e o que edita (glossário); a metodologia — pesos,
     # limiares, regras — fica SEMPRE interna (nunca visível a quem responde).
     "intake.definitions": _I,
+    # v0.1.198 (parecer jurídico de 4 Dez 2026, Q5/K7): o regime dos processos no fim do prazo — decisão da
+    # entidade com o serviço de arquivo, escrita pela Genesis no Studio.
+    "intake.archival_regime": _I,
     # ──────────────────────────────────────────────────────────────────────
     # Excepções por caminho exacto dentro de mapas abertos
     #

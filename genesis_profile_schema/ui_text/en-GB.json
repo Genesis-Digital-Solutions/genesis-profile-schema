@@ -3445,6 +3445,15 @@
       "label": "Municipal holidays and closures",
       "help": "Days that also do not count as business days in the queue deadlines: YYYY-MM-DD for a single day, MM-DD for every year (e.g. 06-13), easter+N / easter-N for Easter-based ones (e.g. easter+39 = Ascension, easter-47 = Carnival)."
     },
+    "intake.archival_regime": {
+      "label": "Regime at the end of the retention period",
+      "help": "Private entity: at the end of the period the case and its documents are deleted automatically. Public Administration: cases are archival records — at the end of the period the selection table's final destination applies (C, CP or E) and deletion only happens with a disposal record approved by the team.",
+      "note": "Portaria 112/2023 (arts. 9, 11 and 12); legal opinion of 4 Dec 2026 (Q5/K7). With `public_administration` every questionnaire requires `retention.archival` (classification + destination). Consumer: core `core/intake/archival_disposal.py` (purge diversion) and the team disposal routes.",
+      "options": {
+        "none": "Private entity — delete at the end of the period",
+        "public_administration": "Public Administration — final destination and disposal record"
+      }
+    },
     "intake.definitions": {
       "label": "Regulated questionnaires",
       "note": "One definition per process (approved questionnaire + decision methodology + reference cases). Internal until the journey exists in the core; the methodology is never visible to respondents."

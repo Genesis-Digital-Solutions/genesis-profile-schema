@@ -3445,6 +3445,15 @@
       "label": "Feriados municipais e tolerâncias",
       "help": "Dias que também não contam como úteis nos prazos das filas: AAAA-MM-DD para um dia, MM-DD para todos os anos (ex.: 06-13, Santo António), easter+N / easter-N para os móveis (ex.: easter+39 = Ascensão, easter-47 = Carnaval)."
     },
+    "intake.archival_regime": {
+      "label": "Regime no fim do prazo de conservação",
+      "help": "Entidade privada: no fim do prazo o processo e os documentos apagam-se sozinhos. Administração Pública: os processos são informação arquivística — no fim do prazo aplica-se o destino da tabela de seleção (C, CP ou E) e só se elimina com um auto de eliminação aprovado pela equipa.",
+      "note": "Portaria 112/2023 (arts. 9.º, 11.º e 12.º); parecer jurídico de 4 Dez 2026 (Q5/K7). Com `public_administration` cada questionário exige `retention.archival` (classificação + destino). Consumidor: core `core/intake/archival_disposal.py` (desvio na purga) e rotas da equipa das eliminações.",
+      "options": {
+        "none": "Entidade privada — apagar no fim do prazo",
+        "public_administration": "Administração Pública — destino final e auto de eliminação"
+      }
+    },
     "intake.definitions": {
       "label": "Questionários regulados",
       "note": "Uma definição por processo (questionário aprovado + metodologia de decisão + casos de referência). Interno até o percurso existir no core; a metodologia nunca é visível a quem responde."

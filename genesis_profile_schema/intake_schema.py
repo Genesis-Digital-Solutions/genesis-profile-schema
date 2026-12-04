@@ -70,6 +70,9 @@ __all__ = [
     "INTAKE_SHEET_SOURCES",
     "IntakeReviewPolicy",
     "IntakeRetention",
+    "IntakeArchival",
+    "INTAKE_FINAL_DESTINATIONS",
+    "INTAKE_ARCHIVAL_REGIMES",
     "INTAKE_RETENTION_STARTS",
     "IntakeDefinition",
     "IntakeFund",
@@ -748,6 +751,28 @@ class IntakeUploads(BaseModel):
 INTAKE_RETENTION_STARTS = ("conclusion", "relationship_end")
 
 
+#: Destino final da tabela de seleção (Portaria 112/2023, art. 11.º, n.º 2): C = conservação, CP = conservação
+#: parcial, E = eliminação.
+INTAKE_FINAL_DESTINATIONS = ("C", "CP", "E")
+#: O regime dos processos no fim do prazo (`ProfileIntake.archival_regime`, v0.1.198).
+INTAKE_ARCHIVAL_REGIMES = ("none", "public_administration")
+
+
+class IntakeArchival(BaseModel):
+    """A série da tabela de seleção a que pertencem os processos de um questionário (v0.1.198; parecer jurídico de
+    4 Dez 2026, Q5/K7 — Portaria 112/2023, arts. 9.º, 11.º e 12.º). Só conta com o regime arquivístico da
+    Administração Pública ligado (`ProfileIntake.archival_regime`): no fim do prazo o core NÃO apaga sozinho — E fica
+    a aguardar um auto de eliminação aprovado pela equipa, C e CP ficam conservados.
+
+    `classification`: o código da classe/série na tabela de seleção da entidade (ex.: «450.10.001» da Lista
+    Consolidada) — vai para o auto. Só letras, algarismos, ponto, hífen e barra: é texto que a entidade copia da
+    tabela, nunca texto livre."""
+    model_config = _CLOSED
+
+    classification: str = Field(min_length=1, max_length=40, pattern=r"^[0-9A-Za-z][0-9A-Za-z./-]{0,39}$")
+    destination: Literal[INTAKE_FINAL_DESTINATIONS]  # type: ignore[valid-type]
+
+
 class IntakeRetention(BaseModel):
     """Por quanto tempo se guarda cada PROCESSO (v0.1.93; ex.: 5 anos — art.
     307.º-B do CVM, suporte duradouro do art. 72.º do Reg. 2017/565). Conta da
@@ -784,6 +809,8 @@ class IntakeRetention(BaseModel):
     unevaluated_days: int = Field(default=90, ge=7, le=3650)
     unsubmitted_from: Literal["link_end", "invite"] = "link_end"
     starts: Literal[INTAKE_RETENTION_STARTS] = "conclusion"  # type: ignore[valid-type]
+    #: v0.1.198: a série da tabela de seleção (só com o regime arquivístico da AP — `IntakeArchival`).
+    archival: Optional[IntakeArchival] = None
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1082,10 +1109,29 @@ class IntakeDefinition(BaseModel):
 
 
 class ProfileIntake(BaseModel):
-    """Bloco `intake` do perfil. Vazio por omissão = inerte (como as filas)."""
+    """Bloco `intake` do perfil. Vazio por omissão = inerte (como as filas).
+
+    `archival_regime` (v0.1.198; parecer jurídico de 4 Dez 2026, Q5/K7; decisão do Bruno: opção por cliente):
+    `none` (entidades privadas — no fim do prazo o core apaga, como sempre) ou `public_administration` (os processos
+    são informação arquivística — Portaria 112/2023: no fim do prazo aplica-se o destino da tabela de seleção e só se
+    elimina com um auto de eliminação; cada questionário tem então de dizer a série, `retention.archival`)."""
     model_config = _CLOSED
 
     definitions: Dict[Key, IntakeDefinition] = Field(default_factory=dict, max_length=MAX_DEFINITIONS)
+    archival_regime: Literal[INTAKE_ARCHIVAL_REGIMES] = "none"  # type: ignore[valid-type]
+
+    @model_validator(mode="after")
+    def _serie_obrigatoria(self) -> "ProfileIntake":
+        # v0.1.198: com o regime da AP, um questionário sem a série da tabela de seleção ficava sem destino final —
+        # o core nunca o apagaria, mas também não saberia o que propor. Recusa-se no save, com o que falta e onde.
+        if self.archival_regime != "public_administration":
+            return self
+        missing = sorted(k for k, d in self.definitions.items() if d.retention.archival is None)
+        if missing:
+            raise ValueError("intake.definitions: com o regime arquivístico da Administração Pública, falta a série "
+                             f"da tabela de seleção (retention.archival: classificação e destino final) em "
+                             f"{missing[:10]} — confirmar com o serviço de arquivo da entidade")
+        return self
 
     @model_validator(mode="after")
     def _prazo_obrigatorio(self) -> "ProfileIntake":

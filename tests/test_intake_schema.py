@@ -191,7 +191,8 @@ def _falha(d: dict, contem: str) -> None:
 def test_inerte_por_omissao():
     p = ClientProfileSchema.model_validate({"client_id": "x"})
     assert p.intake.definitions == {}
-    assert p.to_blob_dict()["intake"] == {"definitions": {}}
+    # v0.1.198: o regime arquivístico materializa-se no blob com o valor por omissão (`none` = o de sempre).
+    assert p.to_blob_dict()["intake"] == {"definitions": {}, "archival_regime": "none"}
 
 
 def test_interno_por_inteiro_ate_haver_consumidor():
