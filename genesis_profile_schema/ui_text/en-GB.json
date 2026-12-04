@@ -248,6 +248,38 @@
         "public": "Public (public body)"
       }
     },
+    "compliance.deletion_trail": {
+      "label": "Record of staff conversation deletions",
+      "help": "When a staff member deletes a conversation (or all of them), the content is removed and only the act is recorded: who, when, a technical reference to the conversation and the number of messages, never the text. It is kept for the staff work record period. Trimming from a message is not recorded. Keeping the record and the usage policy are decisions of the controller."
+    },
+    "compliance.deletion_trail.enabled": {
+      "label": "Record deletions",
+      "help": "On by default. Turning it off requires a reason and is done by Genesis on the controller's instruction."
+    },
+    "compliance.deletion_trail.reason": {
+      "label": "Reason",
+      "help": "Required to turn the record off. One line, with no personal data."
+    },
+    "compliance.deletion_trail.workers_informed_at": {
+      "label": "Staff informed on",
+      "help": "Date on which staff were informed of this record. If missing, the Studio shows a warning."
+    },
+    "compliance.deletion_trail.dpo_informed_at": {
+      "label": "DPO notified on",
+      "help": "Date on which the data protection officer was notified. If missing, the Studio shows a warning."
+    },
+    "compliance.deletion_trail.lia_done_at": {
+      "label": "Legitimate interest assessment done on",
+      "help": "Private controllers only: date of the documented legitimate interest assessment. Not applicable to public bodies."
+    },
+    "compliance.deletion_trail.policy_url": {
+      "label": "Internal policy (link)",
+      "help": "https:// address of the usage policy. It is the \"Learn more\" link in the notice staff see when deleting; without it, the notice is shown without the link."
+    },
+    "compliance.deletion_trail.controller_instruction_ref": {
+      "label": "Controller instruction reference",
+      "help": "When Genesis changes this setting: the reference of the client's written instruction."
+    },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Oversight procedure link",
       "help": "Link to the internal procedure describing how oversight is carried out."

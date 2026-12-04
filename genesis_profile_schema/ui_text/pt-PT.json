@@ -248,6 +248,38 @@
         "public": "Público (Administração Pública)"
       }
     },
+    "compliance.deletion_trail": {
+      "label": "Registo dos apagamentos de conversas dos colaboradores",
+      "help": "Quando um colaborador apaga uma conversa (ou todas), o conteúdo sai e fica registado apenas o ato: quem, quando, uma referência técnica da conversa e o número de mensagens, nunca o texto. Fica pelo prazo do registo de trabalho dos colaboradores. Cortar a partir de uma mensagem não fica registado. A decisão de manter o registo e a política de utilização são do responsável pelo tratamento."
+    },
+    "compliance.deletion_trail.enabled": {
+      "label": "Registar os apagamentos",
+      "help": "Ligado por omissão. Desligar exige o motivo e é feito pela Genesis, com a instrução do responsável."
+    },
+    "compliance.deletion_trail.reason": {
+      "label": "Motivo",
+      "help": "Obrigatório para desligar o registo. Uma linha, sem dados pessoais."
+    },
+    "compliance.deletion_trail.workers_informed_at": {
+      "label": "Trabalhadores informados em",
+      "help": "Data em que os colaboradores foram informados deste registo. Em falta, o Studio avisa."
+    },
+    "compliance.deletion_trail.dpo_informed_at": {
+      "label": "EPD avisado em",
+      "help": "Data em que o encarregado da proteção de dados foi avisado. Em falta, o Studio avisa."
+    },
+    "compliance.deletion_trail.lia_done_at": {
+      "label": "Avaliação de interesse legítimo feita em",
+      "help": "Só num responsável privado: data da avaliação de interesse legítimo documentada. Na Administração Pública não se aplica."
+    },
+    "compliance.deletion_trail.policy_url": {
+      "label": "Política interna (ligação)",
+      "help": "Endereço https:// da política de utilização. É o «Saber mais» do aviso que os colaboradores veem ao apagar; sem ele, o aviso aparece sem a ligação."
+    },
+    "compliance.deletion_trail.controller_instruction_ref": {
+      "label": "Referência da instrução do responsável",
+      "help": "Quando é a Genesis a mudar esta configuração: a referência da instrução escrita do cliente."
+    },
     "compliance.high_risk.oversight_procedure_url": {
       "label": "Procedimento de supervisão (ligação)",
       "help": "Ligação para o procedimento interno que descreve como a supervisão é feita."
