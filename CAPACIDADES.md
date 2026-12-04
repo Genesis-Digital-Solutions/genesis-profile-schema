@@ -414,6 +414,9 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 ## Regime arquivístico da Administração Pública no Intake — `intake_schema.py` (4 Dez 2026, v0.1.198)
 `intake.archival_regime` (`none` por omissão = o comportamento de sempre; `public_administration` = Portaria 112/2023) e `IntakeRetention.archival` (`IntakeArchival`: `classification` com allowlist de caracteres, `destination` C/CP/E). Com a AP o `ProfileIntake` recusa um questionário sem série; a definição gravada em cada processo continua a abrir sem ela. Interno (`exposure`), ui_text PT/EN. Parecer jurídico de 4 Dez 2026 (Q5/K7).
 
+## Registo dos apagamentos de conversas dos colaboradores — `deletion_trail.py` (3–4 Dez 2026, v0.1.199)
+`compliance.deletion_trail` (`ProfileDeletionTrail`): ligado por omissão (só um `enabled: false` explícito desliga, com `reason` obrigatório), datas da informação aos trabalhadores e ao EPD, da avaliação de interesse legítimo, `policy_url` só https e a referência da instrução do responsável; `missing_info` dá os avisos que o Studio mostra. `DeletionTrailEntry` é a lista positiva do que uma entrada pode ter (`extra="forbid"`, textos com padrão ancorado) — só o ato, nunca o texto da conversa. O cliente vê e não altera (`_R` no `exposure.py`). Contrato 385; `tests/test_deletion_trail.py`.
+
 ## Colaboradores e pessoas de fora — `subject_regime.py` (2 Dez 2026, v0.1.194)
 `compliance.subject_regime.sources` (fonte de login → `internal`/`external`/`mixed`; chave = id do emissor,
 `widget` ou `anonymous`; ausente = externo), `compliance.subject_regime.controller_type` (`private`/`public`) e
