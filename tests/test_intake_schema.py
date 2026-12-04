@@ -202,6 +202,7 @@ def test_interno_por_inteiro_ate_haver_consumidor():
 
 def test_definicao_valida_e_round_trip_fiel():
     d = _definicao()
+    d["retention"] = {"years": 7, "starts": "relationship_end"}        # obrigatório no perfil (v0.1.197)
     perfil = ClientProfileSchema.model_validate({"client_id": "x", "intake": {"definitions": {"exemplo": d}}})
     blob = perfil.to_blob_dict()
     de_novo = ClientProfileSchema.model_validate(blob)

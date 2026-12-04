@@ -70,6 +70,7 @@ __all__ = [
     "INTAKE_SHEET_SOURCES",
     "IntakeReviewPolicy",
     "IntakeRetention",
+    "INTAKE_RETENTION_STARTS",
     "IntakeDefinition",
     "IntakeFund",
     "MAX_FUNDS",
@@ -743,6 +744,10 @@ class IntakeUploads(BaseModel):
     retention: Literal[INTAKE_UPLOAD_RETENTION] = "delete_after_submit"  # type: ignore[valid-type]
 
 
+#: De onde contam os `years` de um processo avaliado (v0.1.197).
+INTAKE_RETENTION_STARTS = ("conclusion", "relationship_end")
+
+
 class IntakeRetention(BaseModel):
     """Por quanto tempo se guarda cada PROCESSO (v0.1.93; ex.: 5 anos — art.
     307.º-B do CVM, suporte duradouro do art. 72.º do Reg. 2017/565). Conta da
@@ -757,12 +762,28 @@ class IntakeRetention(BaseModel):
     `unsubmitted_from` (v0.1.133; Quadrantis 27 Out 2026: «30 dias a partir
     da data de envio do convite»): de onde contam os dias de um processo
     nunca submetido e não cancelado — `link_end` (o fim do link, como até
-    aqui) ou `invite` (o envio do convite; nunca antes de o link expirar)."""
+    aqui) ou `invite` (o envio do convite; nunca antes de o link expirar).
+
+    `years` OBRIGATÓRIO no perfil (v0.1.197; parecer jurídico de 3 Dez 2026,
+    R7 — RGPD art. 5.º, n.º 1, al. e) e art. 13.º, n.º 2, al. a)): o save
+    recusa um questionário sem prazo (`ProfileIntake`), e o core recusa criar
+    e submeter processos que não sejam de teste num questionário gravado antes
+    sem ele. Aqui continua opcional de propósito: esta classe também lê a
+    definição gravada em cada processo, e um processo antigo nunca deixa de
+    abrir.
+
+    `starts` (v0.1.197; parecer R7): de onde contam os `years` de um processo
+    avaliado — `conclusion` (a conclusão ou a subscrição, como até aqui) ou
+    `relationship_end` (o fim da relação de negócio/clientela registado pela
+    equipa no processo — Lei 83/2017, art. 51.º, n.º 1; CVM, art. 307.º-B,
+    n.º 1, al. b)): até haver essa data nada se apaga sozinho, e os
+    documentos ficam imutáveis pelo menos até à conclusão + `years`."""
     model_config = _CLOSED
 
     years: Optional[int] = Field(default=None, ge=1, le=30)
     unevaluated_days: int = Field(default=90, ge=7, le=3650)
     unsubmitted_from: Literal["link_end", "invite"] = "link_end"
+    starts: Literal[INTAKE_RETENTION_STARTS] = "conclusion"  # type: ignore[valid-type]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1065,6 +1086,19 @@ class ProfileIntake(BaseModel):
     model_config = _CLOSED
 
     definitions: Dict[Key, IntakeDefinition] = Field(default_factory=dict, max_length=MAX_DEFINITIONS)
+
+    @model_validator(mode="after")
+    def _prazo_obrigatorio(self) -> "ProfileIntake":
+        # v0.1.197 (parecer jurídico de 3 Dez 2026, R7): um questionário só se grava com o prazo de conservação
+        # dos processos — sem ele os registos ficavam sem prazo (RGPD art. 5.º, n.º 1, al. e)). A definição
+        # gravada em cada processo lê-se pelo `IntakeDefinition`, onde o prazo continua opcional.
+        missing = sorted(k for k, d in self.definitions.items() if d.retention.years is None)
+        if missing:
+            raise ValueError("intake.definitions: falta o prazo de conservação dos processos (retention.years) em "
+                             f"{missing[:10]} — por quanto tempo a entidade os tem de guardar (ex.: 7 anos após o fim "
+                             "da relação, Lei 83/2017, art. 51.º; 5 anos, CVM, art. 307.º-B); confirmar com a "
+                             "Compliance da entidade")
+        return self
 
 
 # ─────────────────────────────────────────────────────────────────────────────
