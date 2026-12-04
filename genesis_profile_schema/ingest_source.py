@@ -164,7 +164,7 @@ class IngestSource(BaseModel):
     model_config = _OPEN
 
     id: Optional[str] = None                      # obrigatório no core (IMAP: ^[A-Za-z0-9-]{1,64}$)
-    enabled: Optional[bool] = None                # ausente = ligada; só `false` desliga
+    enabled: Optional[bool] = None                # ausente = ligada; `false` desliga; `null` recusado ao gravar (ingest_source_enabled.py)
     mailbox: Optional[str] = None                 # obrigatório no core
     queue: Optional[str] = None                   # omissão: = id
     variant_slug: Optional[str] = None            # vazio = o perfil principal

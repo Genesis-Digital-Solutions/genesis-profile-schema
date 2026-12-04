@@ -689,6 +689,7 @@ from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
 from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
 from genesis_profile_schema import ingest_repeated_images as _ingest_repeated_images  # noqa: E402
+from genesis_profile_schema import ingest_source_enabled as _ingest_source_enabled  # noqa: E402
 
 # Mapa key de tools.config → model tipado. Tools fora deste mapa passam sem
 # validação estrutural (estrutura aberta, como sempre).
@@ -3086,7 +3087,8 @@ class ProfileIngest(BaseModel):
     @field_validator("sources")
     @classmethod
     def _sources_skip_repeated_images(cls, v):
-        problems = _ingest_repeated_images.sources_problems(v)
+        # v0.1.198: e `enabled` nunca null (o core lia-o como desligada, o Studio como ligada) — ingest_source_enabled.py
+        problems = _ingest_repeated_images.sources_problems(v) + _ingest_source_enabled.sources_problems(v)
         if problems:
             raise ValueError("; ".join(problems))
         return v

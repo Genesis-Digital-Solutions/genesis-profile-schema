@@ -16,7 +16,7 @@ Inteiro de 2 a 10, ou ausente/null = desligado (o comportamento de sempre). 1 sa
 primeira; acima de 10 o core já não reconhece um email reprocessado (guarda só as 10 últimas referências
 por imagem) e contaria duas vezes. Booleano, texto ou decimal são recusados: `true` não é um limiar.
 
-Porque é que este é o ÚNICO campo validado dentro de `ingest.sources[]`: as fontes continuam
+Porque é que só este (e, desde a v0.1.198, o `enabled` nunca null — `ingest_source_enabled.py`) é validado dentro de `ingest.sources[]`: as fontes continuam
 `List[Dict[str, Any]]` (ver `ingest_source.py`, tipar tudo arrisca recusar perfis de produção com valores
 antigos). Este campo nasce agora — nenhum perfil o tem —, por isso validá-lo não recusa nada do que já
 está gravado, e um valor mau nunca chega ao job.
