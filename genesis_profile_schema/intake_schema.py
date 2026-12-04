@@ -38,7 +38,8 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Dict, Iterable, List, Literal, Optional, Set, Union
 
-from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field, model_validator, StrictBool, StrictInt
+from pydantic import (AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field, model_serializer, model_validator,
+                      StrictBool, StrictInt)
 
 from .digits import ascii_digits_before
 from .field_definition import FieldDefinition, I18nHelp, I18nText, StrictNumber, _i18n_checker
@@ -73,6 +74,7 @@ __all__ = [
     "IntakeArchival",
     "INTAKE_FINAL_DESTINATIONS",
     "INTAKE_ARCHIVAL_REGIMES",
+    "INTAKE_ARCHIVAL_INTERVENTIONS",
     "INTAKE_RETENTION_STARTS",
     "IntakeDefinition",
     "IntakeFund",
@@ -756,6 +758,10 @@ INTAKE_RETENTION_STARTS = ("conclusion", "relationship_end")
 INTAKE_FINAL_DESTINATIONS = ("C", "CP", "E")
 #: O regime dos processos no fim do prazo (`ProfileIntake.archival_regime`, v0.1.198).
 INTAKE_ARCHIVAL_REGIMES = ("none", "public_administration")
+#: A natureza da intervenção da entidade no processo de negócio da série (v0.1.200; Portaria 112/2023, art. 12.º,
+#: n.os 3 e 4): `owner` = dona (no destino CP sorteia a amostra e elimina os de fora); `participant` = participante
+#: (no destino CP elimina tudo, sem amostra).
+INTAKE_ARCHIVAL_INTERVENTIONS = ("owner", "participant")
 
 
 class IntakeArchival(BaseModel):
@@ -766,11 +772,28 @@ class IntakeArchival(BaseModel):
 
     `classification`: o código da classe/série na tabela de seleção da entidade (ex.: «450.10.001» da Lista
     Consolidada) — vai para o auto. Só letras, algarismos, ponto, hífen e barra: é texto que a entidade copia da
-    tabela, nunca texto livre."""
+    tabela, nunca texto livre.
+
+    `intervention` (v0.1.200; parecer jurídico de 4 Dez 2026 sobre a amostragem do destino CP; decisão do Bruno: por
+    série): a entidade é `owner` (dona) ou `participant` (participante) no processo de negócio desta série. Só conta
+    no destino CP: dona → o serviço de arquivo sorteia a amostra por lote e os de fora seguem para o auto de
+    eliminação; participante → todos seguem para o auto (art. 12.º, n.º 4, al. b)). Vazio = por definir: o core não
+    sorteia nem elimina CP até o serviço de arquivo a indicar (nunca se adivinha)."""
     model_config = _CLOSED
 
     classification: str = Field(min_length=1, max_length=40, pattern=r"^[0-9A-Za-z][0-9A-Za-z./-]{0,39}$")
     destination: Literal[INTAKE_FINAL_DESTINATIONS]  # type: ignore[valid-type]
+    intervention: Optional[Literal[INTAKE_ARCHIVAL_INTERVENTIONS]] = None  # type: ignore[valid-type]
+
+    @model_serializer(mode="wrap")
+    def _intervencao_so_com_valor(self, handler):
+        # O padrão do `channels` (11 Nov 2026): o `to_blob_dict` gravava `"intervention": null` em TODAS as séries e um
+        # core com a v0.1.199 (`extra="forbid"`) recusava então a definição inteira — o formulário público ia abaixo
+        # num rollback da imagem, sem nenhum valor novo (revisão de 4 Dez 2026).
+        dados = handler(self)
+        if isinstance(dados, dict) and dados.get("intervention") is None:
+            dados.pop("intervention", None)
+        return dados
 
 
 class IntakeRetention(BaseModel):
