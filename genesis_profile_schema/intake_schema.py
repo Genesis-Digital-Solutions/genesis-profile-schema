@@ -835,6 +835,20 @@ class IntakeRetention(BaseModel):
     #: v0.1.198: a série da tabela de seleção (só com o regime arquivístico da AP — `IntakeArchival`).
     archival: Optional[IntakeArchival] = None
 
+    @model_serializer(mode="wrap")
+    def _novos_so_com_valor(self, handler):
+        # v0.1.201 (5 Dez 2026): `starts` (v0.1.197) e `archival` (v0.1.198) só vão para o blob com um valor que não é
+        # o de omissão — o mesmo padrão do `intervention`. Gravados sempre, um core anterior (`extra="forbid"`)
+        # recusava a definição inteira: o formulário público ia abaixo num rollback da imagem e o save falhava numa
+        # promoção para um prod ainda por atualizar (auditoria de 5 Dez 2026).
+        dados = handler(self)
+        if isinstance(dados, dict):
+            if dados.get("starts") == "conclusion":
+                dados.pop("starts", None)
+            if dados.get("archival") is None:
+                dados.pop("archival", None)
+        return dados
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Documentos gerados (v0.1.89, 4 Out 2026; épico Intake B7)
@@ -1142,6 +1156,16 @@ class ProfileIntake(BaseModel):
 
     definitions: Dict[Key, IntakeDefinition] = Field(default_factory=dict, max_length=MAX_DEFINITIONS)
     archival_regime: Literal[INTAKE_ARCHIVAL_REGIMES] = "none"  # type: ignore[valid-type]
+
+    @model_serializer(mode="wrap")
+    def _regime_so_ligado(self, handler):
+        # v0.1.201 (5 Dez 2026): `archival_regime` só vai para o blob quando não é `none`. Gravado sempre, TODOS os
+        # perfis (mesmo sem Intake) levavam a chave e um core com o schema < v0.1.198 (`extra="forbid"`) recusava o
+        # save inteiro — numa promoção para um prod ainda por atualizar ou depois de repor uma imagem antiga.
+        dados = handler(self)
+        if isinstance(dados, dict) and dados.get("archival_regime") == "none":
+            dados.pop("archival_regime", None)
+        return dados
 
     @model_validator(mode="after")
     def _serie_obrigatoria(self) -> "ProfileIntake":
