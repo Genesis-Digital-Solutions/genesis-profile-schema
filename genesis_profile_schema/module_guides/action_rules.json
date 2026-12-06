@@ -1,0 +1,293 @@
+{
+  "module": "action_rules",
+  "order": 40,
+  "title": {
+    "pt": "Regras de ações",
+    "en": "Action rules"
+  },
+  "summary": {
+    "pt": "O que acontece a cada ação do assistente que muda dados (abrir pedido, captura, memória e as escritas dos servidores MCP): permitir, pedir confirmação a quem pede, enviar para aprovação de outra pessoa ou bloquear — com limites de valor e por período, só nalguns assistentes, e a defesa contra valores vindos de conteúdo não confiável.",
+    "en": "What happens to each assistant action that changes data (open request, capture, memory and MCP server writes): allow, ask the requester to confirm, send for another person's approval or block — with value and period limits, only on some assistants, and the defence against values from untrusted content."
+  },
+  "scope": "profile",
+  "root": "actionRules",
+  "steps": [
+    {
+      "key": "switch",
+      "level": "essential",
+      "title": {
+        "pt": "Ligar as regras",
+        "en": "Turn the rules on"
+      },
+      "purpose": {
+        "pt": "Liga as regras deste assistente. Desligado, o assistente pede confirmação como até aqui.",
+        "en": "Turns this assistant's rules on. Off, the assistant asks for confirmation as before."
+      },
+      "when": {
+        "pt": "As regras só apertam: nunca tiram uma confirmação que o assistente já pedia, uma ação que apaga dados pede sempre confirmação e um cliente de alto risco nunca fica sem confirmação. Com várias regras para a mesma ação ganha a mais restritiva (bloquear > aprovar > confirmar > permitir).",
+        "en": "Rules only tighten: they never remove a confirmation the assistant already asked for, an action that deletes data always asks for confirmation and a high-risk client is never left without confirmation. With several rules for the same action the strictest wins (block > approve > confirm > allow)."
+      },
+      "essential": [
+        "actionRules.enabled"
+      ],
+      "links": [
+        "mcp_actions"
+      ]
+    },
+    {
+      "key": "rules",
+      "level": "essential",
+      "title": {
+        "pt": "Uma regra por ação",
+        "en": "One rule per action"
+      },
+      "purpose": {
+        "pt": "A ação, escolhida da lista (as ferramentas nativas que agem e, com «Carregar ações dos servidores MCP», as escritas dos conectores), e o que acontece: permitir, confirmar, aprovar ou bloquear (o assistente explica que as regras da organização não o permitem).",
+        "en": "The action, chosen from the list (the native tools that act and, with «Load actions from MCP servers», the connectors' writes), and what happens: allow, confirm, approve or block (the assistant explains the organisation's rules do not allow it)."
+      },
+      "when": {
+        "pt": "Aprovar só existe nas ações de um conector: numa ação nativa é recusado ao gravar. «Só registar» avalia e regista o que a regra teria feito, sem mudar nada — para ver o efeito antes de ligar. Uma ação gravada que já não existe aparece com ⚠ e nunca é apagada. «+ Exemplo: acima de 500 € outra pessoa aprova» fica ativo depois de carregar as ações MCP.",
+        "en": "Approve only exists for connector actions: on a native action it is refused on save. «Log only» evaluates and records what the rule would have done, without changing anything — to see the effect before turning it on. A saved action that no longer exists shows ⚠ and is never deleted. «+ Example: above €500 another person approves» becomes available after loading the MCP actions."
+      },
+      "essential": [
+        "actionRules.rules.action",
+        "actionRules.rules.mode",
+        "actionRules.rules.id"
+      ],
+      "advanced": [
+        "actionRules.rules.log_only",
+        "actionRules.rules.note"
+      ],
+      "examples": [
+        {
+          "pt": "Distribuidora com ERP: criar encomenda até 500 € confirma quem pede; acima, aprova o chefe de vendas.",
+          "en": "Distributor with an ERP: create order up to €500 the requester confirms; above, the sales manager approves."
+        },
+        {
+          "pt": "Qualquer cliente: regras novas em «Só registar» durante uns dias, para ver o efeito no Registo de ações antes de as ligar.",
+          "en": "Any client: new rules in «Log only» for a few days, to see the effect in the Action log before turning them on."
+        }
+      ],
+      "decision": {
+        "key": "mode_policy",
+        "question": {
+          "pt": "Para cada ação que muda dados, o que quer o cliente que aconteça?",
+          "en": "For each action that changes data, what does the client want to happen?"
+        },
+        "rule": {
+          "pt": "Decisão do cliente, ação a ação. Permitir faz sem perguntar; confirmar pede «sim» a quem conversa; aprovar manda a outra pessoa, numa fila (só ações de conectores e só com login); bloquear recusa. As regras só apertam e, com várias, ganha a mais restritiva.",
+          "en": "The client's decision, action by action. Allow does it without asking; confirm asks «yes» from whoever is chatting; approve sends it to another person, in a queue (connector actions only and only with login); block refuses. Rules only tighten and, with several, the strictest wins."
+        },
+        "options": [
+          {
+            "key": "allow",
+            "title": {
+              "pt": "Permitir",
+              "en": "Allow"
+            },
+            "when": {
+              "pt": "Ação de baixo risco que o cliente aceita sem pergunta (nunca tira uma confirmação obrigatória).",
+              "en": "Low-risk action the client accepts without asking (never removes a mandatory confirmation)."
+            }
+          },
+          {
+            "key": "confirm",
+            "title": {
+              "pt": "Pedir confirmação a quem pede",
+              "en": "Ask the requester to confirm"
+            },
+            "when": {
+              "pt": "Quem conversa pode decidir sozinho, com um «sim» claro.",
+              "en": "The person chatting may decide alone, with a clear «yes»."
+            }
+          },
+          {
+            "key": "approve",
+            "title": {
+              "pt": "Aprovação de outra pessoa",
+              "en": "Another person's approval"
+            },
+            "when": {
+              "pt": "A ação precisa de outra pessoa (ex.: acima de um valor); só em ações de conectores.",
+              "en": "The action needs another person (e.g. above an amount); connector actions only."
+            }
+          },
+          {
+            "key": "block",
+            "title": {
+              "pt": "Bloquear",
+              "en": "Block"
+            },
+            "when": {
+              "pt": "O assistente nunca a deve fazer.",
+              "en": "The assistant must never do it."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "limits",
+      "level": "optional",
+      "title": {
+        "pt": "Limites de valor",
+        "en": "Value limits"
+      },
+      "purpose": {
+        "pt": "Vários por regra: o campo da ação, a comparação (até, menos de, a partir de, mais de, igual a, um destes), o valor, a moeda e o que acontece se passar (confirmar, aprovar ou bloquear). Ex.: «total até 500 EUR, senão outra pessoa aprova».",
+        "en": "Several per rule: the action's field, the comparison (up to, less than, from, more than, equal to, one of), the value, the currency and what happens if exceeded (confirm, approve or block). E.g. «total up to 500 EUR, otherwise another person approves»."
+      },
+      "when": {
+        "pt": "Os campos vêm da própria ferramenta. Um valor que falta ou que não se consegue ler conta como passado (falha fechada); um valor noutra moeda nunca é convertido.",
+        "en": "The fields come from the tool itself. A missing or unreadable value counts as exceeded (fail closed); a value in another currency is never converted."
+      },
+      "essential": [
+        "actionRules.rules.limits.param",
+        "actionRules.rules.limits.op",
+        "actionRules.rules.limits.value",
+        "actionRules.rules.limits.over"
+      ],
+      "advanced": [
+        "actionRules.rules.limits.currency"
+      ]
+    },
+    {
+      "key": "period",
+      "level": "optional",
+      "title": {
+        "pt": "Limites por período",
+        "en": "Period limits"
+      },
+      "purpose": {
+        "pt": "No máximo N por dia, semana ou mês, por pessoa ou para o cliente todo, a contar as ações feitas ou a somar um campo (ex.: «até 5 000 € por dia»). Até 5 por regra.",
+        "en": "At most N per day, week or month, per person or for the whole client, counting the actions done or summing a field (e.g. «up to €5,000 per day»). Up to 5 per rule."
+      },
+      "when": {
+        "pt": "Períodos de calendário no fuso do cliente (semana de segunda a domingo); conta só o que foi feito. Por pessoa só conta com login: sem login (e ao telefone) vale o «se passar», tal como numa contagem que não se consegue ler. Por omissão, passar o máximo bloqueia.",
+        "en": "Calendar periods in the client's time zone (week Monday to Sunday); only what was done counts. Per person only counts with login: without login (and on the phone) the «if exceeded» applies, as with a count that cannot be read. By default, exceeding the maximum blocks."
+      },
+      "essential": [
+        "actionRules.rules.period_limits.period",
+        "actionRules.rules.period_limits.per",
+        "actionRules.rules.period_limits.max",
+        "actionRules.rules.period_limits.over"
+      ],
+      "advanced": [
+        "actionRules.rules.period_limits.sum_param",
+        "actionRules.rules.period_limits.currency"
+      ]
+    },
+    {
+      "key": "approval",
+      "level": "optional",
+      "title": {
+        "pt": "Quem aprova",
+        "en": "Who approves"
+      },
+      "purpose": {
+        "pt": "Numa regra «aprovar»: a fila de aprovação, os papéis (app roles do Entra) e/ou os grupos que decidem — pelo menos um —, o prazo para decidir e os emails dos aprovadores.",
+        "en": "On an «approve» rule: the approval queue, the roles (Entra app roles) and/or groups that decide — at least one —, the deadline to decide and the approvers' emails."
+      },
+      "when": {
+        "pt": "«+ Criar fila de aprovação» cria-a pronta; uma fila que não seja de aprovação faz o Guardar recusar. Quem pediu nunca decide o próprio pedido. Prazo de 24 h por omissão (até 30 dias); até 10 emails. Só com sessão iniciada: a um visitante sem login o assistente diz que tem de entrar. Nos automatismos da fila, confirmar ou aprovar sem fila de aprovação bloqueia a chamada.",
+        "en": "«+ Create approval queue» creates it ready; a queue that is not an approval queue makes Save refuse. The requester never decides their own request. 24 h deadline by default (up to 30 days); up to 10 emails. Only with a signed-in session: a visitor without login is told to sign in. In queue automations, confirm or approve without an approval queue blocks the call."
+      },
+      "essential": [
+        "actionRules.rules.approval.queue",
+        "actionRules.rules.approval.roles",
+        "actionRules.rules.approval.groups"
+      ],
+      "advanced": [
+        "actionRules.rules.approval.expires_hours",
+        "actionRules.rules.approval.notify_emails"
+      ],
+      "links": [
+        "team_approvers"
+      ]
+    },
+    {
+      "key": "fronts",
+      "level": "optional",
+      "title": {
+        "pt": "Só nestes assistentes",
+        "en": "Only on these assistants"
+      },
+      "purpose": {
+        "pt": "Onde a regra vale: nenhum escolhido = todos; «Só o principal» ou cada variante, escolhidos numa lista com os assistentes que o cliente tem.",
+        "en": "Where the rule applies: none chosen = all; «Main only» or each variant, chosen from a list of the client's assistants."
+      },
+      "when": {
+        "pt": "Um assistente que não existe faz o Guardar recusar (a regra não valeria em lado nenhum). Uma variante com regras próprias substitui a lista do principal e só escolhe a própria variante. Uma regra do principal limitada a uma Separada, ou a uma Partilhada com regras próprias, é recusada: lá nunca chega. «Trazer as regras do principal» copia-as para a variante.",
+        "en": "An assistant that does not exist makes Save refuse (the rule would apply nowhere). A variant with its own rules replaces the main list and only picks itself. A main rule limited to a Separate variant, or to a Shared one with its own rules, is refused: it never reaches there. «Bring the main rules» copies them to the variant."
+      },
+      "essential": [
+        "actionRules.rules.variants"
+      ]
+    },
+    {
+      "key": "untrusted",
+      "level": "advanced",
+      "title": {
+        "pt": "Valores de conteúdo não confiável",
+        "en": "Values from untrusted content"
+      },
+      "purpose": {
+        "pt": "Defesa contra prompt injection nas escritas do agente operador da fila: IBAN, BIC, email, NIF e telefone, e os campos que a regra marca, têm de ter aparecido num dado confiável lido antes — um servidor com «Fonte de verdade dos valores» ou o objetivo do agente.",
+        "en": "Defence against prompt injection in the queue operator agent's writes: IBAN, BIC, email, VAT number and phone, and the fields the rule marks, must have appeared in trusted data read before — a server with «Source of truth for values» or the agent's goal."
+      },
+      "when": {
+        "pt": "Só registar (omissão: nada muda e o caso fica no Registo de ações, para medir antes de ligar), Pedir aprovação (vai a uma pessoa com o valor e a origem; sem fila nem aprovadores, a escrita não corre) ou Desligado. Só o agente operador da fila nesta versão. Um campo dentro de linhas escreve-se como caminho (linhas.montante). O cliente vê o modo no backoffice; muda-o a Genesis.",
+        "en": "Log only (default: nothing changes and the case goes to the Action log, to measure before turning on), Ask for approval (goes to a person with the value and its origin; without queue or approvers, the write does not run) or Off. Only the queue operator agent in this version. A field inside lines is written as a path (lines.amount). The client sees the mode in the back office; Genesis changes it."
+      },
+      "essential": [
+        "actionRules.untrusted_values.mode",
+        "actionRules.rules.sensitive_params"
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "No Agent Tester as escritas nunca correm (ensaio) e não se criam pedidos de aprovação: ver o efeito das regras em «Só registar», no Registo de ações. Em dev, com um login real, pedir uma ação acima do limite e confirmar que o pedido chega à fila de aprovação e que quem pediu não o pode aprovar.",
+        "en": "In the Agent Tester writes never run (dry run) and no approval requests are created: see the rules' effect in «Log only», in the Action log. In dev, with a real login, request an action above the limit and confirm the request reaches the approval queue and that the requester cannot approve it."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "mcp_actions",
+      "direction": "in",
+      "module": "mcp",
+      "path": "mcp.enabled",
+      "expects": true,
+      "title": {
+        "pt": "Ações dos servidores MCP",
+        "en": "MCP server actions"
+      },
+      "purpose": {
+        "pt": "As escritas dos conectores (e o «aprovar», que só existe nelas) carregam-se dos servidores MCP ligados neste assistente.",
+        "en": "Connector writes (and «approve», which only exists for them) are loaded from the MCP servers enabled on this assistant."
+      }
+    },
+    {
+      "key": "team_approvers",
+      "direction": "in",
+      "module": "team",
+      "path": "team.modules.approvals",
+      "expects": true,
+      "title": {
+        "pt": "Aprovadores na Equipa",
+        "en": "Approvers in the Team"
+      },
+      "purpose": {
+        "pt": "Com o módulo «Aprovações de ações» ligado na Equipa e papéis, os aprovadores podem definir-se lá (capacidade «Aprovar ações do assistente»), além dos papéis e grupos do Entra escritos na regra.",
+        "en": "With the «Action approvals» module on in Team and roles, approvers can be set there («Approve assistant actions» capability), besides the Entra roles and groups written in the rule."
+      }
+    }
+  ]
+}

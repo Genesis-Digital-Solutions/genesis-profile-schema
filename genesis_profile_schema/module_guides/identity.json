@@ -1,0 +1,199 @@
+{
+  "module": "identity",
+  "order": 10,
+  "title": {
+    "pt": "Identidade e tom",
+    "en": "Identity & tone"
+  },
+  "summary": {
+    "pt": "Quem é o cliente e como o assistente se apresenta e fala: nome da empresa, nome e papel do assistente, tratamento, tom e extensão das respostas, fuso horário, o domínio em que trabalha, a política de língua das respostas e as instruções próprias do cliente.",
+    "en": "Who the client is and how the assistant introduces itself and speaks: company name, assistant name and role, form of address, tone and answer length, time zone, the domain it works in, the answer language policy and the client's own instructions."
+  },
+  "scope": "profile",
+  "root": "identity",
+  "steps": [
+    {
+      "key": "who",
+      "level": "essential",
+      "title": {
+        "pt": "Quem é o cliente e o assistente",
+        "en": "Who the client and the assistant are"
+      },
+      "purpose": {
+        "pt": "O nome da empresa, o nome com que o assistente se apresenta nas respostas e o papel que assume (ex.: «assistente de atendimento ao munícipe»).",
+        "en": "The company name, the name the assistant introduces itself with in its answers and the role it takes on (e.g. «citizen service assistant»)."
+      },
+      "essential": [
+        "identity.company_name",
+        "identity.assistant_name",
+        "identity.assistant_role"
+      ],
+      "when": {
+        "pt": "Sempre. O nome da empresa vem por omissão «Genesis Digital Solutions»: troca-se sempre — com os direitos dos titulares em branco (Conformidade), é este o nome usado como responsável, e o de omissão nunca é apresentado como tal. O nome do assistente não muda o nome no ecrã de conversa: isso é o «Nome do produto», na tab Branding. Papel vazio = sem papel explícito.",
+        "en": "Always. The company name defaults to «Genesis Digital Solutions»: always change it — with data subject rights left blank (Compliance), this is the name used as controller, and the default is never presented as such. The assistant name does not change the name on the chat screen: that is «Product name», in the Branding tab. Empty role = no explicit role."
+      },
+      "examples": [
+        {
+          "pt": "Câmara municipal: «Câmara Municipal de …», assistente «Assistente Municipal», papel «assistente de atendimento ao munícipe».",
+          "en": "Municipality: «… City Council», assistant «Municipal Assistant», role «citizen service assistant»."
+        },
+        {
+          "pt": "Empresa industrial com catálogo B2B: o nome comercial da empresa e o papel «assistente técnico de produto».",
+          "en": "Industrial company with a B2B catalogue: the company's trade name and the role «technical product assistant»."
+        }
+      ]
+    },
+    {
+      "key": "tone",
+      "level": "essential",
+      "title": {
+        "pt": "Tom e tratamento",
+        "en": "Tone and form of address"
+      },
+      "purpose": {
+        "pt": "Como o assistente fala: o tom (profissional, formal, próximo, técnico, comercial), a extensão das respostas (curtas, equilibradas, detalhadas) e o tratamento (você, tu ou acompanhar o utilizador).",
+        "en": "How the assistant speaks: the tone (professional, formal, friendly, technical, commercial), answer length (short, balanced, detailed) and form of address (formal, informal or mirror the user)."
+      },
+      "essential": [
+        "personality.tone",
+        "personality.response_length",
+        "identity.register"
+      ],
+      "advanced": [
+        "personality.tone_instructions"
+      ],
+      "when": {
+        "pt": "Por omissão: profissional, equilibradas e «você». Nos modelos GPT-5.x/6 a extensão vai também como verbosidade nativa do modelo (curtas → baixa, detalhadas → alta). Avançado: o texto de cada tom é definido pela Genesis; a entrada usada é a do tom escolhido — só se mexe com razão.",
+        "en": "Defaults: professional, balanced and formal address. On GPT-5.x/6 models the length is also sent as the model's native verbosity (short → low, detailed → high). Advanced: each tone's text is set by Genesis; the entry used is the chosen tone's — only change it with a reason."
+      },
+      "examples": [
+        {
+          "pt": "Serviço público: formal, equilibradas, «você».",
+          "en": "Public service: formal, balanced, formal address."
+        },
+        {
+          "pt": "Assistente interno de uma equipa jovem: próximo, curtas, «tu».",
+          "en": "Internal assistant for a young team: friendly, short, informal address."
+        }
+      ]
+    },
+    {
+      "key": "timezone",
+      "level": "optional",
+      "title": {
+        "pt": "Fuso horário",
+        "en": "Time zone"
+      },
+      "purpose": {
+        "pt": "O fuso do negócio (nome IANA, ex.: Europe/Lisbon): define o que o assistente entende por «hoje» e «agora» — não o fuso de cada utilizador.",
+        "en": "The business time zone (IANA name, e.g. Europe/Lisbon): sets what the assistant takes as «today» and «now» — not each user's time zone."
+      },
+      "essential": [
+        "identity.timezone"
+      ],
+      "when": {
+        "pt": "Só quando o negócio não está em Lisboa (ex.: Açores, Dubai). Ordem: perfil, depois a variável TZ do servidor, depois Europe/Lisbon; um nome inválido cai no de omissão, com aviso no log.",
+        "en": "Only when the business is not on Lisbon time (e.g. the Azores, Dubai). Order: profile, then the server's TZ variable, then Europe/Lisbon; an invalid name falls back to the default, with a warning in the log."
+      }
+    },
+    {
+      "key": "domain",
+      "level": "essential",
+      "title": {
+        "pt": "Domínio",
+        "en": "Domain"
+      },
+      "purpose": {
+        "pt": "Descrição em texto livre da área do cliente — o modelo usa-a para perceber o âmbito do que lhe perguntam.",
+        "en": "Free-text description of the client's area — the model uses it to understand the scope of what it is asked."
+      },
+      "essential": [
+        "domain.description"
+      ],
+      "when": {
+        "pt": "Sempre. Curta e concreta: o que o cliente faz, para quem e o que o assistente cobre. O ✨ propõe um texto a partir do perfil.",
+        "en": "Always. Short and concrete: what the client does, for whom and what the assistant covers. The ✨ proposes a text from the profile."
+      },
+      "examples": [
+        {
+          "pt": "Hospital: «Informação a utentes sobre consultas, exames, horários e documentos necessários; não dá aconselhamento clínico.»",
+          "en": "Hospital: «Information for patients about appointments, tests, opening hours and required documents; gives no clinical advice.»"
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "level": "essential",
+      "title": {
+        "pt": "Língua das respostas",
+        "en": "Answer language"
+      },
+      "purpose": {
+        "pt": "Em que língua o assistente responde: detetar a do utilizador, detetar só dentro de uma lista, ou seguir sempre a língua escolhida na interface; e a língua de recurso.",
+        "en": "Which language the assistant answers in: detect the user's, detect only within a list, or always follow the language chosen in the interface; and the fallback language."
+      },
+      "essential": [
+        "language.strategy",
+        "language.fallback",
+        "language.allowed"
+      ],
+      "advanced": [
+        "language.aliases",
+        "language.curated_translations"
+      ],
+      "when": {
+        "pt": "A lista de idiomas permitidos só conta em «Detetar, mas só dentro da lista permitida» («*» = qualquer). A língua de recurso é um NOME da lista (ex.: «Portuguese (European Portuguese - pt-PT)»), nunca um código. Avançado: equivalências (ex.: pt-BR → pt-PT, em qualquer estratégia) e se as traduções das respostas curadas se servem logo ou só depois de aprovadas.",
+        "en": "The allowed languages list only counts with «Detect, but only within the allowed list» («*» = any). The fallback language is a NAME from the list (e.g. «Portuguese (European Portuguese - pt-PT)»), never a code. Advanced: equivalences (e.g. pt-BR → pt-PT, in any strategy) and whether translations of curated answers are served at once or only once approved."
+      },
+      "examples": [
+        {
+          "pt": "Site de turismo: detetar a língua do utilizador.",
+          "en": "Tourism site: detect the user's language."
+        },
+        {
+          "pt": "Câmara municipal: só pt-PT, en e es, com pt-BR tratado como pt-PT.",
+          "en": "Municipality: only pt-PT, en and es, with pt-BR treated as pt-PT."
+        }
+      ]
+    },
+    {
+      "key": "instructions",
+      "level": "essential",
+      "title": {
+        "pt": "Custom Instructions",
+        "en": "Custom Instructions"
+      },
+      "purpose": {
+        "pt": "Regras próprias do cliente que não cabem nas secções estruturadas: políticas de negócio, encaminhamentos, exemplos. Complementam as instruções base do assistente, não as substituem.",
+        "en": "The client's own rules that do not fit the structured sections: business policies, referrals, examples. They complement the assistant's base instructions, they do not replace them."
+      },
+      "essential": [
+        "custom_instructions"
+      ],
+      "when": {
+        "pt": "«Começar de um modelo (opcional)» insere ou substitui por um bloco pronto (ex.: Recrutamento — Triagem de CVs). O ✨ só propõe com o campo vazio; com texto escrito, revê-se com «✨ Verificar contra as regras da casa» (avisa, não impede). Os blocos dos playbooks MCP não se atualizam sozinhos: o painel dos playbooks compara-os com o core e substitui só o bloco da família.",
+        "en": "«Start from a template (optional)» inserts or replaces with a ready-made block (e.g. Recruitment — CV screening). The ✨ only proposes with the field empty; with text written, review it with «✨ Check against the house rules» (warns, does not block). MCP playbook blocks do not update by themselves: the playbooks panel compares them with the core and replaces only the family's block."
+      },
+      "examples": [
+        {
+          "pt": "Empresa de águas: «Para avarias na rua, indicar sempre a linha de piquete; nunca prometer prazos de reparação.»",
+          "en": "Water utility: «For street faults, always give the emergency line; never promise repair times.»"
+        }
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "O que falta, e perguntas no Agent Tester (ou no site) em cada língua permitida: o assistente apresenta-se com o nome e o papel certos, no tom e no tratamento escolhidos, e segue as instruções do cliente.",
+        "en": "What is missing, and questions in the Agent Tester (or on the site) in each allowed language: the assistant introduces itself with the right name and role, in the chosen tone and form of address, and follows the client's instructions."
+      }
+    }
+  ],
+  "links": []
+}

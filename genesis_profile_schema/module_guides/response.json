@@ -1,0 +1,248 @@
+{
+  "module": "response",
+  "order": 20,
+  "title": {
+    "pt": "Respostas e regras",
+    "en": "Answers & rules"
+  },
+  "summary": {
+    "pt": "O que acompanha cada resposta (fontes, imagens, sugestões, resumo de explicabilidade), até onde o assistente pode ir fora dos documentos, os avisos do verificador, as frases padrão do cliente, a deteção de códigos de produto e as marcas e palavras a evitar.",
+    "en": "What comes with each answer (sources, images, suggestions, explainability summary), how far the assistant may go beyond the documents, the verifier's warnings, the client's standard phrases, product code detection and the brands and words to avoid."
+  },
+  "scope": "profile",
+  "root": "response",
+  "steps": [
+    {
+      "key": "shape",
+      "level": "essential",
+      "title": {
+        "pt": "O que acompanha a resposta",
+        "en": "What comes with the answer"
+      },
+      "purpose": {
+        "pt": "Se o utilizador vê os documentos consultados e se recebe sugestões de perguntas de seguimento depois de cada resposta.",
+        "en": "Whether the user sees the documents consulted and gets follow-up question suggestions after each answer."
+      },
+      "essential": [
+        "response.show_sources",
+        "response.suggest_followups"
+      ],
+      "advanced": [
+        "response.followup_count",
+        "response.explainability_summary"
+      ],
+      "when": {
+        "pt": "Por omissão: fontes visíveis, sem sugestões (3 quando ligadas; 0 = nenhuma). Avançado: o resumo «como foi gerada esta resposta» sob cada resposta (transparência do AI Act) custa uma chamada extra ao modelo interno por turno.",
+        "en": "Defaults: sources visible, no suggestions (3 when on; 0 = none). Advanced: the «how this answer was generated» summary under each answer (AI Act transparency) costs one extra call to the internal model per turn."
+      },
+      "examples": [
+        {
+          "pt": "Assistente jurídico ou de contratação pública: fontes visíveis e resumo de explicabilidade.",
+          "en": "Legal or public procurement assistant: visible sources and explainability summary."
+        },
+        {
+          "pt": "FAQ num site público: sugestões de seguimento ligadas.",
+          "en": "FAQ on a public site: follow-up suggestions on."
+        }
+      ]
+    },
+    {
+      "key": "images",
+      "level": "optional",
+      "title": {
+        "pt": "Imagens da resposta",
+        "en": "Answer images"
+      },
+      "purpose": {
+        "pt": "Se a resposta pode trazer imagens dos documentos indexados e quantas, no máximo.",
+        "en": "Whether the answer may include images from the indexed documents and how many at most."
+      },
+      "essential": [
+        "response.show_images",
+        "response.max_images"
+      ],
+      "advanced": [
+        "response.image_min_score"
+      ],
+      "when": {
+        "pt": "O máximo (1 a 5, por omissão 2) é um teto, não uma quota: só aparecem as imagens relevantes, das mais para as menos, e sem nenhuma relevante a resposta sai sem imagem. Avançado: a nota mínima do reranker (0–4, por omissão 2) do excerto de onde vem a imagem; subir dá menos imagens e mais certeiras.",
+        "en": "The maximum (1 to 5, default 2) is a ceiling, not a quota: only relevant images appear, most relevant first, and with none relevant the answer has no image. Advanced: the minimum reranker score (0–4, default 2) of the excerpt the image comes from; raising it gives fewer, more accurate images."
+      },
+      "examples": [
+        {
+          "pt": "Manuais técnicos com esquemas: imagens ligadas, máximo 3.",
+          "en": "Technical manuals with diagrams: images on, maximum 3."
+        }
+      ]
+    },
+    {
+      "key": "bounds",
+      "level": "essential",
+      "title": {
+        "pt": "Fora dos documentos",
+        "en": "Beyond the documents"
+      },
+      "purpose": {
+        "pt": "Se o assistente pode responder com conhecimento geral do modelo quando não há fonte relevante, e se responde citando o texto-fonte diretamente em vez de o reformular.",
+        "en": "Whether the assistant may answer with the model's general knowledge when there is no relevant source, and whether it answers by quoting the source text directly instead of rephrasing it."
+      },
+      "essential": [
+        "guardrails.allow_general_knowledge",
+        "response.extractive_mode"
+      ],
+      "advanced": [
+        "guardrails.force_web_on_temporal"
+      ],
+      "links": [
+        "web_tool"
+      ],
+      "when": {
+        "pt": "Por omissão desligados. Modo extrativo para compliance e contratação pública. Com conhecimento geral ligado e marcas bloqueadas, o core sobe o nível da proteção de marcas para pelo menos «Bloquear de forma assertiva». Avançado: numa pergunta sobre o presente que a base de conhecimento não respondeu, obrigar uma pesquisa web no turno seguinte (exige a tool search_web).",
+        "en": "Off by default. Extractive mode for compliance and public procurement. With general knowledge on and blocked brands, the core raises brand protection to at least «Block assertively». Advanced: on a question about the present that the knowledge base did not answer, force a web search on the next turn (requires the search_web tool)."
+      },
+      "examples": [
+        {
+          "pt": "Câmara municipal: sem conhecimento geral — só o que está nos documentos.",
+          "en": "Municipality: no general knowledge — only what is in the documents."
+        }
+      ]
+    },
+    {
+      "key": "warnings",
+      "level": "optional",
+      "title": {
+        "pt": "Avisos de verificação",
+        "en": "Verification warnings"
+      },
+      "purpose": {
+        "pt": "Se o utilizador vê os avisos «⚠️» do verificador (valores ou afirmações sem suporte, resposta sem consulta e citações). A verificação corre sempre; isto decide só o que se mostra.",
+        "en": "Whether the user sees the verifier's «⚠️» warnings (unsupported values or claims, answer without lookup, and citations). Verification always runs; this only decides what is shown."
+      },
+      "essential": [
+        "guardrails.guard_warnings_visible",
+        "guardrails.citation_support_warning"
+      ],
+      "when": {
+        "pt": "O interruptor geral vem ligado; desligado = modo sombra para todos (deteção e telemetria correm na mesma) e as correções em prosa (ex.: valor trocado) continuam visíveis. O aviso das citações vem desligado, só conta com o geral ligado e é desaconselhado em bots públicos de site.",
+        "en": "The master switch is on by default; off = shadow mode for everyone (detection and telemetry still run) and prose corrections (e.g. a swapped value) remain visible. The citations warning is off by default, only counts with the master switch on and is not recommended for public website bots."
+      }
+    },
+    {
+      "key": "disclaimers",
+      "level": "optional",
+      "title": {
+        "pt": "Disclaimers",
+        "en": "Disclaimers"
+      },
+      "purpose": {
+        "pt": "Frases fixas do cliente (ex.: avisos clínicos ou legais) que o assistente respeita e inclui quando o tema se aplica, na língua de quem pergunta. Listadas aqui, os juízes do Agent Tester não as marcam como invenção.",
+        "en": "The client's fixed phrases (e.g. clinical or legal notices) that the assistant respects and includes when the topic applies, in the asker's language. Listed here, the Agent Tester judges do not flag them as made up."
+      },
+      "essential": [
+        "system_prompt_disclaimers"
+      ],
+      "when": {
+        "pt": "Só em domínios sensíveis e só frases curtas e estáveis; o texto é um modelo do que dizer, não é reproduzido à letra.",
+        "en": "Only in sensitive domains and only short, stable phrases; the text is a template of what to say, not reproduced word for word."
+      },
+      "examples": [
+        {
+          "pt": "Hospital: «Esta informação não substitui uma consulta médica.»",
+          "en": "Hospital: «This information does not replace a medical appointment.»"
+        }
+      ]
+    },
+    {
+      "key": "product_codes",
+      "level": "optional",
+      "title": {
+        "pt": "Códigos de produto (Product ID)",
+        "en": "Product codes (Product ID)"
+      },
+      "purpose": {
+        "pt": "Deteta referências, SKU e códigos de modelo na pergunta e obriga o assistente a citar só o que consta literalmente da base de conhecimento sobre esses códigos (a pesquisa por semelhança é fraca em códigos).",
+        "en": "Detects references, SKUs and model codes in the question and makes the assistant cite only what is literally in the knowledge base about those codes (similarity search is weak on codes)."
+      },
+      "essential": [
+        "product_identification.enabled",
+        "product_identification.patterns"
+      ],
+      "advanced": [
+        "product_identification.stopwords",
+        "product_identification.internal_prefixes",
+        "product_identification.strict_mode"
+      ],
+      "when": {
+        "pt": "Para catálogos B2B. Os padrões do cliente acrescentam-se aos internos; o Guardar recusa padrões demasiado caros (ver «Combinações que o Studio recusa»). Avançado: palavras a excluir, prefixos de referências internas (ex.: OT, OBRA) e o modo restritivo (ligado por omissão).",
+        "en": "For B2B catalogues. The client's patterns add to the built-in ones; Save refuses patterns that are too expensive (see «Combinations the Studio refuses»). Advanced: words to exclude, internal reference prefixes (e.g. OT, OBRA) and strict mode (on by default)."
+      },
+      "examples": [
+        {
+          "pt": "Distribuidor de equipamentos de segurança: ligado, com o padrão das referências dos fabricantes.",
+          "en": "Security equipment distributor: on, with the manufacturers' reference pattern."
+        }
+      ]
+    },
+    {
+      "key": "brands",
+      "level": "optional",
+      "title": {
+        "pt": "Marcas e palavras a evitar",
+        "en": "Brands and words to avoid"
+      },
+      "purpose": {
+        "pt": "Marcas que o assistente não menciona nem recomenda, como as trata, para onde redireciona a conversa e palavras a evitar nas respostas.",
+        "en": "Brands the assistant does not mention or recommend, how it handles them, where it redirects the conversation and words to avoid in answers."
+      },
+      "essential": [
+        "brand_safety.blocked_brands",
+        "brand_safety.level"
+      ],
+      "advanced": [
+        "brand_safety.redirect_to",
+        "guardrails.blocked_words",
+        "guardrails.competitor_brands"
+      ],
+      "when": {
+        "pt": "Níveis: redirecionar (instrução no prompt, por omissão), bloquear de forma assertiva, ou rever a resposta no fim (troca a marca no que fica guardado; no streaming o utilizador pode vê-la). As marcas concorrentes dos Guardrails são o campo antigo e juntam-se às bloqueadas.",
+        "en": "Levels: redirect (prompt instruction, default), block assertively, or review the answer at the end (replaces the brand in what is stored; while streaming the user may see it). The Guardrails competitor brands are the legacy field and are merged with the blocked ones."
+      },
+      "examples": [
+        {
+          "pt": "Revendedor de uma marca: concorrentes bloqueados, redirecionar para «a nossa gama equivalente».",
+          "en": "Brand reseller: competitors blocked, redirect to «our equivalent range»."
+        }
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "O que falta, e perguntas no Agent Tester: uma fora dos documentos, uma com um código de produto, uma que mencione uma marca bloqueada, e ver as fontes, as imagens e os avisos como o utilizador os vê.",
+        "en": "What is missing, and questions in the Agent Tester: one beyond the documents, one with a product code, one mentioning a blocked brand, and check sources, images and warnings as the user sees them."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "web_tool",
+      "direction": "in",
+      "module": "tools",
+      "path": "tools.enabled",
+      "expects": "search_web",
+      "title": {
+        "pt": "Pesquisa web ligada",
+        "en": "Web search turned on"
+      },
+      "purpose": {
+        "pt": "Forçar a web em perguntas sobre o presente só funciona com a tool search_web ligada.",
+        "en": "Forcing the web on questions about the present only works with the search_web tool turned on."
+      }
+    }
+  ]
+}

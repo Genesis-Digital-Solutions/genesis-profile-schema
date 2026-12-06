@@ -1,0 +1,314 @@
+{
+  "module": "channels",
+  "order": 78,
+  "title": {
+    "pt": "Canais",
+    "en": "Channels"
+  },
+  "summary": {
+    "pt": "De onde chegam os pedidos (entradas) e para onde vão (rotas), com simulador e inbox dos emails lidos; e as saídas: o que a plataforma envia em nome do cliente, quando o agente contacta pessoas, as perguntas por SMS e as entregas a uma gestão documental. Hoje o único canal lido é o email das fontes da tab Ingestão. Só no perfil principal.",
+    "en": "Where requests come from (inputs) and where they go (routes), with a simulator and an inbox of the emails read; and the outputs: what the platform sends on the client's behalf, when the agent contacts people, questions by SMS and deliveries to a document management system. Today the only channel read is the email of the Ingestion tab sources. Main profile only."
+  },
+  "scope": "profile",
+  "root": "channels",
+  "steps": [
+    {
+      "key": "inputs",
+      "level": "essential",
+      "title": {
+        "pt": "Entradas",
+        "en": "Inputs"
+      },
+      "purpose": {
+        "pt": "Cada fonte de email da tab Ingestão é uma entrada. «Herdada» usa o id da fonte e não está no bloco de canais; «Declarar» põe-na no bloco e aí pode ser desligada — desligada, as rotas não lhe tocam e a fonte segue o encaminhamento de sempre.",
+        "en": "Each email source of the Ingestion tab is an input. «Inherited» uses the source id and is not in the channels block; «Declare» puts it in the block and then it can be turned off — off, routes do not touch it and the source keeps its usual routing."
+      },
+      "essential": [
+        "channels.inputs.enabled",
+        "channels.inputs.ingest_source"
+      ],
+      "advanced": [
+        "channels.inputs.id",
+        "channels.inputs.channel",
+        "channels.inputs.label"
+      ],
+      "links": [
+        "ingest_sources"
+      ],
+      "when": {
+        "pt": "Sem fontes na tab Ingestão não há entradas. Uma fonte desligada, ou cuja fila recusa email, nem é lida, com ou sem rotas (o ecrã marca-o). As entradas são estrutura do deployment: nunca as escolhe o modelo.",
+        "en": "Without sources in the Ingestion tab there are no inputs. A source that is off, or whose queue refuses email, is not even read, with or without routes (the screen flags it). Inputs are deployment structure: the model never picks them."
+      }
+    },
+    {
+      "key": "routes",
+      "level": "essential",
+      "title": {
+        "pt": "Rotas",
+        "en": "Routes"
+      },
+      "purpose": {
+        "pt": "Por ordem, a 1.ª rota ligada que casa escolhe o destino. Cada rota tem as entradas a que se aplica (nenhuma = todas as do principal), as condições «Todas estas» e «Pelo menos uma destas» (remetente, domínio, assunto, corpo, anexo, tamanho, rótulo do classificador, resposta, língua, hora, frente) e o destino: um pedido numa fila ou um caso da Verificação Documental.",
+        "en": "In order, the first enabled route that matches picks the destination. Each route has the inputs it applies to (none = all of the main profile), the «All of these» and «At least one of these» conditions (sender, domain, subject, body, attachment, size, classifier label, reply, language, time, front) and the destination: a request in a queue or a Document Verification case."
+      },
+      "essential": [
+        "channels.routes.inputs",
+        "channels.routes.when.all.field",
+        "channels.routes.when.all.op",
+        "channels.routes.when.all.value",
+        "channels.routes.when.any.field",
+        "channels.routes.when.any.op",
+        "channels.routes.when.any.value",
+        "channels.routes.to.module",
+        "channels.routes.to.queue"
+      ],
+      "advanced": [
+        "channels.routes.id",
+        "channels.routes.label",
+        "channels.routes.enabled"
+      ],
+      "when": {
+        "pt": "Nenhuma rota casa = o encaminhamento de sempre da fonte (a fila dela, os rótulos e a triagem). Sem condições, a rota casa sempre (rota de recurso). Sem fila o perfil não grava. A fonte de uma variante só é encaminhada por rotas que a listem. Não há expressões regulares. O agente do Studio propõe rotas a partir de uma frase (🤖 Proposta do assistente).",
+        "en": "No route matches = the source's usual routing (its queue, labels and triage). Without conditions, the route always matches (fallback route). Without a queue the profile does not save. A variant's source is only routed by routes that list it. There are no regular expressions. The Studio agent proposes routes from a sentence (🤖 Assistant proposal)."
+      },
+      "examples": [
+        {
+          "pt": "Câmara com uma caixa geral: emails com «fatura» no assunto vão para a fila de faturas; o resto segue a triagem da fonte.",
+          "en": "Municipality with a general mailbox: emails with «invoice» in the subject go to the invoices queue; the rest follows the source triage."
+        },
+        {
+          "pt": "Entidade pública: emails com CV no assunto abrem um caso por reclamar na frente candidaturas, com recibo.",
+          "en": "Public body: emails with CV in the subject open an unclaimed case on the applications front, with a receipt."
+        }
+      ]
+    },
+    {
+      "key": "case_target",
+      "level": "optional",
+      "title": {
+        "pt": "Destino «Caso da Verificação Documental»",
+        "en": "«Document Verification case» destination"
+      },
+      "purpose": {
+        "pt": "O email abre um caso por reclamar, com os anexos em quarentena até alguém o reclamar e aceitar cada peça (nada vai a um modelo antes). Escolhe-se a frente do caso (omissão: a dona da caixa), a junção a um caso por reclamar (referência do recibo, fio de email, remetente; janela em dias) e o recibo ao remetente, com ou sem as peças recusadas.",
+        "en": "The email opens an unclaimed case, with attachments quarantined until someone claims it and accepts each piece (nothing goes to a model before). You choose the case front (default: the mailbox owner), joining an unclaimed case (receipt reference, email thread, sender; window in days) and the receipt to the sender, with or without the refused pieces."
+      },
+      "essential": [
+        "channels.routes.to.front",
+        "channels.routes.to.join.by",
+        "channels.routes.to.receipt.enabled"
+      ],
+      "advanced": [
+        "channels.routes.to.join.window_days",
+        "channels.routes.to.receipt.list_refused"
+      ],
+      "when": {
+        "pt": "Só aparecem as frentes com a Verificação Documental ligada. Um caso por reclamar apaga-se ao fim de 30 dias. Junção por omissão: 7 dias (1 a 90); sem junção, cada email abre um caso novo. O recibo sai pelo canal de envio da fonte e só a remetentes que passam o DMARC ou da organização do cliente.",
+        "en": "Only fronts with Document Verification on show up. An unclaimed case is deleted after 30 days. Default join window: 7 days (1 to 90); without joining, each email opens a new case. The receipt goes through the source's sending channel and only to senders that pass DMARC or belong to the client's organisation."
+      }
+    },
+    {
+      "key": "outbound_kinds",
+      "level": "optional",
+      "title": {
+        "pt": "Saídas",
+        "en": "Outputs"
+      },
+      "purpose": {
+        "pt": "Um interruptor por tipo de saída da plataforma e a língua de cada um: o agente pergunta a uma pessoa, o agente informa uma pessoa, relatório de uma rotina, entregar documento a um sistema externo. Desligado = não sai nada desse tipo. Os destinatários são sempre resolvidos pelo servidor, nunca um endereço escrito à mão.",
+        "en": "One switch per platform output kind and the language of each: the agent asks a person, the agent informs a person, a routine report, deliver a document to an external system. Off = nothing of that kind goes out. Recipients are always resolved by the server, never a hand-written address."
+      },
+      "essential": [
+        "channels.outbound.kinds.kind",
+        "channels.outbound.kinds.enabled"
+      ],
+      "advanced": [
+        "channels.outbound.kinds.language"
+      ],
+      "when": {
+        "pt": "Liga-as a Genesis com o cliente. Só aparecem com o core a anunciá-las. O aviso de que foi escrito por IA vai sempre. Quem recusou contactos nunca recebe. Os avisos de hoje (Intake, aprovações) não passam por aqui. Numa Partilhada sem tipos próprios valem os do principal; numa Separada nada vem do principal.",
+        "en": "Genesis turns them on with the client. They only show with the core announcing them. The AI-written notice always goes. Whoever refused contact never receives. Today's notices (Intake, approvals) do not go through here. In a Shared variant without its own kinds the main profile's apply; in a Separate one nothing comes from the main profile."
+      }
+    },
+    {
+      "key": "contact_policy",
+      "level": "optional",
+      "title": {
+        "pt": "Quando o agente contacta pessoas",
+        "en": "When the agent contacts people"
+      },
+      "purpose": {
+        "pt": "O horário em que o agente pode contactar (das, às, só dias úteis), quanto espera pela resposta, se o agente do chat pode contactar colegas a pedido de um membro da equipa com login, e a caixa que recebe as respostas por email.",
+        "en": "The hours when the agent may contact people (from, to, business days only), how long it waits for the answer, whether the chat agent may contact colleagues at the request of a signed-in team member, and the mailbox that receives email replies."
+      },
+      "essential": [
+        "channels.outbound.contact.hours.start",
+        "channels.outbound.contact.hours.end",
+        "channels.outbound.contact.hours.business_days_only",
+        "channels.outbound.contact.answer_max_hours"
+      ],
+      "advanced": [
+        "channels.outbound.contact.from_chat",
+        "channels.outbound.contact.reply_source"
+      ],
+      "links": [
+        "reply_mailbox"
+      ],
+      "when": {
+        "pt": "Decisão do cliente. Sem horário, contacta a qualquer hora; fora dele espera pela abertura seguinte. Espera 72 h por omissão (até 168); sem resposta passa o assunto a uma pessoa da equipa. O chat precisa do tipo ligado e de uma regra de ação contact.ask ou contact.tell. Respostas só de caixas Microsoft 365 e com DMARC válido.",
+        "en": "The client's decision. Without hours, it contacts at any time; outside them it waits for the next opening. Waits 72 h by default (up to 168); without an answer it hands the matter to a team member. Chat needs the kind on and a contact.ask or contact.tell action rule. Replies only from Microsoft 365 mailboxes and with valid DMARC."
+      }
+    },
+    {
+      "key": "sms",
+      "level": "advanced",
+      "title": {
+        "pt": "Perguntas por SMS",
+        "en": "Questions by SMS"
+      },
+      "purpose": {
+        "pt": "Por que canais o agente pergunta a uma pessoa de fora, por ordem (só email por omissão, email e depois SMS, SMS e depois email, só SMS), e o teto de SMS do agente por mês no cliente inteiro.",
+        "en": "Which channels the agent uses to ask an outside person, in order (email only by default, email then SMS, SMS then email, SMS only), and the agent's monthly SMS cap for the whole client."
+      },
+      "essential": [
+        "channels.outbound.contact.channels",
+        "channels.outbound.contact.sms_per_month"
+      ],
+      "when": {
+        "pt": "Decisão comercial da Genesis com o cliente (cada SMS custa). Teto vazio = 100; 0 = nenhum. Usa o primeiro canal que a pessoa tem provado; só telemóveis portugueses. O SMS leva só texto do sistema e um link, nunca a pergunta. Remetente e credenciais nos segredos TWILIO-* do Key Vault do cliente.",
+        "en": "A commercial decision of Genesis with the client (each SMS costs). Empty cap = 100; 0 = none. It uses the first channel the person has proven; Portuguese mobiles only. The SMS carries only system text and a link, never the question. Sender and credentials in the client Key Vault TWILIO-* secrets."
+      }
+    },
+    {
+      "key": "deliveries",
+      "level": "advanced",
+      "title": {
+        "pt": "Gestão documental — entregas no GED",
+        "en": "Document management — DMS deliveries"
+      },
+      "purpose": {
+        "pt": "Quando um parecer da Verificação Documental é emitido, o core regista-o no GED do cliente pelo servidor MCP do GED: tipo de registo, subtipo, empresa, emissor, assunto, destinatário, campos dinâmicos e, opcionais, processo, ficheiros e encaminhamento. Cada entrega nasce desligada.",
+        "en": "When a Document Verification opinion is issued, the core registers it in the client's DMS through the DMS MCP server: record type, subtype, company, issuer, subject, recipient, dynamic fields and, optionally, process, files and routing. Each delivery is created off."
+      },
+      "essential": [
+        "channels.outbound.deliveries.id",
+        "channels.outbound.deliveries.enabled",
+        "channels.outbound.deliveries.when.module",
+        "channels.outbound.deliveries.when.event",
+        "channels.outbound.deliveries.to.server",
+        "channels.outbound.deliveries.record.record_type",
+        "channels.outbound.deliveries.record.subtype",
+        "channels.outbound.deliveries.record.company_id",
+        "channels.outbound.deliveries.record.subject.source",
+        "channels.outbound.deliveries.record.to.user_id",
+        "channels.outbound.deliveries.record.to.email"
+      ],
+      "advanced": [
+        "channels.outbound.deliveries.label",
+        "channels.outbound.deliveries.to.transport",
+        "channels.outbound.deliveries.to.connector",
+        "channels.outbound.deliveries.record.support_type_id",
+        "channels.outbound.deliveries.record.classification",
+        "channels.outbound.deliveries.record.confidential",
+        "channels.outbound.deliveries.record.subject.literal",
+        "channels.outbound.deliveries.record.subject.template",
+        "channels.outbound.deliveries.record.from_user",
+        "channels.outbound.deliveries.record.dynamic_fields",
+        "channels.outbound.deliveries.process.by",
+        "channels.outbound.deliveries.process.from",
+        "channels.outbound.deliveries.files.main",
+        "channels.outbound.deliveries.files.extra",
+        "channels.outbound.deliveries.route.routing_type",
+        "channels.outbound.deliveries.route.to.user_id",
+        "channels.outbound.deliveries.route.to.group_id",
+        "channels.outbound.deliveries.route.to.email",
+        "channels.outbound.deliveries.route.message.source",
+        "channels.outbound.deliveries.route.message.literal",
+        "channels.outbound.deliveries.route.message.template",
+        "channels.outbound.deliveries.route.deadline_days",
+        "channels.outbound.deliveries.route.confidential"
+      ],
+      "links": [
+        "dms_server",
+        "opinion_issued"
+      ],
+      "when": {
+        "pt": "Mapeamento para o GED real do cliente: «Ler listas do GED» traz os valores; nada se inventa. Precisa do tipo «Entregar documento» ligado em Saídas. «Validar» ensaia com um parecer de exemplo, sem chamar o GED; «Gravar» abre o Guardar do editor.",
+        "en": "Mapping to the client's real DMS: «Read DMS lists» brings the values; nothing is made up. Needs the «Deliver document» kind on in Outputs. «Validate» rehearses with a sample opinion, without calling the DMS; «Save» opens the editor's Save."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "«Validar» confere as rotas; o Simulador diz para onde iria um email (rotas do ecrã, mesmo por gravar). Depois de gravar, enviar um email de teste para a caixa e ver na Inbox o estado, a decisão e o pedido ou caso criado (num email falhado, 🔁 Reenviar).",
+        "en": "«Validate» checks the routes; the Simulator says where an email would go (on-screen routes, even unsaved). After saving, send a test email to the mailbox and check in the Inbox the state, the decision and the request or case created (on a failed email, 🔁 Retry)."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "ingest_sources",
+      "direction": "in",
+      "module": "ingest",
+      "path": "ingest.sources",
+      "required": true,
+      "title": {
+        "pt": "Fontes de email da Ingestão",
+        "en": "Ingestion email sources"
+      },
+      "purpose": {
+        "pt": "Hoje cada entrada é uma fonte de email da tab Ingestão: sem fontes não há entradas e as rotas não têm o que encaminhar. As saídas (entregas a um sistema do cliente) não dependem disto.",
+        "en": "Today each input is an email source of the Ingestion tab: without sources there are no inputs and routes have nothing to route. Outputs (deliveries to a client system) do not depend on it."
+      }
+    },
+    {
+      "key": "reply_mailbox",
+      "direction": "in",
+      "module": "ingest",
+      "path": "channels.outbound.contact.reply_source",
+      "title": {
+        "pt": "Caixa das respostas",
+        "en": "Replies mailbox"
+      },
+      "purpose": {
+        "pt": "As perguntas do agente levam «responder para» a caixa de uma fonte de ingestão (Microsoft 365), e a resposta da pessoa contactada volta à tarefa.",
+        "en": "The agent's questions carry «reply to» the mailbox of an ingestion source (Microsoft 365), and the contacted person's reply goes back to the task."
+      }
+    },
+    {
+      "key": "dms_server",
+      "direction": "in",
+      "module": "mcp",
+      "path": "channels.outbound.deliveries.to.server",
+      "title": {
+        "pt": "Servidor MCP do GED",
+        "en": "DMS MCP server"
+      },
+      "purpose": {
+        "pt": "A entrega usa um servidor MCP Filedoc gerido pela Genesis no perfil (tab MCP); um servidor desligado ou desconhecido do core não entrega.",
+        "en": "The delivery uses a Filedoc MCP server managed by Genesis in the profile (MCP tab); a server that is off or unknown to the core does not deliver."
+      }
+    },
+    {
+      "key": "opinion_issued",
+      "direction": "in",
+      "module": "doc_verification",
+      "path": "channels.outbound.deliveries.when.module",
+      "expects": "doc_verification",
+      "title": {
+        "pt": "Parecer emitido",
+        "en": "Opinion issued"
+      },
+      "purpose": {
+        "pt": "A entrega dispara quando um parecer da Verificação Documental é emitido.",
+        "en": "The delivery fires when a Document Verification opinion is issued."
+      }
+    }
+  ]
+}

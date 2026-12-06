@@ -369,8 +369,16 @@ O PERCURSO de cada módulo: casos de uso («Para que é?», com predefinição),
 `essential`/`optional`/`advanced` (para que serve, quando usar, campos essenciais e avançados, condição, «feito»,
 exemplos), ligações a outros módulos (declaradas uma vez, do lado de quem recebe; `links_for` mostra-as dos dois
 lados) e «Rever». Fonte única do ecrã guiado do Studio, do Mapa dos módulos, da tool `get_module_guide` do agente e do
-manual. O genai-core não o lê. Módulos: `ingest`, `review_queues`, `intake`, `cv_screening`, `doc_verification`,
-`retrieval`, `auth`, `audio`. Validação ao carregar: caminhos que existem no schema, nenhum campo em dois passos; nos
+manual. O genai-core não o lê. Módulos (desde a v0.1.202, 6 Dez 2026, todas as tabs configuráveis do editor do Studio,
+pela ordem de configuração de um cliente novo): `identity`, `response`, `tools`, `mcp`, `orchestration`, `action_rules`,
+`retrieval`, `frontend`, `auth`, `variants`, `team`, `channels`, `ingest`, `review_queues`, `intake`, `contacts`,
+`capture`, `voice`, `cv_screening`, `doc_verification`, `audio`, `compliance`, `limits` (os 15 novos são de perfil e podem
+citar nós intermédios em vez de cada folha; ligações só entre módulos com percurso — `chat`/`team_area` passaram a
+`tools`/`frontend`). **v0.1.202 — pré-requisitos e decisões humanas:** `GuideLink.required` (só numa ligação `in`: quem
+recebe não funciona sem ela — verificado no produto, ex.: a verificação documental sem a tool, o espaço e o login; a
+triagem de CVs funciona sem login) e `GuideStep.decision` (`{key, question, rule, options[2–6]}`: o que só uma pessoa
+decide — Partilhada/Separada, quem entra, base legal da captura, classificação de risco…; o agente pergunta, nunca
+escolhe). O planeador do Studio (`plan_client_setup`) lê os dois. Validação ao carregar: caminhos que existem no schema, nenhum campo em dois passos; nos
 módulos de mapa todos os campos do item num passo; nos de perfil, testes de cobertura por módulo (CVs, Pesquisa, Autenticação, Verificação documental). Um caso pode
 estar «em preparação» (`available: false`, 3 Nov 2026 — sem predefinição; ex.: «Concursos — quem avalia», ainda sem
 esquema no core). Predefinições em `module_guides/presets/<módulo>.<caso>.<língua>.json`, GERADAS do código do editor

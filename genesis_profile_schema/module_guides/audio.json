@@ -1,6 +1,6 @@
 {
   "module": "audio",
-  "order": 60,
+  "order": 96,
   "title": {
     "pt": "Reuniões e atas",
     "en": "Meetings and minutes"
@@ -277,7 +277,8 @@
       "purpose": {
         "pt": "Sem a ferramenta «transcribe_audio» ligada não há transcrição ao vivo, nem espaço, nem ata.",
         "en": "Without the «transcribe_audio» tool turned on there is no live transcription, no space and no minutes."
-      }
+      },
+      "required": true
     },
     {
       "key": "workspace",

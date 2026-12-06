@@ -1,0 +1,116 @@
+{
+  "module": "contacts",
+  "order": 88,
+  "title": {
+    "pt": "Contactos",
+    "en": "Contacts"
+  },
+  "summary": {
+    "pt": "Liga as interações da mesma pessoa entre canais (voz, email, WhatsApp, chat) por correspondência exata de telefone, email ou identificador — nunca por semelhança. A página Pessoas mostra a linha temporal de cada contacto. Os contactos vivem num container isolado por cliente.",
+    "en": "Links the same person's interactions across channels (voice, email, WhatsApp, chat) by exact phone, email or identifier match — never by similarity. The People page shows each contact's timeline. Contacts live in a container isolated per client."
+  },
+  "scope": "profile",
+  "root": "contacts",
+  "steps": [
+    {
+      "key": "enable",
+      "level": "essential",
+      "title": {
+        "pt": "Resolver contactos",
+        "en": "Resolve contacts"
+      },
+      "purpose": {
+        "pt": "«Ativar contactos» cria o bloco; «Resolver contactos» liga a resolução. Desligado, os pedidos criam-se na mesma, só sem ficarem ligados a um contacto.",
+        "en": "«Enable contacts» creates the block; «Resolve contacts» turns resolution on. When off, requests are still created, just not linked to a contact."
+      },
+      "essential": [
+        "contacts.enabled"
+      ],
+      "when": {
+        "pt": "Desligado por omissão. Ligar quando o cliente recebe pedidos por mais de um canal e quer ver tudo o que aconteceu com uma pessoa. Também é preciso para a ferramenta «Os meus pedidos» do assistente. Ao telefone, só o número que o operador garante liga a chamada a um contacto; no chat, só o email verificado do login.",
+        "en": "Off by default. Turn on when the client receives requests through more than one channel and wants to see everything that happened with a person. Also needed by the assistant's «My requests» tool. On the phone, only the number the carrier vouches for links the call to a contact; in chat, only the login's verified email."
+      },
+      "examples": [
+        {
+          "pt": "Câmara municipal com voz e email: quem liga é reconhecido como a pessoa que escreveu ontem, com os pedidos abertos.",
+          "en": "Municipality with voice and email: the caller is recognised as the person who wrote yesterday, with their open requests."
+        }
+      ]
+    },
+    {
+      "key": "identifiers",
+      "level": "optional",
+      "title": {
+        "pt": "Identificadores (de onde ler)",
+        "en": "Identifiers (where to read from)"
+      },
+      "purpose": {
+        "pt": "Os campos do pedido que reconhecem a pessoa: em cada linha, o tipo (phone, whatsapp, email, user_id, nif, external_id) e o caminho no pedido (ex.: source.caller, payload.citizen.telefone). Telefones normalizam-se para E.164 e emails para minúsculas. O nome a apresentar é outro caminho do pedido.",
+        "en": "The request fields that recognise the person: on each row, the kind (phone, whatsapp, email, user_id, nif, external_id) and the path in the request (e.g. source.caller, payload.citizen.telefone). Phones are normalised to E.164 and emails to lowercase. The display name is another path in the request."
+      },
+      "essential": [
+        "contacts.identity_fields"
+      ],
+      "advanced": [
+        "contacts.display_name_path"
+      ],
+      "when": {
+        "pt": "Sem linhas aplicam-se as de omissão: telefone (source.caller e payload.citizen.telefone), email (payload.citizen.email) e WhatsApp (source.wa_id); o nome vem de payload.citizen.nome. Só mudar quando as filas do cliente guardam a pessoa noutros campos. O apagamento RGPD por telefone procura nos caminhos de telefone daqui.",
+        "en": "With no rows the defaults apply: phone (source.caller and payload.citizen.telefone), email (payload.citizen.email) and WhatsApp (source.wa_id); the name comes from payload.citizen.nome. Only change it when the client's queues keep the person in other fields. GDPR erasure by phone searches the phone paths set here."
+      }
+    },
+    {
+      "key": "timeline_links",
+      "level": "optional",
+      "title": {
+        "pt": "Intake e reuniões na linha temporal",
+        "en": "Intake and meetings in the timeline"
+      },
+      "purpose": {
+        "pt": "Juntar à linha temporal da pessoa os processos do Intake (pelo email ou telemóvel do convite) e as reuniões em que esteve presente (pelo email na lista oficial de membros, quando a minuta ou a ata é aprovada). Nunca junta pessoas diferentes; os dados e a retenção do Intake não mudam e o partido nunca entra no contacto.",
+        "en": "Add to the person's timeline their Intake cases (by the invitation email or mobile) and the meetings they attended (by the email in the official member list, when the draft minutes or minutes are approved). It never merges different people; Intake data and retention do not change and the party never goes into the contact."
+      },
+      "essential": [
+        "contacts.link_intake",
+        "contacts.link_meetings"
+      ],
+      "links": [
+        "meeting_members"
+      ],
+      "when": {
+        "pt": "Desligadas por omissão e só com os contactos ligados. Vivem no perfil principal e valem para todas as frentes (numa variante aparecem desligadas). As reuniões exigem o backend do cliente com o schema v0.1.148. No apagamento RGPD, o email da pessoa tem de sair da lista de membros, senão a aprovação seguinte volta a ligá-la.",
+        "en": "Off by default and only with contacts on. They live in the main profile and apply to every front (in a variant they show as off). Meetings need the client backend on schema v0.1.148. On GDPR erasure, the person's email must leave the member list, otherwise the next approval links them again."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "Depois de gravar, criar um pedido de teste por um canal (ex.: uma chamada ou um email) e procurar a pessoa pelo telefone ou email na página Pessoas (Genesis AI → Conversas e traces): a ficha e a linha temporal têm de mostrar o pedido.",
+        "en": "After saving, create a test request through a channel (e.g. a call or an email) and look the person up by phone or email on the People page (Genesis AI → Conversations and traces): the record and the timeline must show the request."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "meeting_members",
+      "direction": "in",
+      "module": "audio",
+      "path": "contacts.link_meetings",
+      "expects": true,
+      "title": {
+        "pt": "Membros das reuniões",
+        "en": "Meeting members"
+      },
+      "purpose": {
+        "pt": "Com a opção ligada, cada membro presente com email na lista oficial liga-se ao contacto dele quando a minuta ou a ata é aprovada, e a reunião entra na linha temporal (título, data e estado; nunca presenças, votos nem textos).",
+        "en": "With the option on, each member present with an email in the official list is linked to their contact when the draft minutes or minutes are approved, and the meeting goes into the timeline (title, date and state; never attendance, votes or texts)."
+      }
+    }
+  ]
+}

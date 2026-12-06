@@ -1,0 +1,414 @@
+{
+  "module": "compliance",
+  "order": 98,
+  "title": {
+    "pt": "Conformidade",
+    "en": "Compliance"
+  },
+  "summary": {
+    "pt": "A classificação de risco do AI Act (checklist do Anexo III) e as obrigações de risco elevado, o prazo de guarda das conversas, os direitos dos titulares, colaboradores e pessoas de fora, as variações materiais de configuração, o AI Act Statement e a documentação técnica do Anexo IV. A classificação é metadata: não muda o comportamento do assistente; a retenção muda.",
+    "en": "The AI Act risk classification (Annex III checklist) and high-risk obligations, how long conversations are kept, data subject rights, staff and outside people, material configuration variations, the AI Act Statement and the Annex IV technical documentation. The classification is metadata: it does not change the assistant's behaviour; retention does."
+  },
+  "scope": "profile",
+  "root": "compliance",
+  "steps": [
+    {
+      "key": "identification",
+      "level": "essential",
+      "title": {
+        "pt": "Setor e caso de uso",
+        "en": "Sector and use case"
+      },
+      "purpose": {
+        "pt": "O setor do cliente e o que o assistente faz em concreto neste deployment. Entram na documentação técnica do Anexo IV.",
+        "en": "The client's sector and what the assistant actually does in this deployment. They go into the Annex IV technical documentation."
+      },
+      "essential": [
+        "compliance.sector",
+        "compliance.use_case"
+      ],
+      "when": {
+        "pt": "Sempre. «✨ Sugerir setor e caso de uso a partir do perfil» propõe os dois a partir do perfil no editor (domínio, tools, boas-vindas, respostas do Anexo III); pergunta antes de substituir e nada fica gravado sem Guardar. Numa variante descreve essa frente.",
+        "en": "Always. «✨ Suggest sector and use case from the profile» proposes both from the profile in the editor (domain, tools, welcome messages, Annex III answers); it asks before replacing and nothing is saved without Save. On a variant it describes that front."
+      },
+      "examples": [
+        {
+          "pt": "Câmara municipal: setor «administração local», caso de uso «informação ao munícipe no site público, com base nos regulamentos e serviços municipais».",
+          "en": "Municipality: sector «local government», use case «information for citizens on the public site, based on municipal regulations and services»."
+        }
+      ]
+    },
+    {
+      "key": "classification",
+      "level": "essential",
+      "title": {
+        "pt": "Classificação de risco (AI Act)",
+        "en": "Risk classification (AI Act)"
+      },
+      "purpose": {
+        "pt": "As 8 perguntas do Anexo III sobre o uso real do deployment (biometria, infraestrutura crítica, educação, emprego, serviços essenciais, polícia, migração/justiça, decisões clínicas), o nível de risco e a justificação.",
+        "en": "The 8 Annex III questions about the deployment's actual use (biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration/justice, clinical decisions), the risk level and the justification."
+      },
+      "essential": [
+        "compliance.classification.annex_iii_answers",
+        "compliance.classification.risk_level",
+        "compliance.classification.justification"
+      ],
+      "advanced": [
+        "compliance.classification.next_review_due",
+        "compliance.classification.reviewed_by_legal",
+        "compliance.classification.legal_reviewer",
+        "compliance.classification.legal_review_date"
+      ],
+      "decision": {
+        "key": "risk_class",
+        "question": {
+          "pt": "O uso real deste assistente cai nalguma das 8 áreas do Anexo III?",
+          "en": "Does this assistant's actual use fall into any of the 8 Annex III areas?"
+        },
+        "rule": {
+          "pt": "Tudo «não» → risco limitado (chatbot: a obrigação aplicável é a transparência do art. 50.º, já cumprida pela plataforma). Qualquer «sim» → alto risco, com o bloco de risco elevado preenchido antes de produção e validação por jurista. A triagem de CVs é sempre alto risco (Anexo III, ponto 4). Um nível diferente da sugestão exige justificação.",
+          "en": "All «no» → limited risk (chatbot: the applicable obligation is Art. 50 transparency, already fulfilled by the platform). Any «yes» → high risk, with the high-risk block filled in before production and validation by legal counsel. CV screening is always high risk (Annex III, point 4). A level other than the suggestion requires a justification."
+        },
+        "options": [
+          {
+            "key": "limited",
+            "title": {
+              "pt": "Risco limitado",
+              "en": "Limited risk"
+            },
+            "when": {
+              "pt": "Todas as respostas do Anexo III são «não».",
+              "en": "Every Annex III answer is «no»."
+            }
+          },
+          {
+            "key": "high",
+            "title": {
+              "pt": "Risco elevado",
+              "en": "High risk"
+            },
+            "when": {
+              "pt": "Pelo menos uma área do Anexo III se aplica ao uso real.",
+              "en": "At least one Annex III area applies to the actual use."
+            }
+          }
+        ]
+      },
+      "when": {
+        "pt": "Por omissão fica «Por classificar», para o trabalho em falta se ver no Dashboard. Quem classificou e quando são carimbados pelo Studio com a conta de quem classifica. Avançado: próxima reavaliação (anual e sempre que o uso mudar) e a validação jurídica, opcional num risco limitado.",
+        "en": "By default it stays «Unclassified», so the missing work shows on the Dashboard. Who classified and when are stamped by the Studio with the account of whoever classifies. Advanced: next review (yearly and whenever the use changes) and legal validation, optional for limited risk."
+      }
+    },
+    {
+      "key": "high_risk",
+      "level": "optional",
+      "title": {
+        "pt": "Obrigações de risco elevado",
+        "en": "High-risk obligations"
+      },
+      "purpose": {
+        "pt": "Com risco elevado: o gate de produção, o responsável pela supervisão humana (art. 14.º), o contacto para incidentes graves (art. 73.º), a retenção dos registos e o procedimento de supervisão.",
+        "en": "With high risk: the production gate, the human oversight contact (Art. 14), the serious incident contact (Art. 73), log retention and the oversight procedure."
+      },
+      "essential": [
+        "compliance.high_risk.enabled",
+        "compliance.high_risk.human_oversight_contact",
+        "compliance.high_risk.serious_incident_contact"
+      ],
+      "advanced": [
+        "compliance.high_risk.log_retention_days",
+        "compliance.high_risk.oversight_procedure_url"
+      ],
+      "when": {
+        "pt": "Só aparece e só conta com o nível «Risco elevado»; aí é obrigatório antes de produção. Os contactos e o procedimento são do cliente — pedem-se, nunca se inventam. Retenção dos registos: mínimo legal de 180 dias.",
+        "en": "Only shows and only counts with the «High risk» level; then it is mandatory before production. The contacts and the procedure are the client's — ask for them, never make them up. Log retention: legal minimum of 180 days."
+      }
+    },
+    {
+      "key": "retention",
+      "level": "essential",
+      "title": {
+        "pt": "Retenção das conversas (RGPD)",
+        "en": "Conversation retention (GDPR)"
+      },
+      "purpose": {
+        "pt": "Quantos dias ficam guardadas as conversas anónimas e as de quem tem sessão iniciada. Tem efeito: o assistente aplica o prazo a cada conversa e mensagem, e o prazo recomeça a cada turno.",
+        "en": "How many days anonymous conversations and those of signed-in users are kept. It has an effect: the assistant applies the period to each conversation and message, and it restarts on each turn."
+      },
+      "essential": [
+        "compliance.retention.conversations_anonymous_days",
+        "compliance.retention.conversations_authenticated_days"
+      ],
+      "advanced": [
+        "compliance.retention.conversations_anonymous_never",
+        "compliance.retention.conversations_authenticated_never",
+        "compliance.retention.redact_on_expiry"
+      ],
+      "when": {
+        "pt": "180 dias por omissão nas duas classes; o máximo recomendado para quem tem sessão é um ano. O prazo decide-o o cliente. «Guardar para sempre» pede confirmação e só com justificação documentada do responsável. Avançado: «Guardar os números no fim do prazo» (painel Proteção de dados) apaga o conteúdo e a identidade e guarda custo, tokens e indicadores.",
+        "en": "180 days by default in both classes; the recommended maximum for signed-in users is one year. The client decides the period. «Keep forever» asks for confirmation and only with the controller's documented justification. Advanced: «Keep the numbers at the end of the period» (Data protection panel) erases content and identity and keeps cost, tokens and indicators."
+      }
+    },
+    {
+      "key": "data_subject",
+      "level": "essential",
+      "title": {
+        "pt": "Direitos dos titulares",
+        "en": "Data subject rights"
+      },
+      "purpose": {
+        "pt": "O responsável pelo tratamento e o canal (email ou https) para pedidos de titulares: é o que o assistente indica quando alguém escreve «apaga os meus dados» — reconhece o pedido e não apaga nada sozinho.",
+        "en": "The controller and the channel (email or https) for data subject requests: it is what the assistant gives when someone writes «delete my data» — it acknowledges the request and deletes nothing by itself."
+      },
+      "essential": [
+        "compliance.data_subject_rights.controller_name",
+        "compliance.data_subject_rights.request_channel"
+      ],
+      "advanced": [
+        "compliance.data_subject_rights.dpo_contact"
+      ],
+      "links": [
+        "controller_name"
+      ],
+      "when": {
+        "pt": "Em branco, usa o nome da empresa (Identidade) e a política de privacidade — nunca o nome por omissão «Genesis Digital Solutions». Um canal que não seja email nem https é ignorado. O EPD é um contacto que só o cliente indica. Exportar ou apagar os dados de uma pessoa faz-se no mesmo painel, só com instrução escrita do cliente.",
+        "en": "If blank, it uses the company name (Identity) and the privacy policy — never the default name «Genesis Digital Solutions». A channel that is neither email nor https is ignored. The DPO is a contact only the client gives. Exporting or erasing a person's data is done in the same panel, only with the client's written instruction."
+      }
+    },
+    {
+      "key": "staff",
+      "level": "optional",
+      "title": {
+        "pt": "Colaboradores e pessoas de fora",
+        "en": "Staff and outside people"
+      },
+      "purpose": {
+        "pt": "Para cada forma de entrar (cada emissor do login, o widget e os anónimos), se quem entra é colaborador, pessoa de fora ou dos dois; o tipo de responsável; e o prazo do registo de trabalho dos colaboradores.",
+        "en": "For each way of signing in (each login issuer, the widget and anonymous users), whether the people are staff, outside people or both; the controller type; and the retention of the staff work log."
+      },
+      "essential": [
+        "compliance.subject_regime.sources",
+        "compliance.subject_regime.controller_type"
+      ],
+      "advanced": [
+        "compliance.retention.internal_audit_days"
+      ],
+      "links": [
+        "login_sources"
+      ],
+      "decision": {
+        "key": "subject_regime",
+        "question": {
+          "pt": "Quem entra por esta forma de entrar é colaborador do cliente, pessoa de fora, ou há dos dois?",
+          "en": "Are the people using this way of signing in the client's staff, outside people, or both?"
+        },
+        "rule": {
+          "pt": "Externo (por omissão): só é colaborador quem tem ficha na equipa ligada a esse login. Interno: todos os que entram assim (ex.: um widget numa intranet só de colaboradores). Misto: pessoa a pessoa — ficha na equipa, papel do diretório do cliente ou email verificado de um domínio da equipa. Anónimos e contas criadas pelo próprio são sempre externos; o widget nunca é misto. Na dúvida, externo. Decide o responsável pelo tratamento.",
+          "en": "External (default): only people with a team record linked to that sign-in are staff. Internal: everyone signing in that way (e.g. a widget on a staff-only intranet). Mixed: person by person — team record, client directory role or verified email from a team domain. Anonymous users and self-created accounts are always external; the widget is never mixed. When in doubt, external. The controller decides."
+        },
+        "options": [
+          {
+            "key": "external",
+            "title": {
+              "pt": "Externo (pessoas de fora)",
+              "en": "External (outside people)"
+            },
+            "when": {
+              "pt": "O público, clientes, cidadãos; ou quando há dúvida.",
+              "en": "The public, customers, citizens; or when in doubt."
+            }
+          },
+          {
+            "key": "internal",
+            "title": {
+              "pt": "Interno (colaboradores)",
+              "en": "Internal (staff)"
+            },
+            "when": {
+              "pt": "Só colaboradores entram por esta forma.",
+              "en": "Only staff sign in this way."
+            }
+          },
+          {
+            "key": "mixed",
+            "title": {
+              "pt": "Misto",
+              "en": "Mixed"
+            },
+            "when": {
+              "pt": "Entram colaboradores e pessoas de fora pelo mesmo login (nunca no widget nem nos anónimos).",
+              "en": "Staff and outside people use the same sign-in (never the widget or anonymous users)."
+            }
+          }
+        ]
+      },
+      "when": {
+        "pt": "Só no perfil principal e só daqui para a frente. O registo de trabalho fica pseudonimizado mesmo depois de a pessoa sair; vazio = 3 anos (5 na Administração Pública, pelo tipo de responsável), de 180 dias a 10 anos — proposta a validar pelo responsável, nunca pela IA.",
+        "en": "Only on the main profile and only from now on. The work log stays pseudonymised even after the person leaves; empty = 3 years (5 in public administration, per the controller type), from 180 days to 10 years — a proposal for the controller to validate, never the AI."
+      }
+    },
+    {
+      "key": "deletion_trail",
+      "level": "advanced",
+      "title": {
+        "pt": "Registo dos apagamentos de conversas dos colaboradores",
+        "en": "Log of staff conversation deletions"
+      },
+      "purpose": {
+        "pt": "Quando um colaborador apaga uma conversa, sai o conteúdo e fica só o ato (quem, quando, uma referência técnica e o número de mensagens), pelo prazo do registo de trabalho.",
+        "en": "When a staff member deletes a conversation, the content goes and only the act remains (who, when, a technical reference and the number of messages), for the work log period."
+      },
+      "essential": [
+        "compliance.deletion_trail.enabled",
+        "compliance.deletion_trail.reason",
+        "compliance.deletion_trail.workers_informed_at",
+        "compliance.deletion_trail.dpo_informed_at"
+      ],
+      "advanced": [
+        "compliance.deletion_trail.lia_done_at",
+        "compliance.deletion_trail.policy_url",
+        "compliance.deletion_trail.controller_instruction_ref"
+      ],
+      "when": {
+        "pt": "Só no perfil principal. Ligado por omissão; desligar exige o motivo e a instrução escrita do responsável, e faz-se pela Genesis. As datas (trabalhadores e EPD informados; avaliação de interesse legítimo, só num privado) e a política interna vêm do cliente — em falta, o Studio avisa.",
+        "en": "Main profile only. On by default; turning it off needs the reason and the controller's written instruction, and is done by Genesis. The dates (staff and DPO informed; legitimate interest assessment, private controllers only) and the internal policy come from the client — if missing, the Studio warns."
+      }
+    },
+    {
+      "key": "variations",
+      "level": "advanced",
+      "title": {
+        "pt": "Variações materiais de configuração",
+        "en": "Material configuration variations"
+      },
+      "purpose": {
+        "pt": "Regista as capacidades ativadas neste cliente que a generalidade da frota não tem (ex.: consulta analítica sobre dados tabulares), com finalidade, avaliação jurídica e revisão — sustenta a continuidade do sistema numa auditoria.",
+        "en": "Records the capabilities turned on for this client that most of the fleet does not have (e.g. analytical queries over tabular data), with purpose, legal assessment and review — supports the system's continuity in an audit."
+      },
+      "essential": [
+        "compliance.config_variations.capability",
+        "compliance.config_variations.activated_at",
+        "compliance.config_variations.purpose",
+        "compliance.config_variations.changes_intended_purpose",
+        "compliance.config_variations.changes_risk_classification",
+        "compliance.config_variations.materiality"
+      ],
+      "advanced": [
+        "compliance.config_variations.new_models_or_data",
+        "compliance.config_variations.legal_rationale",
+        "compliance.config_variations.controls_impacted",
+        "compliance.config_variations.required_actions",
+        "compliance.config_variations.reassessment_triggers",
+        "compliance.config_variations.reassessment_notes",
+        "compliance.config_variations.evidence_refs",
+        "compliance.config_variations.reviewed_by",
+        "compliance.config_variations.reviewed_at",
+        "compliance.config_variations.notes",
+        "compliance.config_variations.config_version_assessed",
+        "compliance.config_variations.change_ref"
+      ],
+      "when": {
+        "pt": "Uma entrada por capacidade extra. «Altera a classificação» = sim obriga a repetir o Anexo III; «Altera a finalidade» = sim obriga a reavaliação jurídica. A versão avaliada e a referência são preenchidas pelo Studio; quem reviu, as datas e a evidência vêm de pessoas. Entra na secção 6 do Anexo IV.",
+        "en": "One entry per extra capability. «Changes the classification» = yes requires repeating Annex III; «Changes the purpose» = yes requires a legal reassessment. The assessed version and the reference are filled in by the Studio; reviewer, dates and evidence come from people. It goes into section 6 of Annex IV."
+      }
+    },
+    {
+      "key": "statement",
+      "level": "optional",
+      "title": {
+        "pt": "AI Act Statement",
+        "en": "AI Act Statement"
+      },
+      "purpose": {
+        "pt": "A declaração de alinhamento e transparência do deployment (modelo do jurídico): finalidade, utilizadores, pessoas afetadas, território, usos excluídos, supervisão e limitações, em PT e EN.",
+        "en": "The deployment's alignment and transparency statement (legal team's template): purpose, users, affected persons, territory, excluded uses, oversight and limitations, in PT and EN."
+      },
+      "essential": [
+        "compliance.statement.intended_purpose",
+        "compliance.statement.intended_users",
+        "compliance.statement.affected_persons",
+        "compliance.statement.territory"
+      ],
+      "advanced": [
+        "compliance.statement.out_of_scope_uses",
+        "compliance.statement.art50_4_relevance",
+        "compliance.statement.oversight_notes",
+        "compliance.statement.deployment_limitations",
+        "compliance.statement.deployer_instructions_ref",
+        "compliance.statement.dpa_ref",
+        "compliance.statement.art5_screening"
+      ],
+      "when": {
+        "pt": "Só para deployments que NÃO são de alto risco. Cada texto em PT e em EN (o 🌐 traduz o que falta). Cada versão leva três assinaturas — preparação jurídica, validação técnica e aprovação de conformidade (só depois das outras duas) —, com a sessão de quem assina; para corrigir, gera-se uma versão nova.",
+        "en": "Only for deployments that are NOT high risk. Each text in PT and in EN (the 🌐 translates the missing one). Each version takes three signatures — legal preparation, technical validation and compliance approval (only after the other two) —, with the signer's session; to correct it, generate a new version."
+      }
+    },
+    {
+      "key": "annex_iv",
+      "level": "essential",
+      "title": {
+        "pt": "Documentação técnica (Anexo IV)",
+        "en": "Technical documentation (Annex IV)"
+      },
+      "purpose": {
+        "pt": "A responsabilidade do cliente pelo conteúdo indexado e o documento do Anexo IV, gerado a partir do perfil gravado, das versões em produção e, se escolhido, da última run do Agent Tester.",
+        "en": "The client's responsibility for the indexed content and the Annex IV document, generated from the saved profile, the versions in production and, if chosen, the latest Agent Tester run."
+      },
+      "essential": [
+        "compliance.deployer_content_responsibility"
+      ],
+      "advanced": [
+        "compliance.annex_iv_doc_url",
+        "compliance.annex_iv_generated_at"
+      ],
+      "when": {
+        "pt": "Gravar o perfil antes de «📄 Gerar doc. técnica (PT+EN)»: o documento sai da versão gravada. A ligação e a data da última geração são escritas pelo gerador; o aviso de desatualizado diz quando voltar a gerar.",
+        "en": "Save the profile before «📄 Generate technical doc (PT+EN)»: the document comes from the saved version. The link and the date of the last generation are written by the generator; the outdated notice says when to generate again."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "O que falta (o Dashboard mostra o badge ⚖️ e o filtro «⚖️ Só por classificar (AI Act)»), a evidência do art. 50.º no fim da tab, e o documento do Anexo IV descarregado em PT e EN antes de o entregar ao cliente.",
+        "en": "What is missing (the Dashboard shows the ⚖️ badge and the «⚖️ Only unclassified (AI Act)» filter), the Art. 50 evidence at the end of the tab, and the Annex IV document downloaded in PT and EN before handing it to the client."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "controller_name",
+      "direction": "in",
+      "module": "identity",
+      "path": "identity.company_name",
+      "title": {
+        "pt": "Nome da empresa",
+        "en": "Company name"
+      },
+      "purpose": {
+        "pt": "Com o responsável pelo tratamento em branco, o assistente usa o nome da empresa da Identidade.",
+        "en": "With the controller left blank, the assistant uses the company name from Identity."
+      }
+    },
+    {
+      "key": "login_sources",
+      "direction": "in",
+      "module": "auth",
+      "path": "frontend.auth.providers",
+      "title": {
+        "pt": "Formas de entrar",
+        "en": "Ways of signing in"
+      },
+      "purpose": {
+        "pt": "Cada emissor do login aparece em «Colaboradores e pessoas de fora», ao lado do widget e dos anónimos, para se dizer quem entra por ele.",
+        "en": "Each login issuer appears in «Staff and outside people», next to the widget and anonymous users, to say who signs in through it."
+      }
+    }
+  ]
+}

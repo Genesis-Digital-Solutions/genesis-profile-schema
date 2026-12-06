@@ -1,0 +1,254 @@
+{
+  "module": "capture",
+  "order": 90,
+  "title": {
+    "pt": "Captura",
+    "en": "Capture"
+  },
+  "summary": {
+    "pt": "Guarda o que o próprio visitante diz sobre si (nome, contacto, intenção) nos campos definidos e só nesses: um registo por conversa, com os campos a acumular. Base legal obrigatória, finalidade, retenção, aviso por email e, opcionalmente, um pedido numa fila por cada lead. As leads veem-se na página Capturas.",
+    "en": "Records what the visitor says about themselves (name, contact, intent) in the defined fields and only those: one record per conversation, fields accumulating. Mandatory legal basis, purpose, retention, email notice and, optionally, a queue request for each lead. Leads show on the Captures page."
+  },
+  "scope": "profile",
+  "root": "tools.config.record_contact_details",
+  "steps": [
+    {
+      "key": "fields",
+      "level": "essential",
+      "title": {
+        "pt": "Tipo de registo e campos a recolher",
+        "en": "Record type and fields to collect"
+      },
+      "purpose": {
+        "pt": "O tipo de registo distingue leads de candidaturas ou pedidos de orçamento. Os campos são o limite absoluto: o assistente não guarda nada fora deles. Cada campo tem a chave (inglês, minúsculas, ex.: full_name), a etiqueta, a instrução para o assistente e «essencial» (conta para a captura ficar completa, não bloqueia a gravação).",
+        "en": "The record type tells leads from applications or quote requests. The fields are the hard limit: the assistant stores nothing outside them. Each field has the key (lowercase English, e.g. full_name), the label, the instruction for the assistant and «essential» (counts for the capture to be complete, does not block saving)."
+      },
+      "essential": [
+        "tools.config.record_contact_details.capture_type",
+        "tools.config.record_contact_details.fields.key",
+        "tools.config.record_contact_details.fields.label",
+        "tools.config.record_contact_details.fields.required"
+      ],
+      "advanced": [
+        "tools.config.record_contact_details.fields.hint"
+      ],
+      "links": [
+        "tool"
+      ],
+      "when": {
+        "pt": "Começar por um conjunto pronto (Lead comercial, Pedido de orçamento, Candidatura, Pedido de contacto) e acrescentar do catálogo, que usa chaves canónicas. Sem campos a ferramenta fica inerte. Não se recolhem categorias especiais (saúde, etnia, convicções, registo criminal) nem campos de avaliação (pontuação, adequação): o schema recusa-os.",
+        "en": "Start from a ready-made set (Sales lead, Quote request, Job application, Contact request) and add from the catalogue, which uses canonical keys. With no fields the tool stays inert. Special categories (health, ethnicity, beliefs, criminal records) and evaluative fields (score, suitability) cannot be collected: the schema refuses them."
+      },
+      "examples": [
+        {
+          "pt": "Imobiliária: lead de venda com nome, telefone, email e tipo de imóvel.",
+          "en": "Real estate agency: sales lead with name, phone, email and property type."
+        },
+        {
+          "pt": "Empresa de obras: pedido de orçamento com nome, contacto, localidade e tipo de obra.",
+          "en": "Building company: quote request with name, contact, town and type of work."
+        }
+      ]
+    },
+    {
+      "key": "legal_basis",
+      "level": "essential",
+      "title": {
+        "pt": "Base legal e finalidade",
+        "en": "Legal basis and purpose"
+      },
+      "purpose": {
+        "pt": "A base legal do tratamento, escolhida pelo cliente: com consentimento o assistente pede autorização e respeita a recusa; com contrato ou interesse legítimo recolhe sem pedir e informa no aviso de privacidade. Fica registado quem escolheu e quando. Com consentimento, a finalidade apresentada ao visitante, por língua.",
+        "en": "The legal basis for processing, chosen by the client: with consent the assistant asks permission and honours refusal; with contract or legitimate interest it collects without asking and informs in the privacy notice. Who chose it and when is recorded. With consent, the purpose shown to the visitor, per language."
+      },
+      "essential": [
+        "tools.config.record_contact_details.legal_basis",
+        "tools.config.record_contact_details.purpose"
+      ],
+      "advanced": [
+        "tools.config.record_contact_details.legal_basis_set_by",
+        "tools.config.record_contact_details.legal_basis_set_at"
+      ],
+      "when": {
+        "pt": "Sem base legal o perfil não grava quando há campos; com consentimento, também não sem finalidade. A finalidade diz o que acontece a seguir, em concreto («para que um consultor o contacte sobre a venda do seu imóvel»), nunca «melhorar a sua experiência». Sem texto numa língua, o assistente traduz e a tradução fica por rever aqui. Quem escolheu e quando é carimbado pelo Studio.",
+        "en": "Without a legal basis the profile does not save when there are fields; with consent, not without a purpose either. The purpose says what happens next, concretely («so that an agent can contact you about selling your property»), never «to improve your experience». With no text in a language, the assistant translates it and the translation shows here for review. Who chose and when is stamped by the Studio."
+      },
+      "decision": {
+        "key": "legal_basis",
+        "question": {
+          "pt": "Qual é a base legal do tratamento destes dados?",
+          "en": "What is the legal basis for processing this data?"
+        },
+        "rule": {
+          "pt": "Decisão do cliente (responsável pelo tratamento), não da plataforma: não há opção pré-escolhida. Consentimento num site público com visitantes anónimos; contrato quando já existe relação contratual (cliente, fornecedor, colaborador); interesse legítimo quando o interesse do cliente foi ponderado. Para dados de colaboradores o consentimento é, em regra, a base errada.",
+          "en": "The client's decision (the controller), not the platform's: there is no pre-selected option. Consent on a public site with anonymous visitors; contract when a contractual relationship already exists (customer, supplier, employee); legitimate interest when the client's interest has been balanced. For employee data, consent is usually the wrong basis."
+        },
+        "options": [
+          {
+            "key": "consent",
+            "title": {
+              "pt": "Consentimento",
+              "en": "Consent"
+            },
+            "when": {
+              "pt": "Site público, visitantes anónimos: o assistente pede autorização e respeita a recusa; exige a finalidade.",
+              "en": "Public site, anonymous visitors: the assistant asks permission and honours refusal; requires the purpose."
+            }
+          },
+          {
+            "key": "contract",
+            "title": {
+              "pt": "Execução de contrato",
+              "en": "Contract"
+            },
+            "when": {
+              "pt": "Já existe relação contratual (cliente, fornecedor, colaborador): recolhe sem pedir e informa no aviso de privacidade.",
+              "en": "A contractual relationship already exists (customer, supplier, employee): collects without asking and informs in the privacy notice."
+            }
+          },
+          {
+            "key": "legitimate_interest",
+            "title": {
+              "pt": "Interesse legítimo",
+              "en": "Legitimate interest"
+            },
+            "when": {
+              "pt": "Interesse do cliente devidamente ponderado: recolhe sem pedir e informa no aviso de privacidade.",
+              "en": "Duly balanced legitimate interest of the client: collects without asking and informs in the privacy notice."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "retention",
+      "level": "essential",
+      "title": {
+        "pt": "Retenção",
+        "en": "Retention"
+      },
+      "purpose": {
+        "pt": "Apagar automaticamente cada registo ao fim de N dias. O prazo conta a partir do último contacto na conversa, não da criação: cada dado novo do visitante recomeça a contagem.",
+        "en": "Automatically delete each record after N days. The period counts from the last contact in the conversation, not from creation: each new detail from the visitor restarts the clock."
+      },
+      "essential": [
+        "tools.config.record_contact_details.retention_days"
+      ],
+      "when": {
+        "pt": "Vazio guarda sem prazo; com valor, mínimo 1 dia.",
+        "en": "Empty keeps records indefinitely; with a value, at least 1 day."
+      }
+    },
+    {
+      "key": "notify",
+      "level": "optional",
+      "title": {
+        "pt": "Aviso por email",
+        "en": "Email notification"
+      },
+      "purpose": {
+        "pt": "Um email por conversa a quem vai contactar o visitante, quando os campos essenciais estão preenchidos, com os dados recolhidos e a finalidade apresentada. Língua de quem recebe (não do visitante) e assunto com {capture_type} e {client}.",
+        "en": "One email per conversation to whoever will contact the visitor, once the essential fields are filled, with the collected details and the purpose shown. Language of the recipient (not the visitor) and subject with {capture_type} and {client}."
+      },
+      "essential": [
+        "tools.config.record_contact_details.notify_on_capture",
+        "tools.config.record_contact_details.notify_emails"
+      ],
+      "advanced": [
+        "tools.config.record_contact_details.notify_language",
+        "tools.config.record_contact_details.notify_subject"
+      ],
+      "when": {
+        "pt": "Ligado sem destinatários, o perfil não grava; os destinatários indica-os quem os conhece. Uma captura que nunca fica completa não avisa (fica na lista com a percentagem). Sem ACS no core, o Studio envia os avisos para os destinatários desta tab. Uma captura de teste do Agent Tester nunca avisa ninguém.",
+        "en": "On without recipients, the profile does not save; recipients are given by whoever knows them. A capture that never becomes complete sends no notice (it stays in the list with its percentage). Without ACS in the core, the Studio sends the notices to this tab's recipients. An Agent Tester test capture never notifies anyone."
+      }
+    },
+    {
+      "key": "queue",
+      "level": "optional",
+      "title": {
+        "pt": "Pedido na fila",
+        "en": "Queue request"
+      },
+      "purpose": {
+        "pt": "Quando a captura fica completa, entra um pedido na fila escolhida — um por conversa, chat ou voz — com dono, estado e prazo da fila e os avisos de criação dela. Os contactos do visitante ficam só para o operador e nunca recebem SMS.",
+        "en": "When the capture becomes complete, a request enters the chosen queue — one per conversation, chat or voice — with the queue's owner, state and deadline and its creation notices. The visitor's contacts go to the operator only and never get an SMS."
+      },
+      "essential": [
+        "tools.config.record_contact_details.queue"
+      ],
+      "when": {
+        "pt": "Vazio (omissão) = só o email e a lista de Capturas. Se o visitante corrigir dados, o pedido atualiza-se enquanto nenhum operador lhe pegou. Uma captura com o consentimento recusado nunca vira pedido. Uma fila apagada deixa de receber pedidos e o ecrã avisa.",
+        "en": "Empty (default) = only the email and the Captures list. If the visitor corrects details, the request is updated while no operator has claimed it. A capture with refused consent never becomes a request. A deleted queue stops receiving requests and the screen warns."
+      }
+    },
+    {
+      "key": "voice",
+      "level": "advanced",
+      "title": {
+        "pt": "Por voz",
+        "en": "By voice"
+      },
+      "purpose": {
+        "pt": "Pedir autorização e registar também por voz, só no widget do site com o motor GPT-Live: a pergunta é dita palavra por palavra, o «sim» só conta logo a seguir a ela e o que foi dito fica como prova. Só conta com a base legal «consentimento»; as outras já registam por voz.",
+        "en": "Ask for consent and record by voice too, only in the website widget with the GPT-Live engine: the question is read word for word, a yes only counts right after it and what was said is kept as proof. Only matters with the «consent» legal basis; the others already record by voice."
+      },
+      "essential": [
+        "voice.capture.enabled"
+      ],
+      "links": [
+        "voice_live"
+      ],
+      "when": {
+        "pt": "Desligado por omissão e só aparece com a voz configurada no perfil. Desligado, por voz não se pede autorização nem se regista: o assistente sugere o chat ou o contacto direto. Telefone e widget Realtime ainda não. A pergunta falada tem de ser validada pelo jurídico antes de dados reais.",
+        "en": "Off by default and only shows with voice configured in the profile. Off, no consent is asked by voice and nothing is recorded: the assistant suggests the chat or direct contact. Phone and Realtime widget not yet. Legal must approve the spoken question before real data."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "No Agent Tester, uma conversa em que o visitante dá os dados (e, com consentimento, aceita e recusa): a captura aparece na página Capturas com a marca «teste», sem avisar ninguém. Confirmar os campos, a percentagem e, com fila, o pedido na /fila.",
+        "en": "In the Agent Tester, a conversation where the visitor gives their details (and, with consent, accepts and refuses): the capture shows on the Captures page marked «test», notifying no one. Check the fields, the percentage and, with a queue, the request in /fila."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "tool",
+      "direction": "in",
+      "module": "tools",
+      "path": "tools.enabled",
+      "expects": "record_contact_details",
+      "required": true,
+      "title": {
+        "pt": "Ferramenta ligada",
+        "en": "Tool turned on"
+      },
+      "purpose": {
+        "pt": "Sem a ferramenta record_contact_details ligada na tab Ferramentas nada é recolhido; sem campos ou sem base legal ela nem chega ao assistente.",
+        "en": "Without the record_contact_details tool turned on in the Tools tab nothing is collected; without fields or a legal basis it does not even reach the assistant."
+      }
+    },
+    {
+      "key": "voice_live",
+      "direction": "in",
+      "module": "voice",
+      "path": "voice.web.engine",
+      "expects": "live",
+      "title": {
+        "pt": "Voz no widget com GPT-Live",
+        "en": "Widget voice with GPT-Live"
+      },
+      "purpose": {
+        "pt": "A captura com consentimento por voz só funciona no widget com o motor GPT-Live (tab Voz), onde o core recebe as palavras reais do visitante.",
+        "en": "Consent capture by voice only works in the widget with the GPT-Live engine (Voice tab), where the core receives the visitor's actual words."
+      }
+    }
+  ]
+}

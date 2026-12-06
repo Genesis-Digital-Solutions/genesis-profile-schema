@@ -1,6 +1,6 @@
 {
   "module": "ingest",
-  "order": 5,
+  "order": 75,
   "title": {
     "pt": "Ingestão de email",
     "en": "Email ingestion"

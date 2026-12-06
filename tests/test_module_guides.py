@@ -15,10 +15,15 @@ def _raw(module="review_queues"):
     return json.loads(folder.joinpath(f"{module}.json").read_text(encoding="utf-8"))
 
 
+#: A ordem de configuração de um cliente novo (v0.1.202, 6 Dez 2026): o planeador do Studio segue-a.
+ORDEM = ["identity", "response", "tools", "mcp", "orchestration", "action_rules", "retrieval", "frontend", "auth",
+         "variants", "team", "ingest", "channels", "review_queues", "intake", "contacts", "capture", "voice",
+         "cv_screening", "doc_verification", "audio", "compliance", "limits"]
+
+
 def test_todos_os_percursos_carregam():
     guides = mg.list_guides()
-    assert [g["module"] for g in guides] == ["ingest", "review_queues", "intake", "cv_screening", "doc_verification",
-                                             "retrieval", "auth", "audio"]
+    assert [g["module"] for g in guides] == ORDEM
 
 
 def test_filas_cobrem_todos_os_campos_de_uma_fila():
@@ -191,8 +196,8 @@ def test_intake_regras_so_nos_casos_com_regras():
 
 
 def test_intake_ligacoes_dos_dois_lados():
-    assert [(l["key"], l["direction"], l["module"]) for l in mg.links_for("contacts")] == [
-        ("contacts_timeline", "in", "intake")]
+    got = {(l["key"], l["direction"], l["module"]) for l in mg.links_for("contacts")}
+    assert ("contacts_timeline", "in", "intake") in got        # declarada no Intake, vista invertida nos Contactos
 
 
 def test_preset_inexistente_na_biblioteca():
@@ -220,7 +225,9 @@ def test_ingestao_cobre_todas_as_chaves_que_o_core_le():
 
 def test_ingestao_ligacoes_dos_dois_lados():
     got = {(l["key"], l["direction"], l["module"]) for l in mg.links_for("ingest")}
-    assert got == {("aging_alerts", "out", "review_queues"), ("ingest_email", "out", "review_queues")}
+    assert got == {("aging_alerts", "out", "review_queues"), ("ingest_email", "out", "review_queues"),
+                   # v0.1.202: as entradas dos Canais são as fontes de email (e a caixa das respostas)
+                   ("ingest_sources", "out", "channels"), ("reply_mailbox", "out", "channels")}
 
 
 def test_forma_da_fonte_ida_e_volta_sem_perder_nada():
@@ -246,13 +253,13 @@ def test_cvs_cobrem_todos_os_campos_da_configuracao():
 
 def test_cvs_ligacoes_aos_modulos_de_que_dependem():
     keys = {l["key"] for l in mg.get_guide("cv_screening")["links"]}
-    assert keys == {"workspace", "login", "high_risk", "recruiters"}
+    assert keys == {"tool", "workspace", "login", "high_risk", "recruiters"}
 
 
 def test_ligacao_com_valor_esperado():
     links = {l["key"]: l for l in mg.get_guide("cv_screening")["links"]}
     assert links["login"]["expects"] == "required" and links["high_risk"]["expects"] == "high"
-    assert "expects" not in links["workspace"]
+    assert links["workspace"]["expects"] is True and links["tool"]["expects"] == "analyse_cv"   # v0.1.202
 
 
 # ── Pesquisa (1 Nov 2026): percurso de perfil sobre `retrieval` ──
@@ -401,3 +408,95 @@ def test_reunioes_importar_do_teams():
     assert "audio.teams_import_enabled" in steps["live"]["advanced"]
     assert ProfileAudio().teams_import_enabled is False
     assert exp.exposure_of("audio.teams_import_enabled") == exp.CLIENT_READ
+
+
+# ── Pré-requisitos e decisões humanas (v0.1.202, 6 Dez 2026 — F2 do plano «manual + agente do Studio») ──
+
+def test_pre_requisitos_verificados_no_produto():
+    """`required` só onde o módulo NÃO funciona sem a ligação (lido no core/no ecrã, não presumido). A triagem de CVs
+    funciona sem login (um anónimo identifica-se pela chave do workspace — core `cv_analysis/jobs/history_list.py`):
+    o login dela é recomendado, não pré-requisito."""
+    req = {(g["module"], l["key"]) for g in mg.list_guides() for l in g["links"] if l.get("required")}
+    for pair in [("doc_verification", "tool"), ("doc_verification", "workspace"), ("doc_verification", "login"),
+                 ("retrieval", "kb_tool"), ("audio", "tool"), ("cv_screening", "workspace"), ("cv_screening", "tool"),
+                 ("capture", "tool")]:
+        assert pair in req
+    assert ("cv_screening", "login") not in req
+    assert all(l["direction"] == "in" for g in mg.list_guides() for l in g["links"] if l.get("required"))
+
+
+def test_pre_requisito_vem_antes_de_quem_o_recebe():
+    """O planeador do Studio segue a `order`: a origem de uma ligação `required` tem de vir antes (revisão de 6 Dez
+    2026 — os Canais saíam antes da Ingestão de que dependem)."""
+    order = {g["module"]: g["order"] for g in mg.list_guides()}
+    for g in mg.list_guides():
+        for l in g["links"]:
+            if l.get("required") and l["module"] in order:
+                assert order[l["module"]] < g["order"], f"{g['module']}.{l['key']}: {l['module']} vem depois"
+
+
+def test_ligacoes_nunca_apontam_para_segredos():
+    """Regra nº 0 em código: o `check_module_setup` e o `plan_client_setup` devolvem os valores escritos no caminho de
+    cada ligação — um caminho para um segredo (o perfil já aceitou segredos literais) sairia na resposta."""
+    import re
+    bad = re.compile(r"(?i)(token|secret|password|passwd|api_?key|connection|sas\b|credential)")
+    for g in mg.list_guides():
+        for l in g["links"]:
+            assert not bad.search(l["path"]), f"{g['module']}.{l['key']}: caminho de ligação com cara de segredo"
+
+
+def test_required_so_numa_ligacao_que_recebe():
+    doc = _raw("retrieval")
+    out = next(l for l in doc["links"] if l["direction"] == "out")
+    out["required"] = True
+    with pytest.raises(ValueError, match="só numa ligação `in`"):
+        mg._check(doc, "retrieval.json")
+
+
+def test_decisoes_que_so_uma_pessoa_toma():
+    def decision(module, key):
+        return next(s["decision"] for s in mg.get_guide(module)["steps"]
+                    if s.get("decision", {}).get("key") == key)
+    vk = decision("variants", "variant_kind")
+    assert [o["key"] for o in vk["options"]] == ["shared", "separate"]
+    assert "Separada" in vk["rule"]["pt"] and "Separate" in vk["rule"]["en"]
+    who = decision("auth", "who_enters")
+    assert [o["key"] for o in who["options"]] == ["none", "optional", "required"]   # os valores de frontend.auth.mode
+    assert [o["key"] for o in decision("team", "team_entry")["options"]] == ["anyone", "team"]
+
+
+@pytest.mark.parametrize("mutate, match", [
+    (lambda d: d.update(options=d["options"][:1]), "at least 2"),
+    (lambda d: d["options"][1].update(key=d["options"][0]["key"]), "opções repetidas"),
+    (lambda d: d["rule"].pop("en"), "falta o texto"),
+])
+def test_decisao_invalida(mutate, match):
+    doc = _raw("auth")
+    step = next(s for s in doc["steps"] if s.get("decision"))
+    mutate(step["decision"])
+    with pytest.raises(ValueError, match=match):
+        mg._check(doc, "auth.json")
+
+
+def test_decisao_repetida_no_mesmo_percurso():
+    doc = _raw("auth")
+    first = next(s for s in doc["steps"] if s.get("decision"))
+    other = next(s for s in doc["steps"] if not s.get("decision") and s.get("kind") != "review")
+    other["decision"] = copy.deepcopy(first["decision"])
+    with pytest.raises(ValueError, match="decisão repetido"):
+        mg._check(doc, "auth.json")
+
+
+def test_percursos_novos_acabam_no_rever_e_ligam_so_modulos_com_percurso():
+    novos = ["identity", "response", "tools", "mcp", "orchestration", "action_rules", "frontend", "variants", "team",
+             "channels", "contacts", "capture", "voice", "compliance", "limits"]
+    for m in novos:
+        g = mg.get_guide(m)
+        assert g["scope"] == "profile" and g["steps"][-1].get("kind") == "review", m
+        # Passos sem campos do perfil existem de propósito: um gesto de ecrã («Comparar com o base»), o que vive fora
+        # do perfil (as pessoas da Equipa) ou só uma ligação («Login primeiro») — o planeador mostra-os sem `fields`.
+
+    # Ligações só para módulos com percurso (o planeador do Studio liga-os): `chat`/`team_area` eram nomes soltos.
+    modules = {g["module"] for g in mg.list_guides()}
+    assert {l["module"] for g in mg.list_guides() for l in g["links"]} <= modules
+

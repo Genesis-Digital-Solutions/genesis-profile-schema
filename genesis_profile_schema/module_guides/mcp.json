@@ -1,0 +1,229 @@
+{
+  "module": "mcp",
+  "order": 35,
+  "title": {
+    "pt": "MCP",
+    "en": "MCP"
+  },
+  "summary": {
+    "pt": "Os servidores MCP (Model Context Protocol) que dão ao assistente ferramentas dos sistemas do cliente (ERP, bases de dados, APIs): o interruptor geral, cada servidor com o endereço e a autenticação (segredos só pelo nome, com o valor no Key Vault), o que chega ao chat, o que conta como leitura e confiança, e o que cada variante usa.",
+    "en": "The MCP (Model Context Protocol) servers that give the assistant tools from the client's systems (ERP, databases, APIs): the master switch, each server with its address and authentication (secrets only by name, with the value in Key Vault), what reaches the chat, what counts as read-only and trusted, and what each variant uses."
+  },
+  "scope": "profile",
+  "root": "mcp",
+  "steps": [
+    {
+      "key": "switch",
+      "level": "essential",
+      "title": {
+        "pt": "Ligar o MCP",
+        "en": "Turn MCP on"
+      },
+      "purpose": {
+        "pt": "O interruptor geral: desligado, nenhum servidor é consultado, seja qual for a lista. A confirmação das ações tem um só valor: o assistente pede sempre «sim/não» antes de uma ferramenta que escreve ou apaga.",
+        "en": "The master switch: off, no server is queried, whatever the list. Action confirmation has a single value: the assistant always asks «yes/no» before a tool that writes or deletes."
+      },
+      "when": {
+        "pt": "Os servidores acrescentam-se, testam-se e ligam-se no editor MCP completo (Genesis AI → MCP); o separador do perfil mostra-os só para consulta. Num cliente de produção o editor MCP é só de leitura: muda-se em dev e promove-se, ou ativa-se o break-glass com motivo. Avançado: quanto tempo as ferramentas descobertas ficam em memória (60 a 86 400 s; 3 600 por omissão).",
+        "en": "Servers are added, tested and connected in the full MCP editor (Genesis AI → MCP); the profile tab only shows them. On a production client the MCP editor is read-only: change in dev and promote, or turn on break-glass with a reason. Advanced: how long discovered tools stay in memory (60 to 86,400 s; 3,600 by default)."
+      },
+      "essential": [
+        "mcp.enabled",
+        "mcp.confirm_actions"
+      ],
+      "advanced": [
+        "mcp.discovery_cache_ttl_seconds"
+      ]
+    },
+    {
+      "key": "server",
+      "level": "essential",
+      "title": {
+        "pt": "Servidor",
+        "en": "Server"
+      },
+      "purpose": {
+        "pt": "O nome (identificador), o endereço (streamable-HTTP) e se está ativo. «Testar conectividade» liga-se ao servidor e mostra as ferramentas que ele declara e as que não chegam ao assistente.",
+        "en": "The name (identifier), the address (streamable-HTTP) and whether it is active. «Test connectivity» connects to the server and shows the tools it declares and those that do not reach the assistant."
+      },
+      "when": {
+        "pt": "Nome e prefixo só com letras sem acentos, algarismos, _, . e - (até 50, sem espaços): fora disso o backend tira todas as ferramentas do servidor e o Studio recusa gravar. Endereço sempre https:// (exceto o servidor interno do on-prem e localhost em desenvolvimento). Prefixo vazio = o nome. Tempo limite de 5 a 300 s (30). Era do protocolo: Automático, salvo um servidor só-moderno conhecido.",
+        "en": "Name and prefix only with unaccented letters, digits, _, . and - (up to 50, no spaces): otherwise the backend drops all the server's tools and the Studio refuses to save. Address always https:// (except the on-prem internal server and localhost in development). Empty prefix = the name. Timeout 5 to 300 s (30). Protocol era: Automatic, unless a known modern-only server."
+      },
+      "essential": [
+        "mcp.servers.name",
+        "mcp.servers.url",
+        "mcp.servers.enabled"
+      ],
+      "advanced": [
+        "mcp.servers.tool_prefix",
+        "mcp.servers.timeout_seconds",
+        "mcp.servers.protocol_era"
+      ],
+      "examples": [
+        {
+          "pt": "Distribuidora com ERP: servidor «phc» (prefixo phc, ferramentas phc.get_stock…), autenticação Bearer com o segredo no Key Vault.",
+          "en": "Distributor with an ERP: server «phc» (prefix phc, tools phc.get_stock…), Bearer authentication with the secret in Key Vault."
+        }
+      ]
+    },
+    {
+      "key": "auth",
+      "level": "essential",
+      "title": {
+        "pt": "Autenticação",
+        "en": "Authentication"
+      },
+      "purpose": {
+        "pt": "Nenhuma, Bearer, OAuth 2.1 ou Cabeçalho próprio (ex.: X-API-Key). Os segredos NUNCA vão para o perfil: o valor guarda-se no Key Vault do cliente («🔐 Guardar secret no KV») e o servidor aponta-lhe só pelo nome (token_env, client_id_env, client_secret_env).",
+        "en": "None, Bearer, OAuth 2.1 or Own header (e.g. X-API-Key). Secrets NEVER go into the profile: the value is stored in the client's Key Vault («🔐 Save secret to KV») and the server points to it by name only (token_env, client_id_env, client_secret_env)."
+      },
+      "when": {
+        "pt": "O backend só aceita nomes MCP-<SERVIDOR>-<PARTE> deste servidor (numa variante, MCP-<SERVIDOR>-<VARIANTE>-<PARTE>) ou o token do adaptador; outro nome deixa o servidor sem credencial. Um token ou client_secret escrito no perfil é recusado ao gravar. OAuth com o Client ID vazio: no «Ligar» o assistente regista-se sozinho no fornecedor (ex.: Atlassian, Notion, Linear). A conta partilhada liga-se com «Ligar» (link de uso único, 5 min).",
+        "en": "The backend only accepts names MCP-<SERVER>-<PART> of this server (in a variant, MCP-<SERVER>-<VARIANT>-<PART>) or the adapter token; another name leaves the server without a credential. A token or client_secret written in the profile is refused on save. OAuth with an empty Client ID: on «Connect» the assistant registers itself with the provider (e.g. Atlassian, Notion, Linear). The shared account connects with «Connect» (single-use link, 5 min)."
+      },
+      "essential": [
+        "mcp.servers.auth.type",
+        "mcp.servers.auth.token_env",
+        "mcp.servers.auth.header_name",
+        "mcp.servers.auth.client_id_env",
+        "mcp.servers.auth.client_secret_env",
+        "mcp.servers.auth.scopes",
+        "mcp.servers.auth.per_user",
+        "mcp.servers.auth.variant_scope"
+      ],
+      "advanced": [
+        "mcp.servers.auth.client_id",
+        "mcp.servers.auth.authorize_url",
+        "mcp.servers.auth.token_url",
+        "mcp.servers.auth.revocation_url",
+        "mcp.servers.auth.issuer",
+        "mcp.servers.auth.audience"
+      ],
+      "decision": {
+        "key": "account",
+        "question": {
+          "pt": "De quem é a conta do serviço que o assistente usa neste servidor?",
+          "en": "Whose account of the service does the assistant use on this server?"
+        },
+        "rule": {
+          "pt": "Por omissão, uma conta para o cliente inteiro. «Uma conta por variante» quando frentes do mesmo cliente se ligam a contas diferentes do mesmo serviço (liga-se em cada variante). «Autenticar por utilizador» quando cada pessoa liga a sua conta, com a sua sessão.",
+          "en": "By default, one account for the whole client. «One account per variant» when fronts of the same client connect to different accounts of the same service (connected in each variant). «Authenticate per user» when each person connects their own account, with their own session."
+        },
+        "options": [
+          {
+            "key": "client",
+            "title": {
+              "pt": "Uma conta do cliente",
+              "en": "One client account"
+            },
+            "when": {
+              "pt": "A mesma conta serve todas as frentes e todas as pessoas.",
+              "en": "The same account serves every front and every person."
+            }
+          },
+          {
+            "key": "variant",
+            "title": {
+              "pt": "Uma conta por variante",
+              "en": "One account per variant"
+            },
+            "when": {
+              "pt": "Cada frente usa a sua conta do serviço (ex.: duas lojas com contas diferentes do mesmo CRM).",
+              "en": "Each front uses its own account of the service (e.g. two shops with different accounts of the same CRM)."
+            }
+          },
+          {
+            "key": "user",
+            "title": {
+              "pt": "Uma conta por pessoa",
+              "en": "One account per person"
+            },
+            "when": {
+              "pt": "Cada pessoa age no serviço com a sua própria conta e permissões.",
+              "en": "Each person acts in the service with their own account and permissions."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "chat",
+      "level": "optional",
+      "title": {
+        "pt": "O que o chat vê",
+        "en": "What the chat sees"
+      },
+      "purpose": {
+        "pt": "Se o servidor está disponível no chat (desligado = só automações: gatilhos, verificações e resolvedor da fila), que ferramentas o chat não vê e que ferramentas a Genesis confirma serem só de leitura.",
+        "en": "Whether the server is available in the chat (off = automations only: queue triggers, checks and resolver), which tools the chat does not see and which tools Genesis confirms are read-only."
+      },
+      "when": {
+        "pt": "Escolhe-se da lista lida do servidor («Ler as ferramentas do servidor»), nunca por texto. Desligar uma ferramenta do chat não a tira das automações nem tira a confirmação das escritas; uma ferramenta nova do servidor nasce ligada. As leituras declaradas deixam de pedir confirmação quando o nome sugere escrita (ex.: db_run_sql). Num cliente com código próprio, «Disponível no chat» desligado não se grava.",
+        "en": "Chosen from the list read from the server («Read the server's tools»), never typed. Turning a tool off in the chat does not remove it from automations nor the confirmation of writes; a new server tool is born on. Declared reads stop asking for confirmation when the name suggests a write (e.g. db_run_sql). On a client with its own code, «Available in chat» off is not saved."
+      },
+      "essential": [
+        "mcp.servers.chat",
+        "mcp.servers.chat_tools_off",
+        "mcp.servers.read_tools"
+      ]
+    },
+    {
+      "key": "trust",
+      "level": "advanced",
+      "title": {
+        "pt": "Confiança e assinatura",
+        "en": "Trust and signing"
+      },
+      "purpose": {
+        "pt": "Servidor de confiança: mostra ao modelo a descrição de cada ferramenta (senão, uma descrição neutra). Fonte de verdade dos valores: o que devolve conta como dado confiável para o agente operador da fila. Assinar os pedidos do agente com a chave do próprio cliente (RFC 9421).",
+        "en": "Trusted server: shows the model each tool's description (otherwise a neutral one). Source of truth for values: what it returns counts as trusted data for the queue operator agent. Sign the agent's requests with the client's own key (RFC 9421)."
+      },
+      "when": {
+        "pt": "Confiança só em servidores que a Genesis controla. Fonte de verdade desligada por omissão e nunca num servidor de correio ou de tickets (devolvem texto de fora). A assinatura precisa da chave de assinatura pronta (Tarefas do agente) e junta-se à credencial, nunca a substitui. O papel de ERP vem da secção Ligação ERP do formulário do servidor (forma livre).",
+        "en": "Trust only on servers Genesis controls. Source of truth off by default and never on a mail or ticket server (they return outside text). Signing needs the signing key ready (Agent tasks) and is added to the credential, never replaces it. The ERP role comes from the server form's ERP connection section (free form)."
+      },
+      "essential": [
+        "mcp.servers.trusted",
+        "mcp.servers.trusted_data",
+        "mcp.servers.signing.enabled"
+      ],
+      "advanced": [
+        "mcp.servers.erp"
+      ]
+    },
+    {
+      "key": "variants",
+      "level": "optional",
+      "title": {
+        "pt": "Nas variantes",
+        "en": "In variants"
+      },
+      "purpose": {
+        "pt": "Os servidores são do cliente e definem-se no perfil principal. Uma variante Partilhada herda-os e escolhe quais ficam ativos; uma Separada tem MCP próprio, com os seus servidores e segredos.",
+        "en": "Servers belong to the client and are defined in the main profile. A Shared variant inherits them and chooses which stay active; a Separate one has its own MCP, with its own servers and secrets."
+      },
+      "when": {
+        "pt": "Numa Partilhada, ligar ou desligar o MCP não mexe na lista; uma lista própria (vinda do GAIBO, da promoção ou de JSON) substitui a do principal e «Voltar a herdar do principal» tira-a. Numa Separada nenhum servidor pode ter o endereço de um servidor do principal. O «Estado real» da variante mostra os servidores efetivos, com Testar e Ligar.",
+        "en": "In a Shared one, turning MCP on or off does not touch the list; an own list (from GAIBO, promotion or JSON) replaces the main one and «Inherit from main again» removes it. In a Separate one no server may have the address of a main-profile server. The variant's «Real state» shows the effective servers, with Test and Connect."
+      },
+      "essential": [
+        "mcp.disabledServers"
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "No editor MCP: «Testar ligação» (ferramentas descobertas) e, nos OAuth, o estado Ligado; «Verificar tokens MCP» confere o Key Vault com os servidores. No Agent Tester, uma pergunta que use uma leitura e outra que proponha uma escrita: a escrita nunca corre no Tester (ensaio, «🧪 Ensaio»).",
+        "en": "In the MCP editor: «Test connection» (discovered tools) and, for OAuth, the Connected state; «Check MCP tokens» compares Key Vault with the servers. In the Agent Tester, a question that uses a read and another that proposes a write: the write never runs in the Tester (dry run, «🧪 Dry run»)."
+      }
+    }
+  ],
+  "links": []
+}

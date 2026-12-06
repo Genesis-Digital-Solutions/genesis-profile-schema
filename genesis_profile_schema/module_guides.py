@@ -116,11 +116,57 @@ class GuideLink(BaseModel):
     #: O valor que conta como «ligada» quando não basta haver um valor (1 Nov 2026; ex.: o login
     #: obrigatório é `required`, não `optional`). Sem ele, qualquer valor conta.
     expects: Optional[Union[str, bool]] = None
+    #: Pré-requisito (6 Dez 2026, F2 do plano «manual + agente»): o módulo que DECLARA a ligação não funciona
+    #: sem ela (ex.: a Triagem de CVs sem login). Só numa ligação `in` — quem recebe é quem depende. O
+    #: planeador do Studio (`plan_client_setup`) junta o módulo de origem ao plano por causa disto.
+    required: StrictBool = False
 
     @field_validator("title", "purpose")
     @classmethod
     def _texts(cls, v):
         return _text(v)
+
+    @model_validator(mode="after")
+    def _required_only_in(self):
+        if self.required and self.direction != "in":
+            raise ValueError(f"ligação {self.key!r}: `required` só numa ligação `in` (quem recebe é quem depende)")
+        return self
+
+
+class GuideOption(BaseModel):
+    """Uma resposta possível a uma decisão de um passo."""
+    model_config = _CLOSED
+    key: str = Field(pattern=_KEY_RE)
+    title: Text
+    when: Text
+
+    @field_validator("title", "when")
+    @classmethod
+    def _texts(cls, v):
+        return _text(v)
+
+
+class GuideDecision(BaseModel):
+    """Uma decisão que SÓ uma pessoa toma (6 Dez 2026; ex.: variante Partilhada ou Separada — depende de quem
+    são as pessoas da frente, coisa que nenhum campo do perfil diz). O agente pergunta, nunca escolhe: `rule` é
+    a regra para escolher (a mesma do manual), as `options` as respostas."""
+    model_config = _CLOSED
+    key: str = Field(pattern=_KEY_RE)
+    question: Text
+    rule: Text
+    options: List[GuideOption] = Field(min_length=2, max_length=6)
+
+    @field_validator("question", "rule")
+    @classmethod
+    def _texts(cls, v):
+        return _text(v)
+
+    @model_validator(mode="after")
+    def _unique_options(self):
+        keys = [o.key for o in self.options]
+        if len(keys) != len(set(keys)):
+            raise ValueError(f"decisão {self.key!r}: opções repetidas")
+        return self
 
 
 class GuideStep(BaseModel):
@@ -138,6 +184,8 @@ class GuideStep(BaseModel):
     examples: List[Text] = Field(default_factory=list, max_length=4)
     #: Passo sem campos próprios (o «Para que é?», o «Rever e testar»).
     kind: Literal["fields", "cases", "review"] = "fields"
+    #: A decisão humana que o passo pede antes de se preencher (6 Dez 2026); None = nenhuma.
+    decision: Optional[GuideDecision] = None
 
     @field_validator("title", "purpose")
     @classmethod
@@ -191,6 +239,7 @@ class ModuleGuide(BaseModel):
         cases = unique([c.key for c in self.cases], "caso")
         links = unique([l.key for l in self.links], "ligação")
         unique([s.key for s in self.steps], "passo")
+        unique([s.decision.key for s in self.steps if s.decision], "decisão")
         if (self.scope == "map") != bool(self.item_model):
             raise ValueError(f"{self.module}: `item_model` só (e sempre) num módulo de mapa")
         placed: Dict[str, str] = {}

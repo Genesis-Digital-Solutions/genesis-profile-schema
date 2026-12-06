@@ -1,6 +1,6 @@
 {
   "module": "doc_verification",
-  "order": 35,
+  "order": 95,
   "title": {
     "pt": "Verificação documental",
     "en": "Document verification"
@@ -333,7 +333,8 @@
         "pt": "Sem a ferramenta verify_documents ligada no perfil, o ecrã não aparece e o core recusa os casos.",
         "en": "Without the verify_documents tool turned on in the profile, the screen does not appear and the core refuses cases."
       },
-      "expects": "verify_documents"
+      "expects": "verify_documents",
+      "required": true
     },
     {
       "key": "workspace",
@@ -348,7 +349,8 @@
         "pt": "Sem ele, o módulo não aparece no assistente.",
         "en": "Without it, the module does not appear in the assistant."
       },
-      "expects": true
+      "expects": true,
+      "required": true
     },
     {
       "key": "login",
@@ -363,7 +365,8 @@
         "pt": "O módulo só aceita pessoas identificadas: cada decisão fica com o nome de quem a tomou.",
         "en": "The module only accepts identified people: each decision carries the name of who took it."
       },
-      "expects": "required"
+      "expects": "required",
+      "required": true
     },
     {
       "key": "people",

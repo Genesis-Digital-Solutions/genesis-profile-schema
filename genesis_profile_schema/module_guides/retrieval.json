@@ -1,6 +1,6 @@
 {
   "module": "retrieval",
-  "order": 40,
+  "order": 45,
   "title": {
     "pt": "Pesquisa no conhecimento",
     "en": "Knowledge search"
@@ -226,7 +226,8 @@
       "purpose": {
         "pt": "Sem a ferramenta de pesquisa no conhecimento ligada, o assistente não lê os índices.",
         "en": "Without the knowledge search tool turned on, the assistant does not read the indexes."
-      }
+      },
+      "required": true
     },
     {
       "key": "sources_section",

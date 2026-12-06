@@ -1,0 +1,180 @@
+{
+  "module": "limits",
+  "order": 99,
+  "title": {
+    "pt": "Limites",
+    "en": "Limits"
+  },
+  "summary": {
+    "pt": "Limites de entrada por cliente (pergunta, documentos e imagens anexados, documento inteiro no contexto, PDF visto pelo modelo), a memória do utilizador entre conversas e a cache de respostas. O perfil manda sobre as variáveis do backend.",
+    "en": "Per-client input limits (question, attached documents and images, whole document in context, PDF seen by the model), user memory across conversations and the answer cache. The profile overrides the backend's variables."
+  },
+  "scope": "profile",
+  "root": "tool_limits",
+  "steps": [
+    {
+      "key": "text",
+      "level": "optional",
+      "title": {
+        "pt": "Pergunta e documentos anexados",
+        "en": "Question and attached documents"
+      },
+      "purpose": {
+        "pt": "O tamanho máximo de uma pergunta e o texto máximo lido dos documentos anexados.",
+        "en": "The maximum size of a question and the maximum text read from attached documents."
+      },
+      "essential": [
+        "tool_limits.max_user_prompt_chars",
+        "tool_limits.max_attached_doc_chars"
+      ],
+      "when": {
+        "pt": "Por omissão 12 000 caracteres por pergunta (acima do teto do servidor, 20 000 por omissão, não tem efeito) e 800 000 caracteres nos anexos; o que passa é cortado no carregamento. Muda-se com uma razão medida (qualidade, custo, latência).",
+        "en": "Defaults: 12,000 characters per question (above the server ceiling, 20,000 by default, it has no effect) and 800,000 characters for attachments; anything above is cut at upload. Change it with a measured reason (quality, cost, latency)."
+      }
+    },
+    {
+      "key": "images",
+      "level": "optional",
+      "title": {
+        "pt": "Imagens anexadas",
+        "en": "Attached images"
+      },
+      "purpose": {
+        "pt": "Quantas imagens anexadas e quantos MB o modelo vê numa pergunta, e com que resolução.",
+        "en": "How many attached images and how many MB the model sees in one question, and at what resolution."
+      },
+      "essential": [
+        "tool_limits.max_images_per_turn",
+        "tool_limits.max_image_total_mb"
+      ],
+      "advanced": [
+        "tool_limits.image_detail"
+      ],
+      "when": {
+        "pt": "Por omissão 10 imagens e 40 MB, só em modelos com visão; 0 em qualquer dos dois deixa de enviar imagens ao modelo (fica o texto extraído no carregamento). Avançado: resolução «auto» (a original) ou «high» (~2 048 px, −80 % de tokens) — medir no Agent Tester com fotos de documentos antes de mudar.",
+        "en": "Defaults: 10 images and 40 MB, vision models only; 0 in either stops sending images to the model (the text extracted at upload remains). Advanced: «auto» resolution (the original) or «high» (~2,048 px, −80% tokens) — measure in the Agent Tester with document photos before changing."
+      }
+    },
+    {
+      "key": "long_docs",
+      "level": "advanced",
+      "title": {
+        "pt": "Documento anexado inteiro e PDF visto pelo modelo",
+        "en": "Whole attached document and PDF seen by the model"
+      },
+      "purpose": {
+        "pt": "Enviar os anexos que cabem no teto inteiros ao modelo em vez de os consultar aos pedaços, e enviar os PDFs também como ficheiro, para o modelo ver gráficos, tabelas e digitalizações.",
+        "en": "Send the attachments that fit the ceiling whole to the model instead of looking them up in pieces, and send PDFs also as a file, so the model sees charts, tables and scans."
+      },
+      "essential": [
+        "tool_limits.attached_inline.enabled",
+        "tool_limits.attached_inline.max_tokens",
+        "tool_limits.pdf_native_max_pages"
+      ],
+      "advanced": [
+        "tool_limits.visual_attachments_position"
+      ],
+      "when": {
+        "pt": "Documento inteiro: só nos modelos de raciocínio GPT-5 e GPT-6, teto de 1 000 a 190 000 tokens. PDF visto: 0 = desligado; custa tokens de imagem por página em cada turno. Os dois ligados com os anexos na pergunta enviam o mesmo documento duas vezes — o bloco avisa. Avançado: imagens e PDFs na pergunta ou no início da conversa (cache a partir da 2.ª).",
+        "en": "Whole document: only on GPT-5 and GPT-6 reasoning models, ceiling of 1,000 to 190,000 tokens. PDF seen: 0 = off; costs image tokens per page on each turn. Both on with attachments in the question send the same document twice — the block warns. Advanced: images and PDFs in the question or at the start of the conversation (cached from the 2nd)."
+      }
+    },
+    {
+      "key": "memory",
+      "level": "essential",
+      "title": {
+        "pt": "Memória do utilizador",
+        "en": "User memory"
+      },
+      "purpose": {
+        "pt": "O assistente guarda factos que o utilizador lhe diz e reutiliza-os nas conversas seguintes.",
+        "en": "The assistant stores facts the user tells it and reuses them in later conversations."
+      },
+      "essential": [
+        "memory.enabled",
+        "memory.exclude_special_categories"
+      ],
+      "advanced": [
+        "memory.extraction_mode",
+        "memory.max_facts",
+        "memory.min_confidence",
+        "memory.relevance_top_k",
+        "memory.seed_from_identity"
+      ],
+      "when": {
+        "pt": "Ligada por omissão, a recusar categorias especiais do RGPD (saúde, religião, opiniões políticas…) — manter. Avançado: quando aprende (só quando o utilizador fala de si, recomendado; sempre; ou não), máximo de factos (150), confiança mínima (0,4), factos por relevância (10) e o nome do login na primeira sessão.",
+        "en": "On by default, refusing GDPR special categories (health, religion, political opinions…) — keep it. Advanced: when it learns (only when the user talks about themselves, recommended; always; or not), maximum facts (150), minimum confidence (0.4), facts by relevance (10) and the login name on the first session."
+      }
+    },
+    {
+      "key": "declared",
+      "level": "optional",
+      "title": {
+        "pt": "Memória declarada pelo utilizador",
+        "en": "Memory declared by the user"
+      },
+      "purpose": {
+        "pt": "O campo «Sobre mim e como quero as respostas» no painel de memória e o questionário «Criar o meu perfil», com perguntas que o assistente usa para adaptar as respostas.",
+        "en": "The «About me and how I want answers» field in the memory panel and the «Create my profile» questionnaire, with questions the assistant uses to adapt its answers."
+      },
+      "essential": [
+        "memory.about_me_enabled",
+        "memory.onboarding.question",
+        "memory.onboarding.options",
+        "memory.onboarding.usage_hint"
+      ],
+      "advanced": [
+        "memory.about_me_max_chars",
+        "memory.onboarding.key",
+        "memory.onboarding_title",
+        "memory.onboarding_intro"
+      ],
+      "when": {
+        "pt": "O questionário aparece como primeiro cartão a utilizadores identificados que ainda não responderam. Opções vazias = resposta escrita. Mudar o identificador de uma pergunta descarta as respostas; reformulá-la não. Os textos têm uma versão por língua do site.",
+        "en": "The questionnaire shows as the first card to identified users who have not answered yet. Empty options = written answer. Changing a question's identifier discards the answers; rephrasing it does not. The texts have one version per site language."
+      },
+      "examples": [
+        {
+          "pt": "Rede imobiliária: «Já trabalhou como consultor?», com as opções «Sim, mais de 5 anos», «Sim, menos de 5 anos», «Não».",
+          "en": "Real estate network: «Have you worked as an agent?», with the options «Yes, over 5 years», «Yes, under 5 years», «No»."
+        }
+      ]
+    },
+    {
+      "key": "cache",
+      "level": "optional",
+      "title": {
+        "pt": "Cache de respostas",
+        "en": "Answer cache"
+      },
+      "purpose": {
+        "pt": "Reaproveita a resposta a uma pergunta igual (depois de normalizada) já feita antes, sem voltar a chamar o modelo.",
+        "en": "Reuses the answer to an identical question (after normalisation) asked before, without calling the model again."
+      },
+      "essential": [
+        "query_cache.enabled"
+      ],
+      "advanced": [
+        "query_cache.ttl_seconds"
+      ],
+      "when": {
+        "pt": "Desligada por omissão: só em FAQ e demos com perguntas repetidas — em B2B quase não acerta e pode servir uma resposta menos afinada do que a de agora. Mudar o perfil invalida a cache. Avançado: validade em segundos (86 400 = 24 h).",
+        "en": "Off by default: only for FAQ and demos with repeated questions — in B2B it almost never hits and may serve a less refined answer than a fresh one. Changing the profile invalidates the cache. Advanced: validity in seconds (86,400 = 24 h)."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "O que falta e uma run no Agent Tester antes e depois de mudar qualquer limite (custo e qualidade); com a memória ligada, uma conversa de teste com login para ver o que fica no painel de memória.",
+        "en": "What is missing and an Agent Tester run before and after changing any limit (cost and quality); with memory on, a test conversation with login to see what lands in the memory panel."
+      }
+    }
+  ],
+  "links": []
+}

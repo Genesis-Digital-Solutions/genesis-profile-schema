@@ -1,6 +1,6 @@
 {
   "module": "review_queues",
-  "order": 10,
+  "order": 80,
   "title": {
     "pt": "Filas de revisão",
     "en": "Review queues"
@@ -138,6 +138,7 @@
       ],
       "links": [
         "ingest_email",
+        "channel_route",
         "chat_ticket",
         "voice_phone",
         "capture_lead",
@@ -335,9 +336,23 @@
       }
     },
     {
+      "key": "channel_route",
+      "direction": "in",
+      "module": "channels",
+      "path": "channels.routes.to.queue",
+      "title": {
+        "pt": "Rota de um canal",
+        "en": "Channel route"
+      },
+      "purpose": {
+        "pt": "Uma rota da tab Canais com destino a esta fila cria aqui um pedido por cada mensagem das entradas que encaminha.",
+        "en": "A route in the Channels tab whose destination is this queue creates a request here for each message from the inputs it forwards."
+      }
+    },
+    {
       "key": "chat_ticket",
       "direction": "in",
-      "module": "chat",
+      "module": "tools",
       "path": "tools.config.create_ticket.queue",
       "title": {
         "pt": "Chat (abrir pedido)",
@@ -407,7 +422,7 @@
     {
       "key": "email_content",
       "direction": "out",
-      "module": "chat",
+      "module": "tools",
       "path": "tools.config.get_email_content",
       "title": {
         "pt": "Ler o email original (chat)",

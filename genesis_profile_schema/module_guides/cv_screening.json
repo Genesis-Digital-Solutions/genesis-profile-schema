@@ -1,6 +1,6 @@
 {
   "module": "cv_screening",
-  "order": 30,
+  "order": 94,
   "title": {
     "pt": "Triagem de CVs",
     "en": "CV screening"
@@ -141,6 +141,22 @@
   ],
   "links": [
     {
+      "key": "tool",
+      "direction": "in",
+      "module": "tools",
+      "path": "tools.enabled",
+      "expects": "analyse_cv",
+      "required": true,
+      "title": {
+        "pt": "Ferramenta da triagem ligada",
+        "en": "Screening tool turned on"
+      },
+      "purpose": {
+        "pt": "Sem a ferramenta analyse_cv ligada no perfil, a triagem não existe no assistente.",
+        "en": "Without the analyse_cv tool turned on in the profile, screening does not exist in the assistant."
+      }
+    },
+    {
       "key": "workspace",
       "direction": "in",
       "module": "frontend",
@@ -152,7 +168,9 @@
       "purpose": {
         "pt": "Sem ele, a triagem só responde no chat a encaminhar para um ecrã que não abre.",
         "en": "Without it, screening only answers in the chat pointing to a screen that does not open."
-      }
+      },
+      "required": true,
+      "expects": true
     },
     {
       "key": "login",

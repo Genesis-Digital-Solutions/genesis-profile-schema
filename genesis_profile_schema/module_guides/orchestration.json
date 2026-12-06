@@ -1,0 +1,286 @@
+{
+  "module": "orchestration",
+  "order": 38,
+  "title": {
+    "pt": "Agente e tarefas",
+    "en": "Agent and tasks"
+  },
+  "summary": {
+    "pt": "Como o agente trabalha: a ordem das fontes (documentos e web), o planeamento e as ferramentas em paralelo (Orquestração); os limites do ciclo e do histórico (Agente); e as Tarefas do agente — trabalho de vários passos que espera por pessoas, com tetos, eventos externos, autorizações dos utilizadores, procedimentos e pacotes de regras.",
+    "en": "How the agent works: the order of sources (documents and web), planning and parallel tools (Orchestration); the loop and history limits (Agent); and Agent tasks — multi-step work that waits for people, with ceilings, external events, user authorisations, procedures and rule packages."
+  },
+  "scope": "profile",
+  "root": "orchestration",
+  "steps": [
+    {
+      "key": "sources",
+      "level": "essential",
+      "title": {
+        "pt": "Ordem das fontes",
+        "en": "Order of sources"
+      },
+      "purpose": {
+        "pt": "grounded_first (omissão): documentos primeiro, web só como recurso. web_first: web primeiro, documentos a complementar. parallel: os dois ao mesmo tempo, com os resultados combinados.",
+        "en": "grounded_first (default): documents first, web only as a fallback. web_first: web first, documents to complement. parallel: both at once, with combined results."
+      },
+      "when": {
+        "pt": "A web só entra com a ferramenta de pesquisa web ligada (Ferramentas) e «Permitir a ferramenta de web» ligado; desligado, nunca é oferecida, seja qual for a estratégia. Mudar a estratégia muda a escolha das ferramentas: validar no Agent Tester antes de produção. Se as ferramentas disponíveis não respondem, o assistente recusa; nunca inventa.",
+        "en": "The web only comes in with the web search tool on (Tools) and «Allow the web tool» on; off, it is never offered, whatever the strategy. Changing the strategy changes tool selection: validate in the Agent Tester before production. If the available tools do not answer, the assistant declines; it never invents."
+      },
+      "essential": [
+        "orchestration.retrieval_strategy",
+        "orchestration.allow_web"
+      ],
+      "links": [
+        "web_tool"
+      ],
+      "examples": [
+        {
+          "pt": "Câmara municipal ou hospital: grounded_first — a resposta vem dos documentos oficiais.",
+          "en": "Municipality or hospital: grounded_first — the answer comes from the official documents."
+        },
+        {
+          "pt": "Cliente de notícias: web_first, com a base de conhecimento a complementar.",
+          "en": "News client: web_first, with the knowledge base complementing."
+        }
+      ]
+    },
+    {
+      "key": "planning",
+      "level": "optional",
+      "title": {
+        "pt": "Planeamento e ferramentas em paralelo",
+        "en": "Planning and parallel tools"
+      },
+      "purpose": {
+        "pt": "Planeamento prévio: um passo antes do ciclo classifica os pedidos com vários passos e injeta um plano curto (3 a 6 passos). Paralelo: corre ao mesmo tempo as chamadas independentes do mesmo lote.",
+        "en": "Prior planning: a step before the loop classifies multi-step requests and injects a short plan (3 to 6 steps). Parallel: runs the independent calls of the same batch at once."
+      },
+      "when": {
+        "pt": "Ambos desligados por omissão. O planeamento custa uma chamada interna ao modelo sempre que dispara; o paralelo reduz a latência das respostas com várias ferramentas. Ligar por cliente, depois de validar no Agent Tester.",
+        "en": "Both off by default. Planning costs one internal model call whenever it fires; parallel reduces latency on answers with several tools. Turn on per client, after validating in the Agent Tester."
+      },
+      "essential": [
+        "orchestration.agent_planner",
+        "orchestration.parallel_tools"
+      ]
+    },
+    {
+      "key": "loop",
+      "level": "advanced",
+      "title": {
+        "pt": "Ciclo do agente",
+        "en": "Agent loop"
+      },
+      "purpose": {
+        "pt": "No separador Agente: quantas voltas de ferramentas o agente dá por resposta, quantas mensagens do histórico chegam ao modelo e de quantas em quantas interações a conversa se resume.",
+        "en": "On the Agent tab: how many tool turns the agent takes per answer, how many history messages reach the model and every how many interactions the conversation is summarised."
+      },
+      "when": {
+        "pt": "O perfil tem precedência sobre as variáveis de ambiente do backend (AGENT_*, SUMMARY_*) e vale logo no pedido seguinte. Por omissão: 5 voltas (uma base de conhecimento grande beneficia de mais), 20 mensagens e resumo a cada 10 interações (0 desliga). O modelo e o esforço de raciocínio escolhem-se em Frontend → Modelos.",
+        "en": "The profile takes precedence over the backend environment variables (AGENT_*, SUMMARY_*) and applies from the next request. By default: 5 turns (a large knowledge base benefits from more), 20 messages and a summary every 10 interactions (0 turns it off). The model and reasoning effort are chosen in Frontend → Models."
+      },
+      "essential": [
+        "runtime.max_turns",
+        "runtime.max_history_items",
+        "runtime.summary_every_n_turns"
+      ]
+    },
+    {
+      "key": "tasks",
+      "level": "optional",
+      "title": {
+        "pt": "Tarefas do agente",
+        "en": "Agent tasks"
+      },
+      "purpose": {
+        "pt": "Liga, por frente, o agente que continua trabalho de vários passos que espera por alguém: um automatismo da fila à espera de aprovação continua depois da decisão (recusada ou expirada, para) e, no chat, depois de uma aprovação, o agente volta à conversa com o resultado. Num pedido com vários passos, mostra a lista do que vai fazer.",
+        "en": "Turns on, per front, the agent that carries on multi-step work that waits for someone: a queue automation waiting for approval carries on after the decision (rejected or expired, it stops) and, in the chat, after an approval, the agent returns to the conversation with the result. On a multi-step request, it shows the list of what it will do."
+      },
+      "when": {
+        "pt": "Desligado = como até aqui; desligar pausa o agente operador das filas no passo seguinte. A lista de passos e as aprovações no chat só com login. «Plano com critérios» custa mais tokens: ligar por assistente, depois de medir. «Confirmar no sistema depois de cada ação» (ausente = ligado) não tem caixa no separador.",
+        "en": "Off = as before; turning it off pauses the queue operator agent at the next step. The step list and chat approvals only with login. «Plan with criteria» costs more tokens: turn on per assistant, after measuring. «Confirm in the system after each action» (absent = on) has no checkbox on the tab."
+      },
+      "essential": [
+        "agentic.enabled",
+        "agentic.plan_visible"
+      ],
+      "advanced": [
+        "agentic.plan_criteria",
+        "agentic.verify"
+      ],
+      "links": [
+        "agent_approvals"
+      ]
+    },
+    {
+      "key": "budget",
+      "level": "optional",
+      "title": {
+        "pt": "Tetos de cada tarefa",
+        "en": "Ceilings of each task"
+      },
+      "purpose": {
+        "pt": "O máximo de passos (chamadas a ferramentas) e de ações nos sistemas, o prazo e o custo de modelo por tarefa; ao chegar a um, o agente para e diz o que ficou feito e o que falta.",
+        "en": "The maximum steps (tool calls) and actions in systems, the deadline and the model cost per task; on reaching one, the agent stops and says what was done and what is left."
+      },
+      "when": {
+        "pt": "Vazio = 20 passos, 3 ações, 720 h e 0,50 €; limites de 1 a 200 passos, 1 a 50 ações, até 720 h e até 50 €. O prazo conta desde que a tarefa nasce, incluindo a espera por pessoas. Uma automação da fila nunca fica abaixo das chamadas que ela própria define.",
+        "en": "Empty = 20 steps, 3 actions, 720 h and €0.50; limits 1 to 200 steps, 1 to 50 actions, up to 720 h and up to €50. The deadline counts from when the task is born, including waiting for people. A queue automation never goes below the calls it defines."
+      },
+      "essential": [
+        "agentic.budget.steps",
+        "agentic.budget.writes",
+        "agentic.budget.wall_clock_hours",
+        "agentic.budget.cost_eur"
+      ]
+    },
+    {
+      "key": "events",
+      "level": "advanced",
+      "title": {
+        "pt": "Eventos externos",
+        "en": "External events"
+      },
+      "purpose": {
+        "pt": "Que sistemas externos (transportadora, ERP, portal) podem acordar uma tarefa que está à espera, e que eventos cada fonte pode mandar.",
+        "en": "Which external systems (carrier, ERP, portal) may wake a waiting task, and which events each source may send."
+      },
+      "when": {
+        "pt": "O segredo de cada fonte gera-se no separador («Gerar segredo»), fica no Key Vault do cliente (AGENT-EVENTS-<ID>-SECRET; numa Separada, o dela), mostra-se uma única vez e nunca vai para o perfil. Um evento só acorda a tarefa que o espera; nunca cria trabalho novo. Redes vazias = qualquer uma, com a assinatura sempre obrigatória.",
+        "en": "Each source's secret is generated on the tab («Generate secret»), lives in the client's Key Vault (AGENT-EVENTS-<ID>-SECRET; in a Separate variant, its own), is shown only once and never goes into the profile. An event only wakes the task waiting for it; it never creates new work. Empty networks = any, with the signature always required."
+      },
+      "essential": [
+        "agentic.events.sources.id",
+        "agentic.events.sources.events",
+        "agentic.events.sources.enabled"
+      ],
+      "advanced": [
+        "agentic.events.sources.ips"
+      ]
+    },
+    {
+      "key": "mandates",
+      "level": "advanced",
+      "title": {
+        "pt": "Autorizações dos utilizadores",
+        "en": "User authorisations"
+      },
+      "purpose": {
+        "pt": "Deixa cada pessoa com login autorizar o assistente a agir por ela, numa categoria e até uma data (ex.: «tratar das minhas leads pendentes até 31 de dezembro»), dada e revogada no chat. Aqui definem-se as categorias.",
+        "en": "Lets each signed-in person authorise the assistant to act on their behalf, in a category and until a date (e.g. «handle my pending leads until 31 December»), given and revoked in the chat. The categories are defined here."
+      },
+      "when": {
+        "pt": "Nunca alarga as regras das ações: numa tarefa que age pela pessoa, uma ação coberta com regra «confirmar» corre sem voltar a perguntar; «aprovar» continua a pedir outra pessoa e uma ação sem regra não corre. As ações escolhem-se das que têm regra nesta frente (e contact.ask, contact.tell). Prazo de 1 a 90 dias; o nome traduz-se nas línguas do cliente.",
+        "en": "It never widens the action rules: in a task acting for the person, a covered action with a «confirm» rule runs without asking again; «approve» still asks another person and an action without a rule does not run. Actions are chosen among those with a rule on this front (plus contact.ask, contact.tell). Term 1 to 90 days; the name is translated into the client's languages."
+      },
+      "essential": [
+        "agentic.user_mandates.enabled",
+        "agentic.user_mandates.categories.id",
+        "agentic.user_mandates.categories.label",
+        "agentic.user_mandates.categories.actions",
+        "agentic.user_mandates.categories.max_days"
+      ],
+      "links": [
+        "mandate_actions"
+      ]
+    },
+    {
+      "key": "procedures",
+      "level": "advanced",
+      "title": {
+        "pt": "Procedimentos e pacotes de regras",
+        "en": "Procedures and rule packages"
+      },
+      "purpose": {
+        "pt": "Procedimentos (SKILL.md: como se faz uma tarefa neste cliente) e pacotes de regras assinados (normas que só apertam as regras das ações), importados, revistos e aprovados nos quadros do separador.",
+        "en": "Procedures (SKILL.md: how a task is done for this client) and signed rule packages (norms that only tighten the action rules), imported, reviewed and approved in the tab's boards."
+      },
+      "when": {
+        "pt": "Mudam-se só nos quadros: o Guardar do editor recusa outra lista e o backend só aceita a do Studio. Aprovar é só para administradores do Studio, com a licença e os avisos confirmados. Um procedimento orienta, nunca autoriza. Um pacote começa em «Só registar»; «Aplicar» exige as Regras de ações ligadas. Na promoção para prod seguem só as versões aprovadas.",
+        "en": "Changed only in the boards: the editor's Save refuses another list and the backend only accepts the Studio's. Approving is for Studio administrators only, with the licence and warnings confirmed. A procedure guides, never authorises. A package starts in «Log only»; «Apply» requires the Action rules on. Promotion to prod carries only approved versions."
+      },
+      "essential": [
+        "agentic.skills",
+        "agentic.packages"
+      ],
+      "links": [
+        "mcp_skills"
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "No Agent Tester: um pedido com vários passos (a lista aparece, respeita os tetos e as escritas correm em ensaio) e perguntas dentro e fora dos documentos para a ordem das fontes. No separador Tarefas do agente, o Resumo e a Avaliação contínua mostram as tarefas reais; «Desativar agentes» é a paragem de emergência.",
+        "en": "In the Agent Tester: a multi-step request (the list shows, respects the ceilings and writes run as a dry run) and questions inside and outside the documents for the order of sources. On the Agent tasks tab, the Summary and Continuous evaluation show the real tasks; «Deactivate agents» is the emergency stop."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "web_tool",
+      "direction": "in",
+      "module": "tools",
+      "path": "tools.enabled",
+      "expects": "search_web",
+      "title": {
+        "pt": "Ferramenta de pesquisa web",
+        "en": "Web search tool"
+      },
+      "purpose": {
+        "pt": "As estratégias com web só a usam com a search_web ligada nas Ferramentas (e «Permitir a ferramenta de web» ligado).",
+        "en": "Web strategies only use it with search_web on in Tools (and «Allow the web tool» on)."
+      }
+    },
+    {
+      "key": "agent_approvals",
+      "direction": "in",
+      "module": "action_rules",
+      "path": "actionRules.enabled",
+      "expects": true,
+      "title": {
+        "pt": "Aprovações das regras de ações",
+        "en": "Action rule approvals"
+      },
+      "purpose": {
+        "pt": "As tarefas esperam pelas aprovações que as regras «Aprovar» criam; os pacotes de regras só se aplicam com as regras ligadas.",
+        "en": "Tasks wait for the approvals that «Approve» rules create; rule packages only apply with the rules on."
+      }
+    },
+    {
+      "key": "mandate_actions",
+      "direction": "in",
+      "module": "action_rules",
+      "path": "actionRules.rules.action",
+      "title": {
+        "pt": "Ações cobertas pelas autorizações",
+        "en": "Actions covered by authorisations"
+      },
+      "purpose": {
+        "pt": "Uma categoria de autorização só cobre ações que já têm regra em Regras de ações nesta frente.",
+        "en": "An authorisation category only covers actions that already have a rule in Action rules on this front."
+      }
+    },
+    {
+      "key": "mcp_skills",
+      "direction": "in",
+      "module": "mcp",
+      "path": "mcp.enabled",
+      "expects": true,
+      "title": {
+        "pt": "Procedimentos de um servidor MCP",
+        "en": "Procedures from an MCP server"
+      },
+      "purpose": {
+        "pt": "«Propor a partir de um servidor MCP» lê as skills que um servidor do assistente publica; com o MCP desligado nada se lê.",
+        "en": "«Propose from an MCP server» reads the skills an assistant's server publishes; with MCP off nothing is read."
+      }
+    }
+  ]
+}

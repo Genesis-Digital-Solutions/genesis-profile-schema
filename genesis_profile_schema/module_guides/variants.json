@@ -1,0 +1,248 @@
+{
+  "module": "variants",
+  "order": 60,
+  "title": {
+    "pt": "Variantes",
+    "en": "Variants"
+  },
+  "summary": {
+    "pt": "Várias frentes do mesmo backend e frontend, escolhidas pelo link (?uc=slug): o modo multi-perfil, criar cada variante Partilhada ou Separada, ativá-la, desativá-la e testá-la, comparar com o principal e o Modo Convidado das demos públicas. Só no perfil principal.",
+    "en": "Several fronts on the same backend and frontend, chosen by link (?uc=slug): the multi-profile mode, creating each variant as Shared or Separate, enabling, disabling and testing it, comparing with the main profile and Guest Mode for public demos. Main profile only."
+  },
+  "scope": "profile",
+  "root": "multiProfile",
+  "steps": [
+    {
+      "key": "mode",
+      "level": "essential",
+      "title": {
+        "pt": "Modo multi-perfil",
+        "en": "Multi-profile mode"
+      },
+      "purpose": {
+        "pt": "O interruptor geral: desligado, o backend ignora o ?uc= por completo e serve sempre o perfil principal.",
+        "en": "The master switch: off, the backend ignores ?uc= entirely and always serves the main profile."
+      },
+      "essential": [
+        "multiProfile.enabled"
+      ],
+      "when": {
+        "pt": "Ligar antes de publicar a primeira variante. Com variantes e o modo desligado, todos os links ?uc= mostram a página de indisponível — nunca caem no principal. A alteração chega ao backend em até 5 minutos.",
+        "en": "Turn it on before publishing the first variant. With variants and the mode off, every ?uc= link shows the unavailable page — never the main profile. The change reaches the backend within 5 minutes."
+      }
+    },
+    {
+      "key": "create",
+      "level": "essential",
+      "title": {
+        "pt": "Criar a variante: Partilhada ou Separada",
+        "en": "Create the variant: Shared or Separate"
+      },
+      "purpose": {
+        "pt": "O slug do link e o modo, que não se muda depois. Partilhada usa ao vivo o que o principal tem (login, índice, MCP, regras, correções), salvo o que mudar nela; Separada não usa nada do principal.",
+        "en": "The link slug and the mode, which cannot be changed later. Shared uses live what the main profile has (sign-in, index, MCP, rules, corrections), except what it changes; Separate uses nothing from the main profile."
+      },
+      "essential": [
+        "variantMode",
+        "multiProfile.slugs"
+      ],
+      "links": [
+        "private_main"
+      ],
+      "decision": {
+        "key": "variant_kind",
+        "question": {
+          "pt": "Partilhada ou Separada?",
+          "en": "Shared or Separate?"
+        },
+        "rule": {
+          "pt": "Mesmo cliente, outro uso ou outras pessoas (ex.: uma frente interna com login ao lado do assistente público) → Partilhada. Separada quando a frente é de outra entidade, ou não pode ver nada do principal (índice, MCP, regras). Com o principal a pedir login ou com «Quem pode entrar», uma frente pública TEM de ser Separada.",
+          "en": "Same client, another use or other people (e.g. an internal front with sign-in next to the public assistant) → Shared. Separate when the front belongs to another entity, or must not see anything from the main profile (index, MCP, rules). With the main profile requiring sign-in or with «Who can enter», a public front MUST be Separate."
+        },
+        "options": [
+          {
+            "key": "shared",
+            "title": {
+              "pt": "Partilhada",
+              "en": "Shared"
+            },
+            "when": {
+              "pt": "Mesmo cliente, outro uso ou outras pessoas; herda o que é do cliente e muda só o que difere.",
+              "en": "Same client, another use or other people; inherits what belongs to the client and changes only what differs."
+            }
+          },
+          {
+            "key": "separate",
+            "title": {
+              "pt": "Separada",
+              "en": "Separate"
+            },
+            "when": {
+              "pt": "Outra entidade, ou não pode ver nada do principal — como a frente pública de um principal privado.",
+              "en": "Another entity, or must see nothing from the main profile — like the public front of a private main profile."
+            }
+          }
+        ]
+      },
+      "when": {
+        "pt": "Slug: minúsculas, dígitos e hífens, até 40, sem hífen no início nem no fim; «base» e «-» são reservados. A Separada nasce desativada, sem índice, MCP, login, instruções, filas, contactos, canais de saída nem documentos legais do principal: configura-se e só depois se ativa. «Criar a partir de…» parte de outra variante ou de outro cliente.",
+        "en": "Slug: lowercase, digits and hyphens, up to 40, no hyphen at the start or end; «base» and «-» are reserved. A Separate variant starts disabled, without the main profile's index, MCP, sign-in, instructions, queues, contacts, outbound channels or legal documents: configure it, then enable it. «Create from…» starts from another variant or another client."
+      },
+      "examples": [
+        {
+          "pt": "Câmara com assistente público e frente interna para os funcionários, com login: Partilhada.",
+          "en": "Municipality with a public assistant and an internal front for staff, with sign-in: Shared."
+        },
+        {
+          "pt": "Empresa com assistente interno com login e uma frente pública no site: Separada.",
+          "en": "Company with an internal assistant with sign-in and a public front on the website: Separate."
+        }
+      ]
+    },
+    {
+      "key": "activate",
+      "level": "essential",
+      "title": {
+        "pt": "Ativar, desativar e testar",
+        "en": "Enable, disable and test"
+      },
+      "purpose": {
+        "pt": "▶️ Ativar publica a variante no link; ⏸️ Desativar tira-a sem apagar o perfil; 🧪 Testar pede a configuração ao backend como o browser de um visitante.",
+        "en": "▶️ Enable publishes the variant on its link; ⏸️ Disable takes it down without deleting the profile; 🧪 Test asks the backend for the configuration like a visitor's browser."
+      },
+      "essential": [
+        "multiProfile.disabledSlugs"
+      ],
+      "links": [
+        "separate_index"
+      ],
+      "decision": {
+        "key": "separate_audience",
+        "question": {
+          "pt": "Esta variante Separada é do mesmo cliente ou de outro cliente?",
+          "en": "Is this Separate variant the same client or another client?"
+        },
+        "rule": {
+          "pt": "Ao ativar uma Separada, o Studio pergunta. Com conta própria de créditos (página Créditos) é de outro cliente: os pedidos, os Casos, o registo de ações e as pessoas dela só se veem nela e no Studio. Sem conta própria é do mesmo cliente e o principal vê tudo dela. Uma Partilhada é sempre do mesmo cliente.",
+          "en": "When enabling a Separate variant, the Studio asks. With its own credit account (Credits page) it is another client: its requests, Cases, action log and people are only seen in it and in the Studio. Without one it is the same client and the main profile sees all of it. A Shared variant is always the same client."
+        },
+        "options": [
+          {
+            "key": "same_client",
+            "title": {
+              "pt": "Mesmo cliente",
+              "en": "Same client"
+            },
+            "when": {
+              "pt": "Sem conta própria de créditos; o principal vê os pedidos, os Casos e as pessoas dela.",
+              "en": "No own credit account; the main profile sees its requests, Cases and people."
+            }
+          },
+          {
+            "key": "other_client",
+            "title": {
+              "pt": "Outro cliente",
+              "en": "Another client"
+            },
+            "when": {
+              "pt": "Outra entidade, com conta própria de créditos criada na página Créditos.",
+              "en": "Another entity, with its own credit account created on the Credits page."
+            }
+          }
+        ]
+      },
+      "when": {
+        "pt": "Uma Separada pública (sem login obrigatório nem «Quem pode entrar») com filas com gatilhos não se ativa: exige-se o login, «Quem pode entrar» ou tiram-se os gatilhos. O backend recusa uma frente mal isolada com a página «ainda não está pronto», nunca o principal no lugar dela. 🗑️ apaga a variante e pergunta se apaga também os dados dela (painel próprio).",
+        "en": "A public Separate variant (no required sign-in nor «Who can enter») with queues with triggers is not enabled: require sign-in, set «Who can enter» or remove the triggers. The backend refuses a badly isolated front with the «not ready yet» page, never the main profile in its place. 🗑️ deletes the variant and asks whether to delete its data too (own panel)."
+      }
+    },
+    {
+      "key": "compare",
+      "level": "optional",
+      "title": {
+        "pt": "Comparar com o base",
+        "en": "Compare with the base"
+      },
+      "purpose": {
+        "pt": "🧭 Comparar mostra cada secção da variante ao lado do principal, permite voltar a herdar uma secção e repor a versão anterior da variante.",
+        "en": "🧭 Compare shows each section of the variant next to the main profile, lets you re-inherit a section and restore the variant's previous version."
+      },
+      "when": {
+        "pt": "Numa Partilhada, para ver o que difere antes de mexer. Numa Separada não há «Voltar a herdar». Cada variante edita-se como um perfil normal com ✏️ Editar.",
+        "en": "On a Shared variant, to see what differs before changing it. A Separate variant has no «Re-inherit». Each variant is edited like a normal profile with ✏️ Edit."
+      }
+    },
+    {
+      "key": "guest",
+      "level": "advanced",
+      "title": {
+        "pt": "Modo Convidado (demos públicas)",
+        "en": "Guest Mode (public demos)"
+      },
+      "purpose": {
+        "pt": "Visitantes entram sem login com uma identidade automática; conversas, pedidos e envios ficam isolados entre visitantes, com orçamento diário e limites por visitante.",
+        "en": "Visitors enter without login with an automatic identity; conversations, requests and uploads stay isolated between visitors, with a daily budget and per-visitor limits."
+      },
+      "essential": [
+        "guestAccess.enabled",
+        "guestAccess.dailyBudgetEur",
+        "guestAccess.uploads.enabled"
+      ],
+      "advanced": [
+        "guestAccess.realtimeSessionEstEur",
+        "guestAccess.uploads.pdfOnly",
+        "guestAccess.uploads.maxMb",
+        "guestAccess.uploads.maxFiles",
+        "guestAccess.rateLimits"
+      ],
+      "when": {
+        "pt": "Só atua em backends marcados como demo (variável DEMO_ENVIRONMENT); num backend de cliente fica inerte. O orçamento é uma decisão comercial: ao esgotar-se, a variante desativa-se até à meia-noite UTC (0 = sem orçamento). Envios desligados por omissão — o maior risco; só com «Só PDF» e limites.",
+        "en": "Only acts on backends marked as demo (DEMO_ENVIRONMENT variable); on a client backend it is inert. The budget is a commercial decision: when used up, the variant disables itself until midnight UTC (0 = no budget). Uploads off by default — the biggest risk; only with «PDF only» and limits."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "O que falta, 🧪 Testar em cada variante e abrir o link ?uc=slug: o site da frente abre com a marca, o login e o índice certos, e o Agent Tester responde com o perfil dela.",
+        "en": "What is missing, 🧪 Test on each variant and open the ?uc=slug link: the front's site opens with the right branding, sign-in and index, and the Agent Tester answers with its profile."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "private_main",
+      "direction": "in",
+      "module": "auth",
+      "path": "frontend.auth.mode",
+      "expects": "required",
+      "title": {
+        "pt": "Principal com login obrigatório",
+        "en": "Main profile with required sign-in"
+      },
+      "purpose": {
+        "pt": "Com o principal a pedir login (ou com «Quem pode entrar»), o Studio recusa uma Partilhada pública: uma frente pública tem de ser Separada.",
+        "en": "With the main profile requiring sign-in (or with «Who can enter»), the Studio refuses a public Shared variant: a public front must be Separate."
+      }
+    },
+    {
+      "key": "separate_index",
+      "direction": "in",
+      "module": "retrieval",
+      "path": "retrieval.search_index_names",
+      "title": {
+        "pt": "Índice próprio da Separada",
+        "en": "Separate variant's own index"
+      },
+      "purpose": {
+        "pt": "Uma Separada não usa o índice do principal (o Guardar recusa-o): sem índice próprio, não tem base de conhecimento.",
+        "en": "A Separate variant does not use the main profile's index (Save refuses it): without its own index, it has no knowledge base."
+      }
+    }
+  ]
+}

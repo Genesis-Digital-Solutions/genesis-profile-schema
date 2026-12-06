@@ -1,0 +1,238 @@
+{
+  "module": "team",
+  "order": 65,
+  "title": {
+    "pt": "Equipa e papéis",
+    "en": "Team and roles"
+  },
+  "summary": {
+    "pt": "Quem do cliente pode fazer o quê no produto: aprovar ações, tratar filas, o Intake, os Casos, a triagem de CVs, as atas e entrar em cada frente. O login diz quem é a pessoa; a Equipa diz o que ela pode fazer. As pessoas vivem no core do cliente (gravam logo); o resto grava com o perfil. O cliente gere o mesmo no GAIBO.",
+    "en": "Who at the client can do what in the product: approve actions, handle queues, Intake, Cases, CV screening, minutes and enter each front. Login says who the person is; the Team says what they can do. People live in the client core (saved at once); the rest saves with the profile. The client manages the same in GAIBO."
+  },
+  "scope": "profile",
+  "root": "team",
+  "steps": [
+    {
+      "key": "login_first",
+      "level": "essential",
+      "title": {
+        "pt": "Login primeiro",
+        "en": "Login first"
+      },
+      "purpose": {
+        "pt": "A Equipa precisa de um login que identifique as pessoas, em qualquer frente do cliente (separador Autenticação): Microsoft com a organização definida, ou um emissor com «Vale para a equipa — domínios de email». O widget identifica visitantes do site e nunca recebe papéis da equipa.",
+        "en": "The Team needs a login that identifies people, on any front of the client (Authentication tab): Microsoft with the organisation set, or an issuer with «Valid for the team — email domains». The widget identifies site visitors and never gets team roles."
+      },
+      "links": [
+        "login"
+      ],
+      "when": {
+        "pt": "Sem login em nenhuma frente, o Studio recusa ligar a Equipa (só avisa quando o login pode vir do servidor do cliente, que decide ao gravar) e o separador avisa que ninguém se liga à sua ficha. Os Casos (Verificação Documental) exigem um login Microsoft que confirme a organização.",
+        "en": "With no login on any front, the Studio refuses to turn the Team on (it only warns when the login may come from the client's server, which decides on save) and the tab warns that nobody gets linked to their record. Cases (Document Verification) require a Microsoft login that confirms the organisation."
+      }
+    },
+    {
+      "key": "enable_areas",
+      "level": "essential",
+      "title": {
+        "pt": "Ligar a equipa e as áreas",
+        "en": "Turn the team and the areas on"
+      },
+      "purpose": {
+        "pt": "«Equipa ligada» e, em «Áreas deste cliente», «Passar a gerir na equipa» em cada área a usar: acesso às frentes, aprovações, filas, Intake, Casos, triagem de CVs, transcrição e atas, ferramentas de documentos. Uma área só aparece quando o cliente a tem configurada; passar a gerir traz os papéis prontos dela.",
+        "en": "«Team on» and, under «This client's areas», «Manage in the team» on each area to use: access to fronts, approvals, queues, Intake, Cases, CV screening, transcription and minutes, document tools. An area only shows when the client has it configured; managing it brings its ready roles."
+      },
+      "essential": [
+        "team.enabled",
+        "team.modules.variant_access",
+        "team.modules.approvals",
+        "team.modules.queues",
+        "team.modules.intake",
+        "team.modules.docver",
+        "team.modules.cv",
+        "team.modules.minutes",
+        "team.modules.documents"
+      ],
+      "when": {
+        "pt": "Desligada, o produto comporta-se como até aqui. Filas, triagem de CVs, atas e documentos passam a EXIGIR o papel: quem hoje os usa sem papel (também visitantes sem login) deixa de poder até o receber — a confirmação avisa. Nas outras áreas os papéis somam-se ao que já existe. Aplica-se com o Guardar (até 5 minutos a chegar ao core).",
+        "en": "Off, the product behaves as before. Queues, CV screening, minutes and documents then REQUIRE the role: whoever uses them today without it (including visitors without login) loses access until they get it — the confirmation warns. In the other areas roles add to what already exists. Applies on Save (up to 5 minutes to reach the core)."
+      },
+      "examples": [
+        {
+          "pt": "Câmara com fila de reclamações: gerir as Filas e dar «Operador da fila» aos técnicos.",
+          "en": "Municipality with a complaints queue: manage Queues and give «Queue operator» to the staff."
+        },
+        {
+          "pt": "Empresa com triagem de CVs: gerir a triagem e dar «Recrutador» só na frente de RH.",
+          "en": "Company with CV screening: manage screening and give «Recruiter» only on the HR front."
+        }
+      ]
+    },
+    {
+      "key": "people",
+      "level": "essential",
+      "title": {
+        "pt": "Pessoas e convites",
+        "en": "People and invitations"
+      },
+      "purpose": {
+        "pt": "Em Pessoas: o email com que a pessoa entra, o nome, o papel e onde vale (principal e Partilhadas, só o principal, ou uma variante) e «Adicionar». Grava logo no core. Com os convites ativos sai um convite Microsoft que liga a conta à ficha; o estado passa de «Convidada» a «Ativa».",
+        "en": "In People: the email the person signs in with, the name, the role and where it applies (main and Shared, main only, or one variant) and «Add». It saves straight to the core. With invitations on, a Microsoft invitation goes out that links the account to the record; the state goes from «Invited» to «Active»."
+      },
+      "when": {
+        "pt": "Os papéis só se dão depois de o perfil gravado. Menor privilégio: dar o papel só na frente onde a pessoa trabalha; «Gerir a equipa» só vale em principal e Partilhadas. «Ativar convites» pede o login de um administrador do tenant do cliente (num tenant só do cliente, o link para ele). Quem são as pessoas e que papel têm só o cliente sabe.",
+        "en": "Roles can only be given after the profile is saved. Least privilege: give the role only on the front where the person works; «Manage the team» only applies to main and Shared. «Enable invites» asks for an admin login of the client's tenant (on a client-only tenant, the link for them). Who the people are and which role they get only the client knows."
+      }
+    },
+    {
+      "key": "entry",
+      "level": "essential",
+      "title": {
+        "pt": "Quem pode usar o assistente",
+        "en": "Who can use the assistant"
+      },
+      "purpose": {
+        "pt": "No bloco Segurança: «Qualquer conta com login» (omissão) ou «Só as pessoas da equipa». Com «só a equipa», o backend recusa quem fez login mas não é da equipa, e quem sai da equipa deixa de entrar no máximo em 30 segundos, mesmo com a conta no tenant.",
+        "en": "In the Security block: «Any signed-in account» (default) or «Team only». With «team only», the backend refuses whoever signed in but is not in the team, and whoever leaves the team can no longer get in within 30 seconds, even with the account still in the tenant."
+      },
+      "essential": [
+        "team.entry"
+      ],
+      "when": {
+        "pt": "«Só a equipa» exige o login obrigatório, que passa a valer também nas variantes Partilhadas (as Separadas não mudam), e só se escolhe com a equipa deste cliente legível. A frase «Quem entra hoje» diz o que o login gravado aceita. «Verificar a segurança do tenant» só lê, com o login de um administrador.",
+        "en": "«Team only» requires mandatory login, which then also applies to Shared variants (Separate ones do not change), and can only be chosen with this client's team readable. The «Who gets in today» sentence says what the saved login accepts. «Check tenant security» only reads, with an admin login."
+      },
+      "decision": {
+        "key": "team_entry",
+        "question": {
+          "pt": "Quem pode usar o assistente: qualquer conta que o login aceite, ou só as pessoas da equipa?",
+          "en": "Who can use the assistant: any account the login accepts, or only team members?"
+        },
+        "rule": {
+          "pt": "Com «Qualquer conta com login», qualquer conta aceite pelo login entra, mesmo sem estar na equipa (sem papéis); um fornecedor que não é uma organização Microsoft deixa entrar qualquer conta registada nele. Num tenant dedicado recomenda-se «Só as pessoas da equipa»: senão qualquer convidado do tenant entra, também quem foi convidado só para o backoffice.",
+          "en": "With «Any signed-in account», any account the login accepts gets in, even outside the team (without roles); a provider that is not a Microsoft organisation lets in any account registered with it. On a dedicated tenant «Team only» is recommended: otherwise any guest of the tenant gets in, including people invited only to the back office."
+        },
+        "options": [
+          {
+            "key": "anyone",
+            "title": {
+              "pt": "Qualquer conta com login",
+              "en": "Any signed-in account"
+            },
+            "when": {
+              "pt": "O assistente serve toda a organização (ou o público com login) e a Equipa só dá papéis a quem trabalha nos módulos.",
+              "en": "The assistant serves the whole organisation (or the public with login) and the Team only gives roles to those working in the modules."
+            }
+          },
+          {
+            "key": "team",
+            "title": {
+              "pt": "Só as pessoas da equipa",
+              "en": "Team only"
+            },
+            "when": {
+              "pt": "Assistente interno só para pessoas escolhidas, ou tenant dedicado gerido pela Genesis; exige o login obrigatório.",
+              "en": "Internal assistant for chosen people only, or a dedicated tenant managed by Genesis; requires mandatory login."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "notify",
+      "level": "optional",
+      "title": {
+        "pt": "Avisos à equipa",
+        "en": "Team notices"
+      },
+      "purpose": {
+        "pt": "Emails às pessoas que tratam o trabalho que entra por email, em Filas e Verificação Documental: trabalho novo (um resumo, no máximo um por hora) e trabalho parado (pedidos fora do prazo ou à espera do ERP; casos por reclamar a 7 dias de se apagarem; uma vez por dia). Cada pessoa recebe só o que pode ver, nunca o conteúdo nem quem enviou.",
+        "en": "Emails to the people who handle work that comes in by email, in Queues and Document Verification: new work (a summary, at most one per hour) and stuck work (requests past the deadline or waiting on the ERP; unclaimed cases 7 days before deletion; once a day). Each person only gets what they can see, never the content or the sender."
+      },
+      "essential": [
+        "team.notify.queues.new",
+        "team.notify.queues.stale",
+        "team.notify.docver.new",
+        "team.notify.docver.stale"
+      ],
+      "when": {
+        "pt": "Só numa área gerida pela equipa. Precisa do envio de email do cliente (ACS ou a caixa de saída do Studio).",
+        "en": "Only in an area managed by the team. Needs the client's email sending (ACS or the Studio outbox)."
+      }
+    },
+    {
+      "key": "roles",
+      "level": "advanced",
+      "title": {
+        "pt": "Papéis (Avançado)",
+        "en": "Roles (Advanced)"
+      },
+      "purpose": {
+        "pt": "Mudar o nome de um papel, criar papéis próprios com capacidades (algumas limitam-se a filas ou regras: vazio = todas) e repor os papéis prontos de uma área. Se a TI do cliente o exigir, os papéis ou grupos do Entra que também valem como o papel. Numa Separada, os «Papéis desta frente».",
+        "en": "Rename a role, create custom roles with capabilities (some can be limited to queues or rules: empty = all) and restore an area's ready roles. If the client's IT requires it, the Entra roles or groups that also count as the role. On a Separate variant, the «Roles of this front»."
+      },
+      "essential": [
+        "team.roles.id",
+        "team.roles.label",
+        "team.roles.capabilities"
+      ],
+      "advanced": [
+        "team.roles.entra.roles",
+        "team.roles.entra.groups"
+      ],
+      "when": {
+        "pt": "Na maioria dos clientes os papéis prontos chegam: basta atribuir. Os papéis do Entra são uma alternativa avançada, só de um emissor que é o diretório do cliente; os grupos só com o Entra de empresa. Grava com o perfil.",
+        "en": "For most clients the ready roles are enough: just assign them. Entra roles are an advanced alternative, only from an issuer that is the client's directory; groups only with company Entra. Saves with the profile."
+      }
+    },
+    {
+      "key": "health",
+      "level": "advanced",
+      "title": {
+        "pt": "Saúde da equipa — sinais da fase 2",
+        "en": "Team health — phase 2 signals"
+      },
+      "purpose": {
+        "pt": "O painel «Saúde da equipa» mostra sinais de higiene e risco, nunca de desempenho por pessoa. Os sinais da fase 2 (ativação dos convites, aprovações «a carimbo» por regra e frente, acessos negados) ligam-se no próprio painel.",
+        "en": "The «Team health» panel shows hygiene and risk signals, never per-person performance. Phase 2 signals (invitation activation, «rubber-stamp» approvals by rule and front, denied access) are turned on in the panel itself."
+      },
+      "essential": [
+        "team.insights_phase2"
+      ],
+      "when": {
+        "pt": "Desligados por omissão. Só a Genesis os liga, depois de o DPO validar o tamanho mínimo de grupo, as retenções e o texto de transparência. Desligado, o assistente nem regista os acessos negados.",
+        "en": "Off by default. Only Genesis turns them on, after the DPO validates the minimum group size, retention and transparency text. Off, the assistant does not even record denied access."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "Os problemas do bloco aparecem por cima (nenhum papel gere a equipa, área sem papel). Confirmar que cada pessoa passa a «Ativa» depois de entrar e, no separador Acesso, o que cada uma pode fazer; testar com uma conta da equipa e uma de fora.",
+        "en": "The block's problems show at the top (no role manages the team, area without a role). Check each person becomes «Active» after signing in and, in the Access tab, what each can do; test with a team account and an outside one."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "login",
+      "direction": "in",
+      "module": "auth",
+      "path": "frontend.auth.mode",
+      "required": true,
+      "title": {
+        "pt": "Login que identifica as pessoas",
+        "en": "Login that identifies people"
+      },
+      "purpose": {
+        "pt": "Sem um login que identifique as pessoas, em pelo menos uma frente do cliente, ninguém se liga à sua ficha nem recebe papéis, e o Studio recusa ligar a Equipa.",
+        "en": "Without a login that identifies people, on at least one front of the client, nobody gets linked to their record or receives roles, and the Studio refuses to turn the Team on."
+      }
+    }
+  ]
+}

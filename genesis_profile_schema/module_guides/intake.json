@@ -1,6 +1,6 @@
 {
   "module": "intake",
-  "order": 20,
+  "order": 85,
   "title": {
     "pt": "Intake (questionários)",
     "en": "Intake (questionnaires)"
@@ -352,7 +352,7 @@
     {
       "key": "team_area",
       "direction": "out",
-      "module": "team_area",
+      "module": "frontend",
       "path": "frontend.features.intakeTeam",
       "title": {
         "pt": "Área da equipa (site do cliente)",

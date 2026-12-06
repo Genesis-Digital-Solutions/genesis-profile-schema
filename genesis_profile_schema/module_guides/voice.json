@@ -1,0 +1,367 @@
+{
+  "module": "voice",
+  "order": 92,
+  "title": {
+    "pt": "Voz",
+    "en": "Voice"
+  },
+  "summary": {
+    "pt": "Atendimento por voz em tempo real: chamadas telefónicas (SIP) e conversa por voz no widget do site. Responde com a base de conhecimento; regista pedidos só com fila e transfere para uma pessoa só com destino — o que não está configurado nem é mencionado ao modelo. Pode consultar o assistente completo e guardar a transcrição, com a autorização do cliente.",
+    "en": "Real-time voice service: phone calls (SIP) and voice conversation in the website widget. It answers from the knowledge base; it logs requests only with a queue and transfers to a person only with a destination — what is not configured is not even mentioned to the model. It can consult the full assistant and keep the transcript, with the client's authorisation."
+  },
+  "scope": "profile",
+  "root": "voice",
+  "steps": [
+    {
+      "key": "phone",
+      "level": "essential",
+      "title": {
+        "pt": "Atender chamadas",
+        "en": "Answer calls"
+      },
+      "purpose": {
+        "pt": "«Ativar canal de voz» cria o bloco desligado e sem fila. «Atender chamadas» liga o telefone: ao guardar, o rollout seguinte cria o que falta (domínio próprio e deployment realtime na conta de IA, Container App de voz e webhook). O deployment é o modelo realtime do recurso de voz («Detetar» lista os que existem).",
+        "en": "«Enable voice channel» creates the block off and without a queue. «Answer calls» turns the phone on: after saving, the next rollout creates what is missing (custom domain and realtime deployment on the AI account, voice Container App and webhook). The deployment is the realtime model of the voice resource («Detect» lists the existing ones)."
+      },
+      "essential": [
+        "voice.enabled",
+        "voice.deployment"
+      ],
+      "when": {
+        "pt": "O Container App de voz fica sempre ligado e tem custo: liga-se de propósito. Desligado, o gateway rejeita as chamadas (603) sem custo de modelo. Sem deployment todas as chamadas são rejeitadas. A linha telefónica atende sempre com o perfil principal; uma variante não tem linha própria. A capacidade (réplicas fixas e tamanho) ajusta-se no cartão da tab, fora das horas de atendimento.",
+        "en": "The voice Container App stays always on and has a cost: turn it on on purpose. Off, the gateway rejects calls (603) at no model cost. Without a deployment every call is rejected. The phone line always answers with the main profile; a variant has no line of its own. Capacity (fixed replicas and size) is set in the tab's card, outside service hours."
+      },
+      "examples": [
+        {
+          "pt": "Câmara municipal: preset «🏛️ Tickets municipais» (tab Filas), que traz o telefone ligado, a fila, as categorias e a transferência.",
+          "en": "Municipality: the «🏛️ Municipal tickets» preset (Queues tab), which brings the phone on, the queue, the categories and the transfer."
+        }
+      ]
+    },
+    {
+      "key": "speech",
+      "level": "essential",
+      "title": {
+        "pt": "Voz, saudação e instruções",
+        "en": "Voice, greeting and instructions"
+      },
+      "purpose": {
+        "pt": "A voz (10 vozes do Realtime), a saudação por língua ativa do frontend e as instruções próprias deste cliente, que se juntam à base embutida. A abertura leva sempre o aviso de IA escrito pelo sistema, seguido da saudação.",
+        "en": "The voice (10 Realtime voices), the greeting per enabled frontend language and this client's own instructions, which add to the built-in base. The opening always carries the AI notice written by the system, followed by the greeting."
+      },
+      "essential": [
+        "voice.voice",
+        "voice.greeting"
+      ],
+      "advanced": [
+        "voice.language",
+        "voice.instructions"
+      ],
+      "when": {
+        "pt": "O sotaque depende da voz: ouvir 2 ou 3 chamadas antes de a fixar. Sem saudação numa língua, a conversa abre só com o aviso de IA nessa língua (🌐 Traduzir preenche as vazias). Nas instruções, só âmbito e limites do cliente — «Ver instruções efetivas» mostra o que a base já cobre. A língua deduz-se da língua por omissão do frontend.",
+        "en": "The accent depends on the voice: listen to 2 or 3 calls before fixing it. Without a greeting in a language, the conversation opens with only the AI notice in that language (🌐 Translate fills the empty ones). In the instructions, only the client's scope and limits — «Show effective instructions» shows what the base already covers. The language is derived from the frontend default language."
+      }
+    },
+    {
+      "key": "requests",
+      "level": "optional",
+      "title": {
+        "pt": "Pedidos na fila",
+        "en": "Requests in a queue"
+      },
+      "purpose": {
+        "pt": "A fila onde a voz regista e consulta pedidos e as categorias de pedidos (uma por linha) que o modelo escolhe ao registar. Sem fila, o assistente só atende e responde, sem uma palavra sobre registar ocorrências.",
+        "en": "The queue where voice logs and looks up requests and the request categories (one per line) the model picks when logging. Without a queue, the assistant only answers, without a word about logging issues."
+      },
+      "essential": [
+        "voice.queue",
+        "voice.category_hints"
+      ],
+      "when": {
+        "pt": "A fila tem de existir na tab Filas com Ciclo de vida (estados e SMS) e a feature «Fila de revisão» ligada para os operadores — o ecrã avisa do que falta. Sem categorias o modelo inventa-as; só contam com fila.",
+        "en": "The queue must exist in the Queues tab with Lifecycle (states and SMS) and the «Review queue» feature on for operators — the screen warns what is missing. Without categories the model invents them; they only count with a queue."
+      }
+    },
+    {
+      "key": "transfer",
+      "level": "optional",
+      "title": {
+        "pt": "Transferência para uma pessoa",
+        "en": "Transfer to a person"
+      },
+      "purpose": {
+        "pt": "Só no telefone: o número para onde o assistente passa a chamada quando pedem uma pessoa ou não consegue resolver, ou vários destinos por assunto (nome, quando transferir, número; com dois ou mais o assistente escolhe pelo assunto e pergunta se não for claro).",
+        "en": "Phone only: the number the assistant transfers the call to when someone asks for a person or it cannot solve it, or several destinations by subject (name, when to transfer, number; with two or more the assistant picks by subject and asks if unclear)."
+      },
+      "essential": [
+        "voice.transfer_number",
+        "voice.transfer_targets.label",
+        "voice.transfer_targets.description",
+        "voice.transfer_targets.number"
+      ],
+      "advanced": [
+        "voice.transfer_targets.id",
+        "voice.transfer_targets.default",
+        "voice.transfer_sip_uri",
+        "voice.transfer_sip_uris"
+      ],
+      "when": {
+        "pt": "Números só de telefone (+351… ou extensão curta); indica-os quem os conhece. Com destinos válidos, substituem o número único. Os destinos SIP (PBX ou SBC do cliente) só a Genesis os escreve e, válidos, ganham ao número. No widget não há transferência.",
+        "en": "Phone numbers only (+351… or a short extension); given by whoever knows them. With valid destinations, they replace the single number. SIP destinations (the client's PBX or SBC) are written only by Genesis and, when valid, win over the number. There is no transfer in the widget."
+      },
+      "examples": [
+        {
+          "pt": "Empresa de águas: «Faturação» (faturas e pagamentos) e «Apoio técnico» (avarias), cada um com o seu número.",
+          "en": "Water utility: «Billing» (invoices and payments) and «Technical support» (faults), each with its own number."
+        }
+      ]
+    },
+    {
+      "key": "transfer_summary",
+      "level": "optional",
+      "title": {
+        "pt": "Resumo da chamada transferida",
+        "en": "Transferred call summary"
+      },
+      "purpose": {
+        "pt": "Quando passa a chamada, o assistente escreve um resumo (quem liga, o que quer, o que já foi tentado): vai por email para os endereços indicados e, com a caixa ligada, cria um pedido na fila da voz com o resumo, o número e o destino.",
+        "en": "When it transfers the call, the assistant writes a summary (who is calling, what they want, what was already tried): it goes by email to the given addresses and, with the box on, creates a request in the voice queue with the summary, the number and the destination."
+      },
+      "essential": [
+        "voice.transfer_summary_emails",
+        "voice.transfer_summary_to_queue"
+      ],
+      "when": {
+        "pt": "Pedido na fila desligado por omissão: nem todas as filas querem estes pedidos. Emails vazios = sem email. Se a transferência falhar, o email diz para ligar de volta. O chamador não recebe SMS.",
+        "en": "Queue request off by default: not every queue wants these requests. Empty emails = no email. If the transfer fails, the email says to call back. The caller gets no SMS."
+      }
+    },
+    {
+      "key": "answers",
+      "level": "optional",
+      "title": {
+        "pt": "Respostas e transparência",
+        "en": "Answers and transparency"
+      },
+      "purpose": {
+        "pt": "Quantos excertos da pesquisa chegam ao modelo para falar (a pesquisa usa a configuração da tab Retrieval), dizer a fonte de cada resposta e a confirmação de que é uma IA durante a conversa.",
+        "en": "How many search excerpts reach the model to speak (the search uses the Retrieval tab settings), stating the source of each answer and the confirmation that it is an AI during the conversation."
+      },
+      "essential": [
+        "voice.kb_top_n",
+        "voice.cite_sources"
+      ],
+      "advanced": [
+        "voice.aiDisclosure"
+      ],
+      "links": [
+        "sources"
+      ],
+      "when": {
+        "pt": "Excertos: 4 por omissão (1 a 10). «Dizer a fonte» (desligado por omissão): sem fonte, a voz não responde e oferece registar o pedido ou transferir. A abertura leva sempre a menção a IA (AI Act, art. 50.º); o interruptor só controla a confirmação durante a conversa — não desligar a pedido do cliente.",
+        "en": "Excerpts: 4 by default (1 to 10). «State the source» (off by default): without a source, voice does not answer and offers to log the request or transfer. The opening always mentions AI (AI Act, art. 50); the switch only controls the confirmation during the conversation — do not turn it off at the client's request."
+      }
+    },
+    {
+      "key": "web",
+      "level": "optional",
+      "title": {
+        "pt": "Voz no widget",
+        "en": "Voice in the widget"
+      },
+      "purpose": {
+        "pt": "Conversa por voz no chat do widget, com a mesma configuração (voz, saudação, instruções, fila), sem transferência. Motor Realtime (turnos, o de sempre) ou GPT-Live (full-duplex: ouve enquanto fala e entrega as perguntas ao assistente completo sem parar). Só com GPT-Live, guardar a transcrição das conversas do site.",
+        "en": "Voice conversation in the widget chat, with the same settings (voice, greeting, instructions, queue), without transfer. Realtime engine (turn-based, the usual) or GPT-Live (full-duplex: listens while it speaks and hands questions to the full assistant without pausing). Only with GPT-Live, keep the transcript of site conversations."
+      },
+      "essential": [
+        "voice.web.enabled",
+        "voice.web.engine"
+      ],
+      "advanced": [
+        "voice.web.live_deployment",
+        "voice.transcription.enabled"
+      ],
+      "links": [
+        "voice_mode"
+      ],
+      "when": {
+        "pt": "Independente do telefone e segue a frente do visitante. Precisa da feature «Modo voz no widget». GPT-Live cobra por segundo (silêncio incluído), tem teto de sessões por subscrição e, se não arrancar, o site cai no Realtime. Transcrição do site: desligada por omissão; exige base legal e menção no DPA, e o visitante vê o aviso.",
+        "en": "Independent from the phone and follows the visitor's front. Needs the «Voice mode in widget» feature. GPT-Live is billed per second (silence included), has a session cap per subscription and, if it does not start, the site falls back to Realtime. Site transcript: off by default; needs a legal basis and a DPA mention, and the visitor sees the notice."
+      }
+    },
+    {
+      "key": "agent",
+      "level": "optional",
+      "title": {
+        "pt": "Agente completo por voz",
+        "en": "Full assistant by voice"
+      },
+      "purpose": {
+        "pt": "Para o que a pesquisa direta não resolve, a voz (telefone e widget) entrega a pergunta ao mesmo assistente do chat — ferramentas, grounding e confirmações — e lê a resposta. Com ele ligado, todas as perguntas de conteúdo passam por ele.",
+        "en": "For what the direct search cannot solve, voice (phone and widget) hands the question to the same assistant as the chat — tools, grounding and confirmations — and reads the answer. With it on, every content question goes through it."
+      },
+      "essential": [
+        "voice.agent.enabled",
+        "voice.agent.mode"
+      ],
+      "advanced": [
+        "voice.agent.timeout_s",
+        "voice.agent.max_speech_chars",
+        "voice.agent.phone_when_login_required"
+      ],
+      "links": [
+        "login_required"
+      ],
+      "when": {
+        "pt": "Desligado por omissão. Modo Rápido recomendado: quanto mais pensa, mais tempo a pessoa espera em silêncio. Cada consulta conta como uma mensagem, além dos minutos. Espera mínima 10 s; resposta mínima 300 caracteres. Com login obrigatório, o telefone só consulta com «Atender por telefone mesmo com login obrigatório», como visitante anónimo.",
+        "en": "Off by default. Fast mode recommended: the more it thinks, the longer the person waits in silence. Each consultation counts as one message, on top of the minutes. Minimum wait 10 s; minimum answer 300 characters. With mandatory login, the phone only consults with «Answer by phone even when sign-in is required», as an anonymous visitor."
+      }
+    },
+    {
+      "key": "call_records",
+      "level": "optional",
+      "title": {
+        "pt": "Transcrição das chamadas e autorização",
+        "en": "Call transcripts and authorisation"
+      },
+      "purpose": {
+        "pt": "Ao telefone nada do que se diz fica guardado sem a prova da autorização escrita do cliente (documento carregado aqui, ou o registo do email), com base legal, finalidade e três confirmações, e sem o aviso falado no início. Com as duas: a transcrição só do assistente e a do munícipe (completa). Sem autorização: a filtrada, com os dados pessoais tapados.",
+        "en": "On the phone nothing said is kept without the proof of the client's written authorisation (a document uploaded here, or the email record), with legal basis, purpose and three confirmations, and without the notice spoken at the start. With both: the assistant-only transcript and the caller's (full). Without authorisation: the filtered one, with personal data masked."
+      },
+      "essential": [
+        "voice.capture_consent.kind",
+        "voice.capture_consent.legal_basis",
+        "voice.capture_consent.purpose",
+        "voice.capture_consent.dpa_updated",
+        "voice.capture_consent.notice_ack",
+        "voice.capture_consent.retention_ack",
+        "voice.capture_notice",
+        "voice.transcription.phone",
+        "voice.transcription.caller",
+        "voice.transcription.filtered"
+      ],
+      "advanced": [
+        "voice.capture_consent.document_sha256",
+        "voice.capture_consent.document_blob",
+        "voice.capture_consent.document_receipt",
+        "voice.capture_consent.email_sender",
+        "voice.capture_consent.email_date",
+        "voice.capture_consent.email_subject",
+        "voice.capture_consent.recorded_by",
+        "voice.capture_consent.recorded_at",
+        "voice.transcription.caller_model",
+        "voice.transcription.retention_days"
+      ],
+      "when": {
+        "pt": "Prova, aviso e confirmações vêm do cliente; o Studio carimba quem registou e quando. O aviso tem até 400 caracteres, números por extenso; mudá-lo desmarca «texto aprovado». O munícipe exige um deployment de transcrição (o Studio garante-o). Retenção vazia = a das conversas. Numa variante a secção não aparece. Com GAIBO, a filtrada só depois dos achados G-2 e G-3.",
+        "en": "Proof, notice and confirmations come from the client; the Studio stamps who recorded it and when. The notice has up to 400 characters, numbers in words; changing it unticks «text approved». The caller needs a transcription deployment (the Studio ensures it). Empty retention = the conversations'. In a variant the section does not show. With GAIBO, filtered only after findings G-2 and G-3."
+      },
+      "decision": {
+        "key": "call_text",
+        "question": {
+          "pt": "O cliente autoriza por escrito guardar o que se diz nas chamadas?",
+          "en": "Does the client authorise in writing keeping what is said in calls?"
+        },
+        "rule": {
+          "pt": "Sem a prova da autorização escrita do cliente e o aviso falado, nada de uma chamada fica guardado — só números e o tema em código. Com as duas, a transcrição completa. Guardar texto de chamadas sem autorização (a filtrada, com dados pessoais tapados) é decisão da Genesis com o cliente, nunca do modelo.",
+          "en": "Without the proof of the client's written authorisation and the spoken notice, nothing from a call is kept — only numbers and the topic as a code. With both, the full transcript. Keeping call text without authorisation (the filtered one, personal data masked) is a decision of Genesis with the client, never of the model."
+        },
+        "options": [
+          {
+            "key": "authorised",
+            "title": {
+              "pt": "Autorizado por escrito",
+              "en": "Authorised in writing"
+            },
+            "when": {
+              "pt": "O cliente deu a autorização escrita: carregar a prova, escrever o aviso e ligar a transcrição completa.",
+              "en": "The client gave written authorisation: upload the proof, write the notice and turn on the full transcript."
+            }
+          },
+          {
+            "key": "filtered",
+            "title": {
+              "pt": "Sem autorização, filtrada",
+              "en": "No authorisation, filtered"
+            },
+            "when": {
+              "pt": "Sem autorização escrita, mas a Genesis e o cliente decidem guardar o texto com os dados pessoais tapados.",
+              "en": "No written authorisation, but Genesis and the client decide to keep the text with personal data masked."
+            }
+          },
+          {
+            "key": "nothing",
+            "title": {
+              "pt": "Nada guardado",
+              "en": "Nothing kept"
+            },
+            "when": {
+              "pt": "Sem autorização nem decisão: as chamadas ficam só com números e o tema (omissão).",
+              "en": "No authorisation or decision: calls keep only numbers and the topic (default)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "Ler «Ver instruções efetivas», fazer 2 ou 3 chamadas de teste (e uma conversa por voz no widget): ouvir a abertura e a voz, registar um pedido e ver na /fila, pedir uma pessoa para testar a transferência. Os segredos VOICE-* gravam-se no Key Vault do cliente, na mesma tab.",
+        "en": "Read «Show effective instructions», make 2 or 3 test calls (and a voice conversation in the widget): listen to the opening and the voice, log a request and see it in /fila, ask for a person to test the transfer. The VOICE-* secrets are saved to the client's Key Vault, in the same tab."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "voice_mode",
+      "direction": "in",
+      "module": "frontend",
+      "path": "frontend.features.voiceMode",
+      "expects": true,
+      "title": {
+        "pt": "Modo voz no widget",
+        "en": "Voice mode in widget"
+      },
+      "purpose": {
+        "pt": "Sem a feature «Modo voz no widget» (tab Features) o botão de conversa nunca aparece no chat; com ela ligada e o canal web desligado, o botão aparece e o backend recusa a sessão.",
+        "en": "Without the «Voice mode in widget» feature (Features tab) the conversation button never shows in the chat; with it on and the web channel off, the button shows and the backend refuses the session."
+      }
+    },
+    {
+      "key": "sources",
+      "direction": "in",
+      "module": "response",
+      "path": "response.show_sources",
+      "expects": true,
+      "title": {
+        "pt": "Fontes do assistente",
+        "en": "Assistant sources"
+      },
+      "purpose": {
+        "pt": "Com «Dizer a fonte» e o agente completo, a voz diz os nomes das fontes que o agente devolve — o que precisa de response.show_sources ligado.",
+        "en": "With «State the source» and the full assistant, voice says the names of the sources the assistant returns — which needs response.show_sources on."
+      }
+    },
+    {
+      "key": "login_required",
+      "direction": "in",
+      "module": "auth",
+      "path": "frontend.auth.mode",
+      "expects": "required",
+      "title": {
+        "pt": "Login obrigatório",
+        "en": "Mandatory login"
+      },
+      "purpose": {
+        "pt": "Com o login obrigatório, quem liga não tem login: o agente completo só responde ao telefone com «Atender por telefone mesmo com login obrigatório», como visitante anónimo.",
+        "en": "With mandatory login, callers have no login: the full assistant only answers on the phone with «Answer by phone even when sign-in is required», as an anonymous visitor."
+      }
+    }
+  ]
+}

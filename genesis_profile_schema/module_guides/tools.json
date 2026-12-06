@@ -1,0 +1,297 @@
+{
+  "module": "tools",
+  "order": 30,
+  "title": {
+    "pt": "Ferramentas",
+    "en": "Tools"
+  },
+  "summary": {
+    "pt": "As ferramentas que o assistente pode usar (o catálogo do backend do cliente) e a configuração que se faz neste separador: pesquisa na web, geração de imagens, abrir e consultar pedidos, ler o email, os anexos e as faturas dos pedidos, documentos anexados e memória das conversas, análise com código, mapa de quantidades e extração de termos legais.",
+    "en": "The tools the assistant may use (the client backend's catalogue) and the configuration done on this tab: web search, image generation, opening and checking requests, reading the email, attachments and invoices of requests, attached documents and conversation memory, code analysis, bill of quantities and legal terms extraction."
+  },
+  "scope": "profile",
+  "root": "tools",
+  "steps": [
+    {
+      "key": "enabled",
+      "level": "essential",
+      "title": {
+        "pt": "Que ferramentas ligar",
+        "en": "Which tools to turn on"
+      },
+      "purpose": {
+        "pt": "A lista de ferramentas ativas no assistente, escolhida no catálogo do backend do cliente (cada uma com a sua descrição). Uma ferramenta que não está no catálogo (ex.: de um servidor MCP) acrescenta-se à mão.",
+        "en": "The list of tools active in the assistant, chosen from the client backend's catalogue (each with its description). A tool not in the catalogue (e.g. from an MCP server) is added by hand."
+      },
+      "when": {
+        "pt": "Ligar só o que o cliente usa; a pesquisa nos documentos (search_knowledge_base) é a base do assistente documental. A triagem de CVs, a verificação documental e a transcrição de áudio ligam-se aqui e configuram-se nos separadores próprios. Uma ferramenta com visual dedicado só o abre com «Espaço dedicado das ferramentas» nas Funcionalidades do Frontend. Num alvo light, uma ferramenta que o ambiente não tem não se liga.",
+        "en": "Turn on only what the client uses; document search (search_knowledge_base) is the base of the document assistant. CV screening, document verification and audio transcription are turned on here and configured on their own tabs. A tool with a dedicated layout only opens it with «Dedicated tool space» in the Frontend Features. On a light target, a tool the environment lacks cannot be turned on."
+      },
+      "essential": [
+        "tools.enabled"
+      ],
+      "examples": [
+        {
+          "pt": "Câmara municipal: pesquisa nos documentos e abrir pedidos (create_ticket) para as ocorrências na via pública.",
+          "en": "Municipality: document search and opening requests (create_ticket) for street incidents."
+        },
+        {
+          "pt": "Departamento jurídico de uma empresa: leitura de documentos anexados e extração de termos legais de contratos.",
+          "en": "A company's legal department: reading attached documents and extracting legal terms from contracts."
+        },
+        {
+          "pt": "Gabinete de engenharia: mapa de quantidades (generate_boq) a partir de desenhos DXF ou de folhas Excel.",
+          "en": "Engineering firm: bill of quantities (generate_boq) from DXF drawings or Excel sheets."
+        }
+      ],
+      "links": [
+        "team_documents"
+      ]
+    },
+    {
+      "key": "web_search",
+      "level": "optional",
+      "title": {
+        "pt": "Pesquisa na web",
+        "en": "Web search"
+      },
+      "purpose": {
+        "pt": "O agente de pesquisa web do Azure AI Foundry do cliente (um projeto com a ligação Grounding with Bing e um agente com a ferramenta de pesquisa), os domínios a que se limita e quantas pesquisas faz por resposta.",
+        "en": "The web search agent in the client's Azure AI Foundry (a project with the Grounding with Bing connection and an agent with the search tool), the domains it is restricted to and how many searches it makes per answer."
+      },
+      "when": {
+        "pt": "Só com search_web ligada. «Auto-detetar do Azure» lê a configuração do Container App do cliente. A identidade gerida do Container App precisa do papel Azure AI Developer no projeto. Modo native = pesquisa nativa da Responses API, sem agente. Ler as páginas encontradas só nos domínios permitidos (sem domínios, fica desligado). Aplica-se em runtime, sem redeploy. Para a web entrar nas respostas, também allow_web na Orquestração.",
+        "en": "Only with search_web on. «Auto-detect from Azure» reads the client's Container App configuration. The Container App's managed identity needs the Azure AI Developer role on the project. Native mode = the Responses API native search, no agent. Reading the pages found only works on the allowed domains (none = off). Applies at runtime, no redeploy. For the web to reach answers, allow_web in Orchestration too."
+      },
+      "essential": [
+        "tools.config.search_web.project_endpoint",
+        "tools.config.search_web.web_agent_id",
+        "tools.config.search_web.mode",
+        "tools.config.search_web.allowed_domains"
+      ],
+      "advanced": [
+        "tools.config.search_web.web_agent_name",
+        "tools.config.search_web.native_deployment",
+        "tools.config.search_web.temperature",
+        "tools.config.search_web.max_calls_per_turn",
+        "tools.config.search_web.read_pages",
+        "tools.config.search_web.max_page_reads_per_turn"
+      ],
+      "examples": [
+        {
+          "pt": "Entidade pública: domínios permitidos limitados aos sites oficiais (ex.: o Diário da República e o site da própria entidade).",
+          "en": "Public body: allowed domains limited to official sites (e.g. the official gazette and the body's own site)."
+        }
+      ]
+    },
+    {
+      "key": "image",
+      "level": "optional",
+      "title": {
+        "pt": "Geração de imagens",
+        "en": "Image generation"
+      },
+      "purpose": {
+        "pt": "O modelo de imagem (deployment) usado pela generate_image.",
+        "en": "The image model (deployment) used by generate_image."
+      },
+      "when": {
+        "pt": "Ao gravar, o Studio instala o deployment na conta Azure OpenAI do cliente se faltar. Se o modelo não existir na região do cliente, é preciso cross-region: pedir ao assistente do Studio para provisionar o modelo de imagem (cria o recurso numa região UE suportada, na subscrição do cliente, com as credenciais no Key Vault dele). Até lá a ferramenta não funciona.",
+        "en": "On save, the Studio installs the deployment in the client's Azure OpenAI account if missing. If the model does not exist in the client's region, cross-region is needed: ask the Studio assistant to provision the image model (it creates the resource in a supported EU region, in the client's subscription, with the credentials in its Key Vault). Until then the tool does not work."
+      },
+      "essential": [
+        "tools.config.generate_image.model"
+      ]
+    },
+    {
+      "key": "tickets",
+      "level": "optional",
+      "title": {
+        "pt": "Abrir e consultar pedidos",
+        "en": "Opening and checking requests"
+      },
+      "purpose": {
+        "pt": "Com create_ticket, o assistente recolhe a descrição, o local e o nome, cria o pedido na fila escolhida (referência, estado inicial e avisos da fila) e lê a referência a quem pediu. As categorias sugeridas ajudam a triar.",
+        "en": "With create_ticket, the assistant gathers the description, location and name, creates the request in the chosen queue (reference, initial state and queue notifications) and reads the reference back. Suggested categories help triage."
+      },
+      "when": {
+        "pt": "Sem uma fila válida (criada nas Filas), a ferramenta não aparece ao modelo e os pedidos não se registam. Num bloco novo, a consulta do estado pela referência vem ligada (chat e voz) e «Quero abrir um pedido sobre isto» numa resposta «não sei» vem desligado. A consulta usa a fila do create_ticket, salvo outra em check_ticket_status. As filas são do cliente: uma variante cria e outra trata os mesmos pedidos.",
+        "en": "Without a valid queue (created in Queues), the tool is not shown to the model and requests are not recorded. In a new block, checking status by reference comes on (chat and voice) and «I want to open a request about this» on an «I don't know» answer comes off. Checking uses the create_ticket queue unless check_ticket_status names another. Queues belong to the client: one variant creates and another works the same requests."
+      },
+      "essential": [
+        "tools.config.create_ticket.queue"
+      ],
+      "advanced": [
+        "tools.config.create_ticket.category_hints",
+        "tools.config.create_ticket.status_lookup",
+        "tools.config.create_ticket.no_info_offer",
+        "tools.config.check_ticket_status.queue"
+      ],
+      "examples": [
+        {
+          "pt": "Câmara municipal: fila «ocorrencias» com as categorias Via pública, Resíduos e Iluminação pública.",
+          "en": "Municipality: an «ocorrencias» queue with the categories Roads, Waste and Public lighting."
+        }
+      ]
+    },
+    {
+      "key": "request_files",
+      "level": "optional",
+      "title": {
+        "pt": "Email, anexos e faturas dos pedidos",
+        "en": "Email, attachments and invoices of requests"
+      },
+      "purpose": {
+        "pt": "A fila cujos pedidos o assistente pode abrir — o email original, a lista e o conteúdo dos anexos arquivados — e a fila onde entram as faturas lidas no chat.",
+        "en": "The queue whose requests the assistant may open — the original email, the list and content of archived attachments — and the queue that receives the invoices read in the chat."
+      },
+      "when": {
+        "pt": "Sem fila, as três ferramentas do email ficam desligadas; o email original precisa do arquivo ligado na fonte de ingestão. extract_invoice sem fila revê a fatura no chat, como sempre. A leitura de faturas é só de leitura: não escreve em nenhum ERP.",
+        "en": "Without a queue, the three email tools stay off; the original email needs archiving on in the ingestion source. extract_invoice without a queue reviews the invoice in the chat, as always. Invoice reading is read-only: it writes to no ERP."
+      },
+      "essential": [
+        "tools.config.get_email_content.queue",
+        "tools.config.list_email_files_names.queue",
+        "tools.config.get_email_file_content.queue",
+        "tools.config.extract_invoice.queue"
+      ]
+    },
+    {
+      "key": "documents",
+      "level": "advanced",
+      "title": {
+        "pt": "Documentos anexados e memória",
+        "en": "Attached documents and memory"
+      },
+      "purpose": {
+        "pt": "Quantos excertos dos documentos anexados chegam ao assistente (pesquisa por significado e por palavras, início e fim de cada documento, máximo por documento) e quantas conversas anteriores da mesma pessoa ele pode lembrar, com que parecença mínima.",
+        "en": "How many excerpts of attached documents reach the assistant (meaning and keyword search, start and end of each document, maximum per document) and how many earlier conversations of the same person it may recall, with what minimum similarity."
+      },
+      "when": {
+        "pt": "Só aparecem as ferramentas ligadas. Vazio = o valor por omissão do core; um número fora dos limites não se grava e o ecrã diz porquê.",
+        "en": "Only enabled tools appear. Empty = the core default; a number outside the limits is not saved and the screen says why."
+      },
+      "essential": [
+        "tools.config.read_attached_document.top_k",
+        "tools.config.recall_past_conversations.max_results"
+      ],
+      "advanced": [
+        "tools.config.read_attached_document.k_semantic",
+        "tools.config.read_attached_document.k_bm25",
+        "tools.config.read_attached_document.head_n",
+        "tools.config.read_attached_document.tail_n",
+        "tools.config.read_attached_document.per_file_cap",
+        "tools.config.recall_past_conversations.min_similarity"
+      ]
+    },
+    {
+      "key": "run_code",
+      "level": "optional",
+      "title": {
+        "pt": "Análise com código",
+        "en": "Code analysis"
+      },
+      "purpose": {
+        "pt": "Python numa sandbox do fornecedor, para cálculos e ficheiros gerados (trazidos para o armazenamento do cliente e mostrados no chat).",
+        "en": "Python in a provider sandbox, for calculations and generated files (brought to the client's storage and shown in the chat)."
+      },
+      "when": {
+        "pt": "Cada execução pode abrir uma sessão faturada à parte dos tokens (por minuto, mínimo cinco minutos): limitar as execuções por resposta. Ligado, os anexos da conversa podem ser lidos pelo Python na sandbox do fornecedor; desligado, calcula só sobre o que o assistente lhe passa. Modelo vazio = o do assistente se for GPT-5.x ou GPT-6, senão o interno.",
+        "en": "Each run may open a session billed separately from tokens (per minute, five minutes minimum): limit the runs per answer. On, the conversation's attachments can be read by Python in the provider sandbox; off, it only computes on what the assistant passes it. Empty model = the assistant's if GPT-5.x or GPT-6, otherwise the internal one."
+      },
+      "essential": [
+        "tools.config.run_code.allow_attachments",
+        "tools.config.run_code.max_runs_per_turn"
+      ],
+      "advanced": [
+        "tools.config.run_code.deployment",
+        "tools.config.run_code.timeout_s",
+        "tools.config.run_code.memory",
+        "tools.config.run_code.max_output_files"
+      ]
+    },
+    {
+      "key": "boq",
+      "level": "optional",
+      "title": {
+        "pt": "Mapa de quantidades (BOQ)",
+        "en": "Bill of quantities (BOQ)"
+      },
+      "purpose": {
+        "pt": "Gera um mapa de quantidades a partir de um desenho DXF, de um Excel ou de um documento de texto, com um Excel para descarregar: a norma de medição e a tabela de preços do cliente.",
+        "en": "Generates a bill of quantities from a DXF drawing, an Excel file or a text document, with an Excel download: the measurement standard and the client's price table."
+      },
+      "when": {
+        "pt": "O motor nunca inventa preços: sem tabela, só os custos que vêm na fonte. Cada regra preenche as linhas sem preço cuja descrição contém o texto (e com a mesma unidade, se indicada). .dwg não é suportado (guardar como DXF). A calibração da escala raramente se toca. As instruções livres acrescentam-se ao contrato base, nunca o substituem.",
+        "en": "The engine never invents prices: without a table, only the costs in the source. Each rule fills the unpriced lines whose description contains the text (and with the same unit, if given). .dwg is not supported (save as DXF). Scale calibration is rarely touched. Free instructions are added to the base contract, never replace it."
+      },
+      "essential": [
+        "tools.config.generate_boq.prompt_preset",
+        "tools.config.generate_boq.rates.match",
+        "tools.config.generate_boq.rates.unit",
+        "tools.config.generate_boq.rates.price",
+        "tools.config.generate_boq.rates.label"
+      ],
+      "advanced": [
+        "tools.config.generate_boq.prompt_custom",
+        "tools.config.generate_boq.scale.max_corrob_printed_ratio",
+        "tools.config.generate_boq.scale.min_drawing_span_mm",
+        "tools.config.generate_boq.scale.max_drawing_span_mm"
+      ]
+    },
+    {
+      "key": "legal_terms",
+      "level": "optional",
+      "title": {
+        "pt": "Extração de termos legais",
+        "en": "Legal terms extraction"
+      },
+      "purpose": {
+        "pt": "Os campos a extrair de contratos e documentos legais (chave, rótulo nas línguas do cliente e instrução ao modelo), cada um devolvido com a confiança e a página ou cláusula de origem.",
+        "en": "The fields to extract from contracts and legal documents (key, label in the client's languages and instruction to the model), each returned with confidence and the source page or clause."
+      },
+      "when": {
+        "pt": "Começar num modelo: Contrato (recomendado), NDA, Fornecedor/MSA ou Fund Review. Esquema vazio = os termos de contrato por omissão; «Repor default da tool» tira o bloco. O ✨ traduz os rótulos. É extração, não aconselhamento jurídico.",
+        "en": "Start from a model: Contract (recommended), NDA, Supplier/MSA or Fund Review. Empty schema = the default contract terms; «Reset to tool default» removes the block. ✨ translates the labels. It is extraction, not legal advice."
+      },
+      "essential": [
+        "tools.config.extract_legal_terms.schema"
+      ],
+      "advanced": [
+        "tools.config.extract_legal_terms.title",
+        "tools.config.extract_legal_terms.prompt_preset",
+        "tools.config.extract_legal_terms.prompt_custom"
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "No Agent Tester ou no site, uma pergunta que use cada ferramenta ligada: abrir um pedido (no Tester corre em ensaio, «🧪 Ensaio», e nada se escreve), pesquisar na web, anexar um documento. O JSON avançado do separador só para o que não tem ecrã.",
+        "en": "In the Agent Tester or on the site, a question that uses each enabled tool: open a request (in the Tester it runs as a dry run, «🧪 Dry run», and nothing is written), search the web, attach a document. The tab's advanced JSON only for what has no screen."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "team_documents",
+      "direction": "in",
+      "module": "team",
+      "path": "team.modules.documents",
+      "expects": true,
+      "title": {
+        "pt": "Papéis nas ferramentas de documentos",
+        "en": "Roles for document tools"
+      },
+      "purpose": {
+        "pt": "Com a área ligada na Equipa, só quem tem o papel «Ferramentas de documentos» extrai faturas e gera mapas de quantidades no chat.",
+        "en": "With the area turned on in the Team, only people with the «Document tools» role extract invoices and generate bills of quantities in the chat."
+      }
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "module": "frontend",
+  "order": 50,
+  "title": {
+    "pt": "Frontend",
+    "en": "Frontend"
+  },
+  "summary": {
+    "pt": "O site do assistente do cliente: marca, línguas e avisos legais, tema, funcionalidades do chat, Início, widget no site do cliente, ecrã inicial e sugestões, painel de insights, voz no site e modelos. O frontend é o mesmo para todos os clientes e lê isto do perfil; o login tem percurso próprio (Autenticação).",
+    "en": "The client's assistant site: brand, languages and legal notices, theme, chat features, Home, widget on the client's site, welcome screen and suggestions, insights panel, voice on the site and models. The frontend is the same for every client and reads this from the profile; login has its own path (Authentication)."
+  },
+  "scope": "profile",
+  "root": "frontend",
+  "steps": [
+    {
+      "key": "branding",
+      "level": "essential",
+      "title": {
+        "pt": "Marca",
+        "en": "Brand"
+      },
+      "purpose": {
+        "pt": "O nome do produto (separador do browser, caixa de escrita, modo de voz e cabeçalho sem logótipo), os logótipos para o tema claro e o escuro, o ícone do separador e o género gramatical do assistente (concordâncias no site e como fala de si).",
+        "en": "The product name (browser tab, input box, voice mode and header without a logo), the logos for the light and dark themes, the tab icon and the assistant's grammatical gender (agreement on the site and how it refers to itself)."
+      },
+      "when": {
+        "pt": "O nome do produto não muda como o assistente se apresenta (isso é o Nome do assistente, em Identidade). Logótipos e favicon: endereço https ou ficheiro, até 220 000 caracteres (cerca de 160 KB). Sem logótipo escuro usa-se o claro; logoRail é o avatar ao lado das respostas. A cor da marca muda-se no Tema.",
+        "en": "The product name does not change how the assistant introduces itself (that is the Assistant name, in Identity). Logos and favicon: https address or file, up to 220,000 characters (about 160 KB). Without a dark logo the light one is used; logoRail is the avatar next to the answers. The brand colour is changed in Theme."
+      },
+      "essential": [
+        "frontend.branding.productName",
+        "frontend.branding.logoLight",
+        "frontend.branding.logoDark",
+        "frontend.branding.favicon",
+        "frontend.assistantGender"
+      ],
+      "advanced": [
+        "frontend.branding.logoRail",
+        "frontend.branding.subtitle",
+        "frontend.branding.headerText",
+        "frontend.branding.headerTextColor",
+        "frontend.branding.headerTextSize",
+        "frontend.branding.headerLogoHeight",
+        "frontend.branding.darkHeaderLogo",
+        "frontend.branding.botAvatarShape",
+        "frontend.branding.botAvatarSize"
+      ],
+      "examples": [
+        {
+          "pt": "Câmara municipal: o brasão nos dois temas, o nome do produto «Balcão Digital» e o assistente no feminino.",
+          "en": "Municipality: the coat of arms in both themes, the product name «Balcão Digital» and the assistant in the feminine."
+        }
+      ]
+    },
+    {
+      "key": "language_legal",
+      "level": "essential",
+      "title": {
+        "pt": "Línguas e avisos legais",
+        "en": "Languages and legal notices"
+      },
+      "purpose": {
+        "pt": "A língua em que a interface abre e as que o visitante pode escolher (8 com tradução completa; o árabe em RTL), o aviso de IA do ecrã inicial, a política de privacidade do cliente e o rodapé informativo.",
+        "en": "The language the interface opens in and those the visitor may choose (8 fully translated; Arabic in RTL), the welcome screen AI notice, the client's privacy policy and the information footer."
+      },
+      "when": {
+        "pt": "As línguas da interface não são a política de resposta do assistente (Idiomas permitidos). O aviso de IA vazio sai automático na língua do utilizador e com o género do assistente; a divulgação do AI Act por baixo da caixa de escrita é fixa e nunca desaparece. O URL da política tem precedência sobre o texto, e os textos multilingues sobre os de texto único. Os textos têm ✨ Traduzir.",
+        "en": "Interface languages are not the assistant's answer policy (Allowed languages). An empty AI notice is automatic in the user's language and with the assistant's gender; the AI Act disclosure under the input box is fixed and never disappears. The policy URL takes precedence over the text, and multilingual texts over single ones. Texts have ✨ Translate."
+      },
+      "essential": [
+        "frontend.language.default",
+        "frontend.language.enabled",
+        "frontend.aiDisclosure.enabled",
+        "frontend.privacyPolicyUrl"
+      ],
+      "advanced": [
+        "frontend.aiDisclosure.textI18n",
+        "frontend.aiDisclosure.text",
+        "frontend.privacyPolicyI18n",
+        "frontend.branding.disclaimerI18n",
+        "frontend.branding.disclaimer"
+      ]
+    },
+    {
+      "key": "theme",
+      "level": "essential",
+      "title": {
+        "pt": "Tema",
+        "en": "Theme"
+      },
+      "purpose": {
+        "pt": "O Essencial — tons da página, cor da barra lateral, do cabeçalho e de destaque, com os textos calculados para se lerem nos dois modos —, o acabamento (Liso, Degradê, Metalizado ou Vidro) e o «Powered by». Os presets premium e base aplicam tudo de uma vez.",
+        "en": "The Essentials — page tones, sidebar, header and accent colours, with texts computed to be readable in both modes —, the finish (Flat, Gradient, Metallic or Glass) and the «Powered by». Premium and base presets apply everything at once."
+      },
+      "when": {
+        "pt": "Todos os presets passam o contraste WCAG nos dois modos; aplicar um substitui todas as cores e só fica ao guardar. «Afinar ao pormenor» tem as cores uma a uma, por modo. No GAIBO o cliente edita só o essencial. O interruptor do modo escuro está nas Funcionalidades.",
+        "en": "All presets pass WCAG contrast in both modes; applying one replaces every colour and only sticks on save. «Fine-tune» has the colours one by one, per mode. In GAIBO the client edits only the essentials. The dark mode switch is in Features."
+      },
+      "essential": [
+        "frontend.branding.primaryColor",
+        "frontend.branding.theme.finish",
+        "frontend.branding.showPoweredBy"
+      ],
+      "advanced": [
+        "frontend.branding.primaryTextColor",
+        "frontend.branding.theme.light",
+        "frontend.branding.theme.dark",
+        "frontend.branding.theme.bgSidebar",
+        "frontend.branding.theme.bgSidebarSubtle",
+        "frontend.branding.theme.textSidebarPrimary",
+        "frontend.branding.theme.textSidebarSecondary",
+        "frontend.branding.theme.textSidebarTertiary"
+      ],
+      "decision": {
+        "key": "powered_by",
+        "question": {
+          "pt": "O cliente tem acordo comercial para retirar o «Powered by Genesis Digital Solutions»?",
+          "en": "Does the client have a commercial agreement to remove «Powered by Genesis Digital Solutions»?"
+        },
+        "rule": {
+          "pt": "Ligado por omissão; desligar só com acordo comercial. O cliente não o vê no GAIBO.",
+          "en": "On by default; turn off only with a commercial agreement. The client does not see it in GAIBO."
+        },
+        "options": [
+          {
+            "key": "keep",
+            "title": {
+              "pt": "Manter",
+              "en": "Keep"
+            },
+            "when": {
+              "pt": "Sem acordo comercial (o normal).",
+              "en": "No commercial agreement (the usual case)."
+            }
+          },
+          {
+            "key": "remove",
+            "title": {
+              "pt": "Retirar",
+              "en": "Remove"
+            },
+            "when": {
+              "pt": "Há acordo comercial que o prevê.",
+              "en": "There is a commercial agreement providing for it."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "features",
+      "level": "essential",
+      "title": {
+        "pt": "Funcionalidades do chat",
+        "en": "Chat features"
+      },
+      "purpose": {
+        "pt": "Os interruptores do chat, em cartões por tema (Conversa, Fontes e respostas, Documentos…): histórico, sugestões iniciais, envio de documentos, modo escuro, citações e o que acontece ao clicar numa fonte. O ⓘ explica cada opção e «Requer a tool…» tem o botão Ativar tool.",
+        "en": "The chat switches, in cards by theme (Conversation, Sources and answers, Documents…): history, starter suggestions, document upload, dark mode, citations and what clicking a source does. The ⓘ explains each option and «Requires the tool…» has the Enable tool button."
+      },
+      "when": {
+        "pt": "«Manter a secção Fontes do texto» é a mesma opção que mostrar as fontes ao modelo na Pesquisa no conhecimento: mudar uma muda a outra. Descarregar os meus dados só com login. Arquivar originais liga sozinho com as ferramentas de extração; a opção força o estado. Modo escuro desligado = site sempre claro.",
+        "en": "«Keep the Sources section of the text» is the same option as showing sources to the model in Knowledge search: changing one changes the other. Download my data only with login. Archiving originals turns on by itself with the extraction tools; the option forces the state. Dark mode off = site always light."
+      },
+      "essential": [
+        "frontend.features.showHistory",
+        "frontend.features.enableStarterPrompts",
+        "frontend.features.enableDocumentUpload",
+        "frontend.features.enableDarkMode",
+        "frontend.features.sourceClickAction",
+        "frontend.features.enableInlineCitations"
+      ],
+      "advanced": [
+        "frontend.features.renderSourcesSection",
+        "frontend.features.enablePipelineTrace",
+        "frontend.features.showFeedbackResolution",
+        "frontend.features.enablePdfExport",
+        "frontend.features.enableDataExport",
+        "frontend.features.persistOriginals"
+      ]
+    },
+    {
+      "key": "sharing",
+      "level": "optional",
+      "title": {
+        "pt": "Partilha e visitantes sem login",
+        "en": "Sharing and visitors without login"
+      },
+      "purpose": {
+        "pt": "Partilhar uma conversa por link, quem o pode abrir e por quantos dias, e ao fim de quantos dias sem uso o browser apaga os dados de quem não iniciou sessão.",
+        "en": "Sharing a conversation by link, who may open it and for how many days, and after how many unused days the browser deletes the data of those not signed in."
+      },
+      "when": {
+        "pt": "Automático segue o login (obrigatório → só com login; opcional ou sem login → público); «Só com login» num site sem login deixa o link inutilizável. Criar uma partilha exige sempre login. Validade de 1 a 30 dias. Visitantes sem login: vazio = 30 dias; não muda o que o servidor guarda e protege postos partilhados (balcão, quiosque).",
+        "en": "Automatic follows login (required → login only; optional or none → public); «Login only» on a site without login makes the link unusable. Creating a share always requires login. Validity 1 to 30 days. Visitors without login: empty = 30 days; it does not change what the server keeps and protects shared devices (desk, kiosk)."
+      },
+      "essential": [
+        "frontend.features.enableShare",
+        "frontend.features.shareAccess",
+        "frontend.shareDefaultExpiryDays"
+      ],
+      "advanced": [
+        "frontend.shareExpiryOptionsDays",
+        "frontend.anonymousDataRetentionDays"
+      ]
+    },
+    {
+      "key": "work_areas",
+      "level": "optional",
+      "title": {
+        "pt": "Fila e área da equipa no site",
+        "en": "Queue and team area on the site"
+      },
+      "purpose": {
+        "pt": "Mostrar no site a fila de revisão humana (/fila) e a área da equipa do Intake, e se o site abre logo nelas ou só as mostra a elas (sem chat).",
+        "en": "Show the human review queue (/fila) and the Intake team area on the site, and whether the site opens straight in them or only shows them (no chat)."
+      },
+      "when": {
+        "pt": "Desligadas por omissão; ligam-se só onde o módulo foi contratado. «Abrir na…» e «Só…» só se ligam com a principal ligada. Quem pode o quê decide-se pelos papéis (Filas, Intake, Equipa e papéis), nunca aqui.",
+        "en": "Off by default; turned on only where the module was contracted. «Open in…» and «Only…» can only be turned on with the main one on. Who may do what is decided by roles (Queues, Intake, Team and roles), never here."
+      },
+      "essential": [
+        "frontend.features.reviewQueue",
+        "frontend.features.intakeTeam"
+      ],
+      "advanced": [
+        "frontend.features.reviewQueueHome",
+        "frontend.features.reviewQueueOnly",
+        "frontend.features.intakeTeamHome",
+        "frontend.features.intakeTeamOnly"
+      ]
+    },
+    {
+      "key": "home",
+      "level": "optional",
+      "title": {
+        "pt": "Início",
+        "en": "Home page"
+      },
+      "purpose": {
+        "pt": "Um ecrã Início para quem tem sessão, com cartões das áreas que pode abrir (o principal e as variantes partilhadas ativas) e os módulos com trabalho por tratar; com uma só área, entra diretamente nela.",
+        "en": "A Home screen for signed-in people, with cards for the areas they may open (the main assistant and active shared variants) and the modules with pending work; with a single area, it goes straight in."
+      },
+      "when": {
+        "pt": "Só no perfil principal. Depende do login: num site sem login nunca aparece (o aviso tem o botão Abrir Autenticação). Nunca dá acesso a nada: muda só como as áreas aparecem. Textos vazios = os padrão, já traduzidos. O endereço do GAIBO preenche-o «Mostrar no Início» (nunca à mão) e o cartão só aparece a quem gere a equipa.",
+        "en": "Main profile only. Depends on login: on a site without login it never shows (the notice has the Open Authentication button). It never grants access to anything: it only changes how areas look. Empty texts = the defaults, already translated. The GAIBO address is filled by «Show on Home» (never by hand) and the card only shows to those who manage the team."
+      },
+      "essential": [
+        "frontend.features.enableHome"
+      ],
+      "advanced": [
+        "frontend.home.title",
+        "frontend.home.lead",
+        "frontend.home.footer",
+        "frontend.home.areas",
+        "frontend.home.gaiboUrl"
+      ]
+    },
+    {
+      "key": "widget",
+      "level": "optional",
+      "title": {
+        "pt": "Widget no site do cliente",
+        "en": "Widget on the client's site"
+      },
+      "purpose": {
+        "pt": "A bolha de chat no site do próprio cliente: ligar, modo (bolha ou encaixado na página), posição, aspeto, saudação e os sites que o podem incorporar. Depois de guardar, copia-se o snippet (uma linha de script) para o site do cliente, antes do </body>.",
+        "en": "The chat bubble on the client's own site: turn on, mode (bubble or embedded in the page), position, look, greeting and the sites allowed to embed it. After saving, the snippet (one script line) is copied into the client's site, before </body>."
+      },
+      "when": {
+        "pt": "A configuração lê-se do perfil em runtime: mudar a bolha não obriga a mexer no site. Numa variante, o snippet leva data-uc e abre essa variante. Sites autorizados vazios = qualquer site https; só origens, sem ? nem # (vão para o cabeçalho CSP, que é público). Cor vazia = a da marca; ícone vazio = o favicon ou o logótipo da barra recolhida.",
+        "en": "The configuration is read from the profile at runtime: changing the bubble does not require touching the site. In a variant, the snippet carries data-uc and opens that variant. Empty allowed sites = any https site; origins only, no ? or # (they go into the public CSP header). Empty colour = the brand's; empty icon = the favicon or the collapsed-sidebar logo."
+      },
+      "essential": [
+        "frontend.widget.enabled",
+        "frontend.widget.mode",
+        "frontend.widget.position",
+        "frontend.widget.allowed_origins"
+      ],
+      "advanced": [
+        "frontend.widget.offset_x_px",
+        "frontend.widget.offset_y_px",
+        "frontend.widget.bubble_color",
+        "frontend.widget.bubble_icon_url",
+        "frontend.widget.bubble_size_px",
+        "frontend.widget.bubble_icon_scale_pct",
+        "frontend.widget.bubble_icon_fit",
+        "frontend.widget.bubble_shape",
+        "frontend.widget.bubble_opacity_pct",
+        "frontend.widget.bubble_label",
+        "frontend.widget.greeting",
+        "frontend.widget.greeting_delay_s",
+        "frontend.widget.panel_width_px",
+        "frontend.widget.panel_height_px",
+        "frontend.widget.mobile_mode",
+        "frontend.widget.resizable",
+        "frontend.widget.draggable"
+      ],
+      "examples": [
+        {
+          "pt": "Imobiliária: bolha no canto inferior direito do site, com saudação ao fim de alguns segundos e só o domínio da imobiliária autorizado.",
+          "en": "Real estate agency: bubble in the bottom-right corner of the site, with a greeting after a few seconds and only the agency's domain allowed."
+        }
+      ]
+    },
+    {
+      "key": "starters",
+      "level": "optional",
+      "title": {
+        "pt": "Ecrã inicial e sugestões",
+        "en": "Welcome screen and suggestions"
+      },
+      "purpose": {
+        "pt": "O título e o subtítulo de boas-vindas, o aviso legal recolhível e os cartões de sugestão: clicar num cartão envia a pergunta tal como está escrita.",
+        "en": "The welcome title and subtitle, the collapsible legal notice and the suggestion cards: clicking a card sends the question exactly as written."
+      },
+      "when": {
+        "pt": "Sem cartões, o ecrã inicial mostra só a saudação; «Mostrar sugestões iniciais» está nas Funcionalidades. Cada cartão tem título, pergunta, descrição opcional, ícone e cor (só com contraste de 3:1 nos dois temas). Acima de 8 cartões o ecrã deixa de caber sem deslocar. A pré-visualização mostra o tema claro ou escuro; ✨ propõe e 🌐 traduz.",
+        "en": "Without cards, the welcome screen shows only the greeting; «Show starter suggestions» is in Features. Each card has title, question, optional description, icon and colour (only with 3:1 contrast in both themes). Above 8 cards the screen no longer fits without scrolling. The preview shows the light or dark theme; ✨ proposes and 🌐 translates."
+      },
+      "essential": [
+        "frontend.welcomeMessage",
+        "frontend.starterPrompts.title",
+        "frontend.starterPrompts.prompt"
+      ],
+      "advanced": [
+        "frontend.welcomeSubtitle",
+        "frontend.welcomeMessageSize",
+        "frontend.welcomeMessageSizeMobile",
+        "frontend.legalNotice",
+        "frontend.starterPrompts.description",
+        "frontend.starterPrompts.iconName",
+        "frontend.starterPrompts.color"
+      ]
+    },
+    {
+      "key": "insights",
+      "level": "optional",
+      "title": {
+        "pt": "Painel de insights",
+        "en": "Insights panel"
+      },
+      "purpose": {
+        "pt": "O painel lateral persistente usado pelos agentes de ERP: os tipos de visual que o backend projeta no painel em vez da conversa e os atalhos rápidos (pergunta de um clique ou cartão com perguntas).",
+        "en": "The persistent side panel used by ERP agents: the visual types the backend projects into the panel instead of the conversation and the quick shortcuts (one-click question or card with questions)."
+      },
+      "when": {
+        "pt": "Ativar cria o bloco com valores por omissão; desativar tira-o. Presets: CFO/Finanças (Xero), Encomendas/SAP e Executivo. O selo de integração não verifica o estado em tempo real. Ao acrescentar um servidor MCP de ERP pelo modelo no editor MCP, o painel vem preenchido.",
+        "en": "Turning it on creates the block with defaults; turning it off removes it. Presets: CFO/Finance (Xero), Orders/SAP and Executive. The integration badge does not check the live state. When an ERP MCP server is added from the template in the MCP editor, the panel comes pre-filled."
+      },
+      "essential": [
+        "frontend.insightsPanel.panelTypes",
+        "frontend.insightsPanel.quickInsights.label",
+        "frontend.insightsPanel.quickInsights.prompt"
+      ],
+      "advanced": [
+        "frontend.insightsPanel.title",
+        "frontend.insightsPanel.openOnLoad",
+        "frontend.insightsPanel.clearable",
+        "frontend.insightsPanel.quickInsights.id",
+        "frontend.insightsPanel.quickInsights.icon",
+        "frontend.insightsPanel.quickInsights.questions.label",
+        "frontend.insightsPanel.quickInsights.questions.prompt",
+        "frontend.insightsPanel.providerBadge.label",
+        "frontend.insightsPanel.providerBadge.icon"
+      ]
+    },
+    {
+      "key": "voice",
+      "level": "optional",
+      "title": {
+        "pt": "Voz no site",
+        "en": "Voice on the site"
+      },
+      "purpose": {
+        "pt": "Ditar a pergunta (microfone), ouvir a resposta lida em voz alta, conversa por voz contínua e o modo de voz conversacional; a voz de cada língua, os termos que o reconhecimento deve favorecer e as correções de pronúncia.",
+        "en": "Dictating the question (microphone), hearing the answer read aloud, continuous voice conversation and the conversational voice mode; the voice for each language, the terms recognition should favour and pronunciation fixes."
+      },
+      "when": {
+        "pt": "Os interruptores estão nas Funcionalidades (cartão Voz); o resto nos separadores STT e TTS. O botão de voz conversacional só funciona com a voz web ligada no servidor. Silêncio até submeter: 3 500 ms por omissão. Mapa fonético: chave = como se escreve, valor = como se diz (siglas, marcas).",
+        "en": "The switches are in Features (Voice card); the rest on the STT and TTS tabs. The conversational voice button only works with web voice on in the server. Silence before submitting: 3,500 ms by default. Phonetic map: key = how it is written, value = how it is said (acronyms, brands)."
+      },
+      "essential": [
+        "frontend.features.turnOnVoiceRecorder",
+        "frontend.features.enableTTS",
+        "frontend.features.voiceMode",
+        "frontend.ttsVoiceMap"
+      ],
+      "advanced": [
+        "frontend.features.enableVoiceLoop",
+        "frontend.sttPhraseList",
+        "frontend.sttSilenceTimeoutMs",
+        "frontend.ttsPhoneticMap"
+      ],
+      "examples": [
+        {
+          "pt": "Fábrica: lista de expressões com as marcas e siglas das máquinas (ex.: Fanuc, Siemens, CNC) para o ditado as reconhecer.",
+          "en": "Factory: phrase list with the machines' brands and acronyms (e.g. Fanuc, Siemens, CNC) so dictation recognises them."
+        }
+      ]
+    },
+    {
+      "key": "models",
+      "level": "essential",
+      "title": {
+        "pt": "Modelos",
+        "en": "Models"
+      },
+      "purpose": {
+        "pt": "O modelo principal do agente e o modelo interno (deployments no Foundry do cliente), o esforço de raciocínio por omissão (Rápido, Equilibrado, Pensamento, Máximo ou Auto para o Model Router) e o seletor de modelo no chat.",
+        "en": "The agent's main model and the internal model (deployments in the client's Foundry), the default reasoning effort (Fast, Balanced, Thinking, Maximum or Auto for Model Router) and the model picker in the chat."
+      },
+      "when": {
+        "pt": "Vazio = o modelo do ambiente do backend. «Instalar modelo» cria o deployment (só modelos da região e da zona do cliente). O seletor guarda ids fornecedor:modelo:modo (o editor escreve azure:<modelo instalado>:<nível>), não nomes soltos; vazio = o modelo acima. Numa variante, os modelos gravados valem só para ela. O modelo pré-selecionado no seletor não tem campo no ecrã; vazio = o primeiro.",
+        "en": "Empty = the backend environment's model. «Install model» creates the deployment (only models in the client's region and zone). The picker stores provider:model:mode ids (the editor writes azure:<installed model>:<level>), not bare names; empty = the model above. In a variant, saved models apply only to it. The picker's preselected model has no field on screen; empty = the first."
+      },
+      "essential": [
+        "runtime.agent_model",
+        "runtime.agent_mode",
+        "runtime.internal_model"
+      ],
+      "advanced": [
+        "frontend.features.enableLlmSelector",
+        "frontend.llmModels",
+        "frontend.llmDefaultId"
+      ]
+    },
+    {
+      "key": "advanced",
+      "level": "advanced",
+      "title": {
+        "pt": "Domínios externos e avançado",
+        "en": "External domains and advanced"
+      },
+      "purpose": {
+        "pt": "Os domínios externos que o site pode carregar (scripts, ligações, iframes, imagens, estilos), os pedidos assíncronos e o espaço dedicado das ferramentas.",
+        "en": "The external domains the site may load (scripts, connections, iframes, images, styles), asynchronous requests and the dedicated tool space."
+      },
+      "when": {
+        "pt": "Os domínios entram na Content-Security-Policy no deploy do frontend: só os mesmo necessários e só origens (sem ?, # ou parâmetros; o cabeçalho é público). Espaço dedicado desligado por omissão: ligar uma ferramenta com visual próprio (fatura, mapa de quantidades) não muda o ecrã enquanto isto estiver desligado. Pedidos assíncronos: um pedido longo devolve um identificador, consultado depois ou entregue por webhook.",
+        "en": "The domains go into the Content-Security-Policy on the frontend deploy: only those really needed and origins only (no ?, # or parameters; the header is public). Dedicated space off by default: turning on a tool with its own layout (invoice, bill of quantities) does not change the screen while this is off. Asynchronous requests: a long request returns an identifier, checked later or delivered by webhook."
+      },
+      "essential": [
+        "frontend.csp.extraScriptSrc",
+        "frontend.csp.extraConnectSrc",
+        "frontend.csp.extraFrameSrc",
+        "frontend.csp.extraImgSrc",
+        "frontend.csp.extraStyleSrc"
+      ],
+      "advanced": [
+        "frontend.features.taskApi",
+        "frontend.features.toolWorkspace"
+      ]
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "A marca, o tema e os textos valem em runtime, sem deploy; os domínios da CSP só com o deploy do frontend. Abrir o site no modo claro e no escuro, numa língua de cada, no telemóvel e no widget (página de pré-visualização). O Agent Tester mede as respostas, não o aspeto.",
+        "en": "Brand, theme and texts apply at runtime, without deploy; CSP domains only with the frontend deploy. Open the site in light and dark mode, in each language, on a phone and in the widget (preview page). The Agent Tester measures answers, not looks."
+      }
+    }
+  ],
+  "links": []
+}
