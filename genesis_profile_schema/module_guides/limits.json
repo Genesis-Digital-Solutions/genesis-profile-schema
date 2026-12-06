@@ -158,8 +158,8 @@
         "query_cache.ttl_seconds"
       ],
       "when": {
-        "pt": "Desligada por omissão: só em FAQ e demos com perguntas repetidas — em B2B quase não acerta e pode servir uma resposta menos afinada do que a de agora. Mudar o perfil invalida a cache. Avançado: validade em segundos (86 400 = 24 h).",
-        "en": "Off by default: only for FAQ and demos with repeated questions — in B2B it almost never hits and may serve a less refined answer than a fresh one. Changing the profile invalidates the cache. Advanced: validity in seconds (86,400 = 24 h)."
+        "pt": "Desligada por omissão: só em FAQ e demos com perguntas repetidas — em B2B quase não acerta e pode servir uma resposta menos afinada do que a de agora. Mudar o perfil invalida a cache, e reindexar também (com o core de dez. 2026; pode levar alguns minutos). Avançado: validade em segundos (86 400 = 24 h).",
+        "en": "Off by default: only for FAQ and demos with repeated questions — in B2B it almost never hits and may serve a less refined answer than a fresh one. Changing the profile invalidates the cache, and so does re-indexing (with the Dec 2026 core; it may take a few minutes). Advanced: validity in seconds (86,400 = 24 h)."
       }
     },
     {
