@@ -531,7 +531,7 @@
     },
     "contacts.attribute_paths": {
       "label": "Contact attributes",
-      "help": "Maps an attribute name to the path it is read from on the request."
+      "help": "Request data kept on the contact (e.g. the parish): attribute name → path in the request, starting with payload. or source. Empty = the name only."
     },
     "contacts.display_name_path": {
       "label": "Display name path"
@@ -1797,8 +1797,8 @@
     },
     "frontend.shareExpiryOptionsDays": {
       "label": "Lifetime options (days)",
-      "help": "The choices offered when sharing (e.g. 7, 30, 90).",
-      "note": "List of options in the dropdown (e.g. 7, 30, 90 days)"
+      "help": "The choices offered when sharing, in days (1 to 30; e.g. 7, 30).",
+      "note": "List of options in the dropdown (each 1 to 30 days; e.g. 7, 30)"
     },
     "frontend.starterPrompts": {
       "label": "Starter prompts",
@@ -2449,7 +2449,7 @@
     },
     "query_cache.enabled": {
       "label": "Enable answer caching",
-      "help": "Reuses answers to similar questions. Off by default, because it can serve a less well-tuned answer than one generated now."
+      "help": "Reuses the answer when a question IDENTICAL to one already answered arrives (ignoring case, punctuation and extra spaces); merely similar questions do not count. Off by default, because it can serve a less well-tuned answer than one generated now."
     },
     "query_cache.index_version": {
       "label": "Cache index version",
@@ -2810,15 +2810,17 @@
       "label": "Maximum agent turns"
     },
     "runtime.model_timeout_s": {
-      "label": "Model timeout (seconds)"
+      "label": "Model timeout (seconds) — no effect",
+      "help": "No effect: the assistant does not read this value. The timeout of each model call is the client server's (60 seconds by default).",
+      "note": "Dead field (6 Dec 2026): the core uses each deployment's AGENT_MODEL_TIMEOUT env (config/llm_http.py) and never read this field. Accepted only for profiles that already have it."
     },
     "runtime.summary_every_n_turns": {
       "label": "Summarise the conversation every N turns"
     },
     "system_prompt_disclaimers": {
-      "label": "Approved standard phrases",
-      "help": "Phrases the assistant may include even though they don't come from the documents. Listing them here stops them being flagged as invented.",
-      "note": "Standard phrases the bot was instructed to optionally include via custom_instructions, but that do NOT come from RAG chunks. Listing here avoids hallucination flags from judges."
+      "label": "Client's fixed notices",
+      "help": "Notices the assistant always respects and includes when the topic applies (e.g. clinical or legal notices), in the asker's language. They don't come from the documents, but the quality judges don't flag them as invented.",
+      "note": "The core injects them into the prompt in a <client_disclaimers> block (prompt_builder._build_disclaimers_block); the judges (Agent Tester, online evaluation, model switch) receive them so they do not flag them as hallucination."
     },
     "tool_limits.attached_inline": {
       "label": "Whole attached document (long context)"
@@ -2871,6 +2873,16 @@
       "label": "Per-tool configuration",
       "help": "An open structure: each tool defines its own fields, so a new tool needs no schema change.",
       "note": "(open JSON — key = tool name, value = dict of parameters)"
+    },
+    "tools.config.create_ticket.queue": {
+      "label": "Queue for requests recorded in the chat",
+      "help": "The queue that holds the requests the assistant records in the chat. Empty, the tool is off: the assistant does not even see it.",
+      "note": "A reviewQueues key. Empty = is_available false (tools/create_ticket)."
+    },
+    "tools.config.create_ticket.category_hints": {
+      "label": "Suggested categories",
+      "help": "Categories the assistant prefers when classifying the request; if none fits, it leaves the category empty. Empty = free category.",
+      "note": "They go into the description of the tool's category parameter (and into the voice prompt, when voice uses the same queue)."
     },
     "tools.config.create_ticket.status_lookup": {
       "label": "Look up a request's status by its reference",
@@ -3452,14 +3464,16 @@
       "help": "Name of the gpt-live-1 deployment on the client's Foundry resource (GlobalStandard; available in Sweden Central, France Central and East US 2). The Generator creates it when the engine is GPT-Live. Without it the GPT-Live engine does not start."
     },
     "voices.by_locale": {
-      "label": "Voice per language"
+      "label": "Voice per language",
+      "help": "Fallback: only counts for languages with no voice in the frontend voice map, which the assistant reads first."
     },
     "voices.max_tts_chars": {
-      "label": "Maximum characters per readout"
+      "label": "Maximum characters per readout",
+      "help": "When the server reads an answer aloud, it reads up to this many characters; the rest is not read. Empty or 0 = 8000."
     },
     "voices.phonetic_map": {
       "label": "Pronunciation corrections",
-      "help": "Written word to the spelling the voice should read (for example API as “ay-pee-eye”). Added to the built-in substitutions."
+      "help": "Written word to the spelling the voice should read (for example API as “ay-pee-eye”). Added to the built-in substitutions and to the frontend pronunciation map, which wins for the same word."
     },
     "calendar.national": {
       "label": "National holidays",
@@ -3922,7 +3936,7 @@
     },
     "frontend.llmDefaultId": {
       "label": "Model preselected in the picker",
-      "help": "One of the models in the list above (provider:model:mode id). Empty = the first one."
+      "help": "One of the models in the list above, preselected for whoever has not picked another yet — only when the assistant model is not in the list. Empty = the first one."
     },
     "voice.transcription.caller": {
       "label": "Also transcribe the caller (phone calls)",

@@ -67,8 +67,8 @@
           "en": "Does this assistant's actual use fall into any of the 8 Annex III areas?"
         },
         "rule": {
-          "pt": "Tudo «não» → risco limitado (chatbot: a obrigação aplicável é a transparência do art. 50.º, já cumprida pela plataforma). Qualquer «sim» → alto risco, com o bloco de risco elevado preenchido antes de produção e validação por jurista. A triagem de CVs é sempre alto risco (Anexo III, ponto 4). Um nível diferente da sugestão exige justificação.",
-          "en": "All «no» → limited risk (chatbot: the applicable obligation is Art. 50 transparency, already fulfilled by the platform). Any «yes» → high risk, with the high-risk block filled in before production and validation by legal counsel. CV screening is always high risk (Annex III, point 4). A level other than the suggestion requires a justification."
+          "pt": "Tudo «não» → risco limitado (chatbot: a obrigação aplicável é a transparência do art. 50.º, já cumprida pela plataforma). Qualquer «sim» → alto risco, com o bloco de risco elevado preenchido antes de produção e validação por jurista. A triagem de CVs é sempre alto risco (Anexo III, ponto 4). Um nível diferente da sugestão exige justificação. O agente pode propor as respostas a partir do perfil, mas só como rascunho: quem conhece o uso real confirma-as e aplica-as no editor, e fica carimbado como quem classificou.",
+          "en": "All «no» → limited risk (chatbot: the applicable obligation is Art. 50 transparency, already fulfilled by the platform). Any «yes» → high risk, with the high-risk block filled in before production and validation by legal counsel. CV screening is always high risk (Annex III, point 4). A level other than the suggestion requires a justification. The agent may propose the answers from the profile, but only as a draft: someone who knows the actual use confirms them and applies them in the editor, and is stamped as the classifier."
         },
         "options": [
           {

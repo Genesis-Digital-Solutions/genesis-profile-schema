@@ -531,7 +531,7 @@
     },
     "contacts.attribute_paths": {
       "label": "Atributos do contacto",
-      "help": "Mapa do nome do atributo para o caminho de onde é lido no pedido."
+      "help": "Dados do pedido guardados no contacto (ex.: a freguesia): nome do atributo → caminho no pedido, a começar por payload. ou source. Vazio = só o nome."
     },
     "contacts.display_name_path": {
       "label": "Caminho do nome a apresentar"
@@ -1797,8 +1797,8 @@
     },
     "frontend.shareExpiryOptionsDays": {
       "label": "Opções de validade (dias)",
-      "help": "As escolhas oferecidas ao partilhar (ex.: 7, 30, 90).",
-      "note": "Lista de opções no dropdown (ex: 7, 30, 90 dias)"
+      "help": "As escolhas oferecidas ao partilhar, em dias (de 1 a 30; ex.: 7, 30).",
+      "note": "Lista de opções no dropdown (cada uma de 1 a 30 dias; ex: 7, 30)"
     },
     "frontend.starterPrompts": {
       "label": "Sugestões iniciais",
@@ -2449,7 +2449,7 @@
     },
     "query_cache.enabled": {
       "label": "Ativar cache de respostas",
-      "help": "Reaproveita respostas de perguntas semelhantes. Desligada por defeito, porque pode servir uma resposta menos afinada do que a que seria gerada agora."
+      "help": "Reaproveita a resposta quando chega uma pergunta IGUAL a uma já respondida (depois de ignorar maiúsculas, pontuação e espaços a mais); perguntas só parecidas não contam. Desligada por defeito, porque pode servir uma resposta menos afinada do que a que seria gerada agora."
     },
     "query_cache.index_version": {
       "label": "Versão do índice de cache",
@@ -2810,15 +2810,17 @@
       "label": "Máximo de iterações do agente"
     },
     "runtime.model_timeout_s": {
-      "label": "Tempo limite do modelo (segundos)"
+      "label": "Tempo limite do modelo (segundos) — sem efeito",
+      "help": "Sem efeito: o assistente não lê este valor. O tempo limite de cada chamada ao modelo é o do servidor do cliente (60 segundos por omissão).",
+      "note": "Campo morto (6 Dez 2026): o core usa a env AGENT_MODEL_TIMEOUT de cada deployment (config/llm_http.py) e nunca leu este campo. Aceite só para os perfis que já o têm."
     },
     "runtime.summary_every_n_turns": {
       "label": "Resumir a cada N interações"
     },
     "system_prompt_disclaimers": {
-      "label": "Frases padrão permitidas",
-      "help": "Frases que o assistente pode incluir mesmo não vindo dos documentos. Listá-las aqui evita que sejam assinaladas como invenção.",
-      "note": "Frases standard que o bot foi instruído a poder incluir nas respostas via custom_instructions, mas que NÃO vêm dos chunks RAG. Listar aqui evita que sejam marcadas como hallucination pelos judges."
+      "label": "Avisos fixos do cliente",
+      "help": "Avisos que o assistente respeita sempre e inclui quando o tema se aplica (ex.: avisos clínicos ou legais), na língua de quem pergunta. Não vêm dos documentos, mas os juízes da qualidade não os marcam como invenção.",
+      "note": "O core injeta-os no prompt num bloco <client_disclaimers> (prompt_builder._build_disclaimers_block); os juízes (Agent Tester, avaliação online, troca de modelo) recebem-nos para não os marcar como alucinação."
     },
     "tool_limits.attached_inline": {
       "label": "Documento anexado inteiro (contexto longo)"
@@ -2871,6 +2873,16 @@
       "label": "Configuração por ferramenta",
       "help": "Estrutura aberta: cada ferramenta define os seus próprios campos, pelo que uma ferramenta nova não obriga a alterar o esquema.",
       "note": "(JSON aberto — chave = nome da tool, valor = dict de parâmetros)"
+    },
+    "tools.config.create_ticket.queue": {
+      "label": "Fila dos pedidos registados no chat",
+      "help": "A fila onde ficam os pedidos que o assistente regista no chat. Vazia, a ferramenta fica desligada: o assistente nem a vê.",
+      "note": "Chave de reviewQueues. Vazio = is_available falso (tools/create_ticket)."
+    },
+    "tools.config.create_ticket.category_hints": {
+      "label": "Categorias sugeridas",
+      "help": "Categorias que o assistente prefere ao classificar o pedido; se nenhuma servir, deixa a categoria vazia. Vazio = categoria livre.",
+      "note": "Entram na descrição do parâmetro category da tool (e no prompt da voz, quando a voz usa a mesma fila)."
     },
     "tools.config.create_ticket.status_lookup": {
       "label": "Consultar o estado de um pedido pela referência",
@@ -3452,14 +3464,16 @@
       "help": "Nome do deployment gpt-live-1 no recurso Foundry do cliente (GlobalStandard; disponível em Sweden Central, France Central e East US 2). O Generator cria-o quando o motor é GPT-Live. Sem ele o motor GPT-Live não arranca."
     },
     "voices.by_locale": {
-      "label": "Voz por idioma"
+      "label": "Voz por idioma",
+      "help": "Reserva: só conta nas línguas sem voz no mapa de vozes do frontend, que o assistente lê primeiro."
     },
     "voices.max_tts_chars": {
-      "label": "Máximo de caracteres por leitura"
+      "label": "Máximo de caracteres por leitura",
+      "help": "Quando o servidor lê uma resposta em voz alta, lê até este número de caracteres; o resto não é lido. Vazio ou 0 = 8000."
     },
     "voices.phonetic_map": {
       "label": "Correções de pronúncia",
-      "help": "Palavra escrita para a grafia que a voz deve ler (por exemplo API para «ei-pi-ái»). Acrescenta-se às substituições internas."
+      "help": "Palavra escrita para a grafia que a voz deve ler (por exemplo API para «ei-pi-ái»). Soma-se às substituições internas e às do mapa de pronúncias do frontend, que ganha na mesma palavra."
     },
     "calendar.national": {
       "label": "Feriados nacionais",
@@ -3922,7 +3936,7 @@
     },
     "frontend.llmDefaultId": {
       "label": "Modelo pré-selecionado no seletor",
-      "help": "Um dos modelos da lista acima (id fornecedor:modelo:modo). Vazio = o primeiro da lista."
+      "help": "Um dos modelos da lista acima, que o chat traz escolhido a quem ainda não escolheu outro — só quando o modelo do assistente não está na lista. Vazio = o primeiro da lista."
     },
     "voice.transcription.caller": {
       "label": "Transcrever também o munícipe (chamadas telefónicas)",

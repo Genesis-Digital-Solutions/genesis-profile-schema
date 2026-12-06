@@ -102,6 +102,9 @@
         "pt": "Como a fila aparece na área de trabalho da equipa (/fila).",
         "en": "How the queue appears in the team's work area (/fila)."
       },
+      "links": [
+        "team_queues"
+      ],
       "essential": [
         "label"
       ],
@@ -431,6 +434,21 @@
       "purpose": {
         "pt": "O assistente pode ler o corpo do email que deu origem a um pedido desta fila, quando o original é guardado.",
         "en": "The assistant can read the body of the email behind a request in this queue, when the original is kept."
+      }
+    },
+    {
+      "key": "team_queues",
+      "direction": "in",
+      "module": "team",
+      "path": "team.modules.queues",
+      "expects": true,
+      "title": {
+        "pt": "Papéis nas filas (Equipa)",
+        "en": "Queue roles (Team)"
+      },
+      "purpose": {
+        "pt": "Com a área «Filas» gerida na Equipa, só quem tem um papel das filas vê e trata os pedidos em /fila; visitantes sem login deixam de entrar.",
+        "en": "With the «Queues» area managed in the Team, only people with a queue role see and handle requests at /fila; visitors without login lose access."
       }
     }
   ]

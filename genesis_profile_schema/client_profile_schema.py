@@ -1015,7 +1015,11 @@ class ProfileRuntime(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     max_turns: int = Field(default=5, ge=1)                    # AGENT_MAX_TURNS
-    model_timeout_s: int = Field(default=60, ge=1)            # AGENT_MODEL_TIMEOUT
+    # SEM EFEITO (6 Dez 2026): o core nunca leu este campo — o tempo limite é a
+    # env AGENT_MODEL_TIMEOUT de cada deployment (`config/llm_http.py`). Fica
+    # aceite pelos perfis que já o têm; o ui_text diz «sem efeito» e o agente
+    # do Studio não o sugere.
+    model_timeout_s: int = Field(default=60, ge=1)
     max_history_items: int = Field(default=20, ge=0)          # AGENT_MAX_HISTORY_ITEMS
     summary_every_n_turns: int = Field(default=10, ge=0)      # SUMMARY_EVERY_N_TURNS
 
@@ -1153,8 +1157,10 @@ class ProfileToolLimits(BaseModel):
 
 class ProfileQueryCache(BaseModel):
     """
-    Cache de RESPOSTAS (semântico). Off por defeito — pode servir respostas
-    menos afinadas. (O cache de resultados de tools e o prompt caching do
+    Cache de RESPOSTAS a perguntas IGUAIS: exact-match do hash da pergunta
+    normalizada (minúsculas, sem pontuação, espaços colapsados) — sem
+    embeddings nem semelhança (core `core/agent/query_cache.py`). Off por
+    defeito — pode servir respostas menos afinadas. (O cache de resultados de tools e o prompt caching do
     Azure OpenAI são sempre-on internos, não vivem no perfil.)
     """
     model_config = ConfigDict(extra="allow")
@@ -1650,7 +1656,12 @@ class ProfileLanguage(BaseModel):
 class ProfileVoices(BaseModel):
     """
     Vozes TTS por locale (Azure Speech). Antes env vars (TTS_VOICE_*) — logo
-    não-afináveis por cliente. O editor mostra um dropdown do catálogo real.
+    não-afináveis por cliente. O core (`core/speech/voices.py`) lê PRIMEIRO
+    `frontend.ttsVoiceMap`/`ttsPhoneticMap` (tab TTS do Studio, que as edita);
+    `by_locale` é a reserva das línguas sem voz lá e `phonetic_map` soma-se
+    (a tab ganha na mesma palavra). `max_tts_chars` (teto de cada leitura pelo
+    servidor; ≤ 0 ignorado) tem campo na tab TTS; as reservas mostram-se lá só
+    para leitura (6 Dez 2026).
     """
     model_config = ConfigDict(extra="allow")
 

@@ -132,6 +132,9 @@
           "pt": "Câmara municipal: fila «ocorrencias» com as categorias Via pública, Resíduos e Iluminação pública.",
           "en": "Municipality: an «ocorrencias» queue with the categories Roads, Waste and Public lighting."
         }
+      ],
+      "links": [
+        "my_requests_contacts"
       ]
     },
     {
@@ -291,6 +294,21 @@
       "purpose": {
         "pt": "Com a área ligada na Equipa, só quem tem o papel «Ferramentas de documentos» extrai faturas e gera mapas de quantidades no chat.",
         "en": "With the area turned on in the Team, only people with the «Document tools» role extract invoices and generate bills of quantities in the chat."
+      }
+    },
+    {
+      "key": "my_requests_contacts",
+      "direction": "in",
+      "module": "contacts",
+      "path": "contacts.enabled",
+      "expects": true,
+      "title": {
+        "pt": "Contactos para «Os meus pedidos»",
+        "en": "Contacts for «My requests»"
+      },
+      "purpose": {
+        "pt": "A ferramenta «Os meus pedidos» (list_my_requests, ligada nas ferramentas) só aparece a quem tem login e com «Resolver contactos» ligado na tab Contactos: é o contacto que junta os pedidos da pessoa de todos os canais.",
+        "en": "The «My requests» tool (list_my_requests, turned on in the tools) only appears to signed-in people and with «Resolve contacts» on in the Contacts tab: the contact is what gathers the person's requests from every channel."
       }
     }
   ]
