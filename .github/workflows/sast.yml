@@ -1,0 +1,59 @@
+# Análise estática de segurança do Python — Bandit (7 Dez 2026).
+#
+# Porquê: a resposta à MEO (Sovereign AI) e o due diligence perguntam por SAST, e não havia nenhum. É a camada de
+# custo zero antes do pentest externo (que nunca se fez): não o substitui e não se chama pentest a isto.
+#
+# Corre na imagem base do genai-core (este pacote entra nas imagens do core e do Studio; o Bandit delas não varre o site-packages), com o Bandit e as
+# dependências presos com hashes (`.github/sast/requirements-sast.lock`; Apache-2.0/MIT/BSD). Gravidade média ou alta
+# falha — mas só o que é NOVO: os achados que já existiam a 7 Dez 2026 foram triados um a um (0 injeções de SQL ou de
+# comandos exploráveis; os reais corrigidos — ver `security-audit/`) e estão contados em `.github/sast/bandit-baseline.json`.
+# O `.github/sast/bandit_gate.py` compara CONTAGENS por (ficheiro, teste): um achado novo do mesmo tipo num ficheiro que
+# já tinha outro também falha (o `bandit -b` compara por pertença e deixava-o passar — revisão de 7 Dez 2026); ignora o
+# `# nosec` (um comentário nunca cala um achado) e sai com 2 se o Bandit não ler um ficheiro ou as contas não baterem.
+#
+# Regenerar o baseline (só depois de triar o que é novo, nunca para calar um achado por ver), no MESMO commit do código
+# novo: numa cópia do HEAD com os ficheiros do commit por cima (nunca com ficheiros de outras sessões por commitar):
+#   mkdir /tmp/h && git archive HEAD | tar -x -C /tmp/h && cp <os ficheiros do commit> /tmp/h/… && docker run --rm -e EXCL='<o EXCL de baixo>'
+#   -v /tmp/h:/w -w /w <imagem base> sh -c 'pip install -q --root-user-action=ignore --require-hashes -r .github/sast/requirements-sast.lock
+#   && python .github/sast/bandit_gate.py --write-baseline'   e copiar o .github/sast/bandit-baseline.json de volta.
+
+name: sast
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.py", ".github/sast/**", ".github/workflows/sast.yml"]
+  pull_request:
+    paths: ["**.py", ".github/sast/**", ".github/workflows/sast.yml"]
+  schedule:
+    - cron: "5 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bandit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXCL: "*/tests/*,*/.claude/*,*/node_modules/*,*/.venv/*,*/venv/*,*/build/*,*.egg-info/*"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          persist-credentials: false   # o token não fica no .git/config que o contentor monta
+
+      # Sem Dockerfile: a mesma imagem base do genai-core (que instala este pacote), fixada pelo digest.
+      - name: Imagem base
+        id: base
+        run: echo "image=python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704" >> "$GITHUB_OUTPUT"
+
+      - name: Bandit (só o que é novo)
+        env:
+          BASE_IMAGE: ${{ steps.base.outputs.image }}
+        run: |
+          docker run --rm -e EXCL -e PYTHONIOENCODING=utf-8 -v "$PWD:/w" -w /w "$BASE_IMAGE" sh -c '
+              set -e
+              pip install -q --root-user-action=ignore --require-hashes -r .github/sast/requirements-sast.lock
+              python .github/sast/bandit_gate.py
+            '

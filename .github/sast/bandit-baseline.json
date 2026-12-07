@@ -1,0 +1,11 @@
+{
+ "generated": "2026-12-07",
+ "tool": "bandit",
+ "levels": [
+  "HIGH",
+  "MEDIUM"
+ ],
+ "counts": {
+  "genesis_profile_schema/gaibo_index/index_fields.py::B324": 2
+ }
+}
