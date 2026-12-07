@@ -1047,6 +1047,7 @@
         "attachments.mime": "Attachment type",
         "attachments.size": "Attachment size",
         "classifier.label": "Classifier label",
+        "request.subject": "Request subject",
         "thread.is_reply": "Is a reply",
         "content.language": "Language",
         "time.hour": "Time received",
@@ -1079,6 +1080,7 @@
         "attachments.mime": "Attachment type",
         "attachments.size": "Attachment size",
         "classifier.label": "Classifier label",
+        "request.subject": "Request subject",
         "thread.is_reply": "Is a reply",
         "content.language": "Language",
         "time.hour": "Time received",
@@ -3933,6 +3935,34 @@
     "channels.outbound.deliveries.route.confidential": {
       "label": "Confidential routing",
       "help": "Marks the routing as confidential."
+    },
+    "request_catalog": {
+      "label": "Request subjects and parishes",
+      "help": "The closed lists the service picks a request's subject and parish from. Priority rules and routes cite the code (id), so renaming an option breaks no rule. With no lists, nothing changes."
+    },
+    "request_catalog.subjects": {
+      "label": "Subjects",
+      "help": "Up to 200. Each subject has a stable code and a name. Services and target mailboxes are not set here: they stay in the routes."
+    },
+    "request_catalog.subjects.id": {
+      "label": "Subject code",
+      "help": "Letters, digits and . _ - (up to 64). Must be unique, ignoring case. Do not change it once a rule or route uses it."
+    },
+    "request_catalog.subjects.label": {
+      "label": "Subject name",
+      "help": "One line, up to 80 characters, no extra spaces."
+    },
+    "request_catalog.parishes": {
+      "label": "Parishes",
+      "help": "Up to 200. A request's parish can only be one of these; outside them it stays unstated."
+    },
+    "request_catalog.parishes.id": {
+      "label": "Parish code",
+      "help": "Letters, digits and . _ - (up to 64). Must be unique, ignoring case."
+    },
+    "request_catalog.parishes.label": {
+      "label": "Parish name",
+      "help": "One line, up to 80 characters, no extra spaces."
     },
     "frontend.llmDefaultId": {
       "label": "Model preselected in the picker",

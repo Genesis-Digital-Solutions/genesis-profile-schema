@@ -910,6 +910,12 @@ EXPOSURE: Dict[str, str] = {
     "channels.outbound.deliveries.route.message.template": _I,
     "channels.outbound.deliveries.route.deadline_days": _I,
     "channels.outbound.deliveries.route.confidential": _I,
+    # A-3b (Dez 2026): assuntos e freguesias de um pedido, por frente. É o vocabulário do domínio do cliente
+    # (`_W`); as regras e as rotas citam o `id`. Os serviços e as caixas não vivem aqui (ficam nas rotas).
+    "request_catalog.subjects.id": _W,
+    "request_catalog.subjects.label": _W,
+    "request_catalog.parishes.id": _W,
+    "request_catalog.parishes.label": _W,
     "access.allowedGroups": _I,
     "access.allowedEmailDomains": _I,
     "access.allowedProviders": _I,

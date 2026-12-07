@@ -168,6 +168,7 @@ ROUTE_FIELDS: Dict[str, str] = {
     "attachments.mime": "text",
     "attachments.size": "number",
     "classifier.label": "text",
+    "request.subject": "text",
     "thread.is_reply": "bool",
     "content.language": "text",
     "time.hour": "number",
@@ -204,7 +205,7 @@ OutboundLanguage = Literal["person", "front"]
 ChannelKind = Literal["email", "sms", "whatsapp", "voice", "teams", "http", "web", "mcp", "a2a",
                       "tester"]
 RouteField = Literal["from.address", "from.domain", "to", "subject", "body", "attachments.name",
-                     "attachments.mime", "attachments.size", "classifier.label", "thread.is_reply",
+                     "attachments.mime", "attachments.size", "classifier.label", "request.subject", "thread.is_reply",
                      "content.language", "time.hour", "front"]
 RouteOp = Literal["equals", "in_list", "contains", "gte", "lte", "exists"]
 
