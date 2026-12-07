@@ -2410,8 +2410,9 @@ class ProfileFrontend(BaseModel):
     # Lista de modelos do LLM picker — só relevante quando enableLlmSelector=true.
     # Alimentada no editor pelos modelos realmente deployed no OpenAI do cliente.
     llmModels: List[str] = Field(default_factory=list)
-    # O modelo pré-selecionado no picker (um dos ids `provider:model:mode` de
-    # `llmModels`; vazio = o primeiro). Lido pelo fecore desde sempre e só
+    # O modelo com que o chat ABRE no picker (um dos ids `provider:model:mode` de
+    # `llmModels`; vem antes do modelo do /config desde 7 Dez 2026 — vazio = esse,
+    # se estiver na lista, senão o primeiro). Lido pelo fecore desde sempre e só
     # declarado na v0.1.169 — até lá saía pelo `BROWSER_READS_OUTSIDE_SCHEMA`
     # do core (`client_config_public.py`).
     llmDefaultId: str = ""

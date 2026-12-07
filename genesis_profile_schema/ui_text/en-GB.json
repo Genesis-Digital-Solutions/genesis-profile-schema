@@ -3936,7 +3936,7 @@
     },
     "frontend.llmDefaultId": {
       "label": "Model preselected in the picker",
-      "help": "One of the models in the list above, preselected for whoever has not picked another yet — only when the assistant model is not in the list. Empty = the first one."
+      "help": "One of the models in the list above: the chat opens on it for whoever has not picked another yet. Empty = the assistant model, if it is in the list; otherwise the first one."
     },
     "voice.transcription.caller": {
       "label": "Also transcribe the caller (phone calls)",

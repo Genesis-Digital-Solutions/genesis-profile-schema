@@ -3936,7 +3936,7 @@
     },
     "frontend.llmDefaultId": {
       "label": "Modelo pré-selecionado no seletor",
-      "help": "Um dos modelos da lista acima, que o chat traz escolhido a quem ainda não escolheu outro — só quando o modelo do assistente não está na lista. Vazio = o primeiro da lista."
+      "help": "Um dos modelos da lista acima: o chat abre nele para quem ainda não escolheu outro. Vazio = o modelo do assistente, se estiver na lista; senão, o primeiro."
     },
     "voice.transcription.caller": {
       "label": "Transcrever também o munícipe (chamadas telefónicas)",

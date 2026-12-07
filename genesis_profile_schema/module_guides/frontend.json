@@ -411,8 +411,8 @@
         "en": "The agent's main model and the internal model (deployments in the client's Foundry), the default reasoning effort (Fast, Balanced, Thinking, Maximum or Auto for Model Router) and the model picker in the chat."
       },
       "when": {
-        "pt": "Vazio = o modelo do ambiente do backend. «Instalar modelo» cria o deployment (só modelos da região e da zona do cliente). O seletor guarda ids fornecedor:modelo:modo (o editor escreve azure:<modelo instalado>:<nível>), não nomes soltos; vazio = o modelo acima. Numa variante, os modelos gravados valem só para ela. O modelo pré-selecionado no seletor não tem campo no ecrã; vazio = o primeiro.",
-        "en": "Empty = the backend environment's model. «Install model» creates the deployment (only models in the client's region and zone). The picker stores provider:model:mode ids (the editor writes azure:<installed model>:<level>), not bare names; empty = the model above. In a variant, saved models apply only to it. The picker's preselected model has no field on screen; empty = the first."
+        "pt": "Vazio = o modelo do ambiente do backend. «Instalar modelo» cria o deployment (só modelos da região e da zona do cliente). O seletor guarda ids fornecedor:modelo:modo (o editor escreve azure:<modelo instalado>:<nível>), não nomes soltos; vazio = o modelo acima. Numa variante, os modelos gravados valem só para ela. O «Modelo pré-selecionado no seletor» é o modelo com que o chat abre para quem ainda não escolheu outro; vazio = o modelo do assistente, se estiver na lista, senão o primeiro.",
+        "en": "Empty = the backend environment's model. «Install model» creates the deployment (only models in the client's region and zone). The picker stores provider:model:mode ids (the editor writes azure:<installed model>:<level>), not bare names; empty = the model above. In a variant, saved models apply only to it. The «Model preselected in the picker» is the model the chat opens with for whoever has not picked another yet; empty = the assistant model, if it is in the list, otherwise the first."
       },
       "essential": [
         "runtime.agent_model",
