@@ -134,7 +134,7 @@
       "note": "(ex: \"nossa gama equivalente\")"
     },
     "compliance": {
-      "note": "Classificação de risco EU AI Act (Anexo III) e evidência de transparência (Art. 50) deste deployment. A classificação é metadata — não altera o comportamento do bot."
+      "note": "Classificação de risco EU AI Act (Anexo III) e evidência de transparência (Art. 50) deste deployment. Com risco elevado o core regista sempre as ações do assistente e carimba-as com o nível, a retenção e o contacto de supervisão."
     },
     "compliance.annex_iv_doc_url": {
       "label": "Documentação do Anexo IV (ligação)",
@@ -194,11 +194,11 @@
     },
     "compliance.high_risk": {
       "label": "Obrigações de risco elevado",
-      "help": "Obrigações adicionais dos Artigos 11, 12, 14 e 73, exigidas apenas quando o nível de risco é elevado. São metadados: não alteram o comportamento do assistente."
+      "help": "Obrigações adicionais dos Artigos 11, 12, 14 e 73, para o nível de risco elevado. Com o nível elevado, ou com elas ligadas, o assistente regista sempre as suas ações e carimba-as com a retenção e o contacto de supervisão."
     },
     "compliance.high_risk.enabled": {
       "label": "Ativar as obrigações de risco elevado",
-      "help": "Obrigatório antes de entrar em produção quando o nível de risco é elevado, com os restantes campos preenchidos."
+      "help": "A lei pede-o antes de produção quando o risco é elevado, com os campos preenchidos; o Studio não trava a promoção. Ligado conta como alto risco mesmo sem o nível."
     },
     "compliance.high_risk.human_oversight_contact": {
       "label": "Contacto do responsável pela supervisão humana",

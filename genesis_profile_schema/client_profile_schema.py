@@ -2487,9 +2487,14 @@ class ProfileComplianceClassification(BaseModel):
 
 class ProfileComplianceHighRisk(BaseModel):
     """
-    Obrigações extra SÓ para deployments high-risk (Arts. 11/12/14/73).
-    O Console exige `enabled=True` + campos preenchidos antes de prod
-    quando risk_level == "high". Sem efeito funcional no genai-core (v1).
+    Obrigações extra SÓ para deployments high-risk (Arts. 11/12/14/73). A lei pede-as
+    preenchidas antes de produção; o Studio NÃO trava a promoção sem elas (decisão do Bruno,
+    8 Dez 2026: só os textos). Têm efeito no genai-core: `enabled` conta como alto risco mesmo
+    sem o `risk_level` (`action_ledger.is_high_risk`, `core/agent/compliance_context.py`) e, em
+    alto risco, o core força o registo das ações (audit_log e `actionLedger`, que fica sempre
+    ligado e sem o qual a ação não corre), carimba o `audit_log` com o nível e, se preenchidos,
+    `log_retention_days` e `human_oversight_contact`, e usa `log_retention_days` como prazo do
+    Registo de ações (180–3650).
     """
     model_config = ConfigDict(extra="allow")
 

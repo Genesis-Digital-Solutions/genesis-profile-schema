@@ -134,7 +134,7 @@
       "note": "(e.g. \"our equivalent range\")"
     },
     "compliance": {
-      "note": "EU AI Act risk classification (Annex III) and transparency evidence (Art. 50) for this deployment. Classification is metadata — it does not change bot behaviour."
+      "note": "EU AI Act risk classification (Annex III) and transparency evidence (Art. 50) for this deployment. With high risk the core always logs the assistant's actions and stamps them with the level, retention and oversight contact."
     },
     "compliance.annex_iv_doc_url": {
       "label": "Annex IV documentation link",
@@ -194,11 +194,11 @@
     },
     "compliance.high_risk": {
       "label": "High-risk obligations",
-      "help": "Extra obligations from Articles 11, 12, 14 and 73, required only when the risk level is high. These are metadata: they do not change how the assistant behaves."
+      "help": "Extra obligations from Articles 11, 12, 14 and 73, for the high-risk level. With the high level, or when on, the assistant always logs its actions and stamps them with the retention and oversight contact."
     },
     "compliance.high_risk.enabled": {
       "label": "Turn on high-risk obligations",
-      "help": "Required before going to production when the risk level is high, together with the fields below."
+      "help": "The law requires it before production when the risk is high, with the fields filled in; the Studio does not block the promotion. On counts as high risk even without the level."
     },
     "compliance.high_risk.human_oversight_contact": {
       "label": "Human oversight contact",

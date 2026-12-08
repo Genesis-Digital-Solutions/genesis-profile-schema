@@ -245,6 +245,30 @@
       ]
     },
     {
+      "key": "ledger",
+      "level": "optional",
+      "title": {
+        "pt": "Registo de ações",
+        "en": "Action log"
+      },
+      "purpose": {
+        "pt": "O registo durável das ações do assistente (separador Registo de ações, só no perfil principal): uma entrada por evento — proposta, confirmação, regra, aprovação, execução, resultado — encadeada, para o cliente verificar que nada foi mudado nem tirado. «Registo ligado» e «Guardar (dias)», de 180 a 3650; no Avançado, a «Testemunha selada (Locked)» e o «Carimbo temporal (RFC 3161)».",
+        "en": "The durable log of the assistant's actions (Action log tab, main profile only): one entry per event — proposal, confirmation, rule, approval, execution, result — chained, so the client can check nothing was changed or removed. «Log on» and «Keep (days)», from 180 to 3650; under Advanced, «Sealed witness (Locked)» and «Timestamp (RFC 3161)»."
+      },
+      "when": {
+        "pt": "Desligado por omissão. Num cliente de alto risco fica sempre ligado (sem registo, a ação não corre) e guarda pelo prazo do bloco de risco elevado (Conformidade). O apagamento RGPD apaga os valores e a cadeia continua válida. A testemunha só existe em produção e, selada, não tem volta atrás: o storage do cliente só se apaga quando a última cópia selada chegar ao fim do prazo. A testemunha e o carimbo temporal escolhe-os a Genesis (o qualificado eIDAS tem contrato e custo).",
+        "en": "Off by default. On a high-risk client it is always on (without the log, the action does not run) and is kept for the high-risk block's period (Compliance). GDPR erasure deletes the values and the chain stays valid. The witness only exists in production and, once sealed, cannot be undone: the client's storage can only be deleted once the last sealed copy reaches the end of its period. Genesis chooses the witness and the timestamp (the qualified eIDAS one has a contract and a cost)."
+      },
+      "essential": [
+        "actionLedger.enabled",
+        "actionLedger.retention_days"
+      ],
+      "advanced": [
+        "actionLedger.witness_sealed",
+        "actionLedger.timestamping"
+      ]
+    },
+    {
       "key": "review",
       "kind": "review",
       "level": "essential",

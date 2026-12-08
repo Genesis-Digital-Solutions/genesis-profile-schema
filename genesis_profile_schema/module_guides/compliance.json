@@ -6,8 +6,8 @@
     "en": "Compliance"
   },
   "summary": {
-    "pt": "A classificação de risco do AI Act (checklist do Anexo III) e as obrigações de risco elevado, o prazo de guarda das conversas, os direitos dos titulares, colaboradores e pessoas de fora, as variações materiais de configuração, o AI Act Statement e a documentação técnica do Anexo IV. A classificação é metadata: não muda o comportamento do assistente; a retenção muda.",
-    "en": "The AI Act risk classification (Annex III checklist) and high-risk obligations, how long conversations are kept, data subject rights, staff and outside people, material configuration variations, the AI Act Statement and the Annex IV technical documentation. The classification is metadata: it does not change the assistant's behaviour; retention does."
+    "pt": "A classificação de risco do AI Act (checklist do Anexo III) e as obrigações de risco elevado, o prazo de guarda das conversas, os direitos dos titulares, colaboradores e pessoas de fora, as variações materiais de configuração, o AI Act Statement e a documentação técnica do Anexo IV. O alto risco muda o comportamento: o assistente regista sempre as suas ações (sem registo, a ação não corre) e carimba-as com o nível, a retenção e o contacto de supervisão; a retenção das conversas também muda.",
+    "en": "The AI Act risk classification (Annex III checklist) and high-risk obligations, how long conversations are kept, data subject rights, staff and outside people, material configuration variations, the AI Act Statement and the Annex IV technical documentation. High risk changes behaviour: the assistant always logs its actions (without the log, the action does not run) and stamps them with the level, retention and oversight contact; conversation retention changes behaviour too."
   },
   "scope": "profile",
   "root": "compliance",
@@ -67,8 +67,8 @@
           "en": "Does this assistant's actual use fall into any of the 8 Annex III areas?"
         },
         "rule": {
-          "pt": "Tudo «não» → risco limitado (chatbot: a obrigação aplicável é a transparência do art. 50.º, já cumprida pela plataforma). Qualquer «sim» → alto risco, com o bloco de risco elevado preenchido antes de produção e validação por jurista. A triagem de CVs é sempre alto risco (Anexo III, ponto 4). Um nível diferente da sugestão exige justificação. O agente pode propor as respostas a partir do perfil, mas só como rascunho: quem conhece o uso real confirma-as e aplica-as no editor, e fica carimbado como quem classificou.",
-          "en": "All «no» → limited risk (chatbot: the applicable obligation is Art. 50 transparency, already fulfilled by the platform). Any «yes» → high risk, with the high-risk block filled in before production and validation by legal counsel. CV screening is always high risk (Annex III, point 4). A level other than the suggestion requires a justification. The agent may propose the answers from the profile, but only as a draft: someone who knows the actual use confirms them and applies them in the editor, and is stamped as the classifier."
+          "pt": "Tudo «não» → risco limitado (chatbot: a obrigação aplicável é a transparência do art. 50.º, já cumprida pela plataforma). Qualquer «sim» → alto risco: a lei pede o bloco de risco elevado preenchido antes de produção (o Studio não trava a promoção sem ele); valida-o um jurista. A triagem de CVs é sempre alto risco (Anexo III, ponto 4). Um nível diferente da sugestão exige justificação. O agente pode propor as respostas a partir do perfil, mas só como rascunho: quem conhece o uso real confirma-as e aplica-as no editor, e fica carimbado como quem classificou.",
+          "en": "All «no» → limited risk (chatbot: the applicable obligation is Art. 50 transparency, already fulfilled by the platform). Any «yes» → high risk: the law requires the high-risk block filled in before production (the Studio does not block the promotion without it); legal counsel validates it. CV screening is always high risk (Annex III, point 4). A level other than the suggestion requires a justification. The agent may propose the answers from the profile, but only as a draft: someone who knows the actual use confirms them and applies them in the editor, and is stamped as the classifier."
         },
         "options": [
           {
@@ -108,8 +108,8 @@
         "en": "High-risk obligations"
       },
       "purpose": {
-        "pt": "Com risco elevado: o gate de produção, o responsável pela supervisão humana (art. 14.º), o contacto para incidentes graves (art. 73.º), a retenção dos registos e o procedimento de supervisão.",
-        "en": "With high risk: the production gate, the human oversight contact (Art. 14), the serious incident contact (Art. 73), log retention and the oversight procedure."
+        "pt": "Com risco elevado: o interruptor das obrigações (ligado conta como alto risco mesmo sem o nível), o responsável pela supervisão humana (art. 14.º), o contacto para incidentes graves (art. 73.º), a retenção dos registos e o procedimento de supervisão.",
+        "en": "With high risk: the obligations switch (on counts as high risk even without the level), the human oversight contact (Art. 14), the serious incident contact (Art. 73), log retention and the oversight procedure."
       },
       "essential": [
         "compliance.high_risk.enabled",
@@ -121,8 +121,8 @@
         "compliance.high_risk.oversight_procedure_url"
       ],
       "when": {
-        "pt": "Só aparece e só conta com o nível «Risco elevado»; aí é obrigatório antes de produção. Os contactos e o procedimento são do cliente — pedem-se, nunca se inventam. Retenção dos registos: mínimo legal de 180 dias.",
-        "en": "Only shows and only counts with the «High risk» level; then it is mandatory before production. The contacts and the procedure are the client's — ask for them, never make them up. Log retention: legal minimum of 180 days."
+        "pt": "Aparece com o nível «Risco elevado» ou com o interruptor ligado; aí a lei pede-o antes de produção (o Studio não trava a promoção sem ele). Em alto risco o core força o registo das ações e a «Retenção de registos» passa a ser o prazo do Registo de ações (entre 180 e 3650 dias). Os contactos e o procedimento são do cliente — pedem-se, nunca se inventam. Retenção dos registos: mínimo legal de 180 dias.",
+        "en": "Shows with the «High risk» level or with the switch on; then the law requires it before production (the Studio does not block the promotion without it). With high risk the core forces the action log and «Log retention» becomes the Action log's period (180–3650 days). The contacts and the procedure are the client's — ask for them, never make them up. Log retention: legal minimum of 180 days."
       }
     },
     {
