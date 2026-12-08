@@ -42,16 +42,27 @@ MAX_LABEL = 80
 #: Controlo C0/C1, separadores de linha/parágrafo, controlos de direção e largura zero: o MESMO conjunto que o core
 #: remove (`extract_request._CONTROL_RE`) — o que o core não aceita como uma linha, o save também não.
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]")
-#: Al\u00e9m disso, o schema recusa o que n\u00e3o se v\u00ea e o core ainda aceita (o r\u00f3tulo entra no prompt do extrator e no ecr\u00e3
-#: do operador): formato (Cf: U+00AD, U+061C, \u00abtags\u00bb U+E0000\u2013E007F\u2026), uso privado, por atribuir, substitutos, e os
-#: seletores de varia\u00e7\u00e3o, o U+034F e os preenchimentos Hangul. Nenhum assunto ou freguesia precisa deles. Endurecer
-#: S\u00d3 o schema \u00e9 seguro (o que o schema aceita o core aceita); o inverso deixava perfis gravados a falhar fechado.
+#: Além disso, o schema recusa o que não se vê e o core ainda aceita (o rótulo entra no prompt do extrator e no ecrã
+#: do operador): formato (Cf: U+00AD, U+061C, «tags» U+E0000–E007F…), uso privado, por atribuir, substitutos; os
+#: seletores de variação (também os mongóis), o U+034F, os preenchimentos Hangul, o braille em branco e as vogais
+#: invisíveis do khmer; e mais de `MAX_MARKS` marcas combinatórias seguidas («zalgo»). Nenhum assunto ou freguesia
+#: precisa deles. Endurecer SÓ o schema é seguro (o que o schema aceita o core aceita); o inverso deixava perfis
+#: gravados a falhar fechado. `Cn` depende da versão do Unicode do Python (3.12 → 15.0): subir o Python no core, no
+#: Studio e no schema ao mesmo tempo, ou um carácter novo passa num lado e é recusado no outro (recusa, nunca silêncio).
 _INVISIBLE_CATEGORIES = ("Cc", "Cf", "Co", "Cn", "Cs", "Zl", "Zp")
-_INVISIBLE_RE = re.compile("[\u034f\u115f\u1160\u3164\uffa0\ufe00-\ufe0f\U000e0100-\U000e01ef]")
+_INVISIBLE_RE = re.compile("[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180d\u180f\u2800\u3164\uffa0\ufe00-\ufe0f\U000e0100-\U000e01ef]")
+MAX_MARKS = 2
 
 
 def _has_invisible(v: str) -> bool:
-    return bool(_INVISIBLE_RE.search(v)) or any(unicodedata.category(ch) in _INVISIBLE_CATEGORIES for ch in v)
+    if _INVISIBLE_RE.search(v) or any(unicodedata.category(ch) in _INVISIBLE_CATEGORIES for ch in v):
+        return True
+    run = 0
+    for ch in v:
+        run = run + 1 if unicodedata.category(ch) in ("Mn", "Me") else 0
+        if run > MAX_MARKS:
+            return True
+    return False
 
 
 def _one_line_label(v: str) -> str:

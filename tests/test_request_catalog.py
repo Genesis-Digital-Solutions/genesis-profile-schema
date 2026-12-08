@@ -133,10 +133,18 @@ def test_request_subject_refuses_contains_on_ids():
 
 
 @pytest.mark.parametrize("code", [0x00AD, 0x061C, 0x180E, 0xFFF9, 0xE0041, 0xE007F, 0xFE0F, 0xE0100, 0x034F,
-                                  0x3164, 0x115F, 0xFFA0, 0xE000, 0x0378])
+                                  0x3164, 0x115F, 0xFFA0, 0xE000, 0x0378, 0x2800, 0x17B4, 0x17B5, 0x180B, 0x180D,
+                                  0x180F])
 def test_invisible_characters_are_refused_in_a_label(code):
     # Revisão Genesis (8 Dez): «tags» e afins escondiam instruções no prompt do extrator e no ecrã do operador.
     assert _fails({"subjects": [{"id": "a", "label": "Lixo" + chr(code) + " verde"}]}, "label")
+
+
+def test_stacked_combining_marks_are_refused_but_decomposed_portuguese_is_valid():
+    acute, tilde = chr(0x0301), chr(0x0303)
+    assert _fails({"subjects": [{"id": "a", "label": "Lixo" + acute * 3}]}, "label")          # «zalgo»
+    RequestChoice(id="a", label="Iluminac" + chr(0x0327) + "a" + tilde + "o")                 # «ç», «ã» decompostos
+    RequestChoice(id="b", label="Vie" + chr(0x0323) + chr(0x0302) + "t")                       # duas marcas: o teto
 
 
 def test_portuguese_labels_with_accents_and_punctuation_stay_valid():
