@@ -2250,6 +2250,38 @@
       "label": "Tools switched off in chat",
       "help": "Tools on this server that the chat assistant does not see (the name as the server gives it, without the prefix). Empty = chat sees them all. Switching a tool off here does not remove it from automations (queue checks, triggers), and writes and deletions always ask for confirmation, switched on or not."
     },
+    "mcp.servers.roles": {
+      "label": "Server roles",
+      "help": "What this server does for the assistant, with no programming: which tool reads one record (a lead, a customer) so the agent can contact that person, and which parameter says on whose behalf the assistant acts. Only works on a server marked as the source of truth for values."
+    },
+    "mcp.servers.roles.record": {
+      "label": "Read a record",
+      "help": "With this, the task agent can contact a person from this system through their record: Genesis AI reads the record again for every message and uses the email or phone stored there, never an address written by the assistant. The address counts as declared (not proven): the first contact always goes to approval, and contact refusals and contact hours apply."
+    },
+    "mcp.servers.roles.record.tool": {
+      "label": "Read tool",
+      "help": "The name of the tool that returns ONE record (without the server prefix), for example crm_get_lead. It must only read data."
+    },
+    "mcp.servers.roles.record.id_param": {
+      "label": "Identifier parameter",
+      "help": "The parameter of that tool that takes the record identifier, for example lead_id."
+    },
+    "mcp.servers.roles.record.email_field": {
+      "label": "Email field",
+      "help": "Where the email is in the result: the keys separated by dots, for example lead.email. At least the email or the phone."
+    },
+    "mcp.servers.roles.record.phone_field": {
+      "label": "Phone field",
+      "help": "Where the mobile number is in the result, for example lead.phone. Only used if the front asks by SMS."
+    },
+    "mcp.servers.roles.record.name_field": {
+      "label": "Name field",
+      "help": "Where the person's name is, for example lead.name. Only for the approver to see who the message goes to; it never goes to the assistant."
+    },
+    "mcp.servers.roles.acting_for_param": {
+      "label": "«On behalf of» parameter",
+      "help": "The parameter of this server's tools that says on whose behalf the assistant acts (for example acting_for). Genesis AI always fills it with the team member's email and the assistant never sees or writes it. Only on a trusted server; leave it empty if the server already declares it."
+    },
     "mcp.servers.read_tools": {
       "label": "Tools declared read-only",
       "help": "Tools on this server that Genesis confirms only read data (the name as the server gives it, without the prefix). The assistant asks for confirmation before using a tool whose name suggests a write (create, send, run, order…), even on a trusted server; the tools listed here no longer ask. It never removes the confirmation for a tool the server declares as a write."

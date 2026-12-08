@@ -1044,6 +1044,12 @@ EXPOSURE: Dict[str, str] = {
     "mcp.servers.name": _I,
     "mcp.servers.protocol_era": _I,
     "mcp.servers.read_tools": _I,
+    "mcp.servers.roles.record.tool": _I,  # v0.1.206: papéis do servidor (record:, acting_for)
+    "mcp.servers.roles.record.id_param": _I,
+    "mcp.servers.roles.record.email_field": _I,
+    "mcp.servers.roles.record.phone_field": _I,
+    "mcp.servers.roles.record.name_field": _I,
+    "mcp.servers.roles.acting_for_param": _I,
     "mcp.servers.signing.enabled": _I,
     "mcp.servers.timeout_seconds": _I,
     "mcp.servers.tool_prefix": _I,

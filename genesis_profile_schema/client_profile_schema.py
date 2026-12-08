@@ -1424,6 +1424,9 @@ class ProfileMCPAuth(BaseModel):
     variant_scope: bool = False
 
 
+from genesis_profile_schema.mcp_roles import ProfileMCPRoles  # noqa: E402
+
+
 class ProfileMCPSigning(BaseModel):
     """`mcp.servers[].signing` (v0.1.154, épico «Agente colega», I3)."""
     model_config = ConfigDict(extra="forbid")
@@ -1531,6 +1534,12 @@ class ProfileMCPServer(BaseModel):
     # `extra="forbid"` — escrever SÓ num core que anuncie `mcp_chat_tools_off`,
     # e nunca vazio (lista vazia = omitir a chave). As forks não o conhecem.
     chat_tools_off: List[str] = Field(default_factory=list, max_length=500)
+    # roles — os PAPÉIS deste servidor para o core (v0.1.206, passo 10 do épico «Agente colega», F2a; D7/D12): que
+    # tool lê UM registo (e onde estão o email, o telefone e o nome) para o agente contactar `record:<servidor>:<id>`,
+    # e o parâmetro «por quem se age» das tools. Ver `mcp_roles.py`. Interno.
+    # ⚠️ ORDEM DE ROLLOUT (a do `read_tools`): o `MCPServerConfig` do core é `extra="forbid"` — escrever SÓ num core
+    # que anuncie `mcp_roles`; vazio = omitir a chave. As forks não o conhecem.
+    roles: Optional[ProfileMCPRoles] = None
 
     @field_validator("chat_tools_off", mode="before")
     @classmethod
@@ -1590,6 +1599,8 @@ class ProfileMCPServer(BaseModel):
                 dados.pop("trusted_data", None)
             if not self.chat_tools_off:
                 dados.pop("chat_tools_off", None)
+            if self.roles is None or self.roles.is_empty():
+                dados.pop("roles", None)
         return dados
 
 

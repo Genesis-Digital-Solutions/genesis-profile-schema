@@ -2250,6 +2250,38 @@
       "label": "Ferramentas desligadas do chat",
       "help": "Ferramentas deste servidor que o assistente do chat não vê (nome tal como o servidor o dá, sem o prefixo). Vazio = o chat vê todas. Desligar uma ferramenta aqui não a tira das automações (verificações da fila, gatilhos), e as escritas e os apagamentos pedem sempre confirmação, ligados ou não."
     },
+    "mcp.servers.roles": {
+      "label": "Papéis do servidor",
+      "help": "O que este servidor faz para o assistente, sem programar nada: que ferramenta lê um registo (uma lead, um cliente) para o agente contactar essa pessoa, e que parâmetro diz por quem o assistente age. Só serve num servidor marcado como fonte de verdade dos valores."
+    },
+    "mcp.servers.roles.record": {
+      "label": "Ler um registo",
+      "help": "Com isto, o agente das tarefas pode contactar uma pessoa deste sistema pelo registo dela: o Genesis AI relê o registo a cada envio e usa o email ou o telefone que lá está, nunca um endereço escrito pelo assistente. O endereço conta como declarado (não provado): o primeiro contacto vai sempre a aprovação e valem a recusa de contactos e o horário."
+    },
+    "mcp.servers.roles.record.tool": {
+      "label": "Ferramenta de leitura",
+      "help": "O nome da ferramenta que devolve UM registo (sem o prefixo do servidor), por exemplo crm_get_lead. Tem de ser só de leitura."
+    },
+    "mcp.servers.roles.record.id_param": {
+      "label": "Parâmetro do identificador",
+      "help": "O parâmetro dessa ferramenta que leva o identificador do registo, por exemplo lead_id."
+    },
+    "mcp.servers.roles.record.email_field": {
+      "label": "Campo do email",
+      "help": "Onde está o email no resultado: as chaves separadas por pontos, por exemplo lead.email. Pelo menos o email ou o telefone."
+    },
+    "mcp.servers.roles.record.phone_field": {
+      "label": "Campo do telefone",
+      "help": "Onde está o telemóvel no resultado, por exemplo lead.phone. Só serve se a frente pergunta por SMS."
+    },
+    "mcp.servers.roles.record.name_field": {
+      "label": "Campo do nome",
+      "help": "Onde está o nome da pessoa, por exemplo lead.name. Só para quem aprova ver a quem vai a mensagem; nunca vai para o assistente."
+    },
+    "mcp.servers.roles.acting_for_param": {
+      "label": "Parâmetro «por quem se age»",
+      "help": "O parâmetro das ferramentas deste servidor que diz por que pessoa o assistente age (por exemplo acting_for). O Genesis AI preenche-o sempre com o email da pessoa da equipa e o assistente nunca o vê nem o escreve. Só num servidor de confiança; deixe vazio se o próprio servidor já o declara."
+    },
     "mcp.servers.read_tools": {
       "label": "Ferramentas declaradas de leitura",
       "help": "Ferramentas deste servidor que a Genesis confirma serem só de consulta (nome tal como o servidor o dá, sem o prefixo). O assistente pede confirmação antes de usar uma ferramenta cujo nome sugere escrita (criar, enviar, executar, encomenda…), mesmo num servidor de confiança; as que estão aqui deixam de pedir. Nunca dispensa a confirmação de uma ferramenta que o servidor declara de escrita."
