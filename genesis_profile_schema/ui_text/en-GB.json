@@ -3734,6 +3734,53 @@
       "label": "Agent SMS per month",
       "help": "How many SMS the agent may send per month for this client (all fronts). Empty = the factory value; 0 = no agent SMS. Each SMS counts in usage."
     },
+    "channels.outbound.contact.qualification.forms.id": {
+      "label": "Form id",
+      "help": "Short identifier of the form (lowercase, digits, «-» and «_»). It is what the agent picks when it opens a qualification conversation."
+    },
+    "channels.outbound.contact.qualification.forms.label": {
+      "label": "Form name",
+      "help": "How the form appears to whoever configures it and to whoever approves the contact (e.g. «Buyer — what they are looking for»)."
+    },
+    "channels.outbound.contact.qualification.forms.goal": {
+      "label": "What the conversation is for",
+      "help": "One sentence told to the assistant about the goal of the conversation (e.g. «understand what the person is looking for to book a visit»)."
+    },
+    "channels.outbound.contact.qualification.forms.fields.name": {
+      "label": "Field key",
+      "help": "Technical name of the answer (lowercase, digits and «_», starting with a letter), as it reaches the task."
+    },
+    "channels.outbound.contact.qualification.forms.fields.label": {
+      "label": "What is asked",
+      "help": "The information to collect, in a few words, in the client's base language (e.g. «Maximum budget»). The assistant asks in the person's language."
+    },
+    "channels.outbound.contact.qualification.forms.fields.help": {
+      "label": "Hint to the assistant",
+      "help": "Optional: how to interpret or ask for the answer (e.g. «in euros», «municipality only»)."
+    },
+    "channels.outbound.contact.qualification.forms.fields.type": {
+      "label": "Answer type",
+      "help": "Text, yes/no, one of the options, number or date. The answer is validated by its type before it reaches the task.",
+      "options": {
+        "text": "Text",
+        "yes_no": "Yes/no",
+        "choice": "One of the options",
+        "number": "Number",
+        "date": "Date"
+      }
+    },
+    "channels.outbound.contact.qualification.forms.fields.required": {
+      "label": "Required",
+      "help": "On, the assistant only hands in the form with this answer (unless the person gives up the conversation)."
+    },
+    "channels.outbound.contact.qualification.forms.fields.choices": {
+      "label": "Options",
+      "help": "Only in a «One of the options» field: 2 to 8 options, one per line."
+    },
+    "channels.outbound.contact.qualification.max_messages": {
+      "label": "Messages per conversation",
+      "help": "How many messages the person may write in a qualification conversation (4 to 30). Empty = 12. At the limit, the assistant hands in what it has collected."
+    },
     "channels.outbound.deliveries.id": {
       "label": "Delivery id",
       "help": "Short identifier of this delivery (lower case, digits, «-» and «_»)."

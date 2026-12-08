@@ -875,6 +875,17 @@ EXPOSURE: Dict[str, str] = {
     # v0.1.182 (passo 9): canais do contacto (SMS custa dinheiro) e teto mensal de SMS — a Genesis liga.
     "channels.outbound.contact.channels": _I,
     "channels.outbound.contact.sms_per_month": _I,
+    # v0.1.205 (passo 10): formulários das conversas de qualificação — a Genesis configura (GAIBO no handoff do fim).
+    "channels.outbound.contact.qualification.forms.id": _I,
+    "channels.outbound.contact.qualification.forms.label": _I,
+    "channels.outbound.contact.qualification.forms.goal": _I,
+    "channels.outbound.contact.qualification.forms.fields.name": _I,
+    "channels.outbound.contact.qualification.forms.fields.label": _I,
+    "channels.outbound.contact.qualification.forms.fields.help": _I,
+    "channels.outbound.contact.qualification.forms.fields.type": _I,
+    "channels.outbound.contact.qualification.forms.fields.required": _I,
+    "channels.outbound.contact.qualification.forms.fields.choices": _I,
+    "channels.outbound.contact.qualification.max_messages": _I,
     # channels.outbound.deliveries (v0.1.172, C2-mín fase 5): entregas a um GED (o mapeamento do Filedoc da CCDR).
     "channels.outbound.deliveries.id": _I,
     "channels.outbound.deliveries.enabled": _I,

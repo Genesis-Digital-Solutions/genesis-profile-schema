@@ -3734,6 +3734,53 @@
       "label": "SMS do agente por mês",
       "help": "Quantos SMS o agente pode mandar por mês neste cliente (todas as frentes). Vazio = o valor de fábrica; 0 = nenhum SMS do agente. Cada SMS conta no consumo."
     },
+    "channels.outbound.contact.qualification.forms.id": {
+      "label": "Id do formulário",
+      "help": "Identificador curto do formulário (minúsculas, dígitos, «-» e «_»). É o que o agente escolhe ao abrir uma conversa de qualificação."
+    },
+    "channels.outbound.contact.qualification.forms.label": {
+      "label": "Nome do formulário",
+      "help": "Como o formulário aparece a quem configura e a quem aprova o contacto (ex.: «Comprador — o que procura»)."
+    },
+    "channels.outbound.contact.qualification.forms.goal": {
+      "label": "Para que serve a conversa",
+      "help": "Uma frase dita ao assistente sobre o objetivo da conversa (ex.: «perceber o que a pessoa procura para marcar uma visita»)."
+    },
+    "channels.outbound.contact.qualification.forms.fields.name": {
+      "label": "Chave do campo",
+      "help": "Nome técnico da resposta (minúsculas, dígitos e «_», a começar por letra), como chega à tarefa."
+    },
+    "channels.outbound.contact.qualification.forms.fields.label": {
+      "label": "O que se pergunta",
+      "help": "A informação a recolher, em poucas palavras, na língua base do cliente (ex.: «Orçamento máximo»). O assistente pergunta na língua da pessoa."
+    },
+    "channels.outbound.contact.qualification.forms.fields.help": {
+      "label": "Pista ao assistente",
+      "help": "Opcional: como interpretar ou pedir a resposta (ex.: «em euros», «só o concelho»)."
+    },
+    "channels.outbound.contact.qualification.forms.fields.type": {
+      "label": "Tipo de resposta",
+      "help": "Texto, sim/não, uma das opções, número ou data. A resposta é validada pelo tipo antes de chegar à tarefa.",
+      "options": {
+        "text": "Texto",
+        "yes_no": "Sim/não",
+        "choice": "Uma das opções",
+        "number": "Número",
+        "date": "Data"
+      }
+    },
+    "channels.outbound.contact.qualification.forms.fields.required": {
+      "label": "Obrigatório",
+      "help": "Ligado, o assistente só entrega o formulário com esta resposta (a não ser que a pessoa desista da conversa)."
+    },
+    "channels.outbound.contact.qualification.forms.fields.choices": {
+      "label": "Opções",
+      "help": "Só num campo «Uma das opções»: 2 a 8 opções, uma por linha."
+    },
+    "channels.outbound.contact.qualification.max_messages": {
+      "label": "Mensagens por conversa",
+      "help": "Quantas mensagens a pessoa pode escrever numa conversa de qualificação (4 a 30). Vazio = 12. Ao chegar ao limite, o assistente entrega o que já recolheu."
+    },
     "channels.outbound.deliveries.id": {
       "label": "Id da entrega",
       "help": "Identificador curto desta entrega (minúsculas, dígitos, «-» e «_»)."

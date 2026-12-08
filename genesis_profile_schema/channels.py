@@ -118,6 +118,10 @@ política vive AQUI, não num `agentic.contact`), do cliente (`client_write`):
     por omissão — só de saída, a recusa faz-se pelo link). Cada SMS conta no consumo (`agent_contact`);
   • `sms_per_month` (v0.1.182, P21; `internal`, 0–10000) — quantos SMS o agente pode mandar por mês no deployment
     (todas as frentes; o mês UTC). Ausente = o valor de fábrica do core. 0 = nenhum SMS do agente.
+  • `qualification` (v0.1.205, passo 10; `internal`) — os FORMULÁRIOS das conversas de qualificação: em vez de uma
+    pergunta, o agente manda um link que abre uma conversa curta com o assistente, que recolhe as respostas do
+    formulário escolhido e as entrega à tarefa como dados. Forma e regras em `channels_qualification.py`. Ausente =
+    o agente não abre conversas (o de hoje).
 Fora das listas de propósito: numa lista a escrita do cliente substituía também os campos internos (`kinds`).
 Grava-se só o que tem valor (um core com a v0.1.173 recusava as chaves novas, mesmo nulas).
 
@@ -141,6 +145,7 @@ from pydantic import (BaseModel, ConfigDict, Field, StrictBool, StrictInt, field
                       model_validator)
 
 from .channels_deliveries import OutboundDelivery, check_deliveries
+from .channels_qualification import OutboundQualification
 
 #: Canais conhecidos (allowlist). O core só LÊ os de `LIVE_CHANNELS`; os outros
 #: validam (o Studio pode prepará-los desligados) e ficam inertes com aviso.
@@ -486,6 +491,8 @@ class OutboundContact(BaseModel):
     channels: Optional[List[ContactChannel]] = Field(default=None, min_length=1, max_length=len(CONTACT_CHANNELS))
     #: v0.1.182 (passo 9, P21): teto de SMS do agente por mês no deployment — ver o topo.
     sms_per_month: Optional[StrictInt] = Field(default=None, ge=0, le=SMS_PER_MONTH_CAP)
+    #: v0.1.205 (passo 10): os formulários das conversas de qualificação — `channels_qualification.py`.
+    qualification: Optional[OutboundQualification] = None
 
     @field_validator("channels")
     @classmethod
@@ -498,7 +505,8 @@ class OutboundContact(BaseModel):
     def _so_com_valor(self, handler):
         dados = handler(self)
         if isinstance(dados, dict):
-            for k in ("hours", "answer_max_hours", "from_chat", "reply_source", "channels", "sms_per_month"):
+            for k in ("hours", "answer_max_hours", "from_chat", "reply_source", "channels", "sms_per_month",
+                      "qualification"):
                 if dados.get(k) is None:
                     dados.pop(k, None)
         return dados
