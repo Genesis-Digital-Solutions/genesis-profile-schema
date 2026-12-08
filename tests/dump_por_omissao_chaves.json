@@ -901,6 +901,7 @@
  "query_cache.enabled",
  "query_cache.index_version",
  "query_cache.ttl_seconds",
+ "request_catalog",
  "response",
  "response.explainability_summary",
  "response.extractive_mode",

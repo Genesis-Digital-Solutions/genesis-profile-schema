@@ -1047,6 +1047,7 @@
         "attachments.mime": "Tipo do anexo",
         "attachments.size": "Tamanho do anexo",
         "classifier.label": "Rótulo do classificador",
+        "request.subject": "Assunto do pedido",
         "thread.is_reply": "É uma resposta",
         "content.language": "Língua",
         "time.hour": "Hora de receção",
@@ -1079,6 +1080,7 @@
         "attachments.mime": "Tipo do anexo",
         "attachments.size": "Tamanho do anexo",
         "classifier.label": "Rótulo do classificador",
+        "request.subject": "Assunto do pedido",
         "thread.is_reply": "É uma resposta",
         "content.language": "Língua",
         "time.hour": "Hora de receção",
@@ -3928,6 +3930,34 @@
     "channels.outbound.deliveries.route.confidential": {
       "label": "Encaminhamento confidencial",
       "help": "Marca o encaminhamento como confidencial."
+    },
+    "request_catalog": {
+      "label": "Assuntos e freguesias dos pedidos",
+      "help": "As listas fechadas de que o atendimento escolhe o assunto e a freguesia de um pedido. As regras de prioridade e as rotas citam o código (id), por isso mudar o nome de uma opção não parte nenhuma regra. Sem listas, nada muda."
+    },
+    "request_catalog.subjects": {
+      "label": "Assuntos",
+      "help": "Até 200. Cada assunto tem um código estável e um nome. Os serviços e as caixas de destino não se indicam aqui: ficam nas rotas."
+    },
+    "request_catalog.subjects.id": {
+      "label": "Código do assunto",
+      "help": "Letras, algarismos e . _ - (até 64). Não se repete, mesmo mudando maiúsculas. Não o altere depois de uma regra ou rota o usar."
+    },
+    "request_catalog.subjects.label": {
+      "label": "Nome do assunto",
+      "help": "Uma linha, até 80 caracteres, sem espaços a mais."
+    },
+    "request_catalog.parishes": {
+      "label": "Freguesias",
+      "help": "Até 200. A freguesia de um pedido só pode ser uma destas; fora delas fica por indicar."
+    },
+    "request_catalog.parishes.id": {
+      "label": "Código da freguesia",
+      "help": "Letras, algarismos e . _ - (até 64). Não se repete, mesmo mudando maiúsculas."
+    },
+    "request_catalog.parishes.label": {
+      "label": "Nome da freguesia",
+      "help": "Uma linha, até 80 caracteres, sem espaços a mais."
     },
     "frontend.llmDefaultId": {
       "label": "Modelo pré-selecionado no seletor",

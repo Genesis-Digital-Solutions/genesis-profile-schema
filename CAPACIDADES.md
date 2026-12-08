@@ -436,6 +436,26 @@ motivo, registo e aviso ao EPD, que o GAIBO ainda não tem. Funções de leitura
 `internal_days_warnings`, `is_public_provider`) nunca levantam — o core usa-as com import preguiçoso e funciona com um
 pin anterior (sem fontes declaradas, 1095 dias).
 
+## Assuntos e freguesias dos pedidos — `request_catalog.py` (Dez 2026, A-3b)
+`request_catalog.subjects` e `request_catalog.parishes` (por frente; a variante Separada não herda): listas FECHADAS
+`[{id, label}]` de que o extrator do core escolhe o assunto e a freguesia de um pedido de atendimento. O `id` é estável
+(as regras de prioridade e as rotas citam-no, por isso mudar o rótulo não parte nada); o `label` é o que o modelo e o
+operador leem. **Sem filas**: o encaminhamento fica nas rotas (`channels.routes`), que passam a poder usar o campo
+`request.subject` (texto: `equals`, `in_list`, `contains`, `exists`) — uma só fonte de verdade. Regras em código, as do
+core (`parse_choices`): até 200 opções por lista; `id` é uma chave da gramática das regras (`rules_grammar.
+is_valid_key`), único sem distinguir maiúsculas; `label` numa linha, até 80, sem controlo, largura zero, controlos de
+direção nem espaços a mais; chaves a mais recusadas (`extra="forbid"`). Ausente/`null` = sem listas = o de hoje (o core
+não corre o extrator). `request_choices(profile, key)` lê as listas de um perfil em dict e nunca levanta. Exposição:
+`client_write` (é o vocabulário do domínio do cliente). **Não cruza** os valores de `request.subject` de uma rota com os
+ids da lista: `channels` só conta no perfil principal e as listas são por frente — o core confere ao ler.
+**Ordem de rollout:** `request.subject` só casa quando o core o emitir como facto do pedido; antes disso
+`equals`/`in_list`/`contains` nunca casam e `exists: false` casa com TUDO. Por isso: core primeiro (ou junto), depois o
+pin do schema, e só então as rotas com este campo. Um core com pin anterior recusa a rota no save (campo desconhecido);
+se um perfil com ela lhe chegar por restauro, cópia ou promoção, é o bloco `channels` INTEIRO que fica inválido e todas
+as rotas (as da VD incluídas) caem no encaminhamento de hoje. `request.subject` é do tipo `key` (id de lista fechada):
+`equals`/`in_list`/`exists`, sem `contains`. O rótulo recusa também caracteres invisíveis (formato, uso privado,
+seletores de variação), mais estrito que o core — endurecer só o schema é seguro.
+
 ## Checklist: acrescentar um campo
 
 1. **Modelo** — o campo em `client_profile_schema.py`, com tipo, default seguro

@@ -685,6 +685,7 @@ from genesis_profile_schema.subject_regime import (  # noqa: E402
     MAX_INTERNAL_AUDIT_DAYS, MIN_INTERNAL_AUDIT_DAYS, ProfileSubjectRegime, public_source_errors)
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
 from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
+from genesis_profile_schema.request_catalog import ProfileRequestCatalog  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
 from genesis_profile_schema import ingest_repeated_images as _ingest_repeated_images  # noqa: E402
 from genesis_profile_schema import ingest_source_enabled as _ingest_source_enabled  # noqa: E402
@@ -3532,6 +3533,10 @@ class ClientProfileSchema(BaseModel):
     # None/null = o de hoje (o core traduz o `ingest.sources` em memória).
     # Modelo e gramática em `channels.py`. Só o perfil BASE conta.
     channels: Optional[ProfileChannels] = None
+    # Assuntos e freguesias FECHADOS de um pedido de atendimento (A-3b, Dez 2026): `{id, label}`, sem filas. O
+    # extrator do core escolhe dentro delas; as regras e as rotas (`request.subject`) citam o id. None/null =
+    # sem listas = o de hoje. Por frente (a variante Separada não herda). Ver `request_catalog.py`.
+    request_catalog: Optional[ProfileRequestCatalog] = None
     reviewQueues: Dict[str, ProfileReviewQueue] = Field(default_factory=dict)
 
     @field_validator("reviewQueues")
