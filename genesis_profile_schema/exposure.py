@@ -828,6 +828,8 @@ EXPOSURE: Dict[str, str] = {
     "agentic.user_mandates.categories.label": _I,
     "agentic.user_mandates.categories.actions": _I,
     "agentic.user_mandates.categories.max_days": _I,
+    "agentic.user_mandates.categories.action_labels.action": _I,
+    "agentic.user_mandates.categories.action_labels.label": _I,
     # channels.* (v0.1.163, carril C1a do pack dos canais): as ENTRADAS são da
     # Genesis (caixas, fontes). As ROTAS passaram a client_write na v0.1.164
     # (C1b, decisão do Bruno de 11 Nov 2026): condições, destino, frente,

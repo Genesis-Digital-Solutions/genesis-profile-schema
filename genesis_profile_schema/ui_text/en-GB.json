@@ -898,6 +898,14 @@
       "label": "Maximum period (days)",
       "help": "For how many days at most the person can give the authorisation (1 to 90). After that it lapses and must be given again."
     },
+    "agentic.user_mandates.categories.action_labels.action": {
+      "label": "Action",
+      "help": "The action (server.tool) of this category that the description explains."
+    },
+    "agentic.user_mandates.categories.action_labels.label": {
+      "label": "Description of each action",
+      "help": "What the person reads before saying «yes» and on the site, one line per action (e.g. «read my leads», «mark a lead as contacted»). Short (up to 120 characters), in the voice of whoever authorises and written for non-technical people. An action without a description shows its technical name (server.tool)."
+    },
     "agentic.skills.name": {
       "label": "Procedure name",
       "help": "Lowercase letters, digits and hyphens (e.g. check-supplier), as in SKILL.md. The name the assistant sees in the list."

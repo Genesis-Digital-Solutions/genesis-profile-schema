@@ -47,6 +47,17 @@ o Studio vê e revoga. Uma autorização nunca alarga as regras de ação do
 cliente: só faz as vezes do «sim» da própria pessoa (modo «confirmar») numa
 tarefa de fundo que age por ela. Ausente ou `enabled: false` = nada muda.
 
+v0.1.206 (Finding 213, 8 Dez 2026): `user_mandates.categories[].action_labels` —
+a descrição curta de cada ação da categoria, nas línguas do cliente
+(`[{action, label}]`, até 120 caracteres por língua). A pessoa lê-as antes do «sim»
+(«inclui: ler as suas leads, marcar uma lead como contactada…») e no site; o hash do
+texto aprovado cobre-as. A Genesis escreve-as no Studio (🌐 traduz; a sugestão pelo
+agente a partir da descrição da tool está planeada; uma pessoa revê sempre) — o texto
+de um servidor MCP nunca chega ao consentimento sem revisão. Sem marcas de formatação
+do chat (`[ ] * _ ~ < > | #`, acento grave, barra invertida): a proposta mostra-se como
+markdown e um «~~apagar~~» riscaria a ação. Uma ação sem descrição aparece com o nome técnico
+(nunca fica escondida). Ausente ou `null` = só os nomes técnicos.
+
 v0.1.182 (passo 15 do épico «Agente colega», A6-b, 26 Nov 2026): `skills` — os
 procedimentos do agente em SKILL.md («Procedimentos» no Studio), importados ou
 propostos, cada versão revista e aprovada por uma pessoa antes de valer; o core
@@ -66,7 +77,7 @@ import ipaddress
 import re
 from typing import List
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from .field_definition import I18nText
 from .agentic_skills import AgenticSkill, skills_problems
@@ -155,6 +166,36 @@ MANDATE_ACTION_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}\.[A-Za-z0-9_.-]{1,128}$", 
 MAX_MANDATE_DAYS = 90
 MAX_MANDATE_CATEGORIES = 20
 MAX_MANDATE_ACTIONS = 30
+#: Teto da descrição de uma ação, por língua (o core corta ao mesmo número — `user_mandate.LABEL_MAX`).
+MAX_MANDATE_ACTION_LABEL = 120
+#: Marcas de formatação do chat recusadas numa descrição (o core tira-as também — `user_mandate_text._MARKUP`).
+MANDATE_LABEL_MARKUP = frozenset("[]*_~<>|#`" + chr(92))
+
+
+class AgenticUserMandateActionLabel(BaseModel):
+    """A descrição curta de UMA ação da categoria, como a pessoa a lê antes do «sim» (Finding 213)."""
+    model_config = ConfigDict(extra="forbid")
+
+    action: str
+    label: I18nText
+
+    @field_validator("action")
+    @classmethod
+    def _action(cls, v: str) -> str:
+        if not MANDATE_ACTION_RE.fullmatch(str(v or "")):
+            raise ValueError(f"ação inválida (servidor.ferramenta): {str(v)[:60]!r}")
+        return v
+
+    @field_validator("label")
+    @classmethod
+    def _short(cls, v):
+        for lang, text in v.items():
+            if len(text) > MAX_MANDATE_ACTION_LABEL:
+                raise ValueError(f"descrição em {lang!r} com mais de {MAX_MANDATE_ACTION_LABEL} caracteres")
+            if set(text) & MANDATE_LABEL_MARKUP:
+                raise ValueError(f"descrição em {lang!r} com marcas de formatação "
+                                 "([ ] * _ ~ < > | # ` e barra invertida): escreva só texto")
+        return v
 
 
 class AgenticUserMandateCategory(BaseModel):
@@ -164,6 +205,8 @@ class AgenticUserMandateCategory(BaseModel):
     label: I18nText
     actions: List[str] = Field(default_factory=list)
     max_days: int = Field(default=30, ge=1, le=MAX_MANDATE_DAYS)
+    # v0.1.206 (Finding 213): a descrição de cada ação, o que a pessoa lê antes do «sim». `null` = ausente.
+    action_labels: Optional[List[AgenticUserMandateActionLabel]] = None
 
     @field_validator("id")
     @classmethod
@@ -185,6 +228,19 @@ class AgenticUserMandateCategory(BaseModel):
             if not MANDATE_ACTION_RE.fullmatch(str(a or "")):
                 raise ValueError(f"ação inválida (servidor.ferramenta): {str(a)[:60]!r}")
         return v
+
+    @model_validator(mode="after")
+    def _labels_of_own_actions(self):
+        """Cada descrição é de uma ação DESTA categoria e só uma por ação (uma descrição órfã ficaria por mostrar e
+        enganaria quem revê a configuração)."""
+        seen = set()
+        for al in self.action_labels or []:
+            if al.action not in self.actions:
+                raise ValueError(f"descrição de uma ação que a categoria não cobre: {al.action[:60]!r}")
+            if al.action in seen:
+                raise ValueError(f"duas descrições para a mesma ação: {al.action[:60]!r}")
+            seen.add(al.action)
+        return self
 
 
 class AgenticUserMandates(BaseModel):
@@ -240,5 +296,6 @@ class ProfileAgentic(BaseModel):
 
 __all__ = ["ProfileAgentic", "AgenticBudget", "AgenticEvents", "AgenticEventSource", "SOURCE_ID_RE",
            "EVENT_NAME_RE", "MAX_STEPS", "MAX_WRITES", "MAX_WALL_CLOCK_HOURS", "MAX_COST_EUR",
-           "AgenticUserMandates", "AgenticUserMandateCategory", "MANDATE_CATEGORY_RE", "MANDATE_ACTION_RE",
-           "MAX_MANDATE_DAYS", "MAX_MANDATE_CATEGORIES", "MAX_MANDATE_ACTIONS"]
+           "AgenticUserMandates", "AgenticUserMandateCategory", "AgenticUserMandateActionLabel",
+           "MANDATE_CATEGORY_RE", "MANDATE_ACTION_RE",
+           "MAX_MANDATE_DAYS", "MAX_MANDATE_CATEGORIES", "MAX_MANDATE_ACTIONS", "MAX_MANDATE_ACTION_LABEL"]

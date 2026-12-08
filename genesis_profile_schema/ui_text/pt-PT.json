@@ -898,6 +898,14 @@
       "label": "Prazo máximo (dias)",
       "help": "Até quantos dias a pessoa pode dar a autorização (1 a 90). Depois disso caduca e tem de a dar outra vez."
     },
+    "agentic.user_mandates.categories.action_labels.action": {
+      "label": "Ação",
+      "help": "A ação (servidor.ferramenta) desta categoria que a descrição explica."
+    },
+    "agentic.user_mandates.categories.action_labels.label": {
+      "label": "Descrição de cada ação",
+      "help": "O que a pessoa lê antes do «sim» e no site, uma linha por ação (ex.: «ler as minhas leads», «marcar uma lead como contactada»). Curta (até 120 caracteres), na voz de quem autoriza e escrita para quem não é técnico. Uma ação sem descrição aparece com o nome técnico (servidor.ferramenta)."
+    },
     "agentic.skills.name": {
       "label": "Nome do procedimento",
       "help": "Minúsculas, dígitos e hífen (ex.: verificar-fornecedor), como no SKILL.md. É o nome que o assistente vê na lista."

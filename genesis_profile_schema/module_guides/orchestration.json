@@ -171,8 +171,8 @@
         "en": "Lets each signed-in person authorise the assistant to act on their behalf, in a category and until a date (e.g. «handle my pending leads until 31 December»), given and revoked in the chat. The categories are defined here."
       },
       "when": {
-        "pt": "Nunca alarga as regras das ações: numa tarefa que age pela pessoa, uma ação coberta com regra «confirmar» corre sem voltar a perguntar; «aprovar» continua a pedir outra pessoa e uma ação sem regra não corre. As ações escolhem-se das que têm regra nesta frente (e contact.ask, contact.tell). Prazo de 1 a 90 dias; o nome traduz-se nas línguas do cliente.",
-        "en": "It never widens the action rules: in a task acting for the person, a covered action with a «confirm» rule runs without asking again; «approve» still asks another person and an action without a rule does not run. Actions are chosen among those with a rule on this front (plus contact.ask, contact.tell). Term 1 to 90 days; the name is translated into the client's languages."
+        "pt": "Nunca alarga as regras das ações: numa tarefa que age pela pessoa, uma ação coberta com regra «confirmar» corre sem voltar a perguntar; «aprovar» continua a pedir outra pessoa e uma ação sem regra não corre. As ações escolhem-se das que têm regra nesta frente (e contact.ask, contact.tell). Prazo de 1 a 90 dias; o nome traduz-se nas línguas do cliente. Cada ação leva uma descrição curta, na voz de quem autoriza («ler as minhas leads»): é o que a pessoa lê antes do «sim», uma linha por ação; sem ela, a pessoa lê o nome técnico.",
+        "en": "It never widens the action rules: in a task acting for the person, a covered action with a «confirm» rule runs without asking again; «approve» still asks another person and an action without a rule does not run. Actions are chosen among those with a rule on this front (plus contact.ask, contact.tell). Term 1 to 90 days; the name is translated into the client's languages. Each action gets a short description, in the voice of whoever authorises («read my leads»): it is what the person reads before saying «yes», one line per action; without it, the person reads the technical name."
       },
       "essential": [
         "agentic.user_mandates.enabled",
@@ -180,6 +180,9 @@
         "agentic.user_mandates.categories.label",
         "agentic.user_mandates.categories.actions",
         "agentic.user_mandates.categories.max_days"
+      ],
+      "advanced": [
+        "agentic.user_mandates.categories.action_labels.label"
       ],
       "links": [
         "mandate_actions"
