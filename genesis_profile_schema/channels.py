@@ -168,7 +168,7 @@ ROUTE_FIELDS: Dict[str, str] = {
     "attachments.mime": "text",
     "attachments.size": "number",
     "classifier.label": "text",
-    "request.subject": "text",
+    "request.subject": "key",
     "thread.is_reply": "bool",
     "content.language": "text",
     "time.hour": "number",
@@ -178,6 +178,8 @@ ROUTE_FIELDS: Dict[str, str] = {
 OPS_BY_KIND: Dict[str, Tuple[str, ...]] = {
     "text": ("equals", "in_list", "contains", "exists"),
     "address": ("equals", "in_list", "exists"),
+    # Um id de uma lista fechada (`request_catalog`): sem `contains`, que casava «lixo» com «lixo_verde».
+    "key": ("equals", "in_list", "exists"),
     "number": ("equals", "gte", "lte", "exists"),
     "bool": ("equals", "exists"),
 }
@@ -256,7 +258,7 @@ class ChannelCondition(BaseModel):
         elif kind == "bool":
             if not isinstance(v, bool):
                 raise ValueError(f"«{self.field}» compara com true ou false")
-        else:                                           # texto/endereço: equals, contains
+        else:                                           # texto/endereço/id: equals, contains
             if not isinstance(v, str) or not v.strip() or len(v) > MAX_TEXT_VALUE:
                 raise ValueError(f"«{self.op}» leva um texto não vazio até {MAX_TEXT_VALUE} caracteres")
         return self

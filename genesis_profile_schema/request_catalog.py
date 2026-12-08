@@ -19,7 +19,8 @@ REGRAS EM CÓDIGO (as mesmas do core, `parse_choices`: o que o core recusa, o sa
   * até `MAX_CHOICES` opções por lista; lista vazia vale «sem lista» (o campo fica sempre vazio);
   * `id` é uma chave da gramática das regras (`rules_grammar.is_valid_key`), única SEM distinção de maiúsculas
     («Buraco» e «buraco» seriam a mesma opção para quem lê);
-  * `label` não vazio, numa linha, sem caracteres de controlo, até `MAX_LABEL`;
+  * `label` não vazio, numa linha, sem caracteres de controlo, até `MAX_LABEL`; e (só aqui, mais estrito que o core)
+    sem caracteres invisíveis: formato, uso privado, seletores de variação (`_has_invisible`);
   * `extra="forbid"`: uma chave a mais (um nome de fila, por exemplo) recusa-se em vez de ficar ignorada.
 
 Ausente/`null` = sem listas = o de hoje: o core não corre o extrator sem elas. O perfil de cada frente tem as suas
@@ -29,6 +30,7 @@ Ausente/`null` = sem listas = o de hoje: o core não corre o extrator sem elas. 
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import List, Optional, Tuple
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -40,13 +42,23 @@ MAX_LABEL = 80
 #: Controlo C0/C1, separadores de linha/parágrafo, controlos de direção e largura zero: o MESMO conjunto que o core
 #: remove (`extract_request._CONTROL_RE`) — o que o core não aceita como uma linha, o save também não.
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]")
+#: Al\u00e9m disso, o schema recusa o que n\u00e3o se v\u00ea e o core ainda aceita (o r\u00f3tulo entra no prompt do extrator e no ecr\u00e3
+#: do operador): formato (Cf: U+00AD, U+061C, \u00abtags\u00bb U+E0000\u2013E007F\u2026), uso privado, por atribuir, substitutos, e os
+#: seletores de varia\u00e7\u00e3o, o U+034F e os preenchimentos Hangul. Nenhum assunto ou freguesia precisa deles. Endurecer
+#: S\u00d3 o schema \u00e9 seguro (o que o schema aceita o core aceita); o inverso deixava perfis gravados a falhar fechado.
+_INVISIBLE_CATEGORIES = ("Cc", "Cf", "Co", "Cn", "Cs", "Zl", "Zp")
+_INVISIBLE_RE = re.compile("[\u034f\u115f\u1160\u3164\uffa0\ufe00-\ufe0f\U000e0100-\U000e01ef]")
+
+
+def _has_invisible(v: str) -> bool:
+    return bool(_INVISIBLE_RE.search(v)) or any(unicodedata.category(ch) in _INVISIBLE_CATEGORIES for ch in v)
 
 
 def _one_line_label(v: str) -> str:
     if not isinstance(v, str) or not v.strip() or len(v) > MAX_LABEL:
         raise ValueError(f"rótulo: texto de 1 a {MAX_LABEL} caracteres")
     # `" ".join(v.split())` junta qualquer espaço (incluindo o não separável e os Unicode) como o core.
-    if _CONTROL_RE.search(v) or " ".join(v.split()) != v:
+    if _CONTROL_RE.search(v) or _has_invisible(v) or " ".join(v.split()) != v:
         raise ValueError("rótulo: uma linha, sem caracteres de controlo nem espaços a mais")
     return v
 

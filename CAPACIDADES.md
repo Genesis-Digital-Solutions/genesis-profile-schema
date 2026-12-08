@@ -450,7 +450,11 @@ não corre o extrator). `request_choices(profile, key)` lê as listas de um perf
 ids da lista: `channels` só conta no perfil principal e as listas são por frente — o core confere ao ler.
 **Ordem de rollout:** `request.subject` só casa quando o core o emitir como facto do pedido; antes disso
 `equals`/`in_list`/`contains` nunca casam e `exists: false` casa com TUDO. Por isso: core primeiro (ou junto), depois o
-pin do schema, e só então as rotas com este campo. Um core com pin anterior recusa a rota (campo desconhecido).
+pin do schema, e só então as rotas com este campo. Um core com pin anterior recusa a rota no save (campo desconhecido);
+se um perfil com ela lhe chegar por restauro, cópia ou promoção, é o bloco `channels` INTEIRO que fica inválido e todas
+as rotas (as da VD incluídas) caem no encaminhamento de hoje. `request.subject` é do tipo `key` (id de lista fechada):
+`equals`/`in_list`/`exists`, sem `contains`. O rótulo recusa também caracteres invisíveis (formato, uso privado,
+seletores de variação), mais estrito que o core — endurecer só o schema é seguro.
 
 ## Checklist: acrescentar um campo
 

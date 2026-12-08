@@ -115,14 +115,33 @@ def test_request_choices_unknown_key_is_empty():
 
 # ── request.subject nas rotas ──────────────────────────────────────────────────────────────────────────────
 
-def test_request_subject_is_a_text_route_field():
-    assert ROUTE_FIELDS["request.subject"] == "text"
+def test_request_subject_is_a_key_route_field():
+    # Revisão Genesis (8 Dez): é um id de lista fechada, não texto livre.
+    assert ROUTE_FIELDS["request.subject"] == "key"
 
 
-@pytest.mark.parametrize("op,value", [("equals", "iluminacao"), ("in_list", ["a", "b"]), ("contains", "ilum"),
+@pytest.mark.parametrize("op,value", [("equals", "iluminacao"), ("in_list", ["a", "b"]),
                                       ("exists", True), ("exists", False)])
-def test_request_subject_accepts_text_operators(op, value):
+def test_request_subject_accepts_key_operators(op, value):
     ChannelCondition(field="request.subject", op=op, value=value)
+
+
+def test_request_subject_refuses_contains_on_ids():
+    # `contains "lixo"` casava `lixo_verde`: num id isso é uma armadilha.
+    with pytest.raises(ValidationError):
+        ChannelCondition(field="request.subject", op="contains", value="lixo")
+
+
+@pytest.mark.parametrize("code", [0x00AD, 0x061C, 0x180E, 0xFFF9, 0xE0041, 0xE007F, 0xFE0F, 0xE0100, 0x034F,
+                                  0x3164, 0x115F, 0xFFA0, 0xE000, 0x0378])
+def test_invisible_characters_are_refused_in_a_label(code):
+    # Revisão Genesis (8 Dez): «tags» e afins escondiam instruções no prompt do extrator e no ecrã do operador.
+    assert _fails({"subjects": [{"id": "a", "label": "Lixo" + chr(code) + " verde"}]}, "label")
+
+
+def test_portuguese_labels_with_accents_and_punctuation_stay_valid():
+    RequestChoice(id="a", label="Iluminação pública — S. João da Madeira (n.º 2), «urgente»")
+    RequestChoice(id="b", label="Ação social: apoio à família & idosos")
 
 
 @pytest.mark.parametrize("op,value", [("gte", 1), ("lte", 1)])
