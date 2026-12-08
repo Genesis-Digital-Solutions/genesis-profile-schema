@@ -122,6 +122,26 @@
       ]
     },
     {
+      "key": "request_catalog",
+      "level": "optional",
+      "title": {
+        "pt": "Assuntos e freguesias",
+        "en": "Subjects and parishes"
+      },
+      "purpose": {
+        "pt": "As listas fechadas do pedido de atendimento desta frente: o assistente escolhe delas o assunto e a freguesia de cada pedido, e as rotas dos canais e as regras citam o id.",
+        "en": "The closed lists of a service request on this front: the assistant picks the subject and the parish of each request from them, and channel routes and rules cite the id."
+      },
+      "essential": [
+        "request_catalog.subjects",
+        "request_catalog.parishes"
+      ],
+      "when": {
+        "pt": "Só num atendimento que encaminha pedidos por assunto ou por freguesia. Os nomes e os ids vêm do cliente (nunca os inventa o assistente); o id não muda depois de usado numa rota ou regra. Sem listas, nada muda.",
+        "en": "Only for a service desk that routes requests by subject or parish. Names and ids come from the client (the assistant never makes them up); the id does not change once a route or rule uses it. With no lists, nothing changes."
+      }
+    },
+    {
       "key": "language",
       "level": "essential",
       "title": {
