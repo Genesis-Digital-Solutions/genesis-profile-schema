@@ -1900,7 +1900,7 @@
     },
     "frontend.widget.bubble_icon_url": {
       "label": "Bubble icon",
-      "help": "Empty uses the favicon or the collapsed-sidebar logo. Accepts an https URL or a data URI — the Console resizes the attached image before saving."
+      "help": "Empty uses the brand favicon and, without one, the default bubble. Accepts an https URL or a data URI — the Console resizes the attached image before saving."
     },
     "frontend.widget.bubble_label": {
       "label": "Bubble label",
@@ -2081,8 +2081,8 @@
     },
     "identity.timezone": {
       "label": "Time zone",
-      "help": "The business time zone, as an IANA name (e.g. Europe/Lisbon, Asia/Dubai). It sets what the assistant means by \"today\" and \"now\" — not each user’s own time zone.",
-      "note": "Profile > env TZ > Europe/Lisbon, resolved in core/agent/clock.py. An invalid name falls back with a log warning; it never breaks a turn."
+      "help": "The business time zone, as an IANA name (e.g. Europe/Lisbon). It sets the assistant's «today» and «now», the per-period limits of action rules, queue deadlines and document dates — not each user’s own time zone.",
+      "note": "Profile > env TZ > Europe/Lisbon, resolved in core/agent/clock.py. An invalid name falls through to the next one (env TZ, then Europe/Lisbon) with a log warning; it never breaks a turn."
     },
     "ingest.alerts": {
       "label": "Ingestion alerts",

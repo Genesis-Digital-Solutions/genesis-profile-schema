@@ -64,8 +64,8 @@
         "en": "The language the interface opens in and those the visitor may choose (8 fully translated; Arabic in RTL), the welcome screen AI notice, the client's privacy policy and the information footer."
       },
       "when": {
-        "pt": "As línguas da interface não são a política de resposta do assistente (Idiomas permitidos). O aviso de IA vazio sai automático na língua do utilizador e com o género do assistente; a divulgação do AI Act por baixo da caixa de escrita é fixa e nunca desaparece. O URL da política tem precedência sobre o texto, e os textos multilingues sobre os de texto único. Os textos têm ✨ Traduzir.",
-        "en": "Interface languages are not the assistant's answer policy (Allowed languages). An empty AI notice is automatic in the user's language and with the assistant's gender; the AI Act disclosure under the input box is fixed and never disappears. The policy URL takes precedence over the text, and multilingual texts over single ones. Texts have ✨ Translate."
+        "pt": "As línguas da interface não são a política de resposta do assistente (o campo allowed da tab Linguagem). O aviso de IA vazio sai automático na língua do utilizador e com o género do assistente; a divulgação do AI Act por baixo da caixa de escrita é fixa e nunca desaparece. O URL da política tem precedência sobre o texto, e os textos multilingues sobre os de texto único. Os textos têm 🌐 Traduzir a partir da língua base.",
+        "en": "Interface languages are not the assistant's answer policy (the allowed field on the Language tab). An empty AI notice is automatic in the user's language and with the assistant's gender; the AI Act disclosure under the input box is fixed and never disappears. The policy URL takes precedence over the text, and multilingual texts over single ones. Texts have 🌐 Translate from the base language."
       },
       "essential": [
         "frontend.language.default",
@@ -89,12 +89,12 @@
         "en": "Theme"
       },
       "purpose": {
-        "pt": "O Essencial — tons da página, cor da barra lateral, do cabeçalho e de destaque, com os textos calculados para se lerem nos dois modos —, o acabamento (Liso, Degradê, Metalizado ou Vidro) e o «Powered by». Os presets premium e base aplicam tudo de uma vez.",
+        "pt": "O Essencial — tons da página, cor da barra lateral, do cabeçalho e de destaque, com os textos calculados para se lerem nos dois modos —, o acabamento (Liso, Degradé, Metalizado ou Vidro) e o «Powered by». Os presets premium e base aplicam tudo de uma vez.",
         "en": "The Essentials — page tones, sidebar, header and accent colours, with texts computed to be readable in both modes —, the finish (Flat, Gradient, Metallic or Glass) and the «Powered by». Premium and base presets apply everything at once."
       },
       "when": {
-        "pt": "Todos os presets passam o contraste WCAG nos dois modos; aplicar um substitui todas as cores e só fica ao guardar. «Afinar ao pormenor» tem as cores uma a uma, por modo. No GAIBO o cliente edita só o essencial. O interruptor do modo escuro está nas Funcionalidades.",
-        "en": "All presets pass WCAG contrast in both modes; applying one replaces every colour and only sticks on save. «Fine-tune» has the colours one by one, per mode. In GAIBO the client edits only the essentials. The dark mode switch is in Features."
+        "pt": "Todos os presets passam o contraste WCAG nos dois modos; aplicar um substitui todas as cores e só fica ao guardar. «Afinar ao pormenor» tem as cores uma a uma, por modo. No GAIBO o cliente edita só o essencial. O interruptor do modo escuro está na tab Features.",
+        "en": "All presets pass WCAG contrast in both modes; applying one replaces every colour and only sticks on save. «Fine-tune» has the colours one by one, per mode. In GAIBO the client edits only the essentials. The dark mode switch is on the Features tab."
       },
       "essential": [
         "frontend.branding.primaryColor",
@@ -155,12 +155,12 @@
         "en": "Chat features"
       },
       "purpose": {
-        "pt": "Os interruptores do chat, em cartões por tema (Conversa, Fontes e respostas, Documentos…): histórico, sugestões iniciais, envio de documentos, modo escuro, citações e o que acontece ao clicar numa fonte. O ⓘ explica cada opção e «Requer a tool…» tem o botão Ativar tool.",
-        "en": "The chat switches, in cards by theme (Conversation, Sources and answers, Documents…): history, starter suggestions, document upload, dark mode, citations and what clicking a source does. The ⓘ explains each option and «Requires the tool…» has the Enable tool button."
+        "pt": "Os interruptores do chat (tab Features), em cartões por tema (Conversa, Fontes e respostas, Documentos…): histórico, sugestões iniciais, envio de documentos, modo escuro, citações e o que acontece ao clicar numa fonte. O ⓘ explica cada opção e «Requer a tool…» tem o botão Ativar tool.",
+        "en": "The chat switches (Features tab), in cards by theme (Conversation, Sources and answers, Documents…): history, starter suggestions, document upload, dark mode, citations and what clicking a source does. The ⓘ explains each option and «Requires the tool…» has the Enable tool button."
       },
       "when": {
-        "pt": "«Manter a secção Fontes do texto» é a mesma opção que mostrar as fontes ao modelo na Pesquisa no conhecimento: mudar uma muda a outra. Descarregar os meus dados só com login. Arquivar originais liga sozinho com as ferramentas de extração; a opção força o estado. Modo escuro desligado = site sempre claro.",
-        "en": "«Keep the Sources section of the text» is the same option as showing sources to the model in Knowledge search: changing one changes the other. Download my data only with login. Archiving originals turns on by itself with the extraction tools; the option forces the state. Dark mode off = site always light."
+        "pt": "A opção Secção «Fontes» do modelo é a mesma que context_include_source_fields na tab Retrieval: mudar uma muda a outra. Descarregar os meus dados só com login. Arquivar originais liga sozinho com as ferramentas de extração; a opção força o estado. Modo escuro desligado = site sempre claro.",
+        "en": "The Model \"Sources\" section option is the same as context_include_source_fields on the Retrieval tab: changing one changes the other. Download my data only with login. Keep original files turns on by itself with the extraction tools; the option forces the state. Dark mode off = site always light."
       },
       "essential": [
         "frontend.features.showHistory",
@@ -268,8 +268,8 @@
         "en": "The chat bubble on the client's own site: turn on, mode (bubble or embedded in the page), position, look, greeting and the sites allowed to embed it. After saving, the snippet (one script line) is copied into the client's site, before </body>."
       },
       "when": {
-        "pt": "A configuração lê-se do perfil em runtime: mudar a bolha não obriga a mexer no site. Numa variante, o snippet leva data-uc e abre essa variante. Sites autorizados vazios = qualquer site https; só origens, sem ? nem # (vão para o cabeçalho CSP, que é público). Cor vazia = a da marca; ícone vazio = o favicon ou o logótipo da barra recolhida.",
-        "en": "The configuration is read from the profile at runtime: changing the bubble does not require touching the site. In a variant, the snippet carries data-uc and opens that variant. Empty allowed sites = any https site; origins only, no ? or # (they go into the public CSP header). Empty colour = the brand's; empty icon = the favicon or the collapsed-sidebar logo."
+        "pt": "A configuração lê-se do perfil em runtime: mudar a bolha não obriga a mexer no site. Numa variante, o snippet leva data-uc e abre essa variante. Sites autorizados vazios = qualquer site https; só origens, sem ? nem # (vão para o cabeçalho CSP, que é público). Cor vazia = a da marca; ícone vazio = o favicon da marca e, sem favicon, a bolha de fábrica.",
+        "en": "The configuration is read from the profile at runtime: changing the bubble does not require touching the site. In a variant, the snippet carries data-uc and opens that variant. Empty allowed sites = any https site; origins only, no ? or # (they go into the public CSP header). Empty colour = the brand's; empty icon = the brand favicon and, without one, the default bubble."
       },
       "essential": [
         "frontend.widget.enabled",
@@ -315,8 +315,8 @@
         "en": "The welcome title and subtitle, the collapsible legal notice and the suggestion cards: clicking a card sends the question exactly as written."
       },
       "when": {
-        "pt": "Sem cartões, o ecrã inicial mostra só a saudação; «Mostrar sugestões iniciais» está nas Funcionalidades. Cada cartão tem título, pergunta, descrição opcional, ícone e cor (só com contraste de 3:1 nos dois temas). Acima de 8 cartões o ecrã deixa de caber sem deslocar. A pré-visualização mostra o tema claro ou escuro; ✨ propõe e 🌐 traduz.",
-        "en": "Without cards, the welcome screen shows only the greeting; «Show starter suggestions» is in Features. Each card has title, question, optional description, icon and colour (only with 3:1 contrast in both themes). Above 8 cards the screen no longer fits without scrolling. The preview shows the light or dark theme; ✨ proposes and 🌐 translates."
+        "pt": "Sem cartões, o ecrã inicial mostra só a saudação; «Sugestões iniciais» está na tab Features. Cada cartão tem título, pergunta, descrição opcional, ícone e cor (só com contraste de 3:1 nos dois temas). Acima de 8 cartões o ecrã deixa de caber sem deslocar. A pré-visualização mostra o tema claro ou escuro; ✨ propõe e 🌐 traduz.",
+        "en": "Without cards, the welcome screen shows only the greeting; «Starter prompts» is on the Features tab. Each card has title, question, optional description, icon and colour (only with 3:1 contrast in both themes). Above 8 cards the screen no longer fits without scrolling. The preview shows the light or dark theme; ✨ proposes and 🌐 translates."
       },
       "essential": [
         "frontend.welcomeMessage",
@@ -377,8 +377,8 @@
         "en": "Dictating the question (microphone), hearing the answer read aloud, continuous voice conversation and the conversational voice mode; the voice for each language, the terms recognition should favour and pronunciation fixes."
       },
       "when": {
-        "pt": "Os interruptores estão nas Funcionalidades (cartão Voz); o resto nos separadores STT e TTS. O botão de voz conversacional só funciona com a voz web ligada no servidor. Silêncio até submeter: 3 500 ms por omissão. Mapa fonético: chave = como se escreve, valor = como se diz (siglas, marcas).",
-        "en": "The switches are in Features (Voice card); the rest on the STT and TTS tabs. The conversational voice button only works with web voice on in the server. Silence before submitting: 3,500 ms by default. Phonetic map: key = how it is written, value = how it is said (acronyms, brands)."
+        "pt": "Os interruptores estão na tab Features (cartão Voz); o resto nos separadores STT e TTS. O botão de voz conversacional só funciona com a voz web ligada no servidor. Silêncio até submeter: 3 500 ms por omissão. Mapa fonético: chave = como se escreve, valor = como se diz (siglas, marcas).",
+        "en": "The switches are on the Features tab (Voice card); the rest on the STT and TTS tabs. The conversational voice button only works with web voice on in the server. Silence before submitting: 3,500 ms by default. Phonetic map: key = how it is written, value = how it is said (acronyms, brands)."
       },
       "essential": [
         "frontend.features.turnOnVoiceRecorder",
@@ -437,8 +437,8 @@
         "en": "The external domains the site may load (scripts, connections, iframes, images, styles), asynchronous requests and the dedicated tool space."
       },
       "when": {
-        "pt": "Os domínios entram na Content-Security-Policy no deploy do frontend: só os mesmo necessários e só origens (sem ?, # ou parâmetros; o cabeçalho é público). Espaço dedicado desligado por omissão: ligar uma ferramenta com visual próprio (fatura, mapa de quantidades) não muda o ecrã enquanto isto estiver desligado. Pedidos assíncronos: um pedido longo devolve um identificador, consultado depois ou entregue por webhook.",
-        "en": "The domains go into the Content-Security-Policy on the frontend deploy: only those really needed and origins only (no ?, # or parameters; the header is public). Dedicated space off by default: turning on a tool with its own layout (invoice, bill of quantities) does not change the screen while this is off. Asynchronous requests: a long request returns an identifier, checked later or delivered by webhook."
+        "pt": "Os domínios entram na Content-Security-Policy no deploy do frontend: só os mesmo necessários e só origens (sem ?, # ou parâmetros; o cabeçalho é público). «UI dedicada da tool» (cartão Avançado da tab Features) desligada por omissão: ligar uma ferramenta com visual próprio (fatura, mapa de quantidades) não muda o ecrã enquanto isto estiver desligado. Pedidos assíncronos: um pedido longo devolve um identificador, consultado depois ou entregue por webhook.",
+        "en": "The domains go into the Content-Security-Policy on the frontend deploy: only those really needed and origins only (no ?, # or parameters; the header is public). «Dedicated tool UI» (Advanced card of the Features tab) off by default: turning on a tool with its own layout (invoice, bill of quantities) does not change the screen while this is off. Asynchronous requests: a long request returns an identifier, checked later or delivered by webhook."
       },
       "essential": [
         "frontend.csp.extraScriptSrc",

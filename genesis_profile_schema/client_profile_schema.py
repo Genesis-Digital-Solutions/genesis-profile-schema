@@ -134,13 +134,10 @@ class ProfileIdentity(BaseModel):
     # do que o silêncio. Mantido por retrocompat (a frota tem-no no blob);
     # nunca mostrar em UI. Classificado `internal` em exposure.py.
     default_language: str = Field(default="auto", json_schema_extra={"deprecated": True})
-    # Sem consumidor em runtime (1 Set 2026): o core lê o fuso da env `TZ`
-    # (config/settings.py). Ao contrário do default_language, este NÃO está
-    # deprecado — tem caso de produto (datas, horários de atendimento) e a
-    # intenção é ligá-lo como perfil > env > default, o padrão que
-    # `pricing.usd_to_eur` e `guestAccess.realtimeSessionEstEur` já usam.
-    # Até lá é `internal`: não se desenha controlo para um campo que não faz
-    # nada, senão o cliente escolhe um fuso e acredita que mudou algo.
+    # O fuso do cliente (nome IANA). O core lê-o em `core/agent/clock.py::resolve_timezone`:
+    # perfil > env `TZ` > Europe/Lisbon (nome inválido → aviso no log e cai no seguinte). Manda
+    # nas datas e horas do prompt, nos limites por período das regras de ações, nos prazos das
+    # filas e nos documentos (Intake, VD, convites das reuniões). Editável no Studio (Identidade).
     timezone: str = "Europe/Lisbon"
     logo_url: str = ""
     register: Literal["formal", "informal", "mirror"] = "formal"
@@ -2073,7 +2070,7 @@ class ProfileFrontendWidget(BaseModel):
     # visitante descarrega em cada página — PUBLIC_IMAGE_MAX_CHARS, o mesmo dos
     # logótipos; o maior da frota medido nesse dia tinha 32 634 (nenhum perfil
     # fica recusado). O Studio avisa e comprime antes de chegar aqui.
-    bubble_icon_url: str = Field("", max_length=PUBLIC_IMAGE_MAX_CHARS, pattern=PUBLIC_IMAGE_REF_PATTERN)  # "" → favicon/logoRail do branding;
+    bubble_icon_url: str = Field("", max_length=PUBLIC_IMAGE_MAX_CHARS, pattern=PUBLIC_IMAGE_REF_PATTERN)  # "" → favicon do branding, senão a bolha de fábrica (widget.js `effIcon`);
                                                         # aceita URL https ou data URI (o Console
                                                         # redimensiona a imagem anexada antes de gravar)
     # Diâmetro da bolha. 56 é o valor histórico (era hardcoded no CSS do

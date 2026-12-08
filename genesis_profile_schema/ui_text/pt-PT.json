@@ -1247,10 +1247,10 @@
     },
     "frontend.branding.theme.finish": {
       "label": "Acabamento do cabeçalho e da barra lateral",
-      "help": "Liso (por omissão), degradê, metalizado ou vidro. Usa as cores do tema; não há CSS livre.",
+      "help": "Liso (por omissão), degradé, metalizado ou vidro. Usa as cores do tema; não há CSS livre.",
       "options": {
         "flat": "Liso",
-        "gradient": "Degradê",
+        "gradient": "Degradé",
         "metallic": "Metalizado",
         "glass": "Vidro"
       }
@@ -1900,7 +1900,7 @@
     },
     "frontend.widget.bubble_icon_url": {
       "label": "Ícone da bolha",
-      "help": "Vazio usa o favicon ou o logótipo da barra recolhida. Aceita um URL https ou um data URI — o Console redimensiona a imagem anexada antes de gravar."
+      "help": "Vazio usa o favicon da marca e, sem favicon, a bolha de fábrica. Aceita um URL https ou um data URI — o Console redimensiona a imagem anexada antes de gravar."
     },
     "frontend.widget.bubble_label": {
       "label": "Etiqueta na bolha",
@@ -2081,8 +2081,8 @@
     },
     "identity.timezone": {
       "label": "Fuso horário",
-      "help": "Fuso do negócio, em nome IANA (ex.: Europe/Lisbon, Asia/Dubai). Define o que o assistente entende por \"hoje\" e por \"agora\" — não o fuso de cada utilizador.",
-      "note": "Perfil > env TZ > Europe/Lisbon, resolvido em core/agent/clock.py. Um nome inválido cai no de omissão com aviso no log, não derruba o turno."
+      "help": "Fuso do negócio, em nome IANA (ex.: Europe/Lisbon). Define o «hoje» e o «agora» do assistente, os limites por período das regras de ações, os prazos das filas e as datas dos documentos — não o fuso de cada utilizador.",
+      "note": "Perfil > env TZ > Europe/Lisbon, resolvido em core/agent/clock.py. Um nome inválido passa ao seguinte (a env TZ, depois Europe/Lisbon) com aviso no log; não derruba o turno."
     },
     "ingest.alerts": {
       "label": "Alertas de ingestão",

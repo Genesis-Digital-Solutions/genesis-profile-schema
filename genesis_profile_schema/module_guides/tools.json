@@ -24,8 +24,8 @@
         "en": "The list of tools active in the assistant, chosen from the client backend's catalogue (each with its description). A tool not in the catalogue (e.g. from an MCP server) is added by hand."
       },
       "when": {
-        "pt": "Ligar só o que o cliente usa; a pesquisa nos documentos (search_knowledge_base) é a base do assistente documental. A triagem de CVs, a verificação documental e a transcrição de áudio ligam-se aqui e configuram-se nos separadores próprios. Uma ferramenta com visual dedicado só o abre com «Espaço dedicado das ferramentas» nas Funcionalidades do Frontend. Num alvo light, uma ferramenta que o ambiente não tem não se liga.",
-        "en": "Turn on only what the client uses; document search (search_knowledge_base) is the base of the document assistant. CV screening, document verification and audio transcription are turned on here and configured on their own tabs. A tool with a dedicated layout only opens it with «Dedicated tool space» in the Frontend Features. On a light target, a tool the environment lacks cannot be turned on."
+        "pt": "Ligar só o que o cliente usa; a pesquisa nos documentos (search_knowledge_base) é a base do assistente documental. A triagem de CVs, a verificação documental e a transcrição de áudio ligam-se aqui e configuram-se nos separadores próprios. Uma ferramenta com visual dedicado só o abre com «UI dedicada da tool» ligada (Frontend › Features, cartão Avançado). Num alvo light, uma ferramenta que o ambiente não tem não se liga.",
+        "en": "Turn on only what the client uses; document search (search_knowledge_base) is the base of the document assistant. CV screening, document verification and audio transcription are turned on here and configured on their own tabs. A tool with a dedicated layout only opens it with «Dedicated tool UI» on (Frontend › Features, Advanced card). On a light target, a tool the environment lacks cannot be turned on."
       },
       "essential": [
         "tools.enabled"
