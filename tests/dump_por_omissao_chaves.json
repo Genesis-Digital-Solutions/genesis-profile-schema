@@ -958,7 +958,6 @@
  "runtime.internal_model",
  "runtime.max_history_items",
  "runtime.max_turns",
- "runtime.model_timeout_s",
  "runtime.summary_every_n_turns",
  "system_prompt_disclaimers",
  "team",

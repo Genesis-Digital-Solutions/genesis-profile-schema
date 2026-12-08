@@ -987,7 +987,6 @@ EXPOSURE: Dict[str, str] = {
     "runtime.internal_model": _I,
     "runtime.max_history_items": _I,
     "runtime.max_turns": _I,
-    "runtime.model_timeout_s": _I,
     "runtime.summary_every_n_turns": _I,
 
     # ──────────────────────────────────────────────────────────────────────

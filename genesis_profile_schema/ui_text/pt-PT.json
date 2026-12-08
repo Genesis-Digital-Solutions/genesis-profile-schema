@@ -2809,11 +2809,6 @@
     "runtime.max_turns": {
       "label": "Máximo de iterações do agente"
     },
-    "runtime.model_timeout_s": {
-      "label": "Tempo limite do modelo (segundos) — sem efeito",
-      "help": "Sem efeito: o assistente não lê este valor. O tempo limite de cada chamada ao modelo é o do servidor do cliente (60 segundos por omissão).",
-      "note": "Campo morto (6 Dez 2026): o core usa a env AGENT_MODEL_TIMEOUT de cada deployment (config/llm_http.py) e nunca leu este campo. Aceite só para os perfis que já o têm."
-    },
     "runtime.summary_every_n_turns": {
       "label": "Resumir a cada N interações"
     },

@@ -1012,11 +1012,9 @@ class ProfileRuntime(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     max_turns: int = Field(default=5, ge=1)                    # AGENT_MAX_TURNS
-    # SEM EFEITO (6 Dez 2026): o core nunca leu este campo — o tempo limite é a
-    # env AGENT_MODEL_TIMEOUT de cada deployment (`config/llm_http.py`). Fica
-    # aceite pelos perfis que já o têm; o ui_text diz «sem efeito» e o agente
-    # do Studio não o sugere.
-    model_timeout_s: int = Field(default=60, ge=1)
+    # `model_timeout_s` saiu na v0.1.204 (8 Dez 2026, decisão do Bruno): o core nunca o leu — o tempo limite é a
+    # env AGENT_MODEL_TIMEOUT de cada deployment (`config/llm_http.py`). Um perfil antigo que o traga continua a
+    # validar (`extra="allow"`) e um core anterior lê o default se faltar; não o voltar a declarar.
     max_history_items: int = Field(default=20, ge=0)          # AGENT_MAX_HISTORY_ITEMS
     summary_every_n_turns: int = Field(default=10, ge=0)      # SUMMARY_EVERY_N_TURNS
 
