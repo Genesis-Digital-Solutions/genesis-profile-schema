@@ -263,8 +263,8 @@
         "agentic.calendar.min_notice_hours"
       ],
       "when": {
-        "pt": "Ordem: o papel «Agenda» num servidor de confiança, esta agenda, o campo «Horário da agenda» num formulário, a ferramenta de criar o evento no passo do agente e uma regra de ação «Permitir» (ou «Confirmar» com a autorização permanente do colega a cobrir a ação; «Aprovar» não serve). Fora do horário a marcação espera. O agente do Studio verifica tudo isto no get_channels, mas nunca grava estes valores.",
-        "en": "Order: the «Calendar» role on a trusted server, this calendar, the «Calendar time» field in a form, the create-event tool in the agent step and an «Allow» action rule (or «Confirm» with the team member's standing authorisation covering the action; «Approve» does not work). Outside working hours the booking waits. The Studio agent checks all of this in get_channels, but never writes these values."
+        "pt": "Ordem: o papel «Agenda» num servidor de confiança, esta agenda, o campo «Horário da agenda» num formulário, a ferramenta de criar o evento no passo do agente e, com as regras de ação ligadas, uma regra «Permitir» (ou «Confirmar» com a autorização permanente do colega a cobrir a ação; «Aprovar» não serve). Fora do horário a marcação espera. O agente do Studio verifica tudo isto no get_channels, mas nunca grava estes valores.",
+        "en": "Order: the «Calendar» role on a trusted server, this calendar, the «Calendar time» field in a form, the create-event tool in the agent step and, with action rules switched on, an «Allow» rule (or «Confirm» with the team member's standing authorisation covering the action; «Approve» does not work). Outside working hours the booking waits. The Studio agent checks all of this in get_channels, but never writes these values."
       }
     },
     {
