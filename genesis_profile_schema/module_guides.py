@@ -169,6 +169,34 @@ class GuideDecision(BaseModel):
         return self
 
 
+_TOOL_RE = re.compile(r"^[a-z][a-z0-9_]{1,63}$")
+
+
+class GuideScreen(BaseModel):
+    """Um passo que se faz num ECRÃ do Studio e não no perfil (v0.1.207, 9 Dez 2026; ex.: a ligação PHC/Filedoc, que
+    vive no servidor MCP, ou o glossário, que vive no storage do cliente). `where` = onde fica, com os nomes do ecrã;
+    `reads` = as tools de LEITURA do agente do Studio que dizem o estado (o Studio valida que existem). Sem campos:
+    o estado do plano nunca diz «falta» num passo que o perfil não guarda."""
+    model_config = _CLOSED
+    where: Text
+    reads: List[str] = Field(default_factory=list, max_length=8)
+
+    @field_validator("where")
+    @classmethod
+    def _where(cls, v):
+        return _text(v)
+
+    @field_validator("reads")
+    @classmethod
+    def _reads(cls, v):
+        bad = [t for t in v if not isinstance(t, str) or not _TOOL_RE.fullmatch(t)]
+        if bad:
+            raise ValueError(f"nomes de tools inválidos em `reads`: {bad}")
+        if len(v) != len(set(v)):
+            raise ValueError("tools repetidas em `reads`")
+        return v
+
+
 class GuideStep(BaseModel):
     model_config = _CLOSED
     key: str = Field(pattern=_KEY_RE)
@@ -183,9 +211,12 @@ class GuideStep(BaseModel):
     done_if: List[str] = Field(default_factory=list)       # feito = todos com valor
     examples: List[Text] = Field(default_factory=list, max_length=4)
     #: Passo sem campos próprios (o «Para que é?», o «Rever e testar»).
-    kind: Literal["fields", "cases", "review"] = "fields"
+    #: `screen` (v0.1.207): passo feito num ecrã do Studio, fora do perfil — leva `screen` e nenhum campo.
+    kind: Literal["fields", "cases", "review", "screen"] = "fields"
     #: A decisão humana que o passo pede antes de se preencher (6 Dez 2026); None = nenhuma.
     decision: Optional[GuideDecision] = None
+    #: Onde fica o ecrã e as leituras do agente (só e sempre num passo `screen`).
+    screen: Optional[GuideScreen] = None
 
     @field_validator("title", "purpose")
     @classmethod
@@ -201,6 +232,14 @@ class GuideStep(BaseModel):
     @classmethod
     def _examples(cls, v):
         return [_text(x) for x in v]
+
+    @model_validator(mode="after")
+    def _screen_coherent(self):
+        if (self.kind == "screen") != (self.screen is not None):
+            raise ValueError(f"passo {self.key!r}: `screen` só (e sempre) num passo de ecrã")
+        if self.kind == "screen" and (self.essential or self.advanced or self.done_if or self.links):
+            raise ValueError(f"passo {self.key!r}: um passo de ecrã não tem campos do perfil, ligações nem «feito»")
+        return self
 
 
 class ModuleGuide(BaseModel):

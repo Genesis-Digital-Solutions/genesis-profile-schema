@@ -392,6 +392,15 @@ urbanística» (`urban_preliminary`, esquema de dossiê `rjue_pt`) com três pas
 o overlay vive em `rules`, campo do «Para que é?», mas num caso de dossiê o Studio mostra-o nestes passos e o `when` do «Para que é?» di-lo): «Decisões do apoio jurídico» (essencial; matriz «a confirmar», só
 pessoas), «Regras do município» e «Como entram os pedidos» (ligações `workspace` + `email`); ligação nova `email`
 (`channels.routes.to.module` = `doc_verification`). O «feito» desses passos é do Studio (catálogo do pack no core).
+**v0.1.207 (9 Dez 2026) — passos de ecrã e os percursos `erp` e `tabular`:** `GuideStep.kind = "screen"` com
+`screen = {where{pt,en}, reads[≤8 nomes de tools]}` — um passo que se faz num ecrã do Studio e que o perfil não guarda
+(a ligação PHC/Filedoc vive no servidor MCP; a curadoria e o glossário no storage do cliente): sem campos nem «feito»
+(validado), `where` diz onde fica com os nomes do ecrã e `reads` as tools de leitura do agente do Studio que dizem o
+estado (o Studio tem o teste de que existem). Percursos novos, ambos com raiz `mcp.servers.erp` (o único caminho real do
+perfil nestas áreas; o bloco não secreto do SAP/Cosmos/tabular): `erp` (order 36 — adaptador, com a decisão humana
+`erp_adapter` sap/phc/filedoc/cosmos/tabular/xero; SAP; PHC ou Filedoc; Cosmos DB; Xero; bloco no perfil; verificar) e
+`tabular` (order 37 — indexar com «Datasets Tabulares», ligação do servidor, curadoria, glossário, republicar o
+catálogo, manutenção do acervo, rever). Sem ligações (um caminho de ligação devolveria os valores do bloco `erp`).
 
 ## Tabelas-resumo, totais, `@same` e domínios da empresa — `queue_summaries.py` (5 Nov 2026, v0.1.157)
 

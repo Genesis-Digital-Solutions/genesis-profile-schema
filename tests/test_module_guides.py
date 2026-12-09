@@ -16,7 +16,7 @@ def _raw(module="review_queues"):
 
 
 #: A ordem de configuração de um cliente novo (v0.1.202, 6 Dez 2026): o planeador do Studio segue-a.
-ORDEM = ["identity", "response", "tools", "mcp", "orchestration", "action_rules", "retrieval", "frontend", "auth",
+ORDEM = ["identity", "response", "tools", "mcp", "erp", "tabular", "orchestration", "action_rules", "retrieval", "frontend", "auth",
          "variants", "team", "ingest", "channels", "review_queues", "intake", "contacts", "capture", "voice",
          "cv_screening", "doc_verification", "audio", "compliance", "limits"]
 
@@ -488,8 +488,8 @@ def test_decisao_repetida_no_mesmo_percurso():
 
 
 def test_percursos_novos_acabam_no_rever_e_ligam_so_modulos_com_percurso():
-    novos = ["identity", "response", "tools", "mcp", "orchestration", "action_rules", "frontend", "variants", "team",
-             "channels", "contacts", "capture", "voice", "compliance", "limits"]
+    novos = ["identity", "response", "tools", "mcp", "erp", "tabular", "orchestration", "action_rules", "frontend",
+             "variants", "team", "channels", "contacts", "capture", "voice", "compliance", "limits"]
     for m in novos:
         g = mg.get_guide(m)
         assert g["scope"] == "profile" and g["steps"][-1].get("kind") == "review", m
@@ -499,4 +499,45 @@ def test_percursos_novos_acabam_no_rever_e_ligam_so_modulos_com_percurso():
     # Ligações só para módulos com percurso (o planeador do Studio liga-os): `chat`/`team_area` eram nomes soltos.
     modules = {g["module"] for g in mg.list_guides()}
     assert {l["module"] for g in mg.list_guides() for l in g["links"]} <= modules
+
+
+# ── Passos de ecrã (v0.1.207, 9 Dez 2026): a ligação ERP e os datasets tabulares vivem fora do perfil ──
+
+def test_erp_e_tabular_com_passos_de_ecra():
+    erp, tab = mg.get_guide("erp"), mg.get_guide("tabular")
+    for g in (erp, tab):
+        assert g["root"] == "mcp.servers.erp" and g["steps"][-1]["kind"] == "review"
+        for s in g["steps"]:
+            if s.get("kind") == "screen":
+                assert s["screen"]["where"]["pt"] and s["screen"]["where"]["en"]
+                assert not (s.get("essential") or s.get("advanced") or s.get("done_if")), s["key"]
+    reads = {t for g in (erp, tab) for s in g["steps"] for t in (s.get("screen") or {}).get("reads", [])}
+    assert {"get_sap_adapter_options", "get_erp_connection", "get_tabular_glossary",
+            "list_tabular_datasets"} <= reads
+    adapter = next(s for s in erp["steps"] if s["key"] == "adapter")
+    assert [o["key"] for o in adapter["decision"]["options"]] == ["sap", "phc", "filedoc", "cosmos", "tabular", "xero"]
+
+
+@pytest.mark.parametrize("mutate, match", [
+    (lambda s: s.pop("screen"), r"só \(e sempre\) num passo de ecrã"),
+    (lambda s: s.update(essential=["mcp.servers.erp"]), "não tem campos do perfil"),
+    (lambda s: s.update(links=["x"]), "não tem campos do perfil, ligações"),
+    (lambda s: s["screen"].update(reads=["Get-Profile"]), "nomes de tools inválidos"),
+    (lambda s: s["screen"].update(reads=["get_profile", "get_profile"]), "tools repetidas"),
+    (lambda s: s["screen"]["where"].pop("en"), "falta o texto"),
+])
+def test_passo_de_ecra_invalido(mutate, match):
+    doc = _raw("erp")
+    step = next(s for s in doc["steps"] if s.get("kind") == "screen")
+    mutate(step)
+    with pytest.raises(ValueError, match=match):
+        mg._check(doc, "erp.json")
+
+
+def test_screen_so_num_passo_de_ecra():
+    doc = _raw("erp")
+    step = next(s for s in doc["steps"] if s.get("kind") == "review")
+    step["screen"] = {"where": {"pt": "x", "en": "x"}}
+    with pytest.raises(ValueError, match=r"só \(e sempre\) num passo de ecrã"):
+        mg._check(doc, "erp.json")
 

@@ -1,0 +1,139 @@
+{
+  "module": "erp",
+  "order": 36,
+  "title": {"pt": "Ligação ERP", "en": "ERP connection"},
+  "summary": {
+    "pt": "Liga o sistema do cliente (ERP, base de dados, gestão documental, folhas de cálculo) a um servidor MCP gerido pela Genesis, pelo assistente «🔌 Ligar ERP» da página MCP: SAP, PHC, Filedoc, Cosmos DB, tabular e Xero. A ligação vive no próprio servidor MCP (variáveis e segredos da Container App), não no perfil; só o bloco não secreto do SAP, do Cosmos DB e do tabular é copiado para o perfil, no Guardar da ficha do servidor.",
+    "en": "Connects the client's system (ERP, database, document management, spreadsheets) to a Genesis-managed MCP server, through the «🔌 Connect ERP» wizard on the MCP page: SAP, PHC, Filedoc, Cosmos DB, tabular and Xero. The connection lives on the MCP server itself (Container App variables and secrets), not in the profile; only the non-secret SAP, Cosmos DB and tabular block is copied into the profile, on Save in the server form."
+  },
+  "scope": "profile",
+  "root": "mcp.servers.erp",
+  "steps": [
+    {
+      "key": "adapter",
+      "level": "essential",
+      "kind": "screen",
+      "title": {"pt": "Servidor e adaptador", "en": "Server and adapter"},
+      "purpose": {
+        "pt": "O servidor MCP gerido do adaptador do cliente tem de existir antes da ligação: nasce no provisionamento ou no botão «➕ Adaptador MCP». Com vários servidores geridos, o seletor «Adaptador:» do assistente escolhe a qual se aplicam os passos seguintes.",
+        "en": "The client's managed MCP server for the adapter must exist before the connection: it is created at provisioning or with the «➕ MCP adapter» button. With several managed servers, the wizard's «Adapter:» selector picks which one the next steps apply to."
+      },
+      "screen": {
+        "where": {
+          "pt": "Menu «MCP» → abrir o cliente → botão «🔌 Ligar ERP» no cabeçalho da página «MCP — Servers do cliente».",
+          "en": "«MCP» menu → open the client → «🔌 Connect ERP» button in the header of the «MCP — Client servers» page."
+        },
+        "reads": ["get_profile", "get_mcp_server_tools"]
+      },
+      "decision": {
+        "key": "erp_adapter",
+        "question": {"pt": "Que sistema do cliente se liga?", "en": "Which client system is being connected?"},
+        "rule": {
+          "pt": "O sistema que o cliente usa de facto, dito pelo cliente ou pela sua equipa de informática; nunca se escolhe pelo nome do cliente. Cada servidor tem um só adaptador e as ligações SAP, Cosmos DB e tabular são exclusivas entre si.",
+          "en": "The system the client actually uses, as stated by the client or its IT team; never chosen from the client's name. Each server has a single adapter and the SAP, Cosmos DB and tabular connections are mutually exclusive."
+        },
+        "options": [
+          {"key": "sap", "title": {"pt": "SAP", "en": "SAP"}, "when": {"pt": "O parceiro SAP entrega um webservice REST ou SOAP (relay da Genesis ou VPN).", "en": "The SAP partner provides a REST or SOAP webservice (Genesis relay or VPN)."}},
+          {"key": "phc", "title": {"pt": "PHC", "en": "PHC"}, "when": {"pt": "PHC GO, ou PHC CS com a API web.", "en": "PHC GO, or PHC CS with the web API."}},
+          {"key": "filedoc", "title": {"pt": "Filedoc (gestão documental)", "en": "Filedoc (document management)"}, "when": {"pt": "Entregas de documentos no GED do cliente, sempre através do relay da Genesis.", "en": "Document deliveries into the client's DMS, always through the Genesis relay."}},
+          {"key": "cosmos", "title": {"pt": "Cosmos DB (leitura)", "en": "Cosmos DB (read-only)"}, "when": {"pt": "Dados do cliente numa conta Cosmos DB, consultados por alias.", "en": "Client data in a Cosmos DB account, queried by alias."}},
+          {"key": "tabular", "title": {"pt": "Folhas de cálculo (tabular)", "en": "Spreadsheets (tabular)"}, "when": {"pt": "Perguntas quantitativas sobre folhas de cálculo indexadas — ver o percurso «Datasets tabulares».", "en": "Quantitative questions over indexed spreadsheets — see the «Tabular datasets» guide."}},
+          {"key": "xero", "title": {"pt": "Xero", "en": "Xero"}, "when": {"pt": "Contabilidade na Xero, com autorização OAuth feita pelo cliente.", "en": "Accounting in Xero, with OAuth authorisation done by the client."}}
+        ]
+      }
+    },
+    {
+      "key": "sap",
+      "level": "optional",
+      "kind": "screen",
+      "title": {"pt": "Ligação SAP e opções do adaptador", "en": "SAP connection and adapter options"},
+      "purpose": {
+        "pt": "No passo «Configuração», o painel «🏭 Ligação ERP on-prem (SAP/…)»: protocolo, endereço https, autenticação, rotas, campos, verificações dos gates e, no fim, o bloco «▸ Opções do adaptador SAP» (preço por linha, centro, organização de vendas, limites). As credenciais vão para segredos do servidor e nunca voltam ao ecrã.",
+        "en": "In the «Configuration» step, the «🏭 On-prem ERP connection (SAP/…)» panel: protocol, https address, authentication, routes, fields, gate checks and, at the end, the «▸ SAP adapter options» block (line price, plant, sales organisation, limits). Credentials go to server secrets and never come back to the screen."
+      },
+      "when": {"pt": "Servidor com o adaptador SAP.", "en": "Server with the SAP adapter."},
+      "screen": {
+        "where": {
+          "pt": "«🔌 Ligar ERP» → passo «Configuração» (também na ficha do servidor: «Editar» no cartão).",
+          "en": "«🔌 Connect ERP» → «Configuration» step (also in the server form: «Edit» on the card)."
+        },
+        "reads": ["get_sap_adapter_options"]
+      }
+    },
+    {
+      "key": "phc_filedoc",
+      "level": "optional",
+      "kind": "screen",
+      "title": {"pt": "Ligação PHC ou Filedoc", "en": "PHC or Filedoc connection"},
+      "purpose": {
+        "pt": "Painéis próprios do assistente, que abrem com o que está aplicado no servidor. PHC: endereço da API, utilizador técnico, palavra-passe, App ID, empresa, série das encomendas, moeda. Filedoc: endereço do relay, credenciais, UserID, campo da referência e o bloco avançado; o simulador serve para testes. A ligação vive só no servidor e o Filedoc não viaja na promoção.",
+        "en": "The wizard's own panels, which open with what is applied on the server. PHC: API address, technical user, password, App ID, company, order series, currency. Filedoc: relay address, credentials, UserID, reference field and the advanced block; the simulator is for testing. The connection lives only on the server and Filedoc does not travel with promotion."
+      },
+      "when": {"pt": "Servidor com o adaptador PHC ou Filedoc.", "en": "Server with the PHC or Filedoc adapter."},
+      "screen": {
+        "where": {
+          "pt": "«🔌 Ligar ERP» → passo «Configuração» (só existe no assistente).",
+          "en": "«🔌 Connect ERP» → «Configuration» step (only in the wizard)."
+        },
+        "reads": ["get_erp_connection"]
+      }
+    },
+    {
+      "key": "cosmos",
+      "level": "optional",
+      "kind": "screen",
+      "title": {"pt": "Ligação Cosmos DB", "en": "Cosmos DB connection"},
+      "purpose": {
+        "pt": "O painel «🗄️ Ligação Cosmos DB (leitura)»: endpoint da conta, datasets por alias, SQL livre (desligado por omissão), acesso por RBAC (preferido) ou chave de leitura e, opcionalmente, os anexos dos registos.",
+        "en": "The «🗄️ Cosmos DB connection (read-only)» panel: account endpoint, datasets by alias, free SQL (off by default), access via RBAC (preferred) or a read key and, optionally, record attachments."
+      },
+      "when": {"pt": "Servidor com o adaptador Cosmos DB.", "en": "Server with the Cosmos DB adapter."},
+      "screen": {
+        "where": {
+          "pt": "«🔌 Ligar ERP» → passo «Configuração» (também na ficha do servidor).",
+          "en": "«🔌 Connect ERP» → «Configuration» step (also in the server form)."
+        },
+        "reads": ["get_profile"]
+      }
+    },
+    {
+      "key": "xero",
+      "level": "optional",
+      "kind": "screen",
+      "title": {"pt": "Ligação Xero", "en": "Xero connection"},
+      "purpose": {
+        "pt": "Quatro passos: Adaptador, Credenciais (app Genesis partilhada ou app própria do cliente), Autorizar (com o login Xero do cliente, agora ou por link de uso único válido 48 horas, que o Studio não envia) e Estado.",
+        "en": "Four steps: Adapter, Credentials (shared Genesis app or the client's own app), Authorise (with the client's Xero login, now or through a single-use link valid for 48 hours, which the Studio does not send) and Status."
+      },
+      "when": {"pt": "Servidor com o adaptador Xero.", "en": "Server with the Xero adapter."},
+      "screen": {
+        "where": {
+          "pt": "«🔌 Ligar ERP» com o servidor Xero escolhido.",
+          "en": "«🔌 Connect ERP» with the Xero server selected."
+        }
+      }
+    },
+    {
+      "key": "profile_block",
+      "level": "optional",
+      "title": {"pt": "Bloco no perfil", "en": "Block in the profile"},
+      "purpose": {
+        "pt": "O bloco não secreto das ligações SAP, Cosmos DB e tabular fica no perfil, no servidor certo, só no «Guardar» da ficha do servidor. O assistente de ligação não grava o perfil; o PHC e o Filedoc nunca ficam no perfil.",
+        "en": "The non-secret block of the SAP, Cosmos DB and tabular connections is stored in the profile, on the right server, only on «Save» in the server form. The connection wizard does not save the profile; PHC and Filedoc are never in the profile."
+      },
+      "when": {"pt": "SAP, Cosmos DB ou tabular (o campo vale para qualquer servidor do perfil: confirmar que é o do adaptador certo).", "en": "SAP, Cosmos DB or tabular (the field holds for any server in the profile: check it is the right adapter's server)."},
+      "advanced": ["mcp.servers.erp"]
+    },
+    {
+      "key": "review",
+      "level": "essential",
+      "kind": "review",
+      "title": {"pt": "Verificar", "en": "Verify"},
+      "purpose": {
+        "pt": "O passo «Verificar» do assistente testa o servidor escolhido («Servidor a responder», com o número de tools) e tem «Testar de novo»; no Filedoc, «Testar a ligação» pede as listas do GED. Depois, no Agent Tester, uma pergunta que use uma leitura do ERP. Em produção, cada «Aplicar» pede o motivo de break-glass.",
+        "en": "The wizard's «Verify» step tests the selected server («Server responding», with the number of tools) and has «Test again»; for Filedoc, «Test connection» asks for the DMS lists. Then, in the Agent Tester, a question that uses an ERP read. In production, every «Apply» asks for the break-glass reason."
+      }
+    }
+  ],
+  "links": []
+}
