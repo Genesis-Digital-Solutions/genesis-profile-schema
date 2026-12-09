@@ -3166,6 +3166,15 @@
       "help": "Counted from the decision (without one, from the last activity); then the case is deleted, with what the assistant quoted from it in chats. Notice 30 days before; a case on «Hold» stays. 6–120 months; suggested 24. Empty = never deleted.",
       "note": "The assistant's answers and excerpts that came from the case leave the conversations; the technical diagnostic record of those turns follows its own 180-day period (D4b, 27 Nov 2026)."
     },
+    "tools.config.verify_documents.archival_regime": {
+      "label": "Regime at the end of the retention period",
+      "help": "Private: at the end of the period the case is deleted. Public Administration: it waits for its final destination and only an Administrator deletes it, with the reference of the disposal record submitted on CLAV. Empty = the Intake regime.",
+      "note": "Portaria 112/2023 (arts. 9 and 12): a public body's cases are archival records; legal opinion of 9 Dec 2026. Also applies to the legal term of applications and to deferred erasure requests. On a Separate front, empty = private (does not inherit from the main one). Consumer: core `tools/doc_verification/retention/archival.py`.",
+      "options": {
+        "none": "Private entity — delete at the end of the period",
+        "public_administration": "Public Administration — wait for the final destination"
+      }
+    },
     "tools.config.workspace": {
       "label": "Assistant outside the workspaces",
       "help": "What this profile's chat looks up in the workspaces with no item open."

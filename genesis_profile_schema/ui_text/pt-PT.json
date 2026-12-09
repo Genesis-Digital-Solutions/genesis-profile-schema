@@ -3166,6 +3166,15 @@
       "help": "Conta da decisão (sem decisão, da última atividade); no fim apaga-se o caso inteiro e o que o assistente citou dele nas conversas. Aviso 30 dias antes; um caso «Reter» fica. 6 a 120 meses; sugestão: 24. Vazio = nada se apaga.",
       "note": "Saem das conversas as respostas e os excertos do assistente que vieram do caso; o registo técnico de diagnóstico desses turnos segue o seu prazo de 180 dias (D4b, 27 Nov 2026)."
     },
+    "tools.config.verify_documents.archival_regime": {
+      "label": "Regime no fim do prazo de conservação",
+      "help": "Privada: no fim do prazo o caso apaga-se. Administração Pública: fica à espera do destino final e só um Administrador o elimina, com a referência do auto de eliminação submetido na CLAV. Vazio = o regime do Intake.",
+      "note": "Portaria 112/2023 (arts. 9.º e 12.º): os casos de uma entidade pública são informação arquivística; parecer jurídico de 9 Dez 2026. Vale também para o termo legal das candidaturas e para os pedidos de apagamento diferidos. Numa Separada, vazio = privada (não herda do principal). Consumidor: core `tools/doc_verification/retention/archival.py`.",
+      "options": {
+        "none": "Entidade privada — apagar no fim do prazo",
+        "public_administration": "Administração Pública — à espera do destino final"
+      }
+    },
     "tools.config.workspace": {
       "label": "Assistente fora dos workspaces",
       "help": "O que o chat deste perfil consulta dos workspaces sem nenhum item aberto."

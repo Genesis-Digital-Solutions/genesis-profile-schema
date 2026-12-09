@@ -1209,6 +1209,9 @@ EXPOSURE: Dict[str, str] = {
     # O prazo de conservação dos casos da VD por frente (18 Nov 2026, decisão do Bruno): é do cliente (RGPD — quem
     # trata os dados decide quanto tempo os guarda); o GAIBO grava-o no principal e na camada da variante.
     "tools.config.verify_documents.retention_months": _W,
+    # v0.1.208: o regime arquivístico da frente — decisão jurídica da entidade, gravada pela Genesis; o GAIBO lê-o para
+    # dizer na confirmação do prazo que o caso fica à espera do destino final em vez de se apagar.
+    "tools.config.verify_documents.archival_regime": _R,
     "tools.config.analyse_cv.job_templates": _W,
     "tools.config.analyse_cv.job_templates.id": _W,
     "tools.config.analyse_cv.job_templates.title": _W,

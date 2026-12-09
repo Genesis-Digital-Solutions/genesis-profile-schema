@@ -225,6 +225,11 @@ class DocVerificationSchemeRules(BaseModel):
         return dados
 
 
+#: O regime dos casos no fim do prazo (`ProfileToolDocVerificationConfig.archival_regime`, v0.1.208) — os mesmos
+#: valores do `intake.archival_regime`.
+DOC_VERIFICATION_ARCHIVAL_REGIMES = ("none", "public_administration")
+
+
 class ProfileToolDocVerificationConfig(BaseModel):
     """tools.config.verify_documents — Verificação Documental.
 
@@ -248,7 +253,13 @@ class ProfileToolDocVerificationConfig(BaseModel):
       n.º 1, e)). Conta da decisão do caso (sem decisão, da última atividade) e o caso apaga-se inteiro no fim
       (`tools/doc_verification/retention/` do core), com aviso no ecrã 30 dias antes e «Reter» por caso para um
       processo que tenha de ficar. `None` = nada se apaga (como antes): os clientes que já usam o módulo só perdem
-      casos quando alguém grava um prazo. Sugestão: 24 meses. Escrito pelo cliente (GAIBO), como as `labels`."""
+      casos quando alguém grava um prazo. Sugestão: 24 meses. Escrito pelo cliente (GAIBO), como as `labels`.
+    - archival_regime (v0.1.208; parecer jurídico de 9 Dez 2026; decisão do Bruno de 9 Dez): `public_administration` =
+      os casos desta frente são informação arquivística (Portaria 112/2023): no fim do prazo (e no termo legal de uma
+      candidatura, e num pedido RGPD diferido) o core NÃO apaga sozinho — o caso fica «à espera do destino final» e só
+      um Administrador o elimina, com a referência do auto de eliminação submetido na CLAV. `none` = apaga, como
+      sempre. `None` (vazio) = o do `intake.archival_regime` do principal, numa frente da mesma entidade (principal
+      ou Partilhada); uma Separada não herda. Só a Genesis o grava (Studio); o cliente lê."""
     model_config = ConfigDict(extra="allow")
 
     # A mesma gramática que o core aceita ao criar um caso (`create_case`). Texto
@@ -274,6 +285,16 @@ class ProfileToolDocVerificationConfig(BaseModel):
     # (ou com `null` depois do save seguinte) quer dizer «nada se apaga», nunca um prazo que ninguém escolheu.
     # 6 a 120 meses; inteiro estrito (um «24.5» ou «"24"» é erro, não um arredondamento em silêncio).
     retention_months: Optional[StrictInt] = Field(default=None, ge=RETENTION_MIN_MONTHS, le=RETENTION_MAX_MONTHS)
+    # O regime arquivístico desta frente (v0.1.208). `None` = herda o do Intake (ver o docstring); nunca vai para o blob
+    # sem valor (`_regime_so_com_valor`): um core anterior lê o bloco sem a chave, como hoje.
+    archival_regime: Optional[Literal[DOC_VERIFICATION_ARCHIVAL_REGIMES]] = None  # type: ignore[valid-type]
+
+    @model_serializer(mode="wrap")
+    def _regime_so_com_valor(self, handler):
+        dados = handler(self)
+        if isinstance(dados, dict) and dados.get("archival_regime") is None:
+            dados.pop("archival_regime", None)
+        return dados
 
     @field_validator("rules")
     @classmethod

@@ -258,9 +258,12 @@
       "essential": [
         "tools.config.verify_documents.retention_months"
       ],
+      "advanced": [
+        "tools.config.verify_documents.archival_regime"
+      ],
       "when": {
-        "pt": "Antes de o cliente usar o módulo com dados reais. Vazio = nada se apaga (os clientes que já usam o módulo ficam assim até alguém gravar um prazo). Sugestão: 24 meses; o cliente muda-o no backoffice.",
-        "en": "Before the client uses the module with real data. Empty = nothing is deleted (clients already using the module stay so until someone saves a period). Suggestion: 24 months; the client changes it in the backoffice."
+        "pt": "Antes de o cliente usar o módulo com dados reais. Vazio = nada se apaga (os clientes que já usam o módulo ficam assim até alguém gravar um prazo). Sugestão: 24 meses; o cliente muda-o no backoffice. Numa entidade pública (município ou organismo da Administração Pública) o regime fica «Administração Pública»: no fim do prazo o caso não se apaga sozinho, fica à espera do destino final e só sai com o auto de eliminação submetido na CLAV. Vazio herda o regime do Intake da entidade.",
+        "en": "Before the client uses the module with real data. Empty = nothing is deleted (clients already using the module stay so until someone saves a period). Suggestion: 24 months; the client changes it in the backoffice. For a public body (municipality or public administration body) the regime is «Public Administration»: at the end of the period the case is not deleted automatically, it waits for its final destination and only leaves with the disposal record submitted on CLAV. Empty inherits the entity's Intake regime."
       },
       "examples": [
         {
