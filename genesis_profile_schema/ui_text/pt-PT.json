@@ -3821,6 +3821,85 @@
       "label": "Mensagens por conversa",
       "help": "Quantas mensagens a pessoa pode escrever numa conversa de qualificação (4 a 30). Vazio = 12. Ao chegar ao limite, o assistente entrega o que já recolheu."
     },
+    "channels.outbound.contact.templates.id": {
+      "label": "Id do modelo",
+      "help": "Identificador curto do texto-modelo (minúsculas, dígitos, «-» e «_»). É o que o agente escolhe ao contactar uma pessoa."
+    },
+    "channels.outbound.contact.templates.label": {
+      "label": "Nome do modelo",
+      "help": "Como o modelo aparece a quem configura e a quem aprova (ex.: «Resposta a um pedido de visita»). Mudar o nome não obriga a voltar a aprovar."
+    },
+    "channels.outbound.contact.templates.kind": {
+      "label": "Tipo de mensagem",
+      "help": "Pergunta (espera resposta; o sistema junta o link de resposta e o prazo) ou informação (sem resposta).",
+      "options": {
+        "ask": "Pergunta",
+        "tell": "Informação"
+      }
+    },
+    "channels.outbound.contact.templates.lang": {
+      "label": "Língua do modelo",
+      "help": "O modelo só é usado quando o contacto sai nesta língua. Para outra língua, crie outro modelo.",
+      "options": {
+        "pt": "Português",
+        "en": "Inglês",
+        "es": "Espanhol",
+        "fr": "Francês",
+        "de": "Alemão",
+        "it": "Italiano",
+        "nl": "Neerlandês",
+        "ar": "Árabe"
+      }
+    },
+    "channels.outbound.contact.templates.text": {
+      "label": "Texto do modelo",
+      "help": "O texto que sai, com {{nome}} onde entra cada variável. O aviso de IA, o assunto, o link de recusa e o link de resposta são juntos pelo sistema."
+    },
+    "channels.outbound.contact.templates.variables.name": {
+      "label": "Nome da variável",
+      "help": "Como a variável se escreve no texto, entre {{ }} (minúsculas, dígitos e «_», a começar por letra)."
+    },
+    "channels.outbound.contact.templates.variables.source": {
+      "label": "De onde vem o valor",
+      "help": "Nome próprio da pessoa, um campo do registo do sistema do cliente, ou uma das opções escritas aqui. O agente nunca escreve o valor.",
+      "options": {
+        "first_name": "Nome próprio da pessoa",
+        "record": "Campo do registo",
+        "choice": "Uma das opções"
+      }
+    },
+    "channels.outbound.contact.templates.variables.path": {
+      "label": "Campo do registo",
+      "help": "Só para «Campo do registo»: onde está o valor no registo lido do sistema do cliente (ex.: lead.property_ref). Um valor numa linha, até 80 caracteres."
+    },
+    "channels.outbound.contact.templates.variables.choices": {
+      "label": "Opções",
+      "help": "Só para «Uma das opções»: 2 a 8 frases curtas, uma por linha. O agente escolhe uma, tal e qual."
+    },
+    "channels.outbound.contact.templates.status": {
+      "label": "Estado",
+      "help": "Só um modelo aprovado dispensa a aprovação de cada mensagem. Mudar o texto ou as variáveis obriga a aprovar de novo.",
+      "options": {
+        "proposed": "Proposto",
+        "approved": "Aprovado"
+      }
+    },
+    "channels.outbound.contact.templates.digest": {
+      "label": "Impressão do texto aprovado",
+      "help": "Calculada ao aprovar. Se o texto mudar, deixa de bater e o modelo deixa de valer."
+    },
+    "channels.outbound.contact.templates.approved_by": {
+      "label": "Aprovado por",
+      "help": "Quem aprovou o texto. Preenchido ao aprovar, com a conta de quem aprova."
+    },
+    "channels.outbound.contact.templates.approved_at": {
+      "label": "Aprovado em",
+      "help": "Quando o texto foi aprovado. Preenchido ao aprovar."
+    },
+    "channels.outbound.contact.templates.client_ref": {
+      "label": "Confirmação do cliente",
+      "help": "Quando a Genesis aprova em nome do cliente: a referência da confirmação dele (ex.: assunto e data do email)."
+    },
     "channels.outbound.deliveries.id": {
       "label": "Id da entrega",
       "help": "Identificador curto desta entrega (minúsculas, dígitos, «-» e «_»)."

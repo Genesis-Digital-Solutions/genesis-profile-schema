@@ -3821,6 +3821,85 @@
       "label": "Messages per conversation",
       "help": "How many messages the person may write in a qualification conversation (4 to 30). Empty = 12. At the limit, the assistant hands in what it has collected."
     },
+    "channels.outbound.contact.templates.id": {
+      "label": "Template id",
+      "help": "Short identifier of the template (lowercase, digits, «-» and «_»). It is what the agent picks when contacting a person."
+    },
+    "channels.outbound.contact.templates.label": {
+      "label": "Template name",
+      "help": "How the template appears to whoever configures and approves it (e.g. «Reply to a viewing request»). Renaming does not require a new approval."
+    },
+    "channels.outbound.contact.templates.kind": {
+      "label": "Message type",
+      "help": "Question (expects an answer; the system adds the reply link and the deadline) or information (no answer).",
+      "options": {
+        "ask": "Question",
+        "tell": "Information"
+      }
+    },
+    "channels.outbound.contact.templates.lang": {
+      "label": "Template language",
+      "help": "The template is only used when the contact goes out in this language. For another language, create another template.",
+      "options": {
+        "pt": "Portuguese",
+        "en": "English",
+        "es": "Spanish",
+        "fr": "French",
+        "de": "German",
+        "it": "Italian",
+        "nl": "Dutch",
+        "ar": "Arabic"
+      }
+    },
+    "channels.outbound.contact.templates.text": {
+      "label": "Template text",
+      "help": "The text that goes out, with {{name}} where each variable goes. The AI notice, subject, opt-out link and reply link are added by the system."
+    },
+    "channels.outbound.contact.templates.variables.name": {
+      "label": "Variable name",
+      "help": "How the variable is written in the text, between {{ }} (lowercase, digits and «_», starting with a letter)."
+    },
+    "channels.outbound.contact.templates.variables.source": {
+      "label": "Where the value comes from",
+      "help": "The person's first name, a field of the record in the client's system, or one of the options written here. The agent never writes the value.",
+      "options": {
+        "first_name": "Person's first name",
+        "record": "Record field",
+        "choice": "One of the options"
+      }
+    },
+    "channels.outbound.contact.templates.variables.path": {
+      "label": "Record field",
+      "help": "Only for «Record field»: where the value is in the record read from the client's system (e.g. lead.property_ref). One line, up to 80 characters."
+    },
+    "channels.outbound.contact.templates.variables.choices": {
+      "label": "Options",
+      "help": "Only for «One of the options»: 2 to 8 short phrases, one per line. The agent picks one, exactly as written."
+    },
+    "channels.outbound.contact.templates.status": {
+      "label": "Status",
+      "help": "Only an approved template spares the approval of each message. Changing the text or the variables requires a new approval.",
+      "options": {
+        "proposed": "Proposed",
+        "approved": "Approved"
+      }
+    },
+    "channels.outbound.contact.templates.digest": {
+      "label": "Fingerprint of the approved text",
+      "help": "Computed on approval. If the text changes, it no longer matches and the template stops being valid."
+    },
+    "channels.outbound.contact.templates.approved_by": {
+      "label": "Approved by",
+      "help": "Who approved the text. Filled in on approval, with the account of whoever approves."
+    },
+    "channels.outbound.contact.templates.approved_at": {
+      "label": "Approved on",
+      "help": "When the text was approved. Filled in on approval."
+    },
+    "channels.outbound.contact.templates.client_ref": {
+      "label": "Client confirmation",
+      "help": "When Genesis approves on the client's behalf: the reference of the client's confirmation (e.g. email subject and date)."
+    },
     "channels.outbound.deliveries.id": {
       "label": "Delivery id",
       "help": "Short identifier of this delivery (lower case, digits, «-» and «_»)."

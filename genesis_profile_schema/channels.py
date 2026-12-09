@@ -122,6 +122,10 @@ política vive AQUI, não num `agentic.contact`), do cliente (`client_write`):
     pergunta, o agente manda um link que abre uma conversa curta com o assistente, que recolhe as respostas do
     formulário escolhido e as entrega à tarefa como dados. Forma e regras em `channels_qualification.py`. Ausente =
     o agente não abre conversas (o de hoje).
+  • `templates` (v0.1.206, passo 10 F2b, decisão D8; `client_write`) — os TEXTOS-MODELO aprovados pelo cliente: o
+    agente escolhe um e o core preenche as variáveis (nunca texto livre do modelo). Numa tarefa que age por uma pessoa
+    com uma autorização permanente que cubra a ação, um contacto por um modelo aprovado não vai a aprovação por ser o
+    1.º nem por a tarefa ter lido dados dos sistemas. Forma e regras em `channels_templates.py`. Ausente = como hoje.
 Fora das listas de propósito: numa lista a escrita do cliente substituía também os campos internos (`kinds`).
 Grava-se só o que tem valor (um core com a v0.1.173 recusava as chaves novas, mesmo nulas).
 
@@ -146,6 +150,7 @@ from pydantic import (BaseModel, ConfigDict, Field, StrictBool, StrictInt, field
 
 from .channels_deliveries import OutboundDelivery, check_deliveries
 from .channels_qualification import OutboundQualification
+from .channels_templates import ContactTemplate, check_templates
 
 #: Canais conhecidos (allowlist). O core só LÊ os de `LIVE_CHANNELS`; os outros
 #: validam (o Studio pode prepará-los desligados) e ficam inertes com aviso.
@@ -493,6 +498,13 @@ class OutboundContact(BaseModel):
     sms_per_month: Optional[StrictInt] = Field(default=None, ge=0, le=SMS_PER_MONTH_CAP)
     #: v0.1.205 (passo 10): os formulários das conversas de qualificação — `channels_qualification.py`.
     qualification: Optional[OutboundQualification] = None
+    #: v0.1.206 (passo 10 F2b, D8): os textos-modelo aprovados — `channels_templates.py`.
+    templates: Optional[List[ContactTemplate]] = None
+
+    @field_validator("templates")
+    @classmethod
+    def _modelos(cls, v: Optional[List[ContactTemplate]]) -> Optional[List[ContactTemplate]]:
+        return check_templates(v)
 
     @field_validator("channels")
     @classmethod
@@ -506,7 +518,7 @@ class OutboundContact(BaseModel):
         dados = handler(self)
         if isinstance(dados, dict):
             for k in ("hours", "answer_max_hours", "from_chat", "reply_source", "channels", "sms_per_month",
-                      "qualification"):
+                      "qualification", "templates"):
                 if dados.get(k) is None:
                     dados.pop(k, None)
         return dados

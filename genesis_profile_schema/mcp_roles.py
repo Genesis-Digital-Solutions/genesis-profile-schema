@@ -12,7 +12,7 @@ diz, por servidor, QUE TOOL faz o quê e ONDE estão os campos no resultado:
       id_param: "lead_id",         # o parâmetro de topo que leva o id do registo
       email_field: "lead.email",   # caminho no resultado (chaves separadas por «.»; um índice numérico entra)
       phone_field: "lead.phone",   # pelo menos um dos dois (email ou telefone)
-      name_field: "lead.name"      # opcional: só para quem aprova ver a quem vai
+      name_field: "lead.name"      # opcional: o nome próprio de um texto-modelo aprovado (`channels_templates.py`)
     },
     acting_for_param: "acting_for" # o parâmetro das tools deste servidor que diz POR QUEM se age (passo 8); o core
                                    # trata-o como se o servidor o marcasse com `x-genesis-acting-for` — preenche-o ele,
