@@ -131,6 +131,8 @@ def test_agenda_do_agente_no_perfil_e_ausente_igual():
     {"server": "crm", "attendees": True},
     {"server": "crm", "lookahead_days": 1, "min_notice_hours": 24},                          # nunca haveria horário
     {"server": "crm", "hours": {"business_days_only": "yes"}},                               # StrictBool
+    {"server": "crm", "duration_minutes": 60.0}, {"server": "crm", "slots": "3"},            # StrictInt (core/Studio)
+    {"server": "crm", "lookahead_days": True},
 ])
 def test_agenda_do_agente_invalida(raw):
     with pytest.raises(ValidationError):

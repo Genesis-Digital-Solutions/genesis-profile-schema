@@ -29,7 +29,7 @@ from __future__ import annotations
 import re
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_validator
 
 CALENDAR_PROVIDERS = ("mcp",)
 _HHMM_RE = re.compile(r"([01][0-9]|2[0-3]):([0-5][0-9])")
@@ -67,10 +67,11 @@ class AgenticCalendar(BaseModel):
     provider: Literal["mcp"] = "mcp"
     server: str = Field(..., min_length=1, max_length=50)
     hours: AgenticCalendarHours = Field(default_factory=AgenticCalendarHours)
-    duration_minutes: int = Field(default=60, ge=15, le=240)
-    slots: int = Field(default=3, ge=2, le=5)
-    lookahead_days: int = Field(default=10, ge=1, le=30)
-    min_notice_hours: int = Field(default=24, ge=1, le=168)
+    # StrictInt: «60.0» ou «"60"» seriam aceites aqui e recusados pelo core e pelo Studio (a agenda calava-se no core).
+    duration_minutes: StrictInt = Field(default=60, ge=15, le=240)
+    slots: StrictInt = Field(default=3, ge=2, le=5)
+    lookahead_days: StrictInt = Field(default=10, ge=1, le=30)
+    min_notice_hours: StrictInt = Field(default=24, ge=1, le=168)
 
     @field_validator("server", mode="before")
     @classmethod
