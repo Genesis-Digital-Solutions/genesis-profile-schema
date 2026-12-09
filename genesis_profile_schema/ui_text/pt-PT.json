@@ -3175,6 +3175,23 @@
         "public_administration": "Administração Pública — à espera do destino final"
       }
     },
+    "tools.config.verify_documents.inbound_mailbox_register": {
+      "label": "A caixa de correio do canal é o registo de entrada",
+      "help": "Ative só se o serviço de arquivo confirmar que esta caixa (ou o sistema que a regista) conserva o original e regista as entradas. O assistente apaga apenas a sua cópia de trabalho aos 30 dias.",
+      "note": "Só com o regime «Administração Pública». Fica sempre o registo mínimo de entrada. Desligada, um caso por reclamar não se apaga sozinho: vai à triagem de um Administrador. Parecer jurídico de 9 Dez 2026 (V5; CPA, arts. 104.º a 107.º; Portaria 112/2023). A declaração é da entidade: grava-se o serviço que validou e a data. Consumidor: core `tools/doc_verification/inbound/unclaimed/`."
+    },
+    "tools.config.verify_documents.inbound_mailbox_register.enabled": {
+      "label": "Ligada",
+      "help": "Ligada, os casos por reclamar há 30 dias apagam-se sem triagem, com o registo mínimo de entrada (referência, data, remetente e assunto). Exige o serviço que validou e a data."
+    },
+    "tools.config.verify_documents.inbound_mailbox_register.validated_by": {
+      "label": "Serviço que validou",
+      "help": "O serviço de arquivo da entidade que confirmou (ex.: «Serviço de Arquivo Municipal»). Uma linha, até 120 caracteres."
+    },
+    "tools.config.verify_documents.inbound_mailbox_register.validated_on": {
+      "label": "Data da validação",
+      "help": "A data em que o serviço de arquivo confirmou."
+    },
     "tools.config.workspace": {
       "label": "Assistente fora dos workspaces",
       "help": "O que o chat deste perfil consulta dos workspaces sem nenhum item aberto."

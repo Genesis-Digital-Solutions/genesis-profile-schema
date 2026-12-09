@@ -3175,6 +3175,23 @@
         "public_administration": "Public Administration — wait for the final destination"
       }
     },
+    "tools.config.verify_documents.inbound_mailbox_register": {
+      "label": "The channel mailbox is the incoming register",
+      "help": "Turn on only if the archive service confirms that this mailbox (or the system that registers it) keeps the original and registers incoming mail. The assistant deletes only its working copy after 30 days.",
+      "note": "Only with the «Public Administration» regime. The minimal incoming record always stays. Off: an unclaimed case is not deleted automatically; it goes to triage by an Administrator. Legal opinion of 9 Dec 2026 (V5; Administrative Procedure Code, arts. 104 to 107; Portaria 112/2023). The statement is the entity's: the validating service and the date are saved. Consumer: core `tools/doc_verification/inbound/unclaimed/`."
+    },
+    "tools.config.verify_documents.inbound_mailbox_register.enabled": {
+      "label": "On",
+      "help": "On: cases unclaimed for 30 days are deleted without triage, keeping the minimal incoming record (reference, date, sender and subject). Requires the validating service and the date."
+    },
+    "tools.config.verify_documents.inbound_mailbox_register.validated_by": {
+      "label": "Validating service",
+      "help": "The entity's archive service that confirmed it (e.g. «Municipal Archive Service»). One line, up to 120 characters."
+    },
+    "tools.config.verify_documents.inbound_mailbox_register.validated_on": {
+      "label": "Validation date",
+      "help": "The date the archive service confirmed it."
+    },
     "tools.config.workspace": {
       "label": "Assistant outside the workspaces",
       "help": "What this profile's chat looks up in the workspaces with no item open."

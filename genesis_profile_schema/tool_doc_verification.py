@@ -27,16 +27,17 @@ escreve»: quer dizer «não passa pelo save genérico».
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Annotated, Dict, List, Literal, Optional, Union
 
 from pydantic import (AfterValidator, BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr,
-                      field_validator, model_serializer)
+                      field_validator, model_serializer, model_validator)
 
-from .doc_verification_dossier import NOT_DOSSIER_SCHEMES, DocVerificationDossierOverlay, SafeText
+from .doc_verification_dossier import NOT_DOSSIER_SCHEMES, DocVerificationDossierOverlay, SafeTerm, SafeText
 from .field_definition import I18nHelp
 
 __all__ = ["DocVerificationAddedRule", "DocVerificationDocumentTemplate", "DocVerificationLabels",
-           "DocVerificationRuleOverride", "DocVerificationRuleSentence", "DocVerificationSchemeRules",
+           "DocVerificationInboundMailboxRegister", "DocVerificationRuleOverride", "DocVerificationRuleSentence", "DocVerificationSchemeRules",
            "ProfileToolDocVerificationConfig", "MAX_LABEL_TEXT", "MAX_DOCUMENT_TEMPLATES", "MAX_RULE_OVERRIDES",
            "MAX_RULE_LIST_ITEMS", "MAX_ADDED_RULES"]
 
@@ -230,6 +231,27 @@ class DocVerificationSchemeRules(BaseModel):
 DOC_VERIFICATION_ARCHIVAL_REGIMES = ("none", "public_administration")
 
 
+class DocVerificationInboundMailboxRegister(BaseModel):
+    """`tools.config.verify_documents.inbound_mailbox_register` (v0.1.208; parecer jurídico de 9 Dez 2026, V5; decisão do
+    Bruno de 9 Dez): «a caixa de correio do canal é o registo de entrada e guarda o original». Só conta com o regime da
+    AP ligado na frente. Ligada, um caso por reclamar volta a apagar-se aos 30 dias sem triagem — sempre com o registo
+    mínimo de entrada (referência, data, remetente, assunto) e o aviso aos 20 dias. Desligada (ou sem o bloco), o caso
+    por reclamar na AP não se apaga sozinho: vai à triagem de um Administrador da VD. Ligar exige o nome do serviço de
+    arquivo que o validou e a data (gravados e auditados no save do perfil); a declaração é do cliente."""
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: StrictBool = False
+    # O serviço que confirmou (ex.: «Serviço de Arquivo Municipal»): uma linha, sem controlos nem invisíveis.
+    validated_by: Optional[SafeTerm] = None
+    validated_on: Optional[date] = None
+
+    @model_validator(mode="after")
+    def _ligar_exige_quem_validou(self):
+        if self.enabled and (not self.validated_by or self.validated_on is None):
+            raise ValueError("inbound_mailbox_register: ligar exige o serviço que validou e a data")
+        return self
+
+
 class ProfileToolDocVerificationConfig(BaseModel):
     """tools.config.verify_documents — Verificação Documental.
 
@@ -259,7 +281,12 @@ class ProfileToolDocVerificationConfig(BaseModel):
       candidatura, e num pedido RGPD diferido) o core NÃO apaga sozinho — o caso fica «à espera do destino final» e só
       um Administrador o elimina, com a referência do auto de eliminação submetido na CLAV. `none` = apaga, como
       sempre. `None` (vazio) = o do `intake.archival_regime` do principal, numa frente da mesma entidade (principal
-      ou Partilhada); uma Separada não herda. Só a Genesis o grava (Studio); o cliente lê."""
+      ou Partilhada); uma Separada não herda. Só a Genesis o grava (Studio); o cliente lê. Com o regime, um caso
+      aberto por email e por reclamar também deixa de se apagar aos 30 dias: vai à triagem de um Administrador da VD
+      (aviso aos 20 dias, escalada aos 30), que o fecha com um motivo codificado; fica sempre um registo mínimo de
+      entrada.
+    - inbound_mailbox_register (v0.1.208; V5 do mesmo parecer): `DocVerificationInboundMailboxRegister` — a opção
+      do cliente «a caixa do canal é o registo de entrada e guarda o original»; só conta com o regime da AP."""
     model_config = ConfigDict(extra="allow")
 
     # A mesma gramática que o core aceita ao criar um caso (`create_case`). Texto
@@ -288,12 +315,17 @@ class ProfileToolDocVerificationConfig(BaseModel):
     # O regime arquivístico desta frente (v0.1.208). `None` = herda o do Intake (ver o docstring); nunca vai para o blob
     # sem valor (`_regime_so_com_valor`): um core anterior lê o bloco sem a chave, como hoje.
     archival_regime: Optional[Literal[DOC_VERIFICATION_ARCHIVAL_REGIMES]] = None  # type: ignore[valid-type]
+    # A caixa do canal como registo de entrada (v0.1.208, V5 do parecer de 9 Dez 2026 — ver a classe). `None` = desligada;
+    # nunca vai para o blob sem valor (um core anterior lê o bloco sem a chave, como hoje).
+    inbound_mailbox_register: Optional[DocVerificationInboundMailboxRegister] = None
 
     @model_serializer(mode="wrap")
     def _regime_so_com_valor(self, handler):
         dados = handler(self)
-        if isinstance(dados, dict) and dados.get("archival_regime") is None:
-            dados.pop("archival_regime", None)
+        if isinstance(dados, dict):
+            for k in ("archival_regime", "inbound_mailbox_register"):
+                if dados.get(k) is None:
+                    dados.pop(k, None)
         return dados
 
     @field_validator("rules")

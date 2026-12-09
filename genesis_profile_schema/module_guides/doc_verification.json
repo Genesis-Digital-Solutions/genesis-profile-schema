@@ -259,7 +259,8 @@
         "tools.config.verify_documents.retention_months"
       ],
       "advanced": [
-        "tools.config.verify_documents.archival_regime"
+        "tools.config.verify_documents.archival_regime",
+        "tools.config.verify_documents.inbound_mailbox_register"
       ],
       "when": {
         "pt": "Antes de o cliente usar o módulo com dados reais. Vazio = nada se apaga (os clientes que já usam o módulo ficam assim até alguém gravar um prazo). Sugestão: 24 meses; o cliente muda-o no backoffice. Numa entidade pública (município ou organismo da Administração Pública) o regime fica «Administração Pública»: no fim do prazo o caso não se apaga sozinho, fica à espera do destino final e só sai com o auto de eliminação submetido na CLAV. Vazio herda o regime do Intake da entidade.",

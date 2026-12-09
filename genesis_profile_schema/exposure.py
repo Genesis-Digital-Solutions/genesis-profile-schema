@@ -1212,6 +1212,12 @@ EXPOSURE: Dict[str, str] = {
     # v0.1.208: o regime arquivístico da frente — decisão jurídica da entidade, gravada pela Genesis; o GAIBO lê-o para
     # dizer na confirmação do prazo que o caso fica à espera do destino final em vez de se apagar.
     "tools.config.verify_documents.archival_regime": _R,
+    # v0.1.208 (V5 do parecer de 9 Dez 2026): «a caixa do canal é o registo de entrada e guarda o original» — declaração
+    # do cliente (o serviço de arquivo dele valida), por isso o cliente escreve-a.
+    "tools.config.verify_documents.inbound_mailbox_register": _W,
+    "tools.config.verify_documents.inbound_mailbox_register.enabled": _W,
+    "tools.config.verify_documents.inbound_mailbox_register.validated_by": _W,
+    "tools.config.verify_documents.inbound_mailbox_register.validated_on": _W,
     "tools.config.analyse_cv.job_templates": _W,
     "tools.config.analyse_cv.job_templates.id": _W,
     "tools.config.analyse_cv.job_templates.title": _W,
