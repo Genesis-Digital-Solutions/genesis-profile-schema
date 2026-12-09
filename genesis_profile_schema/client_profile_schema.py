@@ -1575,6 +1575,15 @@ class ProfileMCPServer(BaseModel):
                 out.append(name)
         return out
 
+    @model_validator(mode="after")
+    def _agenda_nunca_leitura_declarada(self):
+        # v0.1.207 (revisão de 9 Dez 2026): a tool que CRIA o evento da agenda nunca entra em `read_tools` — seria uma
+        # escrita declarada leitura pela organização (fora do portão de confirmação do core).
+        cal = self.roles.calendar if self.roles is not None else None
+        if cal is not None and cal.create_event.tool in (self.read_tools or []):
+            raise ValueError("read_tools: a ferramenta que cria o evento da agenda é uma escrita, nunca uma leitura")
+        return self
+
     @model_serializer(mode="wrap")
     def _signing_so_ligado(self, handler):
         # `signing` desligado ou `None` NÃO sai no dump (revisão de 4 Nov 2026): o

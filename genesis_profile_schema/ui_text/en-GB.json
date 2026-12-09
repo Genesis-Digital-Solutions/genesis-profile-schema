@@ -906,6 +906,50 @@
       "label": "Description of each action",
       "help": "What the person reads before saying «yes» and on the site, one line per action (e.g. «read my leads», «mark a lead as contacted»). Short (up to 120 characters), in the voice of whoever authorises and written for non-technical people. An action without a description shows its technical name (server.tool)."
     },
+    "agentic.calendar": {
+      "label": "Agent calendar",
+      "help": "Which calendar the agent uses to offer times in a qualification conversation and to book the meeting afterwards, in the task. It reads only the free/busy of the team member the task acts for, offers times only within working hours and creates a private event, inviting nobody. Empty = the agent does not book meetings."
+    },
+    "agentic.calendar.provider": {
+      "label": "Calendar provider",
+      "help": "Where the calendar is. For now, an MCP server with the «Calendar» role; Microsoft 365 comes later."
+    },
+    "agentic.calendar.server": {
+      "label": "Calendar server",
+      "help": "The name of the profile's MCP server that has the «Calendar» role."
+    },
+    "agentic.calendar.hours": {
+      "label": "Working hours",
+      "help": "Times are offered and booked only within this window, in the client's time. No event is created outside it: the task waits for the next opening."
+    },
+    "agentic.calendar.hours.start": {
+      "label": "Start",
+      "help": "The earliest time a meeting may start (HH:MM)."
+    },
+    "agentic.calendar.hours.end": {
+      "label": "End",
+      "help": "The time by which meetings must be over (HH:MM). The window does not cross midnight."
+    },
+    "agentic.calendar.hours.business_days_only": {
+      "label": "Business days only",
+      "help": "On: no weekends and no holidays of the client's calendar."
+    },
+    "agentic.calendar.duration_minutes": {
+      "label": "Meeting length (minutes)",
+      "help": "How long each booked meeting or visit lasts (15 to 240 minutes)."
+    },
+    "agentic.calendar.slots": {
+      "label": "Times offered",
+      "help": "How many free times are offered to the person at a time (2 to 5)."
+    },
+    "agentic.calendar.lookahead_days": {
+      "label": "Days ahead",
+      "help": "Up to how many days ahead free times are searched (1 to 30). It must give more hours than the minimum notice."
+    },
+    "agentic.calendar.min_notice_hours": {
+      "label": "Minimum notice (hours)",
+      "help": "An offered time starts at least this many hours after sending (1 to 168). It must be less than the days ahead, in hours."
+    },
     "agentic.skills.name": {
       "label": "Procedure name",
       "help": "Lowercase letters, digits and hyphens (e.g. check-supplier), as in SKILL.md. The name the assistant sees in the list."
@@ -2289,6 +2333,66 @@
     "mcp.servers.roles.acting_for_param": {
       "label": "«On behalf of» parameter",
       "help": "The parameter of this server's tools that says on whose behalf the assistant acts (for example acting_for). Genesis AI always fills it with the team member's email and the assistant never sees or writes it. Only on a trusted server; leave it empty if the server already declares it."
+    },
+    "mcp.servers.roles.calendar": {
+      "label": "Calendar",
+      "help": "With this, the task agent offers free times and books meetings in the calendar of the team member it acts for: it reads only free/busy and creates a private event, inviting nobody. These tools belong to Genesis AI: the assistant never sees or calls them."
+    },
+    "mcp.servers.roles.calendar.free_busy": {
+      "label": "Read free/busy",
+      "help": "The tool that returns a person's busy ranges in a period. Free/busy only: never the subject, attendees or body of an appointment."
+    },
+    "mcp.servers.roles.calendar.free_busy.tool": {
+      "label": "Free/busy tool",
+      "help": "The tool name without the server prefix, e.g. calendar_free_busy. It must be read-only."
+    },
+    "mcp.servers.roles.calendar.free_busy.start_param": {
+      "label": "Start parameter",
+      "help": "The parameter that carries the start of the period (date and time with time zone), e.g. start."
+    },
+    "mcp.servers.roles.calendar.free_busy.end_param": {
+      "label": "End parameter",
+      "help": "The parameter that carries the end of the period, e.g. end."
+    },
+    "mcp.servers.roles.calendar.free_busy.busy_field": {
+      "label": "Busy list field",
+      "help": "Where the list of busy ranges is in the result (keys separated by dots). Empty = busy."
+    },
+    "mcp.servers.roles.calendar.free_busy.busy_start": {
+      "label": "Start field of each busy range",
+      "help": "Inside each busy range, where the start is. Empty = start."
+    },
+    "mcp.servers.roles.calendar.free_busy.busy_end": {
+      "label": "End field of each busy range",
+      "help": "Inside each busy range, where the end is. Empty = end."
+    },
+    "mcp.servers.roles.calendar.create_event": {
+      "label": "Create the event",
+      "help": "The tool that creates ONE private event in the person's calendar, without attendees. The confirmation to the outside person goes by message."
+    },
+    "mcp.servers.roles.calendar.create_event.tool": {
+      "label": "Create-event tool",
+      "help": "The tool name without the server prefix, e.g. calendar_create_event."
+    },
+    "mcp.servers.roles.calendar.create_event.start_param": {
+      "label": "Start parameter",
+      "help": "The parameter that carries the meeting start, e.g. start."
+    },
+    "mcp.servers.roles.calendar.create_event.end_param": {
+      "label": "End parameter",
+      "help": "The parameter that carries the meeting end, e.g. end."
+    },
+    "mcp.servers.roles.calendar.create_event.title_param": {
+      "label": "Title parameter",
+      "help": "The event title parameter, e.g. title. Genesis AI writes only the person's name and a reference."
+    },
+    "mcp.servers.roles.calendar.create_event.note_param": {
+      "label": "Note parameter",
+      "help": "Optional: the parameter of a short note, e.g. note. It only says «Booked by the AI assistant»."
+    },
+    "mcp.servers.roles.calendar.create_event.id_field": {
+      "label": "Event id field",
+      "help": "Where the id of the created event is in the result. Empty = event_id."
     },
     "mcp.servers.read_tools": {
       "label": "Tools declared read-only",
@@ -3800,13 +3904,14 @@
     },
     "channels.outbound.contact.qualification.forms.fields.type": {
       "label": "Answer type",
-      "help": "Text, yes/no, one of the options, number or date. The answer is validated by its type before it reaches the task.",
+      "help": "Text, yes/no, one of the options, number, date or a calendar time (the person picks one of the free times Genesis AI offers; needs the agent calendar). The answer is validated by its type before it reaches the task.",
       "options": {
         "text": "Text",
         "yes_no": "Yes/no",
         "choice": "One of the options",
         "number": "Number",
-        "date": "Date"
+        "date": "Date",
+        "slot": "Calendar time"
       }
     },
     "channels.outbound.contact.qualification.forms.fields.required": {

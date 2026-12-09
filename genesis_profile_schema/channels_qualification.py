@@ -21,8 +21,9 @@ Forma:
     para marcar uma visita»);
   • cada campo: `name` (chave técnica, minúsculas), `label` (o que se pergunta, na língua base do cliente — o
     assistente pergunta na língua da pessoa), `help` (pista ao assistente: «em euros», «só o concelho»), `type`
-    (`text`, `yes_no`, `choice`, `number`, `date` — os mesmos tipos de uma pergunta do agente), `required` e, só com
-    `choice`, 2 a 8 opções.
+    (`text`, `yes_no`, `choice`, `number`, `date` — os mesmos tipos de uma pergunta do agente — e, desde a v0.1.207,
+    `slot`: um dos horários livres que o core propõe da agenda, `agentic.calendar`; no máximo um por formulário),
+    `required` e, só com `choice`, 2 a 8 opções.
 
 O que NÃO é configurável (constantes do core, menos superfície): o prazo do link (o da pergunta), o tamanho de cada
 mensagem, as instruções do assistente (fixas: identifica-se como IA, não promete nada, não pede dados sensíveis,
@@ -40,8 +41,12 @@ from typing import List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_serializer, \
     model_validator
 
-QUALIFICATION_FIELD_TYPES = ("text", "yes_no", "choice", "number", "date")
-QualificationFieldType = Literal["text", "yes_no", "choice", "number", "date"]
+#: v0.1.207 (passo 10 F3, D4): `slot` = a pessoa escolhe UM dos horários livres que o core propõe da agenda
+#: (`agentic.calendar`); no máximo um por formulário, nunca com opções escritas aqui.
+#: ⚠️ ORDEM DE ROLLOUT: um pin ≤ 0.1.206 recusa o PERFIL INTEIRO com um campo `slot` (Literal) — o Studio só o grava
+#: num core que anuncie `calendar_mcp`, e os pins do Studio e do GAIBO sobem antes de algum perfil o usar.
+QUALIFICATION_FIELD_TYPES = ("text", "yes_no", "choice", "number", "date", "slot")
+QualificationFieldType = Literal["text", "yes_no", "choice", "number", "date", "slot"]
 MAX_FORMS = 10
 MAX_FIELDS = 10
 MAX_CHOICES = 8
@@ -173,6 +178,8 @@ class QualificationForm(BaseModel):
         nomes = [f.name for f in v]
         if len(set(nomes)) != len(nomes):
             raise ValueError("dois campos com o mesmo nome")
+        if sum(1 for f in v if f.type == "slot") > 1:
+            raise ValueError("no máximo um campo de horário (slot) por formulário")
         return v
 
     @model_serializer(mode="wrap")

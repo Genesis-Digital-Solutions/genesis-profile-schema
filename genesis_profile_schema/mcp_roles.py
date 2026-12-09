@@ -31,35 +31,16 @@ que anuncie `mcp_roles`; sem ela a config MCP INTEIRA do cliente é recusada. As
 
 from __future__ import annotations
 
-import re
 from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer, model_validator
 
-#: Nome bruto de uma tool MCP (o mesmo critério dos nomes que o core aceita em `read_tools`, mais estrito nos caracteres).
-TOOL_NAME_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
-#: Um parâmetro de topo do `inputSchema` (id do registo, `acting_for`).
-PARAM_NAME_PATTERN = r"^[A-Za-z_][A-Za-z0-9_-]{0,63}$"
-#: Caminho de um campo no resultado: 1 a 6 chaves separadas por «.»; cada chave letras sem acentos, algarismos, «_» e
-#: «-» (um índice de lista é só algarismos). Sem `*`, sem filtros, sem expressões: lê-se, nunca se avalia.
-FIELD_PATH_PATTERN = r"^[A-Za-z0-9_-]{1,64}(\.[A-Za-z0-9_-]{1,64}){0,5}$"
-
-_TOOL_RE = re.compile(TOOL_NAME_PATTERN, re.ASCII)
-_PARAM_RE = re.compile(PARAM_NAME_PATTERN, re.ASCII)
-_PATH_RE = re.compile(FIELD_PATH_PATTERN, re.ASCII)
-
-
-def _limpo(v, padrao: "re.Pattern[str]", campo: str, msg: str) -> Optional[str]:
-    if v is None:
-        return None
-    if not isinstance(v, str):
-        raise ValueError(f"{campo}: tem de ser texto")
-    s = v.strip()
-    if s == "":
-        return None
-    if not padrao.fullmatch(s):
-        raise ValueError(f"{campo}: {msg}")
-    return s
+# Os padrões e a limpeza vivem em `mcp_roles_common.py` desde a v0.1.207 (sem ciclo com a agenda); os nomes ficam
+# exportados daqui como antes (`channels_templates` importa `FIELD_PATH_PATTERN` daqui).
+from genesis_profile_schema.mcp_roles_common import (FIELD_PATH_PATTERN, PARAM_NAME_PATTERN,  # noqa: F401
+                                                     TOOL_NAME_PATTERN, _limpo, _PARAM_RE, _PATH_RE, _TOOL_RE)
+# v0.1.207 (passo 10 F3): a agenda vive em módulo próprio.
+from genesis_profile_schema.mcp_roles_calendar import ProfileMCPCalendarRole
 
 
 class ProfileMCPRecordRole(BaseModel):
@@ -118,6 +99,8 @@ class ProfileMCPRoles(BaseModel):
 
     record: Optional[ProfileMCPRecordRole] = None
     acting_for_param: Optional[str] = None
+    # v0.1.207 (passo 10 F3, D1/D3/D12): a agenda — livre/ocupado e criar um evento privado (`mcp_roles_calendar.py`).
+    calendar: Optional[ProfileMCPCalendarRole] = None
 
     @field_validator("acting_for_param", mode="before")
     @classmethod
@@ -131,10 +114,13 @@ class ProfileMCPRoles(BaseModel):
         # sai sempre — o mesmo parâmetro nas duas coisas deixava o registo por ler.
         if self.record and self.acting_for_param and self.record.id_param == self.acting_for_param:
             raise ValueError("roles: o parâmetro do id do registo não pode ser o mesmo do «por quem se age»")
+        # A agenda é sempre a da pessoa por quem se age, preenchida pelo core: nenhum parâmetro da agenda pode ser esse.
+        if self.calendar and self.acting_for_param and self.acting_for_param in self.calendar.params():
+            raise ValueError("roles: um parâmetro da agenda não pode ser o mesmo do «por quem se age»")
         return self
 
     def is_empty(self) -> bool:
-        return self.record is None and not self.acting_for_param
+        return self.record is None and not self.acting_for_param and self.calendar is None
 
     @model_serializer(mode="wrap")
     def _so_com_valor(self, handler):
@@ -142,6 +128,8 @@ class ProfileMCPRoles(BaseModel):
         if isinstance(dados, dict):
             if self.record is None:
                 dados.pop("record", None)
+            if self.calendar is None:
+                dados.pop("calendar", None)
             if not self.acting_for_param:
                 dados.pop("acting_for_param", None)
         return dados
@@ -159,5 +147,5 @@ def roles_of(server: object) -> Optional[ProfileMCPRoles]:
     return None if roles.is_empty() else roles
 
 
-__all__ = ["ProfileMCPRoles", "ProfileMCPRecordRole", "roles_of", "TOOL_NAME_PATTERN", "PARAM_NAME_PATTERN",
+__all__ = ["ProfileMCPRoles", "ProfileMCPRecordRole", "ProfileMCPCalendarRole", "roles_of", "TOOL_NAME_PATTERN", "PARAM_NAME_PATTERN",
            "FIELD_PATH_PATTERN"]

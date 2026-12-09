@@ -77,11 +77,12 @@ import ipaddress
 import re
 from typing import List
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer, model_validator
 
 from .field_definition import I18nText
 from .agentic_skills import AgenticSkill, skills_problems
 from .agentic_packages import AgenticPackage, packages_problems
+from .agentic_calendar import AgenticCalendar
 
 MAX_STEPS = 200
 MAX_WRITES = 50
@@ -281,6 +282,17 @@ class ProfileAgentic(BaseModel):
         if found:
             raise ValueError("; ".join(found))
         return v
+
+    # v0.1.207 (passo 10 F3, D1/D4/D6): a agenda com que o agente propõe horários e marca — `agentic_calendar.py`.
+    # Só sai no dump com valor (trava `tests/test_dump_por_omissao_congelado.py`).
+    calendar: Optional[AgenticCalendar] = None
+
+    @model_serializer(mode="wrap")
+    def _agenda_so_com_valor(self, handler):
+        dados = handler(self)
+        if isinstance(dados, dict) and dados.get("calendar") is None:
+            dados.pop("calendar", None)
+        return dados
 
     # v0.1.183 (A6-c): os pacotes de regras subscritos — `agentic_packages.py`.
     packages: Optional[List[AgenticPackage]] = None

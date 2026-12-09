@@ -906,6 +906,50 @@
       "label": "Descrição de cada ação",
       "help": "O que a pessoa lê antes do «sim» e no site, uma linha por ação (ex.: «ler as minhas leads», «marcar uma lead como contactada»). Curta (até 120 caracteres), na voz de quem autoriza e escrita para quem não é técnico. Uma ação sem descrição aparece com o nome técnico (servidor.ferramenta)."
     },
+    "agentic.calendar": {
+      "label": "Agenda do agente",
+      "help": "Com que agenda o agente propõe horários numa conversa de qualificação e marca a reunião depois, na tarefa. Lê só livre/ocupado da pessoa da equipa por quem a tarefa age, propõe só dentro do horário de trabalho e cria um evento privado, sem convidar ninguém. Vazio = o agente não marca reuniões."
+    },
+    "agentic.calendar.provider": {
+      "label": "Fornecedor da agenda",
+      "help": "Onde está a agenda. Por agora, um servidor MCP com o papel «Agenda»; o Microsoft 365 chega depois."
+    },
+    "agentic.calendar.server": {
+      "label": "Servidor da agenda",
+      "help": "O nome do servidor MCP do perfil que tem o papel «Agenda»."
+    },
+    "agentic.calendar.hours": {
+      "label": "Horário de trabalho",
+      "help": "Só se propõem e marcam horários dentro desta janela, na hora do cliente. Nenhum evento se cria fora dela: a tarefa espera pela próxima abertura."
+    },
+    "agentic.calendar.hours.start": {
+      "label": "Início",
+      "help": "A primeira hora em que uma reunião pode começar (HH:MM)."
+    },
+    "agentic.calendar.hours.end": {
+      "label": "Fim",
+      "help": "A hora a que as reuniões têm de ter acabado (HH:MM). A janela não atravessa a meia-noite."
+    },
+    "agentic.calendar.hours.business_days_only": {
+      "label": "Só dias úteis",
+      "help": "Ligado: sem fins de semana nem feriados do calendário do cliente."
+    },
+    "agentic.calendar.duration_minutes": {
+      "label": "Duração da reunião (minutos)",
+      "help": "Quanto tempo dura cada reunião ou visita marcada (15 a 240 minutos)."
+    },
+    "agentic.calendar.slots": {
+      "label": "Horários propostos",
+      "help": "Quantos horários livres se propõem à pessoa de cada vez (2 a 5)."
+    },
+    "agentic.calendar.lookahead_days": {
+      "label": "Dias à frente",
+      "help": "Até quantos dias à frente se procuram horários livres (1 a 30). Tem de dar mais horas do que a antecedência mínima."
+    },
+    "agentic.calendar.min_notice_hours": {
+      "label": "Antecedência mínima (horas)",
+      "help": "Um horário proposto começa pelo menos este número de horas depois do envio (1 a 168). Tem de ser menor do que os dias à frente, em horas."
+    },
     "agentic.skills.name": {
       "label": "Nome do procedimento",
       "help": "Minúsculas, dígitos e hífen (ex.: verificar-fornecedor), como no SKILL.md. É o nome que o assistente vê na lista."
@@ -2289,6 +2333,66 @@
     "mcp.servers.roles.acting_for_param": {
       "label": "Parâmetro «por quem se age»",
       "help": "O parâmetro das ferramentas deste servidor que diz por que pessoa o assistente age (por exemplo acting_for). O Genesis AI preenche-o sempre com o email da pessoa da equipa e o assistente nunca o vê nem o escreve. Só num servidor de confiança; deixe vazio se o próprio servidor já o declara."
+    },
+    "mcp.servers.roles.calendar": {
+      "label": "Agenda",
+      "help": "Com isto, o agente das tarefas propõe horários livres e marca reuniões na agenda da pessoa da equipa por quem age: lê só livre/ocupado e cria um evento privado, sem convidar ninguém. As ferramentas daqui são do Genesis AI: o assistente não as vê nem as chama."
+    },
+    "mcp.servers.roles.calendar.free_busy": {
+      "label": "Ler livre/ocupado",
+      "help": "A ferramenta que devolve os intervalos ocupados de uma pessoa num período. Só livre/ocupado: nunca o assunto, os participantes ou o corpo dos compromissos."
+    },
+    "mcp.servers.roles.calendar.free_busy.tool": {
+      "label": "Ferramenta de livre/ocupado",
+      "help": "O nome da ferramenta, sem o prefixo do servidor, por exemplo calendar_free_busy. Tem de ser só de leitura."
+    },
+    "mcp.servers.roles.calendar.free_busy.start_param": {
+      "label": "Parâmetro do início",
+      "help": "O parâmetro que leva o início do período (data e hora com fuso), por exemplo start."
+    },
+    "mcp.servers.roles.calendar.free_busy.end_param": {
+      "label": "Parâmetro do fim",
+      "help": "O parâmetro que leva o fim do período, por exemplo end."
+    },
+    "mcp.servers.roles.calendar.free_busy.busy_field": {
+      "label": "Campo da lista de ocupados",
+      "help": "Onde está a lista dos intervalos ocupados no resultado (chaves separadas por pontos). Vazio = busy."
+    },
+    "mcp.servers.roles.calendar.free_busy.busy_start": {
+      "label": "Campo do início de cada ocupado",
+      "help": "Dentro de cada intervalo ocupado, onde está o início. Vazio = start."
+    },
+    "mcp.servers.roles.calendar.free_busy.busy_end": {
+      "label": "Campo do fim de cada ocupado",
+      "help": "Dentro de cada intervalo ocupado, onde está o fim. Vazio = end."
+    },
+    "mcp.servers.roles.calendar.create_event": {
+      "label": "Criar o evento",
+      "help": "A ferramenta que cria UM evento privado na agenda da pessoa, sem convidados. A confirmação à pessoa de fora vai por mensagem."
+    },
+    "mcp.servers.roles.calendar.create_event.tool": {
+      "label": "Ferramenta de criar o evento",
+      "help": "O nome da ferramenta, sem o prefixo do servidor, por exemplo calendar_create_event."
+    },
+    "mcp.servers.roles.calendar.create_event.start_param": {
+      "label": "Parâmetro do início",
+      "help": "O parâmetro que leva o início da reunião, por exemplo start."
+    },
+    "mcp.servers.roles.calendar.create_event.end_param": {
+      "label": "Parâmetro do fim",
+      "help": "O parâmetro que leva o fim da reunião, por exemplo end."
+    },
+    "mcp.servers.roles.calendar.create_event.title_param": {
+      "label": "Parâmetro do título",
+      "help": "O parâmetro do título do evento, por exemplo title. O Genesis AI escreve só o nome da pessoa e uma referência."
+    },
+    "mcp.servers.roles.calendar.create_event.note_param": {
+      "label": "Parâmetro da nota",
+      "help": "Opcional: o parâmetro de uma nota curta, por exemplo note. Leva só «Marcada pelo assistente de IA»."
+    },
+    "mcp.servers.roles.calendar.create_event.id_field": {
+      "label": "Campo do identificador do evento",
+      "help": "Onde está o identificador do evento criado no resultado. Vazio = event_id."
     },
     "mcp.servers.read_tools": {
       "label": "Ferramentas declaradas de leitura",
@@ -3800,13 +3904,14 @@
     },
     "channels.outbound.contact.qualification.forms.fields.type": {
       "label": "Tipo de resposta",
-      "help": "Texto, sim/não, uma das opções, número ou data. A resposta é validada pelo tipo antes de chegar à tarefa.",
+      "help": "Texto, sim/não, uma das opções, número, data ou um horário da agenda (a pessoa escolhe um dos horários livres que o Genesis AI propõe; precisa da agenda do agente). A resposta é validada pelo tipo antes de chegar à tarefa.",
       "options": {
         "text": "Texto",
         "yes_no": "Sim/não",
         "choice": "Uma das opções",
         "number": "Número",
-        "date": "Data"
+        "date": "Data",
+        "slot": "Horário da agenda"
       }
     },
     "channels.outbound.contact.qualification.forms.fields.required": {
