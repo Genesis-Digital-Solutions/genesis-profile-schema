@@ -193,6 +193,44 @@
       ]
     },
     {
+      "key": "roles",
+      "level": "advanced",
+      "title": {
+        "pt": "Papéis do servidor",
+        "en": "Server roles"
+      },
+      "purpose": {
+        "pt": "O que o servidor faz para o agente das tarefas, sem programar: «Ler um registo» (a ferramenta que devolve uma lead ou um cliente e onde estão o email e o telefone, para o agente contactar essa pessoa), o parâmetro «por quem se age» e a «Agenda» (a ferramenta de livre/ocupado e a que cria o evento, com os parâmetros de cada uma).",
+        "en": "What the server does for the task agent, with no programming: «Read a record» (the tool that returns a lead or a customer and where the email and phone are, so the agent can contact that person), the «on behalf of» parameter and the «Calendar» (the free/busy tool and the one that creates the event, with each one's parameters)."
+      },
+      "essential": [
+        "mcp.servers.roles.record.tool",
+        "mcp.servers.roles.record.id_param",
+        "mcp.servers.roles.record.email_field",
+        "mcp.servers.roles.record.phone_field",
+        "mcp.servers.roles.acting_for_param",
+        "mcp.servers.roles.calendar.free_busy.tool",
+        "mcp.servers.roles.calendar.free_busy.start_param",
+        "mcp.servers.roles.calendar.free_busy.end_param",
+        "mcp.servers.roles.calendar.create_event.tool",
+        "mcp.servers.roles.calendar.create_event.start_param",
+        "mcp.servers.roles.calendar.create_event.end_param",
+        "mcp.servers.roles.calendar.create_event.title_param"
+      ],
+      "advanced": [
+        "mcp.servers.roles.record.name_field",
+        "mcp.servers.roles.calendar.free_busy.busy_field",
+        "mcp.servers.roles.calendar.free_busy.busy_start",
+        "mcp.servers.roles.calendar.free_busy.busy_end",
+        "mcp.servers.roles.calendar.create_event.note_param",
+        "mcp.servers.roles.calendar.create_event.id_field"
+      ],
+      "when": {
+        "pt": "Só a Genesis, no formulário do servidor: o agente do Studio nunca os grava. «Ler um registo» precisa de «Fonte de verdade dos valores»; «por quem se age» e a «Agenda» precisam de «Servidor de confiança». A agenda é sempre a do colega por quem a tarefa age; o evento é privado, sem convidados, e a ferramenta de criar tem de declarar o campo private no resultado. As ferramentas da agenda saem do chat. Precisa de um backend do cliente que já conheça os papéis (e, para a agenda, a agenda do agente).",
+        "en": "Only Genesis, in the server form: the Studio agent never writes them. «Read a record» needs «Source of truth for values»; «on behalf of» and the «Calendar» need «Trusted server». The calendar is always that of the team member the task acts for; the event is private, without attendees, and the create tool must declare the private field in its result. The calendar tools leave the chat. It needs a client backend that already knows the roles (and, for the calendar, the agent calendar)."
+      }
+    },
+    {
       "key": "variants",
       "level": "optional",
       "title": {

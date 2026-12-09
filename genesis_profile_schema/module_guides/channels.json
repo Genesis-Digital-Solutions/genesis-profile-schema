@@ -180,6 +180,94 @@
       }
     },
     {
+      "key": "qualification",
+      "level": "optional",
+      "title": {
+        "pt": "Conversas de qualificação",
+        "en": "Qualification conversations"
+      },
+      "purpose": {
+        "pt": "Os formulários que o agente pode abrir a uma pessoa de fora: em vez de uma pergunta, o link abre uma conversa curta com o assistente, que recolhe as respostas de um formulário (texto, sim/não, uma das opções, número, data ou um horário livre da agenda) e as entrega à tarefa. O agente só escolhe o formulário.",
+        "en": "The forms the agent can open to an outside person: instead of one question, the link opens a short conversation with the assistant, which collects the answers of one form (text, yes/no, one of the options, number, date or a free calendar time) and hands them to the task. The agent only picks the form."
+      },
+      "essential": [
+        "channels.outbound.contact.qualification.forms.id",
+        "channels.outbound.contact.qualification.forms.label",
+        "channels.outbound.contact.qualification.forms.fields.name",
+        "channels.outbound.contact.qualification.forms.fields.label",
+        "channels.outbound.contact.qualification.forms.fields.type"
+      ],
+      "advanced": [
+        "channels.outbound.contact.qualification.forms.goal",
+        "channels.outbound.contact.qualification.forms.fields.help",
+        "channels.outbound.contact.qualification.forms.fields.required",
+        "channels.outbound.contact.qualification.forms.fields.choices",
+        "channels.outbound.contact.qualification.max_messages"
+      ],
+      "when": {
+        "pt": "Decisão do cliente: pergunte só o necessário (nunca nacionalidade, saúde, religião, família, rendimentos, documentos ou credenciais — o cartão recusa). Precisa da política de privacidade da frente em https, do contact.ask no passo do agente e de uma regra de ação; o 1.º contacto com alguém de fora vai a aprovação, salvo um texto-modelo aprovado numa tarefa que age por um colega com autorização permanente. O campo «Horário da agenda» precisa da agenda do agente.",
+        "en": "The client's decision: ask only what is needed (never nationality, health, religion, family, income, documents or credentials — the card refuses). It needs the front's privacy policy over https, contact.ask in the agent step and an action rule; the first contact with someone outside goes to approval, except an approved text template in a task that acts for a team member with a standing authorisation. The «Calendar time» field needs the agent calendar."
+      }
+    },
+    {
+      "key": "templates",
+      "level": "advanced",
+      "title": {
+        "pt": "Textos-modelo",
+        "en": "Text templates"
+      },
+      "purpose": {
+        "pt": "Textos aprovados que o agente usa nos contactos (pergunta ou aviso, por língua), com variáveis que o backend preenche (primeiro nome, um campo do registo, uma escolha). Com um modelo aprovado e a autorização permanente do colega por quem a tarefa age, o primeiro contacto não vai a aprovação.",
+        "en": "Approved texts the agent uses in contacts (question or notice, per language), with variables the backend fills (first name, a record field, a choice). With an approved template and the standing authorisation of the team member the task acts for, the first contact does not go to approval."
+      },
+      "essential": [
+        "channels.outbound.contact.templates.id",
+        "channels.outbound.contact.templates.label",
+        "channels.outbound.contact.templates.kind",
+        "channels.outbound.contact.templates.lang",
+        "channels.outbound.contact.templates.text",
+        "channels.outbound.contact.templates.status"
+      ],
+      "advanced": [
+        "channels.outbound.contact.templates.variables.name",
+        "channels.outbound.contact.templates.variables.source",
+        "channels.outbound.contact.templates.variables.path",
+        "channels.outbound.contact.templates.variables.choices"
+      ],
+      "when": {
+        "pt": "Escreve-os quem configura e aprova-os o cliente (com a confirmação dele no Studio, ou no backoffice do cliente). Um modelo alterado depois de aprovado volta a «por aprovar». O agente nunca escreve texto livre num contacto com modelo.",
+        "en": "Whoever configures writes them and the client approves them (with the client's confirmation in the Studio, or in the client backoffice). A template changed after approval goes back to «to approve». The agent never writes free text in a contact with a template."
+      }
+    },
+    {
+      "key": "agent_calendar",
+      "level": "advanced",
+      "title": {
+        "pt": "Agenda do agente",
+        "en": "Agent calendar"
+      },
+      "purpose": {
+        "pt": "Que servidor MCP dá a agenda (um com o papel «Agenda»), o horário de trabalho e quantos horários livres o agente propõe numa conversa com o campo «Horário da agenda». Depois de a pessoa escolher, a ferramenta book_meeting marca esse horário na agenda do colega por quem a tarefa age.",
+        "en": "Which MCP server gives the calendar (one with the «Calendar» role), the working hours and how many free times the agent offers in a conversation with the «Calendar time» field. Once the person picks one, the book_meeting tool books that time in the calendar of the team member the task acts for."
+      },
+      "essential": [
+        "agentic.calendar.server",
+        "agentic.calendar.hours.start",
+        "agentic.calendar.hours.end"
+      ],
+      "advanced": [
+        "agentic.calendar.hours.business_days_only",
+        "agentic.calendar.duration_minutes",
+        "agentic.calendar.slots",
+        "agentic.calendar.lookahead_days",
+        "agentic.calendar.min_notice_hours"
+      ],
+      "when": {
+        "pt": "Ordem: o papel «Agenda» num servidor de confiança, esta agenda, o campo «Horário da agenda» num formulário, a ferramenta de criar o evento no passo do agente e uma regra de ação «Permitir» (ou «Confirmar» com a autorização permanente do colega a cobrir a ação; «Aprovar» não serve). Fora do horário a marcação espera. O agente do Studio verifica tudo isto no get_channels, mas nunca grava estes valores.",
+        "en": "Order: the «Calendar» role on a trusted server, this calendar, the «Calendar time» field in a form, the create-event tool in the agent step and an «Allow» action rule (or «Confirm» with the team member's standing authorisation covering the action; «Approve» does not work). Outside working hours the booking waits. The Studio agent checks all of this in get_channels, but never writes these values."
+      }
+    },
+    {
       "key": "deliveries",
       "level": "advanced",
       "title": {
