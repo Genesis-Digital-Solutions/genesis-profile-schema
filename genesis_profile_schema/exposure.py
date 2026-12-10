@@ -1212,6 +1212,10 @@ EXPOSURE: Dict[str, str] = {
     # v0.1.208: o regime arquivístico da frente — decisão jurídica da entidade, gravada pela Genesis; o GAIBO lê-o para
     # dizer na confirmação do prazo que o caso fica à espera do destino final em vez de se apagar.
     "tools.config.verify_documents.archival_regime": _R,
+    # v0.1.209 (decisão do Bruno, 10 Dez 2026): prazo dos documentos anexados ao chat — conservação de dados pessoais,
+    # que o cliente precisa de conhecer para a informação RGPD dele; só a Genesis o grava (o teto depende da regra de
+    # lifecycle do Studio, contrato 267/413).
+    "tools.config.read_attached_document.retention_hours": _R,
     # v0.1.208 (V5 do parecer de 9 Dez 2026): «a caixa do canal é o registo de entrada e guarda o original» — declaração
     # do cliente (o serviço de arquivo dele valida), por isso o cliente escreve-a.
     "tools.config.verify_documents.inbound_mailbox_register": _W,

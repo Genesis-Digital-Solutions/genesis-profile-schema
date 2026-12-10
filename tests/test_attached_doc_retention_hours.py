@@ -38,5 +38,15 @@ def test_null_vale_vazio():
     assert ProfileToolReadAttachedDocumentConfig.model_validate({"retention_hours": None}).retention_hours is None
 
 
+def test_cliente_ve_mas_nao_grava():
+    """Decisão do Bruno (10 Dez 2026): o cliente vê o prazo no GAIBO (RGPD), só a Genesis o grava."""
+    from genesis_profile_schema.exposure import exposure_of, is_client_visible, is_client_writable
+    path = "tools.config.read_attached_document.retention_hours"
+    assert exposure_of(path) == "client_read"
+    assert is_client_visible(path) and not is_client_writable(path)
+    # Os outros parâmetros da tool continuam internos (herança do mapa `tools.config`).
+    assert exposure_of("tools.config.read_attached_document.top_k") == "internal"
+
+
 def test_modelo_registado():
     assert _KNOWN_TOOL_CONFIG_MODELS["read_attached_document"] is ProfileToolReadAttachedDocumentConfig

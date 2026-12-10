@@ -3777,7 +3777,8 @@
     },
     "tools.config.read_attached_document.retention_hours": {
       "label": "Prazo dos documentos anexados (horas)",
-      "help": "Durante quantas horas, desde o carregamento, um documento anexado ao chat fica disponível para o assistente (1 a 144). Vazio = 24 horas. Conta para os documentos anexados depois de mudar. No fim do prazo o assistente deixa de ter acesso ao documento e o chat avisa que é preciso anexá-lo de novo; as cópias guardadas apagam-se até 7 dias depois do carregamento."
+      "help": "Horas, desde o carregamento, em que um documento anexado ao chat fica disponível para o assistente (1 a 144; vazio = 24). Depois, o chat avisa que é preciso anexá-lo de novo. As cópias apagam-se até 7 dias após o carregamento.",
+      "note": "Vazio = a env `ATTACHED_DOC_TTL_SECONDS` do core (24 h por omissão). Conta para os documentos anexados depois de mudar e não se renova com as perguntas. Teto de 144 h porque o payload no Blob expira aos 7 dias (regra `expire-attached-docs-7d` do Studio); retirar o documento no chat apaga as cópias logo. Core: tools/attached_document/retention.py."
     },
     "tools.config.recall_past_conversations": {
       "label": "Memória das conversas anteriores"

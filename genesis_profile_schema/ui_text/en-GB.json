@@ -3777,7 +3777,8 @@
     },
     "tools.config.read_attached_document.retention_hours": {
       "label": "Attached document retention (hours)",
-      "help": "For how many hours, from the upload, a document attached to the chat stays available to the assistant (1 to 144). Empty = 24 hours. It applies to documents attached after the change. When it ends the assistant no longer has access to the document and the chat says it must be attached again; stored copies are deleted within 7 days of the upload."
+      "help": "Hours, from the upload, a document attached to the chat stays available to the assistant (1 to 144; empty = 24). Then the chat says it must be attached again. Copies are deleted within 7 days of the upload.",
+      "note": "Empty = the core env `ATTACHED_DOC_TTL_SECONDS` (24 h by default). Applies to documents attached after the change and is not renewed by questions. Capped at 144 h because the payload in Blob expires at 7 days (Studio rule `expire-attached-docs-7d`); removing the document in the chat deletes the copies at once. Core: tools/attached_document/retention.py."
     },
     "tools.config.recall_past_conversations": {
       "label": "Memory of past conversations"
