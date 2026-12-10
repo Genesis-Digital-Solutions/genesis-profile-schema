@@ -626,6 +626,11 @@ class ProfileToolReadAttachedDocumentConfig(BaseModel):
     head_n: int = Field(default=2, ge=0)          # chunks do início do doc
     tail_n: int = Field(default=2, ge=0)          # chunks do fim do doc
     per_file_cap: int = Field(default=12, ge=1)   # cap por ficheiro em multi-doc
+    # Prazo dos documentos anexados ao chat, em horas, contado desde o upload (v0.1.209, 10 Dez 2026). Vazio = o
+    # de sempre (env ATTACHED_DOC_TTL_SECONDS do core, 24 h). Piso 1 h (abaixo disso o documento desaparecia a meio
+    # de uma conversa); teto 144 h = 6 dias, porque o payload no Blob expira aos 7 pela regra `expire-attached-docs-7d`
+    # do Studio (contrato 267) — subir o teto exige mudar primeiro essa regra. Core: tools/attached_document/retention.py.
+    retention_hours: Optional[int] = Field(default=None, ge=1, le=144, strict=True)  # estrito: o core só lê inteiros
 
 
 class ProfileToolRecallPastConversationsConfig(BaseModel):

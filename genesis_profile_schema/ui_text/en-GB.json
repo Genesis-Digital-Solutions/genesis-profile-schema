@@ -3775,6 +3775,10 @@
       "label": "Maximum per document",
       "help": "With several attached documents, the maximum excerpts from each — so a large document does not hide the others."
     },
+    "tools.config.read_attached_document.retention_hours": {
+      "label": "Attached document retention (hours)",
+      "help": "For how many hours, from the upload, a document attached to the chat stays available to the assistant (1 to 144). Empty = 24 hours. It applies to documents attached after the change. When it ends the assistant no longer has access to the document and the chat says it must be attached again; stored copies are deleted within 7 days of the upload."
+    },
     "tools.config.recall_past_conversations": {
       "label": "Memory of past conversations"
     },

@@ -167,8 +167,8 @@
         "en": "Attached documents and memory"
       },
       "purpose": {
-        "pt": "Quantos excertos dos documentos anexados chegam ao assistente (pesquisa por significado e por palavras, início e fim de cada documento, máximo por documento) e quantas conversas anteriores da mesma pessoa ele pode lembrar, com que parecença mínima.",
-        "en": "How many excerpts of attached documents reach the assistant (meaning and keyword search, start and end of each document, maximum per document) and how many earlier conversations of the same person it may recall, with what minimum similarity."
+        "pt": "Quantos excertos dos documentos anexados chegam ao assistente (pesquisa por significado e por palavras, início e fim de cada documento, máximo por documento), durante quantas horas os documentos anexados ficam disponíveis, e quantas conversas anteriores da mesma pessoa ele pode lembrar, com que parecença mínima.",
+        "en": "How many excerpts of attached documents reach the assistant (meaning and keyword search, start and end of each document, maximum per document), for how many hours attached documents stay available, and how many earlier conversations of the same person it may recall, with what minimum similarity."
       },
       "when": {
         "pt": "Só aparecem as ferramentas ligadas. Vazio = o valor por omissão do core; um número fora dos limites não se grava e o ecrã diz porquê.",
@@ -184,6 +184,7 @@
         "tools.config.read_attached_document.head_n",
         "tools.config.read_attached_document.tail_n",
         "tools.config.read_attached_document.per_file_cap",
+        "tools.config.read_attached_document.retention_hours",
         "tools.config.recall_past_conversations.min_similarity"
       ]
     },

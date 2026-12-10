@@ -3775,6 +3775,10 @@
       "label": "Máximo por documento",
       "help": "Com vários documentos anexados, o máximo de excertos de cada um — para um documento grande não esconder os outros."
     },
+    "tools.config.read_attached_document.retention_hours": {
+      "label": "Prazo dos documentos anexados (horas)",
+      "help": "Durante quantas horas, desde o carregamento, um documento anexado ao chat fica disponível para o assistente (1 a 144). Vazio = 24 horas. Conta para os documentos anexados depois de mudar. No fim do prazo o assistente deixa de ter acesso ao documento e o chat avisa que é preciso anexá-lo de novo; as cópias guardadas apagam-se até 7 dias depois do carregamento."
+    },
     "tools.config.recall_past_conversations": {
       "label": "Memória das conversas anteriores"
     },
