@@ -4337,6 +4337,43 @@
     },
     "voice.capture_consent.recorded_at": {
       "label": "Registado em"
+    },
+    "tools.config.create_document": {
+      "label": "Criar documentos para descarregar"
+    },
+    "tools.config.create_document.formats": {
+      "label": "Formatos permitidos",
+      "help": "Os formatos que o assistente pode gerar. Um pedido noutro formato é recusado e o assistente diz quais estão disponíveis.",
+      "options": {
+        "docx": "Word (.docx)",
+        "pdf": "PDF",
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "md": "Markdown (.md)"
+      }
+    },
+    "tools.config.create_document.default_format": {
+      "label": "Formato por omissão",
+      "help": "O formato quando a pessoa não diz qual. Vazio: Word, se for permitido; senão o primeiro dos formatos permitidos.",
+      "options": {
+        "docx": "Word (.docx)",
+        "pdf": "PDF",
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "md": "Markdown (.md)"
+      }
+    },
+    "tools.config.create_document.max_per_turn": {
+      "label": "Documentos por resposta",
+      "help": "Quantos documentos o assistente pode gerar numa só resposta (de 1 a 3)."
+    },
+    "tools.config.create_document.pdf_a": {
+      "label": "PDF/A (arquivo de longo prazo)",
+      "help": "Ligado, os PDF saem em PDF/A-2b, o formato de arquivo: o mesmo tempo de geração e um ficheiro cerca de 60 % maior."
+    },
+    "tools.config.create_document.ai_footer": {
+      "label": "Rodapé «Gerado por IA» no documento",
+      "help": "Ligado, o documento leva um rodapé visível a dizer que foi gerado por IA (no CSV não, para não estragar os dados). A marca legível por máquina existe sempre."
     }
   }
 }

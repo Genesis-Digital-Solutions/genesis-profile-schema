@@ -215,6 +215,31 @@
       ]
     },
     {
+      "key": "create_document",
+      "level": "optional",
+      "title": {
+        "pt": "Criar documentos para descarregar",
+        "en": "Create documents to download"
+      },
+      "purpose": {
+        "pt": "Quando a pessoa pede um ficheiro («em Word», «em PDF», «um Excel com…»), o assistente gera-o com o conteúdo da conversa e mostra-o como botão de descarga.",
+        "en": "When the person asks for a file (\"in Word\", \"as a PDF\", \"an Excel with…\"), the assistant generates it from the conversation content and shows it as a download button."
+      },
+      "when": {
+        "pt": "Sem configuração vale o comportamento de sempre: todos os formatos, Word por omissão, até 3 documentos por resposta. Restringir os formatos quando o cliente só quer alguns (um pedido noutro formato é recusado); PDF/A quando os documentos vão para arquivo; o rodapé «Gerado por IA» quando o cliente quer o aviso visível dentro do documento (a marca legível por máquina existe sempre).",
+        "en": "Without configuration the usual behaviour applies: every format, Word by default, up to 3 documents per answer. Restrict the formats when the client only wants some (a request in another format is refused); PDF/A when the documents go to an archive; the \"AI-generated\" footer when the client wants the notice visible inside the document (the machine-readable marking is always there)."
+      },
+      "essential": [
+        "tools.config.create_document.formats",
+        "tools.config.create_document.ai_footer"
+      ],
+      "advanced": [
+        "tools.config.create_document.default_format",
+        "tools.config.create_document.max_per_turn",
+        "tools.config.create_document.pdf_a"
+      ]
+    },
+    {
       "key": "boq",
       "level": "optional",
       "title": {

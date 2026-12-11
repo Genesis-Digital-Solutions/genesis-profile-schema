@@ -676,6 +676,7 @@ class ProfileToolRunCodeConfig(BaseModel):
 from genesis_profile_schema.tool_cv_analysis import ProfileToolCvAnalysisConfig  # noqa: E402
 from genesis_profile_schema.tool_doc_verification import ProfileToolDocVerificationConfig  # noqa: E402
 from genesis_profile_schema.tool_workspace import ProfileToolWorkspaceConfig  # noqa: E402
+from genesis_profile_schema.tool_create_document import ProfileToolCreateDocumentConfig  # noqa: E402
 from genesis_profile_schema.queue_fields import QueueFields  # noqa: E402
 from genesis_profile_schema.queue_summaries import (  # noqa: E402
     QueueSummaryTables, QueueSummaryTotals, check_summary_references)
@@ -699,6 +700,7 @@ from genesis_profile_schema import ingest_source_enabled as _ingest_source_enabl
 # validação estrutural (estrutura aberta, como sempre).
 _KNOWN_TOOL_CONFIG_MODELS: Dict[str, Any] = {
     "run_code": ProfileToolRunCodeConfig,
+    "create_document": ProfileToolCreateDocumentConfig,
     "search_web": ProfileToolSearchWebConfig,
     "generate_image": ProfileToolGenerateImageConfig,
     "extract_legal_terms": ProfileToolLegalExtractConfig,
