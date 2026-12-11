@@ -4374,6 +4374,35 @@
     "tools.config.create_document.ai_footer": {
       "label": "Rodapé «Gerado por IA» no documento",
       "help": "Ligado, o documento leva um rodapé visível a dizer que foi gerado por IA (no CSV não, para não estragar os dados). A marca legível por máquina existe sempre."
+    },
+    "tools.config.create_document.template": {
+      "label": "Molde Word do cliente",
+      "help": "Um .docx com o papel do cliente (cabeçalho, rodapé, logótipo e estilos). Os documentos em Word e PDF saem nesse papel. Carrega-se no cartão da tool; se o molde aprovado deixar de estar disponível, o Word e o PDF não saem e fica um alerta."
+    },
+    "tools.config.create_document.template.name": {
+      "label": "Ficheiro guardado"
+    },
+    "tools.config.create_document.template.sha256": {
+      "label": "Impressão aprovada (SHA-256)"
+    },
+    "tools.config.create_document.template.label": {
+      "label": "Nome original do ficheiro"
+    },
+    "tools.config.create_document.letterhead": {
+      "label": "Papel timbrado simples",
+      "help": "Para quem não tem molde: logótipo, uma linha de cabeçalho e uma linha de rodapé no Word e no PDF. Não se usa com o molde."
+    },
+    "tools.config.create_document.letterhead.logo_sha256": {
+      "label": "Logótipo",
+      "help": "PNG ou JPEG até 1 MB e 4000 px de lado, carregado no cartão da tool. Guarda-se uma cópia limpa, sem metadados."
+    },
+    "tools.config.create_document.letterhead.header": {
+      "label": "Linha de cabeçalho",
+      "help": "Uma linha, até 200 caracteres, por língua (ex.: o nome da entidade). O documento usa a da sua língua."
+    },
+    "tools.config.create_document.letterhead.footer": {
+      "label": "Linha de rodapé",
+      "help": "Uma linha, até 200 caracteres, por língua (ex.: morada e contactos)."
     }
   }
 }

@@ -48,3 +48,33 @@ def test_profile_tools_validates_the_block_and_keeps_it_byte_identical():
     assert t.config["create_document"] == raw
     with pytest.raises(ValidationError):
         ProfileTools.model_validate({"enabled": [], "config": {"create_document": {"formats": ["svg"]}}})
+
+
+# ── o papel do cliente (v0.1.211, F3) ───────────────────────────────────────────────────────────────────────────
+SHA = "ab" * 32
+TPL = {"name": "chatdoc-" + SHA[:24] + ".docx", "sha256": SHA, "label": "Papel.docx"}
+
+
+def test_template_and_letterhead_accepted():
+    assert Cfg.model_validate({"template": TPL}).template.sha256 == SHA
+    lh = Cfg.model_validate({"letterhead": {"logo_sha256": SHA, "header": {"pt": "Município", "en": "Council"},
+                                            "footer": {"pt-PT": "Rua 1"}}}).letterhead
+    assert lh.header["en"] == "Council" and lh.logo_sha256 == SHA
+    assert Cfg().template is None and Cfg().letterhead is None
+
+
+@pytest.mark.parametrize("raw", [
+    {"template": {**TPL, "name": "chatdoc-" + "0" * 24 + ".docx"}},     # nome que não é o da impressão
+    {"template": {**TPL, "name": "molde.docx"}},
+    {"template": {**TPL, "sha256": "XYZ"}},
+    {"template": {**TPL, "extra": 1}},
+    {"template": TPL, "letterhead": {"header": {"pt": "x"}}},             # um ou outro
+    {"letterhead": {"logo_sha256": "nao-hex"}},
+    {"letterhead": {"header": {"PT_pt": "x"}}},
+    {"letterhead": {"header": {"pt": "x" * 201}}},
+    {"letterhead": {"footer": {"pt": "duas\nlinhas"}}},
+    {"letterhead": {"logo_url": "https://x"}},                            # nunca por URL
+])
+def test_paper_rejects(raw):
+    with pytest.raises(ValidationError):
+        Cfg.model_validate(raw)

@@ -236,7 +236,9 @@
       "advanced": [
         "tools.config.create_document.default_format",
         "tools.config.create_document.max_per_turn",
-        "tools.config.create_document.pdf_a"
+        "tools.config.create_document.pdf_a",
+        "tools.config.create_document.template",
+        "tools.config.create_document.letterhead"
       ]
     },
     {
