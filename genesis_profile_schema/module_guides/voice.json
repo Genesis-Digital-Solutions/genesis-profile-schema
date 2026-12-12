@@ -137,6 +137,29 @@
       }
     },
     {
+      "key": "call_register",
+      "level": "optional",
+      "title": {
+        "pt": "Registo de todas as chamadas",
+        "en": "Register every call"
+      },
+      "purpose": {
+        "pt": "Cada chamada atendida fica registada nas entradas dos canais, aberta no início e fechada no fim, só com metadados (hora, duração, desfecho, pedidos criados). Uma chamada sem pedido nem transferência pode deixar um registo já fechado numa fila.",
+        "en": "Every answered call is recorded in the channel entries, opened at the start and closed at the end, with metadata only (time, duration, outcome, requests created). A call with no request and no transfer can leave an already closed record in a queue."
+      },
+      "essential": [
+        "voice.call_register.enabled"
+      ],
+      "advanced": [
+        "voice.call_register.info_queue",
+        "voice.call_register.info_status"
+      ],
+      "when": {
+        "pt": "Desligado por omissão. Liga-se quando o cliente precisa de contar todas as chamadas (caderno de encargos). Nunca guarda o número, a conversa ou um nome. A fila das chamadas informativas tem de ter estados próprios, e o estado tem de ser final.",
+        "en": "Off by default. Turn it on when the client needs every call counted (tender specification). It never stores the number, the conversation or a name. The queue for informative calls must have its own states, and the status must be final."
+      }
+    },
+    {
       "key": "answers",
       "level": "optional",
       "title": {

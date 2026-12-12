@@ -523,6 +523,11 @@ EXPOSURE: Dict[str, str] = {
     # v0.1.112: captura com consentimento na voz. Mesma regra da transcricao:
     # o cliente ve (materia de DPA), quem liga somos nos.
     "voice.capture.enabled": _R,
+    # v0.1.212 (A-1): registo de todas as chamadas na inbox (só metadados). Mesma regra da captura: o cliente vê se
+    # está ligado (matéria de DPA), quem liga somos nós; a fila e o estado do item informativo são configuração.
+    "voice.call_register.enabled": _R,
+    "voice.call_register.info_queue": _I,
+    "voice.call_register.info_status": _I,
     "voice.transcription.retention_days": _R,
     # v0.1.169 (14 Nov 2026, pack da gravação): mesma regra do `phone` — o
     # cliente ve o que se capta e por quanto tempo (DPA), quem liga somos nos.
@@ -954,6 +959,11 @@ EXPOSURE: Dict[str, str] = {
     "request_catalog.subjects.label": _W,
     "request_catalog.parishes.id": _W,
     "request_catalog.parishes.label": _W,
+    # A-3b (v0.1.212): as regras de prioridade aprovadas pelo Município, por frente — como o catálogo que citam.
+    "request_priority.rules.id": _W,
+    "request_priority.rules.when": _W,
+    "request_priority.rules.urgency": _W,
+    "request_priority.default_urgency": _W,
     "access.allowedGroups": _I,
     "access.allowedEmailDomains": _I,
     "access.allowedProviders": _I,

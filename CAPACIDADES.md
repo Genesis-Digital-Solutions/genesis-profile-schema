@@ -474,7 +474,31 @@ pin do schema, e só então as rotas com este campo. Um core com pin anterior re
 se um perfil com ela lhe chegar por restauro, cópia ou promoção, é o bloco `channels` INTEIRO que fica inválido e todas
 as rotas (as da VD incluídas) caem no encaminhamento de hoje. `request.subject` é do tipo `key` (id de lista fechada):
 `equals`/`in_list`/`exists`, sem `contains`. O rótulo recusa também caracteres invisíveis (formato, uso privado,
-seletores de variação), mais estrito que o core — endurecer só o schema é seguro.
+seletores de variação), mais estrito que o core — endurecer só o schema é seguro. Desde a v0.1.212 o core compara o
+tipo `key` EXATO (id a id: sem acentos nem maiúsculas normalizados), decisão do Bruno no handoff #21.
+
+## Regras de prioridade dos pedidos — `request_priority.py` (v0.1.212, A-3b)
+`request_priority` por frente (ao lado do `request_catalog`; a Separada não herda): `{rules: [{id, when, urgency}],
+default_urgency}`, as duas chaves obrigatórias (`{}` recusa-se — no core desligava o extrator inteiro em silêncio);
+ausente/`null` = sem regras = a urgência de hoje. Validação = a do `priority_rules.parse_rules` do core: ≤ 100 regras,
+`id` chave da gramática única sem maiúsculas (mais estrito que o core), `when` na `rules_grammar` sem pontuações nem
+desfechos e SÓ sobre a allowlist `ALLOWED_INPUTS` (canal, assunto, freguesia, incompleto/ambíguo, não suportado, há
+local/data/contacto — cópia da do core, um teste do core confere que batem), literais que servem à entrada; os
+assuntos/freguesias citados existem no `request_catalog` da MESMA frente (validador do perfil, id exato) — só quando o
+catálogo está no mesmo documento: a camada de uma Partilhada valida-se sozinha e herda-o (o Studio cruza com o
+catálogo efetivo no save; só as listas presentes no documento se cruzam). As urgências
+(1–60, uma linha) NÃO se cruzam com as filas aqui (dependem das fontes e das rotas): o Studio avisa no save; o core ignora
+as regras dessa caixa se não baterem (fica a urgência de hoje). `client_write`, como o catálogo.
+
+## Extrator do pedido no email e registo das chamadas (v0.1.212, A-3b e A-1)
+- `ingest.sources[].classifier.extract` (`StrictBool=False`): o extrator do pedido corre nessa caixa (precisa do
+  `request_catalog.subjects` da frente; +1 chamada interna ao modelo por email). Interno (o `ingest.sources` inteiro é).
+- `voice.call_register` (`voice_call_register.py`, `extra="forbid"`): `enabled` (`StrictBool=False`, `client_read` —
+  matéria de DPA), `info_queue`/`info_status` (≤ 80, sem espaços nas pontas; interno). Cada chamada atendida abre e
+  fecha um evento na inbox dos canais, só metadados. Que a fila tem estados próprios e o estado é final valida o Studio
+  no save. Entra no dump por omissão (pai `voice` aceita extras em toda a frota).
+- **Fora desta versão (de propósito):** a T-2a do handoff #20 — eventos `viewed`/`closed` no `EVENTS` do ledger,
+  `actionLedger.record_reads` — fica para quando o PR da T-2a existir.
 
 ## Checklist: acrescentar um campo
 

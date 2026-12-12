@@ -692,6 +692,8 @@ from genesis_profile_schema.subject_regime import (  # noqa: E402
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
 from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
 from genesis_profile_schema.request_catalog import ProfileRequestCatalog  # noqa: E402
+from genesis_profile_schema.request_priority import ProfileRequestPriority, catalog_errors as _priority_catalog_errors  # noqa: E402
+from genesis_profile_schema.voice_call_register import ProfileVoiceCallRegister  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
 from genesis_profile_schema import ingest_repeated_images as _ingest_repeated_images  # noqa: E402
 from genesis_profile_schema import ingest_source_enabled as _ingest_source_enabled  # noqa: E402
@@ -3056,6 +3058,9 @@ class ProfileVoice(BaseModel):
     # v0.1.169 (14 Nov 2026, pack «Voz: gravação e transcrição completa») —
     # `genesis_profile_schema/voice_capture.py`. Tudo `internal` (só o Studio).
     recording: ProfileVoiceRecording = Field(default_factory=ProfileVoiceRecording)
+    # v0.1.212 (A-1, Dez 2026): registo de TODAS as chamadas atendidas na inbox dos canais (só metadados).
+    # Desligado por omissão — `voice_call_register.py`. Interno (só o Studio).
+    call_register: ProfileVoiceCallRegister = Field(default_factory=ProfileVoiceCallRegister)
     # O aviso falado na 1.ª fala da chamada, a seguir à divulgação de IA (str na
     # língua do perfil ou {lang: texto}); sem ele nada se capta.
     capture_notice: Union[str, I18nMap] = ""
@@ -3564,6 +3569,10 @@ class ClientProfileSchema(BaseModel):
     # extrator do core escolhe dentro delas; as regras e as rotas (`request.subject`) citam o id. None/null =
     # sem listas = o de hoje. Por frente (a variante Separada não herda). Ver `request_catalog.py`.
     request_catalog: Optional[ProfileRequestCatalog] = None
+    # Regras de prioridade de um pedido (A-3b, v0.1.212): `{rules: [{id, when, urgency}], default_urgency}`, só sobre
+    # a allowlist do core; os assuntos/freguesias citados existem no `request_catalog` desta frente. None/null = sem
+    # regras = a urgência de hoje. Por frente. Ver `request_priority.py`.
+    request_priority: Optional[ProfileRequestPriority] = None
     reviewQueues: Dict[str, ProfileReviewQueue] = Field(default_factory=dict)
 
     @field_validator("reviewQueues")
@@ -3658,6 +3667,15 @@ class ClientProfileSchema(BaseModel):
         if bad:
             raise ValueError("compliance.subject_regime.sources: um emissor de contas criadas pelo próprio (External "
                              "ID / CIAM) é sempre externo: " + ", ".join(b[:64] for b in bad[:3]))
+        return self
+
+    @model_validator(mode="after")
+    def _priority_rules_cite_the_catalog(self) -> "ClientProfileSchema":
+        """v0.1.212 (A-3b): uma regra de prioridade só cita assuntos e freguesias do `request_catalog` da MESMA
+        frente (id exato), como o `parse_rules` do core — senão o core ignorava as regras dessa caixa em silêncio."""
+        bad = _priority_catalog_errors(self.request_priority, self.request_catalog)
+        if bad:
+            raise ValueError("; ".join(bad[:3]))
         return self
 
     def to_blob_dict(self) -> dict:

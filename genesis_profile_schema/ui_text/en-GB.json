@@ -4261,6 +4261,46 @@
       "label": "Parish name",
       "help": "One line, up to 80 characters, no extra spaces."
     },
+    "voice.call_register": {
+      "label": "Call register",
+      "help": "Every answered call is recorded in the channel entries, with metadata only (time, duration, outcome, requests created): never the number, the conversation or a name. Off by default."
+    },
+    "voice.call_register.enabled": {
+      "label": "Register every call",
+      "help": "Every answered call is recorded with metadata only (time, duration, outcome). Never the number, the conversation or a name. Off by default."
+    },
+    "voice.call_register.info_queue": {
+      "label": "Queue for informative calls",
+      "help": "Queue that receives an already closed record of each call with no request and no transfer. It must be a queue with its own states. Empty = no record."
+    },
+    "voice.call_register.info_status": {
+      "label": "Status of informative calls",
+      "help": "Final status of the queue the record is created in. Empty = the queue's first final status."
+    },
+    "request_priority": {
+      "label": "Request priority rules",
+      "help": "A request's urgency decided by rules, from the subject, the parish, the channel and what the request is missing. It never reads the text or personal data. Without rules, urgency stays as today."
+    },
+    "request_priority.rules": {
+      "label": "Rules",
+      "help": "Up to 100. The first one that applies sets the urgency; if none applies, the default urgency is used."
+    },
+    "request_priority.rules.id": {
+      "label": "Rule code",
+      "help": "Letters, digits and . _ - (up to 64). Not repeated. It is shown on the request, so you know which rule decided."
+    },
+    "request_priority.rules.when": {
+      "label": "Condition",
+      "help": "Only on: channel, subject, parish, missing or ambiguous fields, unsupported request and whether there is a location, date or contact. Subjects and parishes by code."
+    },
+    "request_priority.rules.urgency": {
+      "label": "Urgency",
+      "help": "One of the queues' urgencies (deadlines by urgency) or the email mailbox triage."
+    },
+    "request_priority.default_urgency": {
+      "label": "Default urgency",
+      "help": "The urgency when no rule applies or the request could not be read. Prefer a conservative urgency."
+    },
     "frontend.llmDefaultId": {
       "label": "Model preselected in the picker",
       "help": "One of the models in the list above: the chat opens on it for whoever has not picked another yet. Empty = the assistant model, if it is in the list; otherwise the first one."

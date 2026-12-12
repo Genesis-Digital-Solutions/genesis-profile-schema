@@ -4261,6 +4261,46 @@
       "label": "Nome da freguesia",
       "help": "Uma linha, até 80 caracteres, sem espaços a mais."
     },
+    "voice.call_register": {
+      "label": "Registo de todas as chamadas",
+      "help": "Cada chamada atendida fica registada nas entradas dos canais, só com metadados (hora, duração, desfecho, pedidos criados): nunca o número, a conversa ou um nome. Desligado por omissão."
+    },
+    "voice.call_register.enabled": {
+      "label": "Registar todas as chamadas",
+      "help": "Cada chamada atendida fica registada, só com metadados (hora, duração, desfecho). Nunca o número, a conversa ou um nome. Desligado por omissão."
+    },
+    "voice.call_register.info_queue": {
+      "label": "Fila das chamadas informativas",
+      "help": "Fila onde fica um registo já fechado de cada chamada sem pedido nem transferência. Tem de ser uma fila com estados próprios. Vazio = sem registo."
+    },
+    "voice.call_register.info_status": {
+      "label": "Estado das chamadas informativas",
+      "help": "Estado final da fila em que o registo nasce. Vazio = o primeiro estado final da fila."
+    },
+    "request_priority": {
+      "label": "Regras de prioridade dos pedidos",
+      "help": "A urgência de um pedido decidida por regras, a partir do assunto, da freguesia, do canal e do que falta no pedido. Nunca lê o texto nem dados da pessoa. Sem regras, a urgência é a de hoje."
+    },
+    "request_priority.rules": {
+      "label": "Regras",
+      "help": "Até 100. A primeira que se aplica dá a urgência; nenhuma aplica-se = a urgência por omissão."
+    },
+    "request_priority.rules.id": {
+      "label": "Código da regra",
+      "help": "Letras, algarismos e . _ - (até 64). Não se repete. Aparece no pedido, para se saber que regra decidiu."
+    },
+    "request_priority.rules.when": {
+      "label": "Condição",
+      "help": "Só sobre: canal, assunto, freguesia, campos em falta ou ambíguos, pedido não suportado e se há local, data ou contacto. Assuntos e freguesias pelo código."
+    },
+    "request_priority.rules.urgency": {
+      "label": "Urgência",
+      "help": "Uma das urgências das filas (prazos por urgência) ou da triagem da caixa de email."
+    },
+    "request_priority.default_urgency": {
+      "label": "Urgência por omissão",
+      "help": "A urgência quando nenhuma regra se aplica ou o pedido não pôde ser lido. Prefira uma urgência conservadora."
+    },
     "frontend.llmDefaultId": {
       "label": "Modelo pré-selecionado no seletor",
       "help": "Um dos modelos da lista acima: o chat abre nele para quem ainda não escolheu outro. Vazio = o modelo do assistente, se estiver na lista; senão, o primeiro."

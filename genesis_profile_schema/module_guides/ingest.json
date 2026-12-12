@@ -187,8 +187,8 @@
         ]
       },
       "when": {
-        "pt": "O que o assistente não reconhece com segurança vai para a fila de triagem, para uma pessoa decidir. Avançado: o limiar de confiança (por omissão 0,6).",
-        "en": "What the assistant does not recognise with confidence goes to the triage queue, for a person to decide. Advanced: the confidence threshold (0.6 by default)."
+        "pt": "O que o assistente não reconhece com segurança vai para a fila de triagem, para uma pessoa decidir. Avançado: o limiar de confiança (por omissão 0,6) e o extrator do pedido (classifier.extract: assunto e freguesia das listas da frente, para as rotas por assunto e as regras de prioridade; mais uma chamada interna ao modelo por email).",
+        "en": "What the assistant does not recognise with confidence goes to the triage queue, for a person to decide. Advanced: the confidence threshold (0.6 by default) and the request extractor (classifier.extract: subject and parish from the front's lists, for subject routes and priority rules; one more internal model call per email)."
       },
       "examples": [
         {

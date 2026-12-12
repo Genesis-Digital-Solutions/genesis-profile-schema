@@ -142,6 +142,26 @@
       }
     },
     {
+      "key": "request_priority",
+      "level": "optional",
+      "title": {
+        "pt": "Regras de prioridade",
+        "en": "Priority rules"
+      },
+      "purpose": {
+        "pt": "A urgência de cada pedido decidida por regras aprovadas pelo cliente, a partir do canal, do assunto, da freguesia e do que falta no pedido — nunca do texto nem de dados da pessoa.",
+        "en": "Each request's urgency decided by rules the client approves, from the channel, the subject, the parish and what the request is missing — never from the text or personal data."
+      },
+      "essential": [
+        "request_priority.rules",
+        "request_priority.default_urgency"
+      ],
+      "when": {
+        "pt": "Só com os assuntos preenchidos e o extrator ligado numa caixa de email. A primeira regra que se aplica ganha; nenhuma = a urgência por omissão (conservadora: é também a de um pedido que não se conseguiu ler). As urgências têm de existir nos prazos das filas ou na triagem da caixa. Sem regras, a urgência é a de hoje.",
+        "en": "Only with the subjects filled in and the extractor on in an email mailbox. The first rule that applies wins; none = the default urgency (conservative: it is also the one for a request that could not be read). The urgencies must exist in the queues' deadlines or in the mailbox triage. Without rules, urgency stays as today."
+      }
+    },
+    {
       "key": "language",
       "level": "essential",
       "title": {

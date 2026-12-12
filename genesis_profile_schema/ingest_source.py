@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 
 _OPEN = ConfigDict(extra="allow", populate_by_name=True)
 
@@ -61,6 +61,9 @@ class IngestClassifier(BaseModel):
     labels_process: Optional[List[str]] = None    # omissão: encomenda, retificacao
     hints: Optional[str] = None
     triage: Optional[IngestTriage] = None
+    # v0.1.212 (A-3b): o extrator do pedido (assunto, freguesia, local…) corre nesta caixa. Só `true` liga (o core
+    # lê `is True`); precisa do `request_catalog.subjects` da frente. Uma chamada interna ao modelo por email.
+    extract: StrictBool = False
 
 
 class IngestRoute(BaseModel):
