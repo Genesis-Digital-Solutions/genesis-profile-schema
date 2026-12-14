@@ -219,6 +219,7 @@
  "frontend.features.intakeTeamHome",
  "frontend.features.intakeTeamOnly",
  "frontend.features.persistOriginals",
+ "frontend.features.queueDashboard",
  "frontend.features.renderSourcesSection",
  "frontend.features.reviewQueue",
  "frontend.features.reviewQueueHome",

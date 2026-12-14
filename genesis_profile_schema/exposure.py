@@ -330,6 +330,7 @@ EXPOSURE: Dict[str, str] = {
     "frontend.features.reviewQueue": _R,
     "frontend.features.reviewQueueHome": _R,
     "frontend.features.reviewQueueOnly": _R,
+    "frontend.features.queueDashboard": _R,
     "frontend.features.showHistory": _W,
     "frontend.features.sourceClickAction": _W,
     "frontend.features.taskApi": _R,

@@ -1986,6 +1986,13 @@ class ProfileFrontendFeatures(BaseModel):
     # para o modo exclusivo). Só faz sentido com reviewQueue=true; o fecore
     # ignora-a com a fila desligada. Formalizado v0.1.43.
     reviewQueueHome: bool = False
+    # Painel do atendimento (v0.1.213, 14 Dez 2026; A-6a): separador «Painel»
+    # junto da /fila no fecore e a rota com login `GET /review-queue/stats` no
+    # core — os números da fila que a pessoa já vê na /fila (mesma autorização,
+    # capacidade `queue.view`). Só tem efeito com reviewQueue=true (o core dá
+    # 404 sem as duas). StrictBool: o core só liga com `true` literal; um
+    # "true" em texto é recusado aqui em vez de ficar desligado em silêncio.
+    queueDashboard: StrictBool = False
     # Workspace de visuais dedicados por tool (o fecore abre um visual completo
     # pedido pela tool — fatura, BoQ). OPT-IN desde 22 Set 2026 (decisão do
     # Bruno): o core só resolve `workspace` no /client-config com `true`

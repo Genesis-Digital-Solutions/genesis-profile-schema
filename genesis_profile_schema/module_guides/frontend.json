@@ -226,6 +226,7 @@
       "advanced": [
         "frontend.features.reviewQueueHome",
         "frontend.features.reviewQueueOnly",
+        "frontend.features.queueDashboard",
         "frontend.features.intakeTeamHome",
         "frontend.features.intakeTeamOnly"
       ]
