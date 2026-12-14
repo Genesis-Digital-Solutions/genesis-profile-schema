@@ -14,7 +14,8 @@ desfecho, ids dos pedidos): nunca o número, a transcrição, um resumo ou um no
 
 Forma só: que a fila existe e tem estados, e que o estado é final, valida o Studio no save (depende das filas). Um
 valor que o core não consiga usar faz o core não criar o item (com um aviso no log), nunca parar a chamada.
-Tudo `internal` (só o Studio edita).
+Só o Studio edita. Exposição (`exposure.py`): `enabled` é `client_read` — o cliente vê se o registo está ligado
+(matéria de DPA, como a captura e a transcrição) — e `info_queue`/`info_status` são `internal`.
 """
 
 from __future__ import annotations

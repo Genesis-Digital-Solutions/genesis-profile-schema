@@ -497,8 +497,18 @@ as regras dessa caixa se não baterem (fica a urgência de hoje). `client_write`
   matéria de DPA), `info_queue`/`info_status` (≤ 80, sem espaços nas pontas; interno). Cada chamada atendida abre e
   fecha um evento na inbox dos canais, só metadados. Que a fila tem estados próprios e o estado é final valida o Studio
   no save. Entra no dump por omissão (pai `voice` aceita extras em toda a frota).
+- A docstring do `voice_call_register.py` dizia «tudo `internal`» e contradizia o `exposure.py` (que é o certo); desde
+  a v0.1.214 diz o mesmo que a tabela.
 - **Fora desta versão (de propósito):** a T-2a do handoff #20 — eventos `viewed`/`closed` no `EVENTS` do ledger,
   `actionLedger.record_reads` — fica para quando o PR da T-2a existir.
+
+## Formas que vivem num módulo ao lado — `side_shapes.py` (14 Dez 2026, v0.1.214)
+`SIDE_SHAPES` publica os caminhos abertos do perfil cuja forma vive num módulo que não entra na validação (hoje só
+`ingest.sources` → `ingest_source.IngestSource`); `side_shape_leaves()` dá as folhas desses modelos pela mesma
+travessia do `exposure.leaf_shapes()`, já prefixadas, para quem compara versões folha a folha (o GAIBO nos repins).
+`NOT_PROFILE` lista os módulos com modelos que não são perfil. Canário `tests/test_side_shapes.py` (subpacotes incluídos, comparação por classe): um modelo do pacote
+fora do perfil e sem registo parte a suite. Tipar `ingest.sources` na validação continua por decidir com a frota
+medida (ver `ingest_source.py`).
 
 ## Checklist: acrescentar um campo
 
