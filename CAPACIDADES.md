@@ -499,8 +499,14 @@ as regras dessa caixa se não baterem (fica a urgência de hoje). `client_write`
   no save. Entra no dump por omissão (pai `voice` aceita extras em toda a frota).
 - A docstring do `voice_call_register.py` dizia «tudo `internal`» e contradizia o `exposure.py` (que é o certo); desde
   a v0.1.214 diz o mesmo que a tabela.
-- **Fora desta versão (de propósito):** a T-2a do handoff #20 — eventos `viewed`/`closed` no `EVENTS` do ledger,
-  `actionLedger.record_reads` — fica para quando o PR da T-2a existir.
+- A T-2a do handoff #20 (eventos `viewed`/`closed`, `actionLedger.record_reads`) entrou na v0.1.215 (secção própria).
+
+## Registo de quem consulta e encerra — `actionLedger.record_reads` (15 Dez 2026, v0.1.215, T-2a)
+`EVENTS` += `viewed` (uma consulta: pedido aberto na /fila, chamada, conversa, exportação) e `closed` (o pedido do
+atendimento passou a um estado final), acrescentados no fim. `ProfileActionLedger.record_reads` (`StrictBool=False`,
+`internal`: só a Genesis liga, é monitorização do trabalho dos operadores do cliente) — o core só regista com o registo
+ligado E o `true` exato no BASE E os dois eventos no schema instalado (`core/action_ledger/reads.py`). Textos PT/EN com
+nota, no Avançado do percurso `action_rules`. O bloco `actionLedger` continua `None` por omissão (o dump por omissão não muda); um bloco já gravado passa a levar `record_reads: false` no dump, sem efeito (o core só liga com o `true`).
 
 ## Formas que vivem num módulo ao lado — `side_shapes.py` (14 Dez 2026, v0.1.214)
 `SIDE_SHAPES` publica os caminhos abertos do perfil cuja forma vive num módulo que não entra na validação (hoje só

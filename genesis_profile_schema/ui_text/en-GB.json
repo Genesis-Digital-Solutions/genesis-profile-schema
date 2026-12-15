@@ -819,6 +819,11 @@
       "help": "The daily copies of the log's checkpoints, in the client's storage, are sealed until the end of the term: no one can delete them, not even Genesis. Off, they are protected against mistakes and rewrites, but whoever holds the account key can remove the protection. Production only.",
       "note": "No way back: with the witness sealed, this client's storage can only be deleted when the last sealed copy reaches the end of its term, and decommissioning is blocked until then."
     },
+    "actionLedger.record_reads": {
+      "label": "Record views and closures (Advanced)",
+      "help": "Adds to the log who opened a request, a call or a conversation, who ran an export, who approved the reply to the requester and who closed a request. Only with the log on.",
+      "note": "Monitors the client's operators' work: switch it on with the client's agreement (workers must be informed). On high risk, in the platform routes, a view that is not logged returns no data; in the service queue it records who opened the request on screen."
+    },
     "actionLedger.timestamping": {
       "label": "Timestamp (Advanced)",
       "help": "Once a day, an independent time-stamping authority (TSA, RFC 3161) stamps the log's signed checkpoint: it proves to third parties that the log already existed at that time. Only a code (hash) leaves, never data. «Public» is free but not qualified; «Qualified eIDAS» carries the legal presumption of date and time across the EU.",

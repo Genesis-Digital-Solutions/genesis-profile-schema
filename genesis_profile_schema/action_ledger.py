@@ -34,7 +34,7 @@ import json
 import re
 from typing import Any, Dict, Iterable, List, Literal, Mapping, Optional, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 DEFAULT_RETENTION_DAYS = 365
 MIN_RETENTION_DAYS = 180          # AI Act: registos guardados pelo menos 6 meses
@@ -61,6 +61,11 @@ class ProfileActionLedger(BaseModel):
     # a pública e o ecrã diz); `off` = nenhum. None (omitido / null no blob) = `public`.
     # Só a Genesis escolhe (internal): o prestador qualificado tem contrato e custo.
     timestamping: Optional[Literal["public", "qualified", "off"]] = None
+    # v0.1.215 (T-2a, 15 Dez 2026): registar também quem CONSULTA (`viewed`: um pedido aberto na /fila, uma chamada,
+    # uma conversa, uma exportação) e quem ENCERRA (`closed`) um pedido do atendimento, e quem aprova a resposta ao
+    # munícipe. Só conta com o registo ligado (`enabled` ou alto risco) e só o `true` exato. Só a Genesis liga
+    # (internal): é monitorização do trabalho dos operadores do cliente — decide-se com ele.
+    record_reads: StrictBool = False
 
 
 #: Os modos do carimbo temporal (`timestamping`), por ordem do ecrã.
@@ -144,7 +149,9 @@ def ledger_policy(profile: Mapping[str, Any]) -> Dict[str, Any]:
 #: no Studio (`approver` = «studio», nunca o email do operador); `actor` continua a ser
 #: quem pediu, como nos outros eventos da aprovação. Nada corre depois dele.
 EVENTS = ("proposed", "confirmed", "cancelled", "blocked_by_rule", "sent_for_approval", "approved",
-          "rejected", "expired", "started", "executed", "failed", "checked", "withdrawn")
+          "rejected", "expired", "started", "executed", "failed", "checked", "withdrawn",
+          # v0.1.215 (T-2a): consulta e encerramento (acrescentados no fim; a ordem nunca muda).
+          "viewed", "closed")
 
 #: Os campos que entram no hash (lista FECHADA: um campo novo não muda a conta
 #: das entradas antigas). NADA pessoal entra em claro: os valores (`params`) e

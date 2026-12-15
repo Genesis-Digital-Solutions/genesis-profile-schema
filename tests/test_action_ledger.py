@@ -115,6 +115,22 @@ def test_evento_withdrawn_do_pedido_retirado():
     assert EVENTS.index("checked") < EVENTS.index("withdrawn")   # acrescentado no fim
 
 
+def test_t2a_eventos_viewed_closed_e_record_reads():
+    """v0.1.215 (T-2a): consulta e encerramento no fim do `EVENTS`; `record_reads` desligado, só bool, só a Genesis."""
+    import pytest
+    from pydantic import ValidationError
+    from genesis_profile_schema.action_ledger import EVENTS, ProfileActionLedger
+    from genesis_profile_schema.exposure import EXPOSURE
+    assert EVENTS[-2:] == ("viewed", "closed")
+    assert EVENTS.index("withdrawn") < EVENTS.index("viewed")              # acrescentados no fim
+    assert ProfileActionLedger().record_reads is False
+    assert ProfileActionLedger(record_reads=True).record_reads is True
+    for bad in ("true", 1, "1"):
+        with pytest.raises(ValidationError):
+            ProfileActionLedger(record_reads=bad)
+    assert EXPOSURE["actionLedger.record_reads"] == "internal"
+
+
 def test_testemunha_selada_so_com_true_no_base():
     """v0.1.156 (passo 5A): «Testemunha selada» — só `True` exato liga; nunca levanta."""
     from genesis_profile_schema.action_ledger import witness_sealed
