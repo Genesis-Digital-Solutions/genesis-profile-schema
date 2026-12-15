@@ -527,8 +527,9 @@ medida (ver `ingest_source.py`).
    `options`) vão a `CONTROL_OVERRIDES`. Tipo, lista fechada e cor derivam-se —
    também dentro dos blocos tipados de `tools.config`. Um `str` com `options`
    no catálogo tem de ser `select` ou `combobox`; o teste chumba se for prosa.
-5. **Gates** — `python -m pytest tests/` tem de passar. Ele chumba se ficares a
-   meio de qualquer um dos passos acima.
+5. **Gates** — os testes afetados pelo `par_pytest.py --afetados` (venv do core;
+   ver `CLAUDE.md`) têm de passar, e a suite completa no gate do lote. Ela chumba
+   se ficares a meio de qualquer um dos passos acima.
 6. **Versão** — `pyproject.toml`. Alteração só de texto é patch; campo novo é
    patch também, mas obriga a re-pin nos consumidores para lá chegar.
 7. **Esta página** — se a capacidade mudou, actualizar a entrada. Uma frase.
