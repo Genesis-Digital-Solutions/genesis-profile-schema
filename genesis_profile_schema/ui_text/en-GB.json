@@ -1711,8 +1711,8 @@
       "help": "Hides navigation back to the chat and redirects the chat to the queue — for operators who should only use the queue. Only meaningful with the queue on."
     },
     "frontend.features.queueDashboard": {
-      "label": "Service dashboard",
-      "help": "«Dashboard» tab next to the queue, with the queue figures each person already sees: volumes, times, pending items and deadlines. Who sees what is the same as in the queue. Only takes effect with the review queue on."
+      "label": "Service indicators",
+      "help": "«Indicators» button next to the queue, with the queue figures each person already sees: volumes, times, pending items and deadlines. Who sees what is the same as in the queue. Only takes effect with the review queue on."
     },
     "frontend.features.showHistory": {
       "label": "Show history",

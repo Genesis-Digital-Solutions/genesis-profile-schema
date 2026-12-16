@@ -1711,8 +1711,8 @@
       "help": "Esconde a navegação de volta à conversa e encaminha a conversa para a fila — para operadores que só devem usar a fila. Só faz sentido com a fila ativa."
     },
     "frontend.features.queueDashboard": {
-      "label": "Painel do atendimento",
-      "help": "Separador «Painel» junto da fila, com os números da fila que cada pessoa já vê: volumes, tempos, pendentes e prazos. Quem vê o quê é o mesmo da fila. Só tem efeito com a fila de revisão ligada."
+      "label": "Indicadores de atendimento",
+      "help": "Botão «Indicadores» junto da fila, com os números da fila que cada pessoa já vê: volumes, tempos, pendentes e prazos. Quem vê o quê é o mesmo da fila. Só tem efeito com a fila de revisão ligada."
     },
     "frontend.features.showHistory": {
       "label": "Mostrar histórico",
