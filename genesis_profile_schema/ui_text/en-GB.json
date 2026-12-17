@@ -3258,6 +3258,35 @@
       "label": "Template fingerprint",
       "help": "The approved template's SHA-256 fingerprint, returned by the core on upload. Other content under the same name is refused."
     },
+    "tools.config.verify_documents.bid_documents": {
+      "label": "Bid document templates",
+      "help": "For each document a procurement procedure asks for, identifies the template to fill in (an annex of the procedure documents, the company template or none). The team confirms or changes it and downloads a Word file per document. Prices are always left blank.",
+      "note": "Off by default. Only in schemes with the bid draft (procurement). Consumer: core `tools/doc_verification/jobs/bid_models.py`; screen: the case «Summary» tab."
+    },
+    "tools.config.verify_documents.bid_documents.enabled": {
+      "label": "On",
+      "help": "When on, the case shows the template of each bid document, the Word file of each one and «Complete with AI» (text fields only, quoted from the procedure documents)."
+    },
+    "tools.config.verify_documents.bid_documents.company_templates": {
+      "label": "Company templates",
+      "help": "The company's own template for the price proposal and for the compliance matrix: the default when the procedure documents bring none, and the team can choose it unless the procedure documents require their own template. One per type. Without the matrix template there is no matrix."
+    },
+    "tools.config.verify_documents.bid_documents.company_templates.kind": {
+      "label": "Type",
+      "help": "Price proposal / statement or compliance matrix.",
+      "options": {
+        "price_proposal": "Price proposal",
+        "compliance_matrix": "Compliance matrix"
+      }
+    },
+    "tools.config.verify_documents.bid_documents.company_templates.name": {
+      "label": "File name",
+      "help": "The Word file name in the client's storage (.docx). A new template takes a new name (e.g. _v2)."
+    },
+    "tools.config.verify_documents.bid_documents.company_templates.sha256": {
+      "label": "Template fingerprint",
+      "help": "The approved template's SHA-256 fingerprint, returned by the core on upload. Other content under the same name is refused."
+    },
     "tools.config.extract_legal_terms": {
       "label": "Legal term extraction",
       "help": "A document extraction engine with a per-profile schema. Each field comes back with its value and the page or clause reference where it was found."

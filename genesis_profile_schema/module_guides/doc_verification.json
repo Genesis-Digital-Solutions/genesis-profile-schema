@@ -245,6 +245,25 @@
       }
     },
     {
+      "key": "bid_documents",
+      "level": "optional",
+      "title": {
+        "pt": "Modelos dos documentos da proposta",
+        "en": "Bid document templates"
+      },
+      "purpose": {
+        "pt": "Nos concursos, o modelo a preencher para cada documento que as peças pedem: um anexo das peças, o modelo da empresa ou nenhum. A equipa confirma ou troca o modelo no separador Resumo do caso e descarrega um Word por documento; «Completar com IA» propõe só campos de texto, com citação. Os preços ficam sempre em branco.",
+        "en": "In tenders, the template to fill in for each document the procedure asks for: an annex of the procedure documents, the company template or none. The team confirms or changes it on the case Summary tab and downloads a Word file per document; «Complete with AI» proposes text fields only, with a quote. Prices are always left blank."
+      },
+      "advanced": [
+        "tools.config.verify_documents.bid_documents"
+      ],
+      "when": {
+        "pt": "Quando o cliente concorre a concursos e quer o Word de cada documento da proposta. Os modelos da empresa (proposta de preço e matriz de conformidade) são o modelo por omissão quando as peças não trazem modelo; a equipa pode escolhê-los, salvo quando as peças obrigam ao modelo delas. Sem o da matriz, a matriz não existe.",
+        "en": "When the client bids in tenders and wants the Word file of each bid document. The company templates (price proposal and compliance matrix) are the default when the procedure documents bring none; the team can choose them, unless the procedure documents require their own template. Without the matrix template there is no matrix."
+      }
+    },
+    {
       "key": "retention",
       "level": "essential",
       "title": {

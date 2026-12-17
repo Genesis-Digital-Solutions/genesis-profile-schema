@@ -3258,6 +3258,35 @@
       "label": "Impressão do molde",
       "help": "A impressão SHA-256 do molde aprovado, devolvida pelo core ao carregar. Outro conteúdo com o mesmo nome é recusado."
     },
+    "tools.config.verify_documents.bid_documents": {
+      "label": "Modelos dos documentos da proposta",
+      "help": "Para cada documento pedido pelas peças de um concurso, identifica o modelo a preencher (um anexo das peças, o modelo da empresa ou nenhum). A equipa confirma ou troca o modelo e descarrega um Word por documento. Os preços ficam sempre em branco.",
+      "note": "Desligado por omissão. Só nos esquemas com o rascunho da proposta (concursos). Consumidor: core `tools/doc_verification/jobs/bid_models.py`; ecrã: separador «Resumo» do caso."
+    },
+    "tools.config.verify_documents.bid_documents.enabled": {
+      "label": "Ligado",
+      "help": "Ligado, o caso mostra o modelo de cada documento da proposta, o Word de cada um e «Completar com IA» (só campos de texto, com citação das peças)."
+    },
+    "tools.config.verify_documents.bid_documents.company_templates": {
+      "label": "Modelos da empresa",
+      "help": "O modelo próprio da empresa para a proposta de preço e para a matriz de conformidade: é o modelo por omissão quando as peças não trazem modelo, e a equipa pode escolhê-lo salvo quando as peças obrigam ao modelo delas. Um por tipo. Sem o da matriz, a matriz não existe."
+    },
+    "tools.config.verify_documents.bid_documents.company_templates.kind": {
+      "label": "Tipo",
+      "help": "Proposta / declaração de preço ou matriz de conformidade.",
+      "options": {
+        "price_proposal": "Proposta de preço",
+        "compliance_matrix": "Matriz de conformidade"
+      }
+    },
+    "tools.config.verify_documents.bid_documents.company_templates.name": {
+      "label": "Nome do ficheiro",
+      "help": "O nome do Word no armazenamento do cliente (.docx). Um modelo novo leva um nome novo (ex.: _v2)."
+    },
+    "tools.config.verify_documents.bid_documents.company_templates.sha256": {
+      "label": "Impressão do modelo",
+      "help": "A impressão SHA-256 do modelo aprovado, devolvida pelo core ao carregar. Outro conteúdo com o mesmo nome é recusado."
+    },
     "tools.config.extract_legal_terms": {
       "label": "Extração de termos legais",
       "help": "Motor de extração documental com esquema próprio por perfil. Cada campo é devolvido com o valor e a referência de página ou cláusula onde foi encontrado."

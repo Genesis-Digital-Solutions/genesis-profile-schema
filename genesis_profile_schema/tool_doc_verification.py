@@ -18,8 +18,9 @@ O que NÃO está aqui, de propósito:
 Na tabela de exposição todos os campos são INTERNOS (custo, quota e o caso de uso
 vendido) e assim ficam: o GAIBO lê essa tabela para o save do perfil, e abri-la
 poria estes campos no caminho do `PUT /admin/profile/save`. MAS, desde 7 Nov 2026,
-o cliente muda no GAIBO o que é dele — `labels`, `document_templates` e `rules` —
-por rotas PRÓPRIAS do genai-core (`core/handlers/doc_verification_settings_write.py`
+o cliente muda no GAIBO o que é dele — `labels`, `document_templates`, `rules` e, desde 17 Dez 2026,
+`bid_documents.company_templates` (os modelos da empresa, carregados pelo `PUT /admin/doc-verification/bid-template`
+com o prefixo `docver-`; o `bid_documents.enabled` fica da Genesis) — por rotas PRÓPRIAS do genai-core (`core/handlers/doc_verification_settings_write.py`
 e `doc_verification_rules_write.py`, If-Match, por frente, auditadas), que validam
 a forma com os modelos daqui. «Interno» na tabela não quer dizer «só a Genesis
 escreve»: quer dizer «não passa pelo save genérico».
@@ -34,6 +35,7 @@ from pydantic import (AfterValidator, BaseModel, ConfigDict, Field, StrictBool, 
                       field_validator, model_serializer, model_validator)
 
 from .doc_verification_dossier import NOT_DOSSIER_SCHEMES, DocVerificationDossierOverlay, SafeTerm, SafeText
+from .tool_doc_verification_bid import DocVerificationBidDocuments
 from .field_definition import I18nHelp
 
 __all__ = ["DocVerificationAddedRule", "DocVerificationDocumentTemplate", "DocVerificationLabels",
@@ -286,7 +288,9 @@ class ProfileToolDocVerificationConfig(BaseModel):
       (aviso aos 20 dias, escalada aos 30), que o fecha com um motivo codificado; fica sempre um registo mínimo de
       entrada.
     - inbound_mailbox_register (v0.1.208; V5 do mesmo parecer): `DocVerificationInboundMailboxRegister` — a opção
-      do cliente «a caixa do canal é o registo de entrada e guarda o original»; só conta com o regime da AP."""
+      do cliente «a caixa do canal é o registo de entrada e guarda o original»; só conta com o regime da AP.
+    - bid_documents (v0.1.216): `DocVerificationBidDocuments` — os modelos dos documentos da proposta de um concurso
+      (o interruptor e os modelos da empresa); `None` = desligado."""
     model_config = ConfigDict(extra="allow")
 
     # A mesma gramática que o core aceita ao criar um caso (`create_case`). Texto
@@ -318,12 +322,15 @@ class ProfileToolDocVerificationConfig(BaseModel):
     # A caixa do canal como registo de entrada (v0.1.208, V5 do parecer de 9 Dez 2026 — ver a classe). `None` = desligada;
     # nunca vai para o blob sem valor (um core anterior lê o bloco sem a chave, como hoje).
     inbound_mailbox_register: Optional[DocVerificationInboundMailboxRegister] = None
+    # Os modelos dos documentos da proposta (v0.1.216, `tool_doc_verification_bid.py`). `None` = desligado (o core lê
+    # só `enabled: true`); nunca vai para o blob sem valor (um core anterior lê o bloco sem a chave, como hoje).
+    bid_documents: Optional[DocVerificationBidDocuments] = None
 
     @model_serializer(mode="wrap")
     def _regime_so_com_valor(self, handler):
         dados = handler(self)
         if isinstance(dados, dict):
-            for k in ("archival_regime", "inbound_mailbox_register"):
+            for k in ("archival_regime", "inbound_mailbox_register", "bid_documents"):
                 if dados.get(k) is None:
                     dados.pop(k, None)
         return dados

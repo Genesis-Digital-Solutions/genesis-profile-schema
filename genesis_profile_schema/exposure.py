@@ -658,7 +658,8 @@ EXPOSURE: Dict[str, str] = {
     # ──────────────────────────────────────────────────────────────────────
     # Tools — escopo comercial, nao preferencia
     # ──────────────────────────────────────────────────────────────────────
-    # `tools.config.verify_documents.{labels,document_templates,rules}` são escritos pelo cliente,
+    # `tools.config.verify_documents.{labels,document_templates,rules,bid_documents.company_templates}` são escritos
+    # pelo cliente (o `bid_documents.enabled` é só da Genesis, no Studio),
     # mas por rotas próprias do core (não pelo save genérico) — ver a docstring de
     # `tool_doc_verification.py`; NÃO abrir aqui.
     "tools.config": _I,  # mapa aberto: leva wiring do Foundry e a politica de captura (PII, base legal)
