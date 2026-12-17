@@ -687,6 +687,7 @@ from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
 from genesis_profile_schema.team import ProfileTeam  # noqa: E402
 from genesis_profile_schema.action_ledger import ProfileActionLedger  # noqa: E402
 from genesis_profile_schema.deletion_trail import ProfileDeletionTrail  # noqa: E402
+from genesis_profile_schema.agent_owner import ProfileAgentOwner  # noqa: E402
 from genesis_profile_schema.subject_regime import (  # noqa: E402
     MAX_INTERNAL_AUDIT_DAYS, MIN_INTERNAL_AUDIT_DAYS, ProfileSubjectRegime, public_source_errors)
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
@@ -2797,6 +2798,16 @@ class ProfileCompliance(BaseModel):
     # 3 Dez 2026: registo de que um COLABORADOR apagou conversas (só o ato, nunca o texto). None = LIGADO por
     # omissão, sem a informação aos trabalhadores (o Studio avisa). Ver `deletion_trail.py`.
     deletion_trail: Optional[ProfileDeletionTrail] = None
+    # v0.1.217 (17 Dez 2026, passo 13B — catálogo de agentes): quem responde pelos agentes DESTA frente, do lado do
+    # cliente (nome, função, contacto opcional). Só sai no dump com valor. Ver `agent_owner.py`.
+    agent_owner: Optional[ProfileAgentOwner] = None
+
+    @model_serializer(mode="wrap")
+    def _responsavel_so_com_valor(self, handler):
+        dados = handler(self)
+        if isinstance(dados, dict) and dados.get("agent_owner") is None:
+            dados.pop("agent_owner", None)
+        return dados
 
 
 # ═════════════════════════════════════════════════════════════════════════════

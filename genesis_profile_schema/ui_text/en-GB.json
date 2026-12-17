@@ -352,6 +352,22 @@
       "label": "Data protection officer",
       "help": "Email or https address of the data protection officer, if there is one. Optional."
     },
+    "compliance.agent_owner": {
+      "label": "Person responsible for the agents",
+      "help": "Who answers for this service's agents on your side: the person asked why an agent did something, and who decides to switch it off. Shown in the agent catalogue."
+    },
+    "compliance.agent_owner.name": {
+      "label": "Name",
+      "help": "Name of the person responsible. Blank = no one named (in a shared front, the main front's person applies)."
+    },
+    "compliance.agent_owner.role": {
+      "label": "Role",
+      "help": "Their role in the organisation, e.g. \"Customer service manager\"."
+    },
+    "compliance.agent_owner.contact": {
+      "label": "Contact",
+      "help": "Email, https address or phone number to reach this person. Optional."
+    },
     "compliance.statement.intended_purpose": {
       "label": "Intended purpose",
       "help": "What the assistant is for, for whom and with which sources. Goes into §3.1 of the AI Act Statement."

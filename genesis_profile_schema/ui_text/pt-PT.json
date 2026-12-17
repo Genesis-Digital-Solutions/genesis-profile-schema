@@ -352,6 +352,22 @@
       "label": "Encarregado de proteção de dados",
       "help": "Email ou endereço https do encarregado de proteção de dados, se existir. Opcional."
     },
+    "compliance.agent_owner": {
+      "label": "Responsável pelos agentes",
+      "help": "Quem responde pelos agentes deste serviço do vosso lado: a pessoa a quem se pergunta porque é que um agente fez algo e que decide desligá-lo. Aparece no catálogo de agentes."
+    },
+    "compliance.agent_owner.name": {
+      "label": "Nome",
+      "help": "Nome da pessoa responsável. Em branco = ninguém indicado (numa frente partilhada, vale o da frente principal)."
+    },
+    "compliance.agent_owner.role": {
+      "label": "Função",
+      "help": "A função dela na organização, por exemplo \"Responsável pelo apoio ao cliente\"."
+    },
+    "compliance.agent_owner.contact": {
+      "label": "Contacto",
+      "help": "Email, endereço https ou telefone para chegar a esta pessoa. Opcional."
+    },
     "compliance.statement.intended_purpose": {
       "label": "Finalidade prevista",
       "help": "Para que serve o assistente, a quem e com que fontes. Entra na §3.1 do Statement do AI Act."

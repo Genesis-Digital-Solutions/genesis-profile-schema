@@ -477,6 +477,11 @@ EXPOSURE: Dict[str, str] = {
     "compliance.data_subject_rights.controller_name": _W,
     "compliance.data_subject_rights.request_channel": _W,
     "compliance.data_subject_rights.dpo_contact": _W,
+    # v0.1.217 (17 Dez 2026, passo 13B) — o responsável pelos agentes da frente, do lado do cliente: facto DELE (quem
+    # responde pelo agente e o pode desligar), por isso editável por ele no GAIBO. Não decide nada no runtime.
+    "compliance.agent_owner.name": _W,
+    "compliance.agent_owner.role": _W,
+    "compliance.agent_owner.contact": _W,
     # 19 Out 2026 — factos do AI Act Statement por deployment. INTERNO, como
     # as variações: é a avaliação da Genesis enquanto fornecedor (finalidade,
     # triagem do art. 5.º, DPA); ao cliente chega o documento gerado e aprovado.

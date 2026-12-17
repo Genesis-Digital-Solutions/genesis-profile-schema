@@ -177,6 +177,29 @@
       }
     },
     {
+      "key": "agent_owner",
+      "level": "optional",
+      "title": {
+        "pt": "Responsável pelos agentes",
+        "en": "Person responsible for the agents"
+      },
+      "purpose": {
+        "pt": "Quem responde pelos agentes desta frente do lado do cliente (nome, função e um contacto opcional): a pessoa a quem se pergunta porque é que um agente fez algo e que decide desligá-lo. Aparece no catálogo de agentes e na exportação.",
+        "en": "Who answers for this front's agents on the client's side (name, role and an optional contact): the person asked why an agent did something, and who decides to switch it off. Shown in the agent catalogue and in the export."
+      },
+      "essential": [
+        "compliance.agent_owner.name",
+        "compliance.agent_owner.role"
+      ],
+      "advanced": [
+        "compliance.agent_owner.contact"
+      ],
+      "when": {
+        "pt": "Indica-o o cliente, nunca a IA. Numa variante partilhada sem nome vale o da frente principal; numa separada não. O contacto é um email, um endereço https ou um telefone.",
+        "en": "The client provides it, never the AI. In a shared variant without a name the main front's person applies; in a separate one it does not. The contact is an email, an https address or a phone number."
+      }
+    },
+    {
       "key": "staff",
       "level": "optional",
       "title": {
