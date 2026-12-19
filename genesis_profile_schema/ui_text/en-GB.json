@@ -852,11 +852,11 @@
     },
     "mcpServer": {
       "label": "Assistant over MCP",
-      "help": "Lets your organisation's AI tools (Claude, ChatGPT, Copilot Studio, M365 Copilot) ask the assistant, each person with their own login and under the same rules as the chat."
+      "help": "Lets your organisation's AI tools (Claude, ChatGPT, Copilot Studio, M365 Copilot) ask the assistant, each person with their own sign-in and under the same rules as the chat."
     },
     "mcpServer.enabled": {
       "label": "Assistant over MCP on",
-      "help": "On: authorised applications can call the assistant with each person's login. Actions requested this way always go for approval. Off: nobody connects over MCP.",
+      "help": "On: authorised applications can call the assistant with each person's sign-in. Actions requested this way always go for approval. Off: nobody connects over MCP.",
       "note": "Per front: /mcp is the main front and /mcp/<slug> each front. Without the Entra app (app_id) the server stays closed even when on."
     },
     "mcpServer.app_id": {
@@ -865,12 +865,12 @@
     },
     "mcpServer.clients": {
       "label": "Authorised applications",
-      "help": "The applications that may call the assistant over MCP. An application not listed here, or switched off, is refused.",
-      "note": "Only the main profile counts: on a variant this list is ignored (the front only switches on or off)."
+      "help": "The applications that can call the assistant, over MCP and/or A2A. An application that is not here, or is not authorised for the protocol of the request, is refused.",
+      "note": "Only the main profile counts: on a variant this list is ignored (the front only turns on or off)."
     },
     "mcpServer.clients.id": {
       "label": "Identifier",
-      "note": "Lowercase letters, digits and «-»: the application's name (e.g. claude, copilot-studio), never a person's. Recorded in the action log as via mcp:<id>, in clear text and for good. Do not change it once used."
+      "note": "Lowercase, digits and «-»: the name of the application (e.g. claude, copilot-studio), never the name of a person. It goes into the action log as via mcp:<id> or a2a:<id>, in plain text and for good. Do not change it after use."
     },
     "mcpServer.clients.label": {
       "label": "Name",
@@ -890,11 +890,11 @@
     },
     "mcpServer.clients.app_id": {
       "label": "Application ID of the application",
-      "note": "The Application ID the application uses to ask Entra for the login (the token's azp)."
+      "note": "The Application ID the application uses to ask Entra for the sign-in (the token's azp)."
     },
     "mcpServer.clients.enabled": {
-      "label": "Authorised",
-      "help": "Off: this application can no longer call the assistant, even with a valid login."
+      "label": "Can call over MCP",
+      "help": "Off: this application can no longer call the assistant over MCP, even with a valid sign-in. An A2A-only application has this off and «Can call over A2A» on."
     },
     "mcpServer.tools": {
       "label": "Tools offered"
@@ -910,6 +910,19 @@
     "mcpServer.tools.queue_read": {
       "label": "Read the queue",
       "note": "List and open queue items with the permissions the person has in /fila. Never decides or approves."
+    },
+    "mcpServer.a2a": {
+      "label": "Assistant over A2A",
+      "help": "The same assistant also served over A2A (Agent2Agent): other AI agents (Copilot Studio, Gemini Enterprise, Azure AI Foundry) hand it a conversation, each person with their own sign-in and with the same rules as the chat."
+    },
+    "mcpServer.a2a.enabled": {
+      "label": "Assistant over A2A on",
+      "help": "On: the applications authorised for A2A can delegate to the assistant, with each person's sign-in. Actions requested this way always go for approval. Off: nobody connects over A2A.",
+      "note": "Per front: /a2a is the main front and /a2a/<slug> each front; on a Shared variant it is turned on in the variant itself. Uses the same Entra app and the same list of authorised applications as MCP, but each one needs «Can call over A2A». Needs a client backend that already has the assistant over A2A."
+    },
+    "mcpServer.clients.a2a": {
+      "label": "Can call over A2A",
+      "help": "On: this application can delegate to the assistant over A2A. Off by default — authorising an application for MCP does not authorise it for A2A."
     },
     "agentic.enabled": {
       "label": "Agent tasks",

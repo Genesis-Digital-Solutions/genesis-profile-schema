@@ -865,12 +865,12 @@
     },
     "mcpServer.clients": {
       "label": "Aplicações autorizadas",
-      "help": "As aplicações que podem chamar o assistente por MCP. Uma aplicação que não esteja aqui, ou que esteja desligada, é recusada.",
+      "help": "As aplicações que podem chamar o assistente, por MCP e/ou por A2A. Uma aplicação que não esteja aqui, ou que não esteja autorizada no protocolo do pedido, é recusada.",
       "note": "Só o perfil principal conta: numa variante esta lista é ignorada (a frente só liga ou desliga)."
     },
     "mcpServer.clients.id": {
       "label": "Identificador",
-      "note": "Minúsculas, dígitos e «-»: o nome da aplicação (ex.: claude, copilot-studio), nunca o de uma pessoa. Fica no registo das ações como via mcp:<id>, em claro e para sempre. Não mudar depois de usado."
+      "note": "Minúsculas, dígitos e «-»: o nome da aplicação (ex.: claude, copilot-studio), nunca o de uma pessoa. Fica no registo das ações como via mcp:<id> ou a2a:<id>, em claro e para sempre. Não mudar depois de usado."
     },
     "mcpServer.clients.label": {
       "label": "Nome",
@@ -893,8 +893,8 @@
       "note": "O Application ID com que a aplicação pede o login ao Entra (o azp do token)."
     },
     "mcpServer.clients.enabled": {
-      "label": "Autorizada",
-      "help": "Desligada: esta aplicação deixa de conseguir chamar o assistente, mesmo com login válido."
+      "label": "Pode chamar por MCP",
+      "help": "Desligado: esta aplicação deixa de conseguir chamar o assistente por MCP, mesmo com login válido. Uma aplicação só A2A fica com este desligado e «Pode chamar por A2A» ligado."
     },
     "mcpServer.tools": {
       "label": "Ferramentas oferecidas"
@@ -910,6 +910,19 @@
     "mcpServer.tools.queue_read": {
       "label": "Ler a fila",
       "note": "Listar e abrir itens da fila com as permissões que a pessoa tem na /fila. Nunca decide nem aprova."
+    },
+    "mcpServer.a2a": {
+      "label": "Assistente por A2A",
+      "help": "O mesmo assistente servido também por A2A (Agent2Agent): outros agentes de IA (Copilot Studio, Gemini Enterprise, Azure AI Foundry) passam-lhe uma conversa, cada pessoa com o seu login e com as mesmas regras do chat."
+    },
+    "mcpServer.a2a.enabled": {
+      "label": "Assistente por A2A ligado",
+      "help": "Ligado: as aplicações autorizadas para A2A podem delegar no assistente, com o login de cada pessoa. Ações pedidas por essa via vão sempre para aprovação. Desligado: ninguém liga por A2A.",
+      "note": "Por frente: /a2a é a frente principal e /a2a/<slug> cada frente; numa variante Partilhada liga-se na própria variante. Usa a mesma app do Entra e a mesma lista de aplicações autorizadas do MCP, mas cada uma precisa de «Pode chamar por A2A». Precisa de um backend do cliente que já tenha o assistente por A2A."
+    },
+    "mcpServer.clients.a2a": {
+      "label": "Pode chamar por A2A",
+      "help": "Ligado: esta aplicação pode delegar no assistente por A2A. Desligado por omissão — autorizar uma aplicação para MCP não a autoriza para A2A."
     },
     "agentic.enabled": {
       "label": "Tarefas do agente",

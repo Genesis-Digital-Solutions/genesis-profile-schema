@@ -8,7 +8,7 @@ versão nova, e um core com a versão anterior (modelos `extra="forbid"`) recusa
 prod ainda por atualizar, ou depois de repor uma imagem antiga. O chat continua, mas nenhum save passa.
 
 Cobre o que a AMOSTRA instancia (`_sample`): o perfil vazio, um questionário mínimo, um questionário com o regime da
-AP e a série (`IntakeArchival`), um servidor MCP e uma fonte de eventos do agentic. Listas de modelos e `Optional`
+AP e a série (`IntakeArchival`), um servidor MCP, o servidor MCP/A2A do assistente (`mcpServer`) e uma fonte de eventos do agentic. Listas de modelos e `Optional`
 vazios fora da amostra não geram caminhos — quem acrescentar um campo a um modelo que só vive numa lista ainda fora
 daqui junta um elemento dessa lista à `_sample` (é isso que faz a trava valer para ele).
 
@@ -56,6 +56,10 @@ def _sample() -> Set[str]:
         "intake": {"archival_regime": "public_administration", "definitions": {"s": serie}},
         "mcp": {"servers": [{"name": "db", "url": "https://mcp.exemplo"}]},
         "agentic": {"events": {"sources": [{"id": "x"}]}},
+        # O servidor MCP/A2A do assistente (v0.1.218/v0.1.220; revisão de 19 Dez 2026): `ProfileMcpServer` e os clientes
+        # são `extra="allow"` desde a 1.ª versão, por isso as chaves dele podem entrar na lista — mas ficam vistas.
+        "mcpServer": {"app_id": "11111111-2222-3333-4444-555555555555",
+                      "clients": [{"id": "c", "app_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}]},
     }).to_blob_dict()
     # O valor escolhido (regime ligado) sai sempre — é um valor, não um default: só o desta amostra não conta. Nas
     # outras a chave continua a contar (se o serializer regredir e gravar `none`, a trava parte).

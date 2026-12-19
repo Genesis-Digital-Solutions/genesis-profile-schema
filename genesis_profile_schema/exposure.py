@@ -865,6 +865,10 @@ EXPOSURE: Dict[str, str] = {
     "mcpServer.clients.kind": _R,
     "mcpServer.clients.app_id": _I,
     "mcpServer.clients.enabled": _R,
+    # v0.1.220 (passo 13B): o mesmo assistente por A2A. Ligar/desligar na frente é do cliente (como o MCP); por que
+    # protocolo cada aplicação pode chamar é da Genesis (mexe no que fica aberto a agentes de fora) — o cliente vê.
+    "mcpServer.clients.a2a": _R,
+    "mcpServer.a2a.enabled": _W,
     "mcpServer.tools.ask_assistant": _I,
     "mcpServer.tools.request_status": _I,
     "mcpServer.tools.queue_read": _I,

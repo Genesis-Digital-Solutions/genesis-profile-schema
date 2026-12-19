@@ -23,6 +23,21 @@ DECISÕES (Bruno, 18–19 Dez 2026)
   `clients` só no perfil PRINCIPAL (uma app por deployment do core).
 - Nada nasce ligado: ausente/`null`/`enabled: false` = sem servidor MCP (o de hoje).
 
+A2A (v0.1.220, passo 13B, decisões D-A1..D-A12 do Bruno, 19 Dez 2026)
+──────────────────────────────────────────────────────────────────────
+O mesmo assistente servido também por A2A (Agent2Agent): outros agentes (Copilot Studio, Gemini Enterprise, Azure AI
+Foundry…) delegam-lhe uma conversa. MESMA app MCP do Entra, mesmo scope e mesma lista de aplicações — por isso vive
+aqui e não num bloco à parte:
+- `a2a.enabled` por frente, como o `enabled` (numa Partilhada, só na camada dela). Independente do MCP: uma frente
+  pode ter só um dos dois.
+- `clients[].enabled` continua a ser «pode chamar por MCP» (é o que todos os cores da frota leem); `clients[].a2a` é
+  «pode chamar por A2A», independente e desligado por omissão (quem já estava autorizado para MCP não ganha A2A
+  sozinho). Aplicação só A2A = `enabled: false, a2a: true` — um core anterior nunca a deixa entrar no MCP (revisão
+  de 19 Dez 2026: um campo `mcp: false` falhava ABERTO em toda a frota com o pin anterior e em qualquer rollback).
+  A regra está em código em `admits(cliente, canal)`; o `via` do registo é `a2a:<id>` ou `mcp:<id>`, pelo canal.
+- Sem tipos novos em `kind`: um valor novo num `Literal` fazia um core com o pin anterior recusar o perfil INTEIRO
+  nas escritas (o `profile_admin` valida tudo). As aplicações A2A sem tipo próprio usam `other` com o nome delas.
+
 Segredos: nenhum. Os identificadores das apps do Entra não são segredos (vão em claro em qualquer token).
 """
 
@@ -70,20 +85,30 @@ def _guid(v: Any, what: str) -> Optional[str]:
 
 
 class ProfileMcpServerClient(BaseModel):
-    """Uma aplicação autorizada a chamar o assistente por MCP (o `azp` do token)."""
+    """Uma aplicação autorizada a chamar o assistente (o `azp` do token): por MCP (`enabled`) e/ou por A2A (`a2a`).
+    Quem decide se entra num canal é `admits()`."""
     model_config = ConfigDict(extra="allow")
 
     id: str
     label: str = ""
     kind: ClientKind = "other"
     app_id: str
+    # Pode chamar por MCP (o nome é o do passo 13; todos os cores o leem assim).
     enabled: StrictBool = True
+    # Pode chamar por A2A (v0.1.220). Desligado por omissão.
+    a2a: StrictBool = False
+
+    @field_validator("a2a", mode="before")
+    @classmethod
+    def _null_a2a(cls, v: Any) -> Any:
+        """Um `null` gravado vale a omissão (A2A desligado)."""
+        return False if v is None else v
 
     @field_validator("id")
     @classmethod
     def _id(cls, v: Any) -> str:
         if not isinstance(v, str) or not CLIENT_ID_RE.fullmatch(v):
-            raise ValueError("mcpServer.clients.id: minúsculas, dígitos e «-», 1 a 32 (fica no registo como mcp:<id>)")
+            raise ValueError("mcpServer.clients.id: minúsculas, dígitos e «-», 1 a 32 (fica no registo como mcp:<id> ou a2a:<id>)")
         return v
 
     @field_validator("label", mode="before")
@@ -121,21 +146,34 @@ class ProfileMcpServerTools(BaseModel):
     queue_read: StrictBool = False
 
 
+class ProfileMcpServerA2A(BaseModel):
+    """`mcpServer.a2a` — o mesmo assistente servido por A2A nesta frente (v0.1.220)."""
+    model_config = ConfigDict(extra="allow")
+
+    enabled: StrictBool = False
+
+    @field_validator("enabled", mode="before")
+    @classmethod
+    def _null_off(cls, v: Any) -> Any:
+        return False if v is None else v
+
+
 class ProfileMcpServer(BaseModel):
-    """`mcpServer` — o assistente servido por MCP. Ausente/`null` = desligado (o de hoje)."""
+    """`mcpServer` — o assistente servido por MCP (e por A2A, `a2a`). Ausente/`null` = desligado (o de hoje)."""
     model_config = ConfigDict(extra="allow")
 
     enabled: StrictBool = False
     app_id: Optional[str] = None
     clients: List[ProfileMcpServerClient] = Field(default_factory=list, max_length=MAX_CLIENTS)
     tools: ProfileMcpServerTools = Field(default_factory=ProfileMcpServerTools)
+    a2a: ProfileMcpServerA2A = Field(default_factory=ProfileMcpServerA2A)
 
     @field_validator("app_id", mode="before")
     @classmethod
     def _app_id(cls, v: Any) -> Optional[str]:
         return _guid(v, "mcpServer.app_id")
 
-    @field_validator("clients", "tools", mode="before")
+    @field_validator("clients", "tools", "a2a", mode="before")
     @classmethod
     def _null_is_default(cls, v: Any, info) -> Any:
         """Um `null` gravado (editor ao limpar, GAIBO, cópias antigas) vale a omissão — nunca recusa o perfil."""
@@ -159,6 +197,24 @@ class ProfileMcpServer(BaseModel):
         return self
 
 
+#: Os canais por onde uma aplicação pode chamar o assistente.
+CHANNELS = ("mcp", "a2a")
+
+
+def admits(client: Any, channel: Any) -> bool:
+    """A aplicação pode chamar o assistente por este canal? `mcp` ⇔ `enabled`; `a2a` ⇔ `a2a`. Aceita o modelo ou o
+    dict gravado; só `True` literal conta, e um canal desconhecido é sempre recusado (falha fechada)."""
+    if channel not in CHANNELS:
+        return False
+    field = "enabled" if channel == "mcp" else "a2a"
+    if isinstance(client, ProfileMcpServerClient):
+        return getattr(client, field) is True
+    if isinstance(client, dict):
+        v = client.get(field, True if field == "enabled" else False)
+        return v is True
+    return False
+
+
 def server_of(profile: Any) -> dict:
     """O bloco `mcpServer` de um perfil gravado, de forma tolerante (`{}` quando falta, é `null` ou não é um dict).
     Quem decide (o core) valida o que precisa; isto só evita rebentar num blob antigo."""
@@ -168,5 +224,5 @@ def server_of(profile: Any) -> dict:
     return block if isinstance(block, dict) else {}
 
 
-__all__ = ["CLIENT_ID_RE", "CLIENT_KINDS", "CLIENT_LABEL_MAX", "GUID_RE", "MAX_CLIENTS", "SCOPE",
-           "ProfileMcpServer", "ProfileMcpServerClient", "ProfileMcpServerTools", "server_of"]
+__all__ = ["CHANNELS", "CLIENT_ID_RE", "CLIENT_KINDS", "CLIENT_LABEL_MAX", "GUID_RE", "MAX_CLIENTS", "SCOPE", "admits",
+           "ProfileMcpServer", "ProfileMcpServerA2A", "ProfileMcpServerClient", "ProfileMcpServerTools", "server_of"]

@@ -6,8 +6,8 @@
     "en": "Assistant over MCP"
   },
   "summary": {
-    "pt": "O assistente chamado por outras aplicações de IA (Claude, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Visual Studio Code) como uma ferramenta, com o login Microsoft de cada pessoa e pelo mesmo caminho do chat: a app MCP do cliente no Entra, as aplicações autorizadas, as ferramentas oferecidas e em que frentes fica ligado.",
-    "en": "The assistant called by other AI applications (Claude, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Visual Studio Code) as a tool, with the Microsoft sign-in of each person and through the same path as the chat: the MCP app of the client in Entra, the allowed applications, the tools offered and on which fronts it is on."
+    "pt": "O assistente chamado por outras aplicações de IA (Claude, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Visual Studio Code) como uma ferramenta, com o login Microsoft de cada pessoa e pelo mesmo caminho do chat: a app MCP do cliente no Entra, as aplicações autorizadas, as ferramentas oferecidas e em que frentes fica ligado. O mesmo assistente pode também ser servido por A2A, a outros agentes que lhe delegam uma conversa.",
+    "en": "The assistant called by other AI applications (Claude, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Visual Studio Code) as a tool, with the Microsoft sign-in of each person and through the same path as the chat: the MCP app of the client in Entra, the allowed applications, the tools offered and on which fronts it is on. The same assistant can also be served over A2A, to other agents that hand it a conversation."
   },
   "scope": "profile",
   "root": "mcpServer",
@@ -70,6 +70,28 @@
       "when": {
         "pt": "Por frente: numa variante Partilhada liga-se na própria variante (ligar no principal não a liga). Uma variante Separada nunca é servida. Precisa de um backend do cliente que já tenha o assistente por MCP.",
         "en": "Per front: on a Shared variant it is turned on in the variant itself (turning it on in the main profile does not turn it on). A Separate variant is never served. Needs a client backend that already has the assistant over MCP."
+      }
+    },
+    {
+      "key": "a2a",
+      "level": "advanced",
+      "title": {
+        "pt": "Assistente por A2A",
+        "en": "Assistant over A2A"
+      },
+      "purpose": {
+        "pt": "O mesmo assistente servido também por A2A (Agent2Agent): outros agentes de IA, como o Copilot Studio, o Gemini Enterprise ou o Azure AI Foundry, delegam-lhe uma conversa com o login de cada pessoa. Usa a mesma app do Entra e passa pelas mesmas regras e aprovações. Só entra o texto da mensagem nova: o histórico que o outro agente envia nunca é usado nem guardado.",
+        "en": "The same assistant also served over A2A (Agent2Agent): other AI agents, such as Copilot Studio, Gemini Enterprise or Azure AI Foundry, hand it a conversation with each person's sign-in. It uses the same Entra app and goes through the same rules and approvals. Only the text of the new message goes in: the history the other agent sends is never used or stored."
+      },
+      "essential": [
+        "mcpServer.a2a.enabled"
+      ],
+      "advanced": [
+        "mcpServer.clients.a2a"
+      ],
+      "when": {
+        "pt": "Quando a organização quer que um agente de outra plataforma passe trabalho ao assistente. Por frente, como o MCP. Cada aplicação tem de estar autorizada para A2A (não basta estar para MCP). Só pessoas com login no tenant do cliente, incluindo convidados de outras entidades; agentes sem pessoa ficam recusados. Precisa de um backend do cliente que já tenha o assistente por A2A.",
+        "en": "When the organisation wants an agent on another platform to hand work to the assistant. Per front, like MCP. Each application must be authorised for A2A (being authorised for MCP is not enough). Only people with a sign-in in the client's tenant, including guests from other organisations; agents without a person are refused. Needs a client backend that already has the assistant over A2A."
       }
     }
   ]
