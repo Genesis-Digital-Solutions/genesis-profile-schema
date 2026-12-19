@@ -15,9 +15,10 @@ def _raw(module="review_queues"):
     return json.loads(folder.joinpath(f"{module}.json").read_text(encoding="utf-8"))
 
 
-#: A ordem de configuração de um cliente novo (v0.1.202, 6 Dez 2026): o planeador do Studio segue-a.
+#: A ordem de configuração de um cliente novo (v0.1.202, 6 Dez 2026): o planeador do Studio segue-a. `mcp_server`
+#: (v0.1.219, passo 13): depois das variantes — liga-se por frente.
 ORDEM = ["identity", "response", "tools", "mcp", "erp", "tabular", "orchestration", "action_rules", "retrieval", "frontend", "auth",
-         "variants", "team", "ingest", "channels", "review_queues", "intake", "contacts", "capture", "voice",
+         "variants", "mcp_server", "team", "ingest", "channels", "review_queues", "intake", "contacts", "capture", "voice",
          "cv_screening", "doc_verification", "audio", "compliance", "limits"]
 
 

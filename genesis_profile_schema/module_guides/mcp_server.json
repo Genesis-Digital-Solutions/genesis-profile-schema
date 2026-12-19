@@ -1,0 +1,76 @@
+{
+  "module": "mcp_server",
+  "order": 62,
+  "title": {
+    "pt": "Assistente por MCP",
+    "en": "Assistant over MCP"
+  },
+  "summary": {
+    "pt": "O assistente chamado por outras aplicações de IA (Claude, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Visual Studio Code) como uma ferramenta, com o login Microsoft de cada pessoa e pelo mesmo caminho do chat: a app MCP do cliente no Entra, as aplicações autorizadas, as ferramentas oferecidas e em que frentes fica ligado.",
+    "en": "The assistant called by other AI applications (Claude, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Visual Studio Code) as a tool, with the Microsoft sign-in of each person and through the same path as the chat: the MCP app of the client in Entra, the allowed applications, the tools offered and on which fronts it is on."
+  },
+  "scope": "profile",
+  "root": "mcpServer",
+  "steps": [
+    {
+      "key": "app",
+      "level": "essential",
+      "title": {
+        "pt": "App MCP no Entra",
+        "en": "MCP app in Entra"
+      },
+      "purpose": {
+        "pt": "A aplicação do Entra que representa o servidor: os tokens que as outras aplicações recebem são para ela, com o scope mcp.access, e nunca servem para o chat. É diferente da app do login do chat.",
+        "en": "The Entra application that represents the server: the tokens the other applications receive are for it, with the mcp.access scope, and never work for the chat. It is different from the chat sign-in app."
+      },
+      "essential": [
+        "mcpServer.app_id"
+      ],
+      "when": {
+        "pt": "Só no perfil principal. O login do chat tem de ser Microsoft Entra (não External ID) — é o tenant dele que emite os tokens. Os papéis e os grupos que o assistente usa (acesso, aprovadores) têm de estar atribuídos também na app MCP: são por aplicação. Sem a app, o servidor fica fechado.",
+        "en": "Main profile only. The chat sign-in must be Microsoft Entra (not External ID) — its tenant issues the tokens. The roles and groups the assistant uses (access, approvers) must also be assigned on the MCP app: they are per application. Without the app, the server stays closed."
+      }
+    },
+    {
+      "key": "clients",
+      "level": "essential",
+      "title": {
+        "pt": "Aplicações autorizadas",
+        "en": "Allowed applications"
+      },
+      "purpose": {
+        "pt": "Que aplicações de IA podem chamar o assistente, pelo ID da aplicação que pede o login no Entra. O identificador vai para o registo das ações e para as Aprovações; o nome é o que as pessoas leem.",
+        "en": "Which AI applications can call the assistant, by the ID of the application that requests the Entra sign-in. The identifier goes to the action log and to Approvals; the name is what people read."
+      },
+      "essential": [
+        "mcpServer.clients"
+      ],
+      "when": {
+        "pt": "Só no perfil principal, no máximo 20. O identificador nunca é o nome de uma pessoa. Sem nenhuma aplicação ligada, o servidor fica fechado.",
+        "en": "Main profile only, at most 20. The identifier is never the name of a person. With no enabled application, the server stays closed."
+      }
+    },
+    {
+      "key": "enable",
+      "level": "essential",
+      "title": {
+        "pt": "Ligar e escolher as ferramentas",
+        "en": "Turn on and choose the tools"
+      },
+      "purpose": {
+        "pt": "Ligar o servidor e o que oferece: perguntar ao assistente e consultar o estado de um pedido de aprovação. Uma ação num sistema do cliente pedida por outra aplicação nunca fica feita só porque ela disse que sim: vai para aprovação por outra pessoa da equipa.",
+        "en": "Turn the server on and what it offers: ask the assistant and check the status of an approval request. An action in a client system requested by another application is never done just because it said yes: it goes for approval by another person on the team."
+      },
+      "essential": [
+        "mcpServer.enabled"
+      ],
+      "advanced": [
+        "mcpServer.tools"
+      ],
+      "when": {
+        "pt": "Por frente: numa variante Partilhada liga-se na própria variante (ligar no principal não a liga). Uma variante Separada nunca é servida. Precisa de um backend do cliente que já tenha o assistente por MCP.",
+        "en": "Per front: on a Shared variant it is turned on in the variant itself (turning it on in the main profile does not turn it on). A Separate variant is never served. Needs a client backend that already has the assistant over MCP."
+      }
+    }
+  ]
+}
