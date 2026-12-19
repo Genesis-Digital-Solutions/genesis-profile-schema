@@ -514,6 +514,9 @@ atendimento passou a um estado final), acrescentados no fim. `ProfileActionLedge
 ligado E o `true` exato no BASE E os dois eventos no schema instalado (`core/action_ledger/reads.py`). Textos PT/EN com
 nota, no Avançado do percurso `action_rules`. O bloco `actionLedger` continua `None` por omissão (o dump por omissão não muda); um bloco já gravado passa a levar `record_reads: false` no dump, sem efeito (o core só liga com o `true`).
 
+## Assistente servido por MCP — `mcp_server.py` (19 Dez 2026, v0.1.218)
+`mcpServer` (bloco de TOPO, não `mcp.server`: o `MCPGlobalConfig` do core é `extra="forbid"`): `enabled` (StrictBool, `_W` — o cliente liga/desliga no GAIBO), `app_id` (GUID da app MCP própria no Entra = `aud` do token; nunca a app do chat web), `clients[]` `{id, label, kind, app_id, enabled}` (≤20, `id` e `app_id` únicos, `id` no alfabeto do `via`; o `azp` do token tem de ser um destes), `tools` `{ask_assistant, request_status, queue_read}`; `extra="allow"` em todos; `SCOPE = "mcp.access"`; `server_of()` tolerante. Por frente `enabled`/`tools`, só o principal `app_id`/`clients`. **Cadeia v5** do registo (`CHAIN_V = 5`, `CHAIN_FIELDS_V5` = v4 + `via` em claro, `None` fora do MCP/A2A; `VIA_RE`, `via_value(canal, cliente)` → `mcp:<id>`/`a2a:<id>` ou None). Testes `tests/test_mcp_server_block.py`.
+
 ## Formas que vivem num módulo ao lado — `side_shapes.py` (14 Dez 2026, v0.1.214)
 `SIDE_SHAPES` publica os caminhos abertos do perfil cuja forma vive num módulo que não entra na validação (hoje só
 `ingest.sources` → `ingest_source.IngestSource`); `side_shape_leaves()` dá as folhas desses modelos pela mesma

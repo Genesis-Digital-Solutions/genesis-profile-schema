@@ -854,6 +854,20 @@ EXPOSURE: Dict[str, str] = {
     "agentic.calendar.slots": _I,
     "agentic.calendar.lookahead_days": _I,
     "agentic.calendar.min_notice_hours": _I,
+    # v0.1.218 (passo 13 do épico «Agente colega»): o assistente servido por MCP. O cliente LIGA e DESLIGA no GAIBO
+    # (é ele que decide abrir o assistente ao Claude/Copilot da sua organização) e VÊ que aplicações estão
+    # autorizadas; a app do Entra, a lista de aplicações e as ferramentas são da Genesis (Studio), porque mexem no
+    # login e no que o assistente expõe.
+    "mcpServer.enabled": _W,
+    "mcpServer.app_id": _I,
+    "mcpServer.clients.id": _I,
+    "mcpServer.clients.label": _R,
+    "mcpServer.clients.kind": _R,
+    "mcpServer.clients.app_id": _I,
+    "mcpServer.clients.enabled": _R,
+    "mcpServer.tools.ask_assistant": _I,
+    "mcpServer.tools.request_status": _I,
+    "mcpServer.tools.queue_read": _I,
     # channels.* (v0.1.163, carril C1a do pack dos canais): as ENTRADAS são da
     # Genesis (caixas, fontes). As ROTAS passaram a client_write na v0.1.164
     # (C1b, decisão do Bruno de 11 Nov 2026): condições, destino, frente,

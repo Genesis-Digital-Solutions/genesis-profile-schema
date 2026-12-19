@@ -688,6 +688,7 @@ from genesis_profile_schema.team import ProfileTeam  # noqa: E402
 from genesis_profile_schema.action_ledger import ProfileActionLedger  # noqa: E402
 from genesis_profile_schema.deletion_trail import ProfileDeletionTrail  # noqa: E402
 from genesis_profile_schema.agent_owner import ProfileAgentOwner  # noqa: E402
+from genesis_profile_schema.mcp_server import ProfileMcpServer  # noqa: E402
 from genesis_profile_schema.subject_regime import (  # noqa: E402
     MAX_INTERNAL_AUDIT_DAYS, MIN_INTERNAL_AUDIT_DAYS, ProfileSubjectRegime, public_source_errors)
 from genesis_profile_schema.agentic import ProfileAgentic  # noqa: E402
@@ -3619,6 +3620,11 @@ class ClientProfileSchema(BaseModel):
     # Core agêntico (A1, 20 Out 2026): tarefas duráveis — a automação da fila
     # continua depois da aprovação. None/null = desligado. Lido por frente.
     agentic: Optional[ProfileAgentic] = None
+    # O assistente SERVIDO por MCP (v0.1.218, passo 13 do épico «Agente colega»): Claude, ChatGPT, Copilot Studio…
+    # chamam-no com o login de cada pessoa. Bloco de topo e não `mcp.server`: o core lê o `mcp` com um modelo
+    # `extra="forbid"`. None/null = desligado. `enabled`/`tools` por frente; `app_id`/`clients` só no principal.
+    # Ver `mcp_server.py`.
+    mcpServer: Optional[ProfileMcpServer] = None
     # Calendário de negócio (v0.1.77) — dias úteis dos prazos das filas.
     calendar: Optional[ProfileCalendar] = None
     # Questionários regulados com metodologia determinística (v0.1.79, épico

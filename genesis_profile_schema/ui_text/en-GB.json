@@ -850,6 +850,67 @@
         "off": "Off"
       }
     },
+    "mcpServer": {
+      "label": "Assistant over MCP",
+      "help": "Lets your organisation's AI tools (Claude, ChatGPT, Copilot Studio, M365 Copilot) ask the assistant, each person with their own login and under the same rules as the chat."
+    },
+    "mcpServer.enabled": {
+      "label": "Assistant over MCP on",
+      "help": "On: authorised applications can call the assistant with each person's login. Actions requested this way always go for approval. Off: nobody connects over MCP.",
+      "note": "Per front: /mcp is the main front and /mcp/<slug> each front. Without the Entra app (app_id) the server stays closed even when on."
+    },
+    "mcpServer.app_id": {
+      "label": "MCP app in Entra (Application ID)",
+      "note": "The MCP server's own app in the customer's tenant (v2 tokens, Application ID URI = the MCP address, scope mcp.access). Never the web chat app. Created by the Studio. Only the main profile counts."
+    },
+    "mcpServer.clients": {
+      "label": "Authorised applications",
+      "help": "The applications that may call the assistant over MCP. An application not listed here, or switched off, is refused.",
+      "note": "Only the main profile counts: on a variant this list is ignored (the front only switches on or off)."
+    },
+    "mcpServer.clients.id": {
+      "label": "Identifier",
+      "note": "Lowercase letters, digits and «-»: the application's name (e.g. claude, copilot-studio), never a person's. Recorded in the action log as via mcp:<id>, in clear text and for good. Do not change it once used."
+    },
+    "mcpServer.clients.label": {
+      "label": "Name",
+      "help": "The application's name, as shown in the logs and screens."
+    },
+    "mcpServer.clients.kind": {
+      "label": "Application type",
+      "help": "Which tool it is. Decides the setup steps the Studio shows.",
+      "options": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "copilot_studio": "Copilot Studio",
+        "m365_copilot": "Microsoft 365 Copilot",
+        "vscode": "VS Code / GitHub Copilot",
+        "other": "Other"
+      }
+    },
+    "mcpServer.clients.app_id": {
+      "label": "Application ID of the application",
+      "note": "The Application ID the application uses to ask Entra for the login (the token's azp)."
+    },
+    "mcpServer.clients.enabled": {
+      "label": "Authorised",
+      "help": "Off: this application can no longer call the assistant, even with a valid login."
+    },
+    "mcpServer.tools": {
+      "label": "Tools offered"
+    },
+    "mcpServer.tools.ask_assistant": {
+      "label": "Ask the assistant",
+      "note": "The same pipeline as the chat: sources, guards, action rules, approvals and log."
+    },
+    "mcpServer.tools.request_status": {
+      "label": "Request status",
+      "note": "See whether an action requested over MCP is waiting for approval, approved or executed. Only the person's own requests."
+    },
+    "mcpServer.tools.queue_read": {
+      "label": "Read the queue",
+      "note": "List and open queue items with the permissions the person has in /fila. Never decides or approves."
+    },
     "agentic.enabled": {
       "label": "Agent tasks",
       "help": "Turns on the agents that work on their own in the queues and the step list in the chat. Turning it off pauses the queue agents at their next step; they carry on when turned back on. Already-approved work finishes.",

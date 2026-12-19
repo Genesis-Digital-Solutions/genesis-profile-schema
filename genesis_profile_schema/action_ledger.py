@@ -197,10 +197,32 @@ CHAIN_FIELDS_V3 = CHAIN_FIELDS_V2 + ("effect_digest", "why_digest")
 #: e o que o core fez). O mesmo `params_digest` da entrada liga o VALOR; este campo
 #: liga a ORIGEM e o motivo da aprovação. O registo e o sal vivem na parte apagável
 #: (`provenance`, `salt.provenance`). `None` quando a entrada não tem achados.
-CHAIN_V = 4
 CHAIN_FIELDS_V4 = CHAIN_FIELDS_V3 + ("provenance_digest",)
-_FIELDS_BY_VERSION = {None: CHAIN_FIELDS, 2: CHAIN_FIELDS_V2, 3: CHAIN_FIELDS_V3,
-                      CHAIN_V: CHAIN_FIELDS_V4}
+
+#: Cadeia v5 (v0.1.218, 19 Dez 2026 — passo 13 do épico «Agente colega», o bot como
+#: servidor MCP): cada entrada NOVA leva `via` — POR ONDE chegou o pedido de uma
+#: pessoa, quando não foi pelo chat do próprio cliente: `mcp:<cliente>` (o id curto do
+#: cliente MCP autorizado no perfil, `mcpServer.clients[].id`) e, no 13B, `a2a:<agente>`.
+#: Em CLARO na cadeia: é o nome de uma aplicação do cliente (Claude, Copilot Studio…),
+#: nunca de uma pessoa, e a prova tem de o mostrar a um terceiro. `None` no chat, na
+#: fila, na voz e nas tarefas do agente.
+CHAIN_V = 5
+CHAIN_FIELDS_V5 = CHAIN_FIELDS_V4 + ("via",)
+_FIELDS_BY_VERSION = {None: CHAIN_FIELDS, 2: CHAIN_FIELDS_V2, 3: CHAIN_FIELDS_V3, 4: CHAIN_FIELDS_V4,
+                      CHAIN_V: CHAIN_FIELDS_V5}
+
+#: Os canais de fora que podem aparecer em `via` (lista FECHADA) e a forma do valor.
+VIA_CHANNELS = ("mcp", "a2a")
+VIA_RE = re.compile(r"(?:mcp|a2a):[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?")   # usar com `fullmatch`
+
+
+def via_value(channel: Any, client: Any) -> Optional[str]:
+    """`<canal>:<cliente>` pronto para a cadeia, ou None se algum dos dois não tiver a forma certa (nunca um valor
+    meio validado na cadeia: o que não bate fica de fora e quem chama regista-o)."""
+    if not isinstance(channel, str) or not isinstance(client, str) or channel not in VIA_CHANNELS:
+        return None
+    v = f"{channel}:{client}"
+    return v if VIA_RE.fullmatch(v) else None
 
 #: Todos os campos de cadeia de TODAS as versões — o que uma leitura com projeção
 #: (verificar, provar) tem de pedir. Projetar com uma lista antiga parte as entradas

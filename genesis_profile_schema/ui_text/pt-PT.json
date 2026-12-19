@@ -850,6 +850,67 @@
         "off": "Desligado"
       }
     },
+    "mcpServer": {
+      "label": "Assistente por MCP",
+      "help": "Deixa as ferramentas de IA da organização (Claude, ChatGPT, Copilot Studio, M365 Copilot) perguntar ao assistente, cada pessoa com o seu login e com as mesmas regras do chat."
+    },
+    "mcpServer.enabled": {
+      "label": "Assistente por MCP ligado",
+      "help": "Ligado: as aplicações autorizadas podem chamar o assistente com o login de cada pessoa. Ações pedidas por essa via vão sempre para aprovação. Desligado: ninguém liga por MCP.",
+      "note": "Por frente: /mcp é a frente principal e /mcp/<slug> cada frente. Sem a app do Entra (app_id) o servidor fica fechado mesmo ligado."
+    },
+    "mcpServer.app_id": {
+      "label": "App MCP no Entra (Application ID)",
+      "note": "A app própria do servidor MCP no tenant do cliente (tokens v2, Application ID URI = o endereço MCP, scope mcp.access). Nunca a app do chat web. Criada pelo Studio. Só o perfil principal conta."
+    },
+    "mcpServer.clients": {
+      "label": "Aplicações autorizadas",
+      "help": "As aplicações que podem chamar o assistente por MCP. Uma aplicação que não esteja aqui, ou que esteja desligada, é recusada.",
+      "note": "Só o perfil principal conta: numa variante esta lista é ignorada (a frente só liga ou desliga)."
+    },
+    "mcpServer.clients.id": {
+      "label": "Identificador",
+      "note": "Minúsculas, dígitos e «-»: o nome da aplicação (ex.: claude, copilot-studio), nunca o de uma pessoa. Fica no registo das ações como via mcp:<id>, em claro e para sempre. Não mudar depois de usado."
+    },
+    "mcpServer.clients.label": {
+      "label": "Nome",
+      "help": "O nome da aplicação, como aparece nos registos e nos ecrãs."
+    },
+    "mcpServer.clients.kind": {
+      "label": "Tipo de aplicação",
+      "help": "Que ferramenta é. Decide os passos de configuração que o Studio mostra.",
+      "options": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "copilot_studio": "Copilot Studio",
+        "m365_copilot": "Microsoft 365 Copilot",
+        "vscode": "VS Code / GitHub Copilot",
+        "other": "Outra"
+      }
+    },
+    "mcpServer.clients.app_id": {
+      "label": "Application ID da aplicação",
+      "note": "O Application ID com que a aplicação pede o login ao Entra (o azp do token)."
+    },
+    "mcpServer.clients.enabled": {
+      "label": "Autorizada",
+      "help": "Desligada: esta aplicação deixa de conseguir chamar o assistente, mesmo com login válido."
+    },
+    "mcpServer.tools": {
+      "label": "Ferramentas oferecidas"
+    },
+    "mcpServer.tools.ask_assistant": {
+      "label": "Perguntar ao assistente",
+      "note": "O mesmo pipeline do chat: fontes, guardas, regras das ações, aprovações e registo."
+    },
+    "mcpServer.tools.request_status": {
+      "label": "Estado de um pedido",
+      "note": "Ver se uma ação pedida por MCP está à espera de aprovação, aprovada ou executada. Só os pedidos da própria pessoa."
+    },
+    "mcpServer.tools.queue_read": {
+      "label": "Ler a fila",
+      "note": "Listar e abrir itens da fila com as permissões que a pessoa tem na /fila. Nunca decide nem aprova."
+    },
     "agentic.enabled": {
       "label": "Tarefas do agente",
       "help": "Liga os agentes que trabalham sozinhos nas filas e a lista de passos no chat. Desligar põe os agentes das filas em pausa no passo seguinte; voltam a andar quando se liga. O que já foi aprovado termina.",

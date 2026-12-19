@@ -104,7 +104,7 @@ V4 = dict(V3, chain_v=4, provenance_digest=al.salted_digest("s", REC))
 
 
 def test_v4_acrescenta_um_campo_e_mistas_verificam():
-    assert al.CHAIN_V == 4
+    assert al.CHAIN_V >= 4
     assert al.CHAIN_FIELDS_V4 == al.CHAIN_FIELDS_V3 + ("provenance_digest",)
     assert "provenance_digest" in al.CHAIN_FIELDS_ALL
     assert "provenance" in al.ERASABLE_FIELDS

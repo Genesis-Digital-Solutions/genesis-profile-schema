@@ -855,6 +855,7 @@
  "mcp.servers[].tool_prefix",
  "mcp.servers[].trusted",
  "mcp.servers[].url",
+ "mcpServer",
  "memory",
  "memory.about_me_enabled",
  "memory.about_me_max_chars",
