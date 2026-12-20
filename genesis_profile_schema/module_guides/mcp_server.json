@@ -46,9 +46,27 @@
         "mcpServer.clients"
       ],
       "when": {
-        "pt": "Só no perfil principal, no máximo 20. O identificador nunca é o nome de uma pessoa. Sem nenhuma aplicação ligada, o servidor fica fechado.",
-        "en": "Main profile only, at most 20. The identifier is never the name of a person. With no enabled application, the server stays closed."
-      }
+        "pt": "Só no perfil principal, no máximo 20. O identificador nunca é o nome de uma pessoa. Sem nenhuma aplicação ligada, o servidor fica fechado. Quando não se sabe o ID de uma aplicação, o administrador do cliente (ou alguém, depois do consentimento dele) tenta ligá-la uma vez: o servidor recusa-a e regista o ID, e o assistente do Studio mostra as aplicações recusadas e se já estão na lista. Autorizar uma aplicação deixa-a chamar o assistente em nome de quem a usa: confirma com o cliente que aplicação é antes de a pôr na lista.",
+        "en": "Main profile only, at most 20. The identifier is never the name of a person. With no enabled application, the server stays closed. When the ID of an application is not known, the client's administrator (or someone, after their consent) tries to connect it once: the server refuses it and records the ID, and the Studio assistant shows the refused applications and whether they are already on the list. Authorising an application lets it call the assistant on behalf of whoever uses it: confirm with the client which application it is before adding it to the list."
+      },
+      "examples": [
+        {
+          "pt": "Claude (web, desktop, Team, Enterprise): por omissão entra por CIMD. No 1.º login o Entra cria no tenant do cliente uma aplicação para o Claude, que o administrador consente; o ID dela só se conhece depois dessa 1.ª tentativa, que é recusada, e é esse o ID a autorizar. O CIMD do Entra está em pré-visualização: em produção, prefere «Your own OAuth client» no Claude, com uma app do cliente no tenant dele (redirect https://claude.ai/api/mcp/auth_callback, permissão mcp.access da app MCP consentida pelo administrador); o ID é o dessa app.",
+          "en": "Claude (web, desktop, Team, Enterprise): by default it signs in with CIMD. On the first sign-in Entra creates an application for Claude in the client's tenant, which the administrator consents to; its ID is only known after that first attempt, which is refused, and that is the ID to authorise. Entra's CIMD is in preview: in production, prefer «Your own OAuth client» in Claude, with a client app in their tenant (redirect https://claude.ai/api/mcp/auth_callback, the MCP app's mcp.access permission consented by the administrator); the ID is that app's."
+        },
+        {
+          "pt": "Claude Code: também por CIMD, como o Claude. Em alternativa, uma app registada pelo cliente com o redirect http://localhost:<porta>/callback na plataforma «Aplicações móveis e de ambiente de trabalho» (cliente público, sem segredo), e no Claude Code o client ID dela com essa porta; o ID a autorizar é o dessa app.",
+          "en": "Claude Code: also with CIMD, like Claude. Alternatively, an app the client registers with the redirect http://localhost:<port>/callback on the «Mobile and desktop applications» platform (public client, no secret), and in Claude Code its client ID with that port; the ID to authorise is that app's."
+        },
+        {
+          "pt": "Copilot Studio: autenticação OAuth 2.0, opção «Manual» (as outras dependem de registo dinâmico, que o Entra não tem). Usa uma app registada pelo cliente no tenant dele, com o URL de callback que o Copilot Studio mostra e a permissão mcp.access da app MCP; o client ID e o segredo ficam no Copilot Studio, nunca no Studio. O scope é o endereço MCP seguido de /mcp.access. O ID a autorizar é o dessa app; para A2A, liga também a coluna A2A.",
+          "en": "Copilot Studio: OAuth 2.0 authentication, «Manual» option (the others rely on dynamic registration, which Entra does not have). It uses an app the client registers in their tenant, with the callback URL Copilot Studio shows and the mcp.access permission of the MCP app; the client ID and the secret stay in Copilot Studio, never in the Studio. The scope is the MCP address followed by /mcp.access. The ID to authorise is that app's; for A2A, also turn on the A2A column."
+        },
+        {
+          "pt": "Visual Studio Code (GitHub Copilot): entra com uma aplicação da própria Microsoft, não com uma do cliente, e não usa CIMD. O ID a autorizar é o que o servidor regista na 1.ª tentativa, feita depois de o administrador do cliente consentir o acesso a mcp.access.",
+          "en": "Visual Studio Code (GitHub Copilot): it signs in with an application of Microsoft itself, not one of the client, and does not use CIMD. The ID to authorise is the one the server records on the first attempt, made after the client's administrator consents to the mcp.access access."
+        }
+      ]
     },
     {
       "key": "enable",
