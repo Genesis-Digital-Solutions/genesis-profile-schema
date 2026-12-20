@@ -94,5 +94,22 @@
         "en": "When the organisation wants an agent on another platform to hand work to the assistant. Per front, like MCP. Each application must be authorised for A2A (being authorised for MCP is not enough). Only people with a sign-in in the client's tenant, including guests from other organisations; agents without a person are refused. Needs a client backend that already has the assistant over A2A."
       }
     }
+  ],
+  "links": [
+    {
+      "key": "login",
+      "direction": "in",
+      "module": "auth",
+      "path": "frontend.auth.tenantId",
+      "title": {
+        "pt": "Login do chat em Microsoft Entra",
+        "en": "Chat sign-in with Microsoft Entra"
+      },
+      "purpose": {
+        "pt": "O servidor MCP e o A2A só aceitam tokens emitidos pelo tenant do emissor principal do chat: tem de ser Microsoft Entra (não External ID), com o ID do tenant em GUID (não o domínio) e a API do login (apiScopes) preenchida, ou um emissor principal Entra na lista de emissores. Sem um login Entra, o servidor fica fechado. O login não tem de ser obrigatório no chat.",
+        "en": "The MCP server and A2A only accept tokens issued by the tenant of the chat's main issuer: it must be Microsoft Entra (not External ID), with the tenant ID as a GUID (not the domain) and the sign-in API (apiScopes) filled in, or a main Entra issuer in the issuers list. Without an Entra sign-in, the server stays closed. Sign-in does not have to be required in the chat."
+      },
+      "required": true
+    }
   ]
 }

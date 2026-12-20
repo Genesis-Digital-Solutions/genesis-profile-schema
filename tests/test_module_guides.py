@@ -420,10 +420,23 @@ def test_pre_requisitos_verificados_no_produto():
     req = {(g["module"], l["key"]) for g in mg.list_guides() for l in g["links"] if l.get("required")}
     for pair in [("doc_verification", "tool"), ("doc_verification", "workspace"), ("doc_verification", "login"),
                  ("retrieval", "kb_tool"), ("audio", "tool"), ("cv_screening", "workspace"), ("cv_screening", "tool"),
-                 ("capture", "tool")]:
+                 ("capture", "tool"), ("mcp_server", "login")]:
         assert pair in req
     assert ("cv_screening", "login") not in req
     assert all(l["direction"] == "in" for g in mg.list_guides() for l in g["links"] if l.get("required"))
+
+
+def test_mcp_server_precisa_do_login_entra():
+    """v0.1.221 (20 Dez 2026): o servidor MCP e o A2A só abrem com o emissor principal do chat em Entra, tenant em GUID
+    (core `agent_gateway/config.py` `_primary_provider`); sem a ligação, o `plan_client_setup` não puxava o `auth`.
+    Sem `expects`: o core não lê o `frontend.auth.mode` para isto (não precisa do modo `required`)."""
+    login = {l["key"]: l for l in mg.links_for("mcp_server")}["login"]
+    assert (login["direction"], login["module"], login["path"]) == ("in", "auth", "frontend.auth.tenantId")
+    assert login["required"] is True and "expects" not in login
+    for lang in ("pt", "en"):
+        assert "Entra" in login["purpose"][lang] and "GUID" in login["purpose"][lang]
+    seen_from_auth = [l for l in mg.links_for("auth") if l["key"] == "login" and l["module"] == "mcp_server"]
+    assert len(seen_from_auth) == 1 and seen_from_auth[0]["direction"] == "out"
 
 
 def test_pre_requisito_vem_antes_de_quem_o_recebe():
