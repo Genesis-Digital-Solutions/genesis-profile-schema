@@ -91,13 +91,16 @@ OUTCOMES: Dict[str, str] = {
 #: Mecanismo de correção de uma linha da matriz.
 CORRECTIONS = ("aperfeicoamento", "aperfeicoamento_cpa", "notificacao_unica", "nenhuma")
 
-#: Motivos de escalamento (um por regra «escalar sempre» das instruções e os do anexo das consultas).
+#: Motivos de escalamento (um por regra «escalar sempre» das instruções e os do anexo das consultas). Só se
+#: ACRESCENTA ao fim (o core recusa um motivo fora do tuplo; um core antigo nunca emite um motivo novo).
+#: `correction_pending`: o pedido de elementos (CPA, art. 117.º) está registado e ainda sem resposta.
 ESCALATION_REASONS = (
     "outcome_needs_human", "form_doubt", "matrix_missing", "matrix_to_confirm", "complex_legitimacy",
     "contradictory_docs", "waiver_unassessable", "complexity_extension", "unreadable_file", "cp_deadline_fault",
     "deadline_near", "successive_control_near", "start_works_incomplete", "pre_regime", "late_or_wrong_process",
     "conditional_doc_unclear", "no_letter_template", "forgery_signs", "other_technician", "registration_suspended",
     "site_down", "data_missing", "designation_equivalence", "insufficient_signatures_unclear", "manifest_violation",
+    "correction_pending",
 )
 
 #: De onde vêm os factos de uma condição. Uma condição só pode falar destes (o core achata os factos lidos assim).

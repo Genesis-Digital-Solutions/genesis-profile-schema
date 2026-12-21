@@ -78,6 +78,9 @@ def test_vocabularios_fechados_e_coerentes():
     assert [c for c, k in OUTCOMES.items() if k == "review"] == ["escalar"]
     assert outcome_kind("prosseguir") == "positive" and outcome_kind("nao_existe") is None
     assert len(set(ESCALATION_REASONS)) == len(ESCALATION_REASONS)
+    # v0.1.222: à espera da correção do requerente (C4a, Q5) — só se acrescenta ao fim, nunca se reordena.
+    assert ESCALATION_REASONS[-1] == "correction_pending"
+    assert ESCALATION_REASONS[:2] == ("outcome_needs_human", "form_doubt")
     # «Não sei» tem sempre um valor próprio que não é verde.
     assert "nao_verificavel" in QUERY_RESULTS and "escalar" in QUERY_RESULTS
     assert "positive" not in CONSEQUENCE_KINDS and "review" not in CONSEQUENCE_KINDS
