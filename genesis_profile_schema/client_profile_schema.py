@@ -3225,6 +3225,10 @@ class ProfileReviewQueueGate(BaseModel):
     # (profile_field_promote → 422 schema_validation_failed) nem gravar
     # variantes — com um erro em `gates.0.when` que ninguém associava à causa.
     when: Union[str, List[str]] = ""
+    # O nome da verificação em linguagem corrente (v0.1.223, 21 Dez 2026), como o `label` dos estados e das ações:
+    # «Confirmar o cliente no ERP». Só apresentação (o desenho do fluxo e a recusa sem mensagem da tool); o motor
+    # nunca decide por ele. Vazio = tudo como antes.
+    label: str = ""
     call: Optional[Dict[str, Any]] = None    # {server, tool, mapping, writes}
     decide: Optional[Dict[str, str]] = None  # resultado → consequência
 

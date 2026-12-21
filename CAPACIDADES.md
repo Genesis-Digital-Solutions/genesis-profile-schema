@@ -721,7 +721,9 @@ um campo removido do modelo continua a viver no blob sem dar erro.
   rótulos por língua, tipo, ordem/grupo, `editable`/`hidden`/`required`. Sem
   `fields` a fila fica igual. Consumidores: core `review_queue_spec` (passa-os no
   `to_public`) + validação do payload editado; fecore detalhe da `/fila`; Studio
-  editor de campos da tab Filas. `reviewQueues.{fila}.sla` (v0.1.77) é
+  editor de campos da tab Filas. `reviewQueues.{fila}.gates[].label` (v0.1.223): o
+  nome da verificação em linguagem corrente, texto simples como o dos estados e das
+  ações; só apresentação. `reviewQueues.{fila}.sla` (v0.1.77) é
   interno como o resto da fila; o `calendar` (v0.1.77, raiz, `Optional` — um
   perfil sem ele fica com `calendar: null` no blob validado — o `to_blob_dict`
   não omite nulos, e o core e o Studio tratam null como ausente; quem escreve
