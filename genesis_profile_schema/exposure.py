@@ -580,6 +580,7 @@ EXPOSURE: Dict[str, str] = {
     "voice.transfer_summary_emails": _W,
     "voice.transfer_summary_to_queue": _W,
     "voice.voice": _W,
+    "voice.phone_voice": _R,  # ha vozes da Azure mais caras: escolhe-se com a Genesis
     "voice.web.enabled": _R,
     # voice.web.engine / live_deployment — motor do widget (v0.1.68): infra
     # nossa (deployment, regiao, quota, fallback), nao e escolha do cliente.

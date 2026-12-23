@@ -46,10 +46,11 @@
         "en": "Voice, greeting and instructions"
       },
       "purpose": {
-        "pt": "A voz (10 vozes do Realtime), a saudação por língua ativa do frontend e as instruções próprias deste cliente, que se juntam à base embutida. A abertura leva sempre o aviso de IA escrito pelo sistema, seguido da saudação.",
-        "en": "The voice (10 Realtime voices), the greeting per enabled frontend language and this client's own instructions, which add to the built-in base. The opening always carries the AI notice written by the system, followed by the greeting."
+        "pt": "A voz do telefone (vozes de português de Portugal), a voz do site (10 vozes do Realtime), a saudação por língua ativa do frontend e as instruções próprias deste cliente, que se juntam à base embutida. A abertura leva sempre o aviso de IA escrito pelo sistema, seguido da saudação.",
+        "en": "The phone voice (European Portuguese voices), the site voice (10 Realtime voices), the greeting per enabled frontend language and this client's own instructions, which add to the built-in base. The opening always carries the AI notice written by the system, followed by the greeting."
       },
       "essential": [
+        "voice.phone_voice",
         "voice.voice",
         "voice.greeting"
       ],

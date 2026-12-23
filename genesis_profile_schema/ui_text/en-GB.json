@@ -3711,6 +3711,10 @@
     "voice.voice": {
       "label": "Assistant voice"
     },
+    "voice.phone_voice": {
+      "label": "Phone voice",
+      "help": "The voice that answers phone calls. The voice of the conversation on the site is chosen separately."
+    },
     "voice.agent": {
       "label": "Full assistant by voice",
       "help": "When on, voice (phone and site) can hand a question to the full assistant — the same one as the chat, with all its tools and checks — and read the answer aloud. Without it, voice answers only from the direct knowledge-base search and requests."

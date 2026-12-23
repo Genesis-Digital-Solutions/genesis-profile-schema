@@ -1019,6 +1019,7 @@
  "voice.instructions",
  "voice.kb_top_n",
  "voice.language",
+ "voice.phone_voice",
  "voice.queue",
  "voice.recording",
  "voice.recording.channels",

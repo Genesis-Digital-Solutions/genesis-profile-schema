@@ -3008,6 +3008,10 @@ class ProfileVoice(BaseModel):
     enabled: bool = False
     deployment: str = ""          # ex.: gpt-realtime-2.1-mini
     voice: str = "marin"
+    # Voz do TELEFONE (v0.1.224, 23 Dez 2026): uma voz da Azure Speech (`pt-PT-RaquelNeural`). A `voice`
+    # acima é a do site: as duas não se trocam (nenhuma serve no canal da outra). Vazio = a predefinida
+    # do core. Um nome fora da forma é ignorado pelo core, nunca impede a chamada nem o perfil.
+    phone_voice: str = ""
     language: str = "pt-PT"
     # Saudação da primeira fala. Desde a v0.1.66 (22 Set 2026) aceita o mapa
     # i18n `{lang: texto}` como `welcomeMessage` — a sessão de voz do widget

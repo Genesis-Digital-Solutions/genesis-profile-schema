@@ -3711,6 +3711,10 @@
     "voice.voice": {
       "label": "Voz do assistente"
     },
+    "voice.phone_voice": {
+      "label": "Voz do telefone",
+      "help": "A voz que atende as chamadas telefónicas. A voz da conversa no site escolhe-se à parte."
+    },
     "voice.agent": {
       "label": "Agente completo por voz",
       "help": "Quando ligado, a voz (telefone e site) pode entregar uma pergunta ao assistente completo — o mesmo do chat, com todas as suas ferramentas e verificações — e ler a resposta em voz. Sem isto, a voz responde só com a pesquisa direta na base de conhecimento e os pedidos."
