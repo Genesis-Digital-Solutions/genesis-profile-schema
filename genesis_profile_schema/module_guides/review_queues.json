@@ -38,8 +38,8 @@
         "en": "Citizen requests"
       },
       "description": {
-        "pt": "Pedidos registados pelo assistente (telefone ou chat), triados pela equipa, tratados e resolvidos, com aviso por SMS a quem pediu.",
-        "en": "Requests logged by the assistant (phone or chat), triaged by the team, handled and resolved, with an SMS to the requester."
+        "pt": "Pedidos registados pelo assistente (telefone ou chat), triados pela equipa, tratados e resolvidos, com aviso por SMS ou email a quem pediu.",
+        "en": "Requests logged by the assistant (phone or chat), triaged by the team, handled and resolved, with an SMS or email to the requester."
       },
       "when": {
         "pt": "Atendimento ao público: ocorrências, pedidos de serviço, reclamações que alguém tem de encaminhar e acompanhar.",

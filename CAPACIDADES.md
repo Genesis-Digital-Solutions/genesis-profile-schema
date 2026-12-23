@@ -721,7 +721,9 @@ um campo removido do modelo continua a viver no blob sem dar erro.
   rótulos por língua, tipo, ordem/grupo, `editable`/`hidden`/`required`. Sem
   `fields` a fila fica igual. Consumidores: core `review_queue_spec` (passa-os no
   `to_public`) + validação do payload editado; fecore detalhe da `/fila`; Studio
-  editor de campos da tab Filas. `reviewQueues.{fila}.gates[].label` (v0.1.223): o
+  editor de campos da tab Filas. `reviewQueues.{fila}.notifications[]` aceita `channel: "email"` (v0.1.225): `to` é `requester` e/ou um dado do
+  pedido (`QUEUE_EMAIL_TO_RE`), `subject` numa linha até 150 e `text` até 4000; o SMS fica como estava. Um core com um
+  schema anterior recusa o perfil inteiro. `reviewQueues.{fila}.gates[].label` (v0.1.223): o
   nome da verificação em linguagem corrente, texto simples como o dos estados e das
   ações; só apresentação. `reviewQueues.{fila}.sla` (v0.1.77) é
   interno como o resto da fila; o `calendar` (v0.1.77, raiz, `Optional` — um

@@ -3207,12 +3207,34 @@ class ProfileReviewQueueAction(BaseModel):
     label: str = ""
 
 
+#: Para onde vai um email da fila: `requester` (quem fez o pedido, pelo login ou por um email de remetente provado), um dado
+#: do pedido, ou os dois por ordem (`requester,payload.email`: o dado só quando não se sabe quem pediu).
+QUEUE_EMAIL_TO_RE = re.compile(r"(?:requester(?:,payload(?:\.[A-Za-z0-9_-]{1,80}){1,6})?|payload(?:\.[A-Za-z0-9_-]{1,80}){1,6})")
+QUEUE_EMAIL_SUBJECT_MAX = 150
+QUEUE_EMAIL_TEXT_MAX = 4000
+
+
 class ProfileReviewQueueNotification(BaseModel):
+    """Uma mensagem a quem fez o pedido. `email` desde a v0.1.225 (`subject` e `to` próprios): um core anterior recusa o
+    canal, por isso o Studio só o grava num core que anuncie `queue_notify_email`."""
     model_config = ConfigDict(extra="allow")
     when: str = ""                 # "create" ou id de uma ação
-    channel: Literal["sms", "whatsapp"] = "sms"
-    to: str = ""                   # dot-path (ex.: payload.citizen.telefone)
+    channel: Literal["sms", "whatsapp", "email"] = "sms"
+    to: str = ""                   # dot-path (ex.: payload.citizen.telefone); num email, ver QUEUE_EMAIL_TO_RE
+    subject: str = ""              # só no email; vazio = o assunto do core
     text: str = ""
+
+    @model_validator(mode="after")
+    def _email(self):
+        if self.channel != "email":
+            return self
+        if not QUEUE_EMAIL_TO_RE.fullmatch(self.to):
+            raise ValueError("num email, `to` é `requester`, um dado do pedido (`payload.…`) ou os dois por essa ordem")
+        if len(self.subject) > QUEUE_EMAIL_SUBJECT_MAX or any(ord(c) < 32 for c in self.subject):
+            raise ValueError(f"o assunto vai até {QUEUE_EMAIL_SUBJECT_MAX} carateres, numa só linha")
+        if len(self.text) > QUEUE_EMAIL_TEXT_MAX:
+            raise ValueError(f"o texto do email vai até {QUEUE_EMAIL_TEXT_MAX} carateres")
+        return self
 
 
 class ProfileReviewQueueGate(BaseModel):
