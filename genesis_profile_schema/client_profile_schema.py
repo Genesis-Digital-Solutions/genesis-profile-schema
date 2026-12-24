@@ -1448,7 +1448,9 @@ class ProfileMCPSigning(BaseModel):
 #: Nomes de servidor RESERVADOS (v0.1.174, passo 6 do épico): `contact` é o das ferramentas nativas do agente
 #: (`contact.ask`/`contact.tell` no passo do agente, no mandato e nas regras de ação) — um servidor MCP com esse nome
 #: confundia as duas coisas (uma regra «permitir» de um dava o outro). Verificado na frota a 19 Nov 2026: nenhum.
-RESERVED_MCP_SERVER_NAMES = frozenset({"contact"})
+#: `calendar` (v0.1.226, passo 10 F4): o das ações da agenda Microsoft 365 (`agentic_calendar.CALENDAR_ACTIONS`).
+#: Verificado a 23 Dez 2026 nos 24 perfis legíveis da frota: nenhum.
+RESERVED_MCP_SERVER_NAMES = frozenset({"contact", "calendar"})
 
 #: Chaves de `reviewQueues` reservadas (2 Dez 2026): `routine` é o prefixo dos principais das rotinas no core.
 RESERVED_QUEUE_KEYS = frozenset({"routine"})
@@ -1464,7 +1466,8 @@ class ProfileMCPServer(BaseModel):
     @classmethod
     def _name_not_reserved(cls, v: str) -> str:
         if str(v or "").strip().lower() in RESERVED_MCP_SERVER_NAMES:
-            raise ValueError("nome reservado: «contact» é o das ferramentas de contacto do agente — escolha outro")
+            raise ValueError("nome reservado: «contact» e «calendar» são os das ferramentas de contacto e da agenda do "
+                             "agente — escolha outro")
         return v
     url: str = Field(..., min_length=1)
     auth: ProfileMCPAuth = Field(default_factory=ProfileMCPAuth)

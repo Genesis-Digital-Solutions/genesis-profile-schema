@@ -247,15 +247,17 @@
         "en": "Agent calendar"
       },
       "purpose": {
-        "pt": "Que servidor MCP dá a agenda (um com o papel «Agenda»), o horário de trabalho e quantos horários livres o agente propõe numa conversa com o campo «Horário da agenda». Depois de a pessoa escolher, a ferramenta book_meeting marca esse horário na agenda do colega por quem a tarefa age.",
-        "en": "Which MCP server gives the calendar (one with the «Calendar» role), the working hours and how many free times the agent offers in a conversation with the «Calendar time» field. Once the person picks one, the book_meeting tool books that time in the calendar of the team member the task acts for."
+        "pt": "De onde vem a agenda (um servidor MCP com o papel «Agenda» ou o Microsoft 365 do cliente), o horário de trabalho e quantos horários livres o agente propõe numa conversa com o campo «Horário da agenda». Depois de a pessoa escolher, a ferramenta book_meeting marca esse horário na agenda do colega por quem a tarefa age.",
+        "en": "Where the calendar comes from (an MCP server with the «Calendar» role or the client's Microsoft 365), the working hours and how many free times the agent offers in a conversation with the «Calendar time» field. Once the person picks one, the book_meeting tool books that time in the calendar of the team member the task acts for."
       },
       "essential": [
-        "agentic.calendar.server",
+        "agentic.calendar.provider",
         "agentic.calendar.hours.start",
         "agentic.calendar.hours.end"
       ],
       "advanced": [
+        "agentic.calendar.server",
+        "agentic.calendar.control_mailbox",
         "agentic.calendar.hours.business_days_only",
         "agentic.calendar.duration_minutes",
         "agentic.calendar.slots",
@@ -263,8 +265,8 @@
         "agentic.calendar.min_notice_hours"
       ],
       "when": {
-        "pt": "Ordem: o papel «Agenda» num servidor de confiança, esta agenda, o campo «Horário da agenda» num formulário, a ferramenta de criar o evento no passo do agente e, com as regras de ação ligadas, uma regra «Permitir» (ou «Confirmar» com a autorização permanente do colega a cobrir a ação; «Aprovar» não serve). Fora do horário a marcação espera. O agente do Studio verifica tudo isto no get_channels, mas nunca grava estes valores.",
-        "en": "Order: the «Calendar» role on a trusted server, this calendar, the «Calendar time» field in a form, the create-event tool in the agent step and, with action rules switched on, an «Allow» rule (or «Confirm» with the team member's standing authorisation covering the action; «Approve» does not work). Outside working hours the booking waits. The Studio agent checks all of this in get_channels, but never writes these values."
+        "pt": "Ordem: o papel «Agenda» num servidor de confiança (ou, no Microsoft 365, a ligação do cliente, o acesso limitado no Exchange e a caixa de controlo), esta agenda, o campo «Horário da agenda» num formulário, a ferramenta de criar o evento no passo do agente e, com as regras de ação ligadas, uma regra «Permitir» (ou «Confirmar» com a autorização permanente do colega a cobrir a ação; «Aprovar» não serve). Fora do horário a marcação espera. O agente do Studio verifica tudo isto no get_channels, mas nunca grava estes valores.",
+        "en": "Order: the «Calendar» role on a trusted server (or, for Microsoft 365, the client connection, the access limited in Exchange and the control mailbox), this calendar, the «Calendar time» field in a form, the create-event tool in the agent step and, with action rules switched on, an «Allow» rule (or «Confirm» with the team member's standing authorisation covering the action; «Approve» does not work). Outside working hours the booking waits. The Studio agent checks all of this in get_channels, but never writes these values."
       }
     },
     {

@@ -122,6 +122,9 @@ def test_agenda_do_agente_no_perfil_e_ausente_igual():
 
 @pytest.mark.parametrize("raw", [
     {}, {"server": ""}, {"server": "crm x"}, {"server": "crm", "provider": "graph"},
+    {"server": "crm", "provider": "google"}, {"provider": "graph"}, {"provider": "graph", "control_mailbox": ""},
+    {"provider": "graph", "control_mailbox": "geral"}, {"provider": "graph", "control_mailbox": "Geral <a@b.pt>"},
+    {"provider": "graph", "server": "crm"}, {"provider": "mcp", "control_mailbox": "a@b.pt"},
     {"server": "crm", "hours": {"start": "18:00", "end": "09:00"}}, {"server": "crm", "hours": {"start": "9h"}},
     {"server": "crm", "hours": {"start": "24:00"}}, {"server": "crm", "duration_minutes": 10},
     {"server": "crm", "duration_minutes": 241}, {"server": "crm", "slots": 1}, {"server": "crm", "slots": 6},
@@ -137,6 +140,39 @@ def test_agenda_do_agente_no_perfil_e_ausente_igual():
 def test_agenda_do_agente_invalida(raw):
     with pytest.raises(ValidationError):
         AgenticCalendar.model_validate(raw)
+
+
+def test_agenda_microsoft_365():
+    c = AgenticCalendar.model_validate({"provider": "graph", "control_mailbox": " Geral@Cliente.PT "})
+    assert c.server is None and c.control_mailbox == "geral@cliente.pt" and c.duration_minutes == 60
+    assert "server" not in c.model_dump(mode="json")
+
+
+def test_variante_que_muda_de_fornecedor_herda_o_campo_do_outro():
+    # Na fusão de uma Partilhada o campo do principal fica lá: sai, em vez de a variante ficar sem agenda.
+    both = {"server": "crm", "control_mailbox": "a@b.pt"}
+    g = AgenticCalendar.model_validate({"provider": "graph", **both})
+    assert g.server is None and g.control_mailbox == "a@b.pt" and "server" not in g.model_dump(mode="json")
+    m = AgenticCalendar.model_validate({"provider": "mcp", **both})
+    assert m.server == "crm" and "control_mailbox" not in m.model_dump(mode="json")
+
+
+def test_agenda_mcp_sai_sem_a_chave_nova():
+    # Um core anterior à v0.1.226 (`extra="forbid"`) recusava o perfil inteiro com `control_mailbox: null`.
+    assert set(AgenticCalendar.model_validate({"server": "crm"}).model_dump(mode="json")) == {
+        "provider", "server", "hours", "duration_minutes", "slots", "lookahead_days", "min_notice_hours"}
+
+
+def test_acoes_da_agenda_sao_de_um_nome_reservado():
+    from genesis_profile_schema import action_rules as ar
+    from genesis_profile_schema import agentic_calendar as ac
+    from genesis_profile_schema.client_profile_schema import RESERVED_MCP_SERVER_NAMES
+    assert ar.CALENDAR_ACTIONS == ac.CALENDAR_ACTIONS and ac.CALENDAR_SERVER in RESERVED_MCP_SERVER_NAMES
+    assert all(a.split(".", 1)[0] == ac.CALENDAR_SERVER for a in ac.CALENDAR_ACTIONS)
+    with pytest.raises(ValidationError):
+        ProfileMCPServer.model_validate(dict(SRV, name="Calendar"))
+    prof = {"actionRules": {"enabled": True, "rules": [{"id": "r1", "action": "calendar.create_event", "mode": "allow"}]}}
+    assert ar.UNKNOWN_SERVER not in [p["code"] for p in ar.action_rules_problems(prof)]
 
 
 # ── campo `slot` ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -166,6 +202,6 @@ def test_folhas_internas():
         assert EXPOSURE[f"mcp.servers.roles.calendar.free_busy.{leaf}"] == "internal"
     for leaf in ("tool", "start_param", "end_param", "title_param", "note_param", "id_field"):
         assert EXPOSURE[f"mcp.servers.roles.calendar.create_event.{leaf}"] == "internal"
-    for leaf in ("provider", "server", "hours.start", "hours.end", "hours.business_days_only", "duration_minutes",
+    for leaf in ("provider", "server", "control_mailbox", "hours.start", "hours.end", "hours.business_days_only", "duration_minutes",
                  "slots", "lookahead_days", "min_notice_hours"):
         assert EXPOSURE[f"agentic.calendar.{leaf}"] == "internal"

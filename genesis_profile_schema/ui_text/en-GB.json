@@ -1007,11 +1007,15 @@
     },
     "agentic.calendar.provider": {
       "label": "Calendar provider",
-      "help": "Where the calendar is. For now, an MCP server with the «Calendar» role; Microsoft 365 comes later."
+      "help": "Where the calendar is: an MCP server with the «Calendar» role or the client's Microsoft 365."
+    },
+    "agentic.calendar.control_mailbox": {
+      "label": "Control mailbox",
+      "help": "Only with Microsoft 365. The address of a client mailbox that stays outside the limit given to the application in Exchange. Before using the calendar, the assistant confirms that access to this mailbox is refused. If it is not, the application opens every mailbox and the calendar is not used. Choose a shared mailbox, never a person's."
     },
     "agentic.calendar.server": {
       "label": "Calendar server",
-      "help": "The name of the profile's MCP server that has the «Calendar» role."
+      "help": "Only with an MCP server: the name of the profile's server that has the «Calendar» role."
     },
     "agentic.calendar.hours": {
       "label": "Working hours",

@@ -848,6 +848,7 @@ EXPOSURE: Dict[str, str] = {
     # v0.1.207 (passo 10 F3, D6): a agenda do agente — a Genesis liga (como as conversas de qualificação).
     "agentic.calendar.provider": _I,
     "agentic.calendar.server": _I,
+    "agentic.calendar.control_mailbox": _I,
     "agentic.calendar.hours.start": _I,
     "agentic.calendar.hours.end": _I,
     "agentic.calendar.hours.business_days_only": _I,

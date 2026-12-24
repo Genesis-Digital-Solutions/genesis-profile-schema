@@ -170,6 +170,7 @@ CONTROL_OVERRIDES: Dict[str, str] = {
     "compliance.high_risk.oversight_procedure_url": URL,
     "compliance.annex_iv_doc_url": URL,
     "ingest.alerts.email": EMAIL,
+    "agentic.calendar.control_mailbox": EMAIL,
 
     # ── datas ────────────────────────────────────────────────────────────
     # `classified_at` e `annex_iv_generated_at` dizem "ISO datetime" no

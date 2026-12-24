@@ -121,6 +121,8 @@ INVALID_UNTRUSTED_MODE = "invalid_untrusted_mode"
 # cada pessoa de fora vai SEMPRE a aprovação (decisão D1 do Bruno): sem fila e aprovadores na regra, não sai.
 CONTACT_ACTIONS = ("contact.ask", "contact.tell")
 CONTACT_FIRST_WITHOUT_APPROVERS = "contact_first_without_approvers"
+# v0.1.226 (passo 10 F4): as ações da agenda Microsoft 365 também são de um nome reservado (`calendar`).
+CALENDAR_ACTIONS = ("calendar.free_busy", "calendar.create_event")
 # v0.1.180 (F-S173 do Studio, 25 Nov 2026): «Só nestes assistentes» (`rules[].variants`). Uma frente mal escrita
 # (`lojaa` em vez de `loja`) deixava a regra sem efeito em lado nenhum — FALHA ABERTA: na `loja` a ação ficava sem a
 # aprovação que o cliente pôs. Cada frente é `*` (todas), `_base` (só o principal) ou o slug de uma variante que o
@@ -553,7 +555,7 @@ def action_rules_problems(profile: Mapping[str, Any],
                 add(rid, code, ERROR)
 
             server = action.split(".", 1)[0] if "." in action else ""
-            if server and action not in CONTACT_ACTIONS:
+            if server and action not in CONTACT_ACTIONS and action not in CALENDAR_ACTIONS:
                 if server not in servers:
                     # Assinalado, nunca apagado: o servidor pode voltar.
                     add(rid, UNKNOWN_SERVER, WARNING)

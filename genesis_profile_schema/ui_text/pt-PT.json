@@ -1007,11 +1007,15 @@
     },
     "agentic.calendar.provider": {
       "label": "Fornecedor da agenda",
-      "help": "Onde está a agenda. Por agora, um servidor MCP com o papel «Agenda»; o Microsoft 365 chega depois."
+      "help": "Onde está a agenda: um servidor MCP com o papel «Agenda» ou o Microsoft 365 do cliente."
+    },
+    "agentic.calendar.control_mailbox": {
+      "label": "Caixa de controlo",
+      "help": "Só com o Microsoft 365. O endereço de uma caixa do cliente que fica fora do limite dado à aplicação no Exchange. Antes de usar a agenda, o assistente confirma que o acesso a esta caixa é recusado. Se não for, a aplicação abre todas as caixas e a agenda não se usa. Escolha uma caixa partilhada, nunca a de uma pessoa."
     },
     "agentic.calendar.server": {
       "label": "Servidor da agenda",
-      "help": "O nome do servidor MCP do perfil que tem o papel «Agenda»."
+      "help": "Só com um servidor MCP: o nome do servidor do perfil que tem o papel «Agenda»."
     },
     "agentic.calendar.hours": {
       "label": "Horário de trabalho",
