@@ -39,6 +39,64 @@
       ]
     },
     {
+      "key": "entity_type",
+      "level": "essential",
+      "title": {
+        "pt": "Tipo de entidade",
+        "en": "Entity type"
+      },
+      "purpose": {
+        "pt": "Escolha única entre entidade pública e privada. O prazo do registo de trabalho, a avaliação do interesse legítimo, os indicadores de Resultados, os emails da fila e o aviso das reuniões seguem-na.",
+        "en": "Single choice between public and private entity. The staff work record period, the legitimate interest assessment, the Results indicators, the queue emails and the meeting notice follow it."
+      },
+      "essential": [
+        "compliance.subject_regime.controller_type"
+      ],
+      "advanced": [
+        "compliance.subject_regime.special_case",
+        "compliance.subject_regime.rule_decisions"
+      ],
+      "decision": {
+        "key": "entity_type",
+        "question": {
+          "pt": "O cliente é uma entidade pública ou privada?",
+          "en": "Is the client a public or a private entity?"
+        },
+        "rule": {
+          "pt": "Quem o diz é o cliente. Enquanto não o confirmar, fica por confirmar: não é o mesmo que privada e os processos não se eliminam automaticamente. Uma empresa pública ou municipal é pública e uma concessionária é privada; nos dois casos, o caso especial assinala as regras a confirmar com a entidade. A suspensão da licença e a conservação de processos decidem-se à parte: numa pública ou numa concessionária, os processos não se eliminam automaticamente até haver uma decisão.",
+          "en": "The client says so. Until it is confirmed, it stays to be confirmed: this is not the same as private and cases are not deleted automatically. A public or municipal company is public and a concession holder is private; in both, the special case marks the rules to confirm with the entity. Licence suspension and case retention are decided separately: for a public entity or a concession holder, cases are not deleted automatically until there is a decision."
+        },
+        "options": [
+          {
+            "key": "public",
+            "title": {
+              "pt": "Pública",
+              "en": "Public"
+            },
+            "when": {
+              "pt": "Estado, autarquias e suas associações públicas, institutos públicos, universidades públicas, ordens profissionais, hospitais E.P.E. e empresas controladas por entidades públicas.",
+              "en": "The State, local authorities and their public associations, public institutes, public universities, professional orders, public hospitals and companies controlled by public entities."
+            }
+          },
+          {
+            "key": "private",
+            "title": {
+              "pt": "Privada",
+              "en": "Private"
+            },
+            "when": {
+              "pt": "Empresas, associações, fundações e outras entidades de direito privado.",
+              "en": "Companies, associations, foundations and other entities governed by private law."
+            }
+          }
+        ]
+      },
+      "when": {
+        "pt": "Antes de o cliente usar dados reais. Uma variante partilhada segue o principal; uma variante separada de outro cliente tem o seu tipo e nunca herda.",
+        "en": "Before the client uses real data. A shared variant follows the main profile; a separate variant of another client has its own type and never inherits."
+      }
+    },
+    {
       "key": "classification",
       "level": "essential",
       "title": {
@@ -207,12 +265,11 @@
         "en": "Staff and outside people"
       },
       "purpose": {
-        "pt": "Para cada forma de entrar (cada emissor do login, o widget e os anónimos), se quem entra é colaborador, pessoa de fora ou dos dois; o tipo de responsável; e o prazo do registo de trabalho dos colaboradores.",
-        "en": "For each way of signing in (each login issuer, the widget and anonymous users), whether the people are staff, outside people or both; the controller type; and the retention of the staff work log."
+        "pt": "Para cada forma de entrar (cada emissor do login, o widget e os anónimos), se quem entra é colaborador, pessoa de fora ou dos dois; e o prazo do registo de trabalho dos colaboradores.",
+        "en": "For each way of signing in (each login issuer, the widget and anonymous users), whether the people are staff, outside people or both; and the retention of the staff work log."
       },
       "essential": [
-        "compliance.subject_regime.sources",
-        "compliance.subject_regime.controller_type"
+        "compliance.subject_regime.sources"
       ],
       "advanced": [
         "compliance.retention.internal_audit_days"
@@ -267,8 +324,8 @@
         ]
       },
       "when": {
-        "pt": "Só no perfil principal e só daqui para a frente. O registo de trabalho fica pseudonimizado mesmo depois de a pessoa sair; vazio = 3 anos (5 na Administração Pública, pelo tipo de responsável), de 180 dias a 10 anos — proposta a validar pelo responsável, nunca pela IA.",
-        "en": "Only on the main profile and only from now on. The work log stays pseudonymised even after the person leaves; empty = 3 years (5 in public administration, per the controller type), from 180 days to 10 years — a proposal for the controller to validate, never the AI."
+        "pt": "Só no perfil principal e só daqui para a frente. O registo de trabalho fica pseudonimizado mesmo depois de a pessoa sair; vazio = 3 anos (5 numa entidade pública), de 180 dias a 10 anos — proposta a validar pelo responsável, nunca pela IA.",
+        "en": "Only on the main profile and only from now on. The work log stays pseudonymised even after the person leaves; empty = 3 years (5 in a public entity), from 180 days to 10 years — a proposal for the controller to validate, never the AI."
       }
     },
     {

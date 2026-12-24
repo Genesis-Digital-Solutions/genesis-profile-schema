@@ -241,12 +241,24 @@
       "help": "Internal: everyone signing in this way is staff. External (default): only people with a team record count as staff. Mixed: decided person by person. Anonymous users and self-created accounts are always external; the widget is never mixed."
     },
     "compliance.subject_regime.controller_type": {
-      "label": "Controller type",
-      "help": "Private (company) or public (public body). Changes the default period of the staff work record: 3 or 5 years.",
+      "label": "Entity type",
+      "help": "Public or private: the rules that depend on it follow this choice. Empty is to be confirmed, not private. To be confirmed, or public with no decision, cases are not deleted automatically.",
       "options": {
-        "private": "Private (company)",
-        "public": "Public (public body)"
+        "private": "Private",
+        "public": "Public"
       }
+    },
+    "compliance.subject_regime.special_case": {
+      "label": "Special case",
+      "help": "Flags the rules to confirm with the entity. For a concession holder, automatic deletion of cases waits for the decision.",
+      "options": {
+        "public_company": "Public or municipal company",
+        "concession": "Concession holder or private entity with a delegated public service"
+      }
+    },
+    "compliance.subject_regime.rule_decisions": {
+      "label": "Rules decided for the entity",
+      "help": "Rules confirmed or set differently from what the type recommends, each with its justification and date."
     },
     "compliance.deletion_trail": {
       "label": "Record of staff conversation deletions",

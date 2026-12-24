@@ -50,7 +50,8 @@ WARN_WORKERS = "workers_not_informed"
 WARN_DPO = "dpo_not_informed"
 WARN_LIA = "lia_missing"                 # só num responsável privado (al. f)); na AP a base é a al. e)
 WARN_POLICY_URL = "policy_url_missing"   # o aviso aparece sem «Saber mais»
-WARNINGS = (WARN_WORKERS, WARN_DPO, WARN_LIA, WARN_POLICY_URL)
+WARN_ENTITY_TYPE = "entity_type_unconfirmed"   # tipo por confirmar: não se sabe se a avaliação se aplica
+WARNINGS = (WARN_WORKERS, WARN_DPO, WARN_LIA, WARN_ENTITY_TYPE, WARN_POLICY_URL)
 
 
 def _check_date(v: Any, field: str) -> Optional[str]:
@@ -175,9 +176,10 @@ def missing_info(profile: Mapping[str, Any]) -> List[str]:
             out.append(WARN_WORKERS)
         if not b.get("dpo_informed_at"):
             out.append(WARN_DPO)
-        from genesis_profile_schema.subject_regime import controller_type
-        if controller_type(profile) == "private" and not b.get("lia_done_at"):
-            out.append(WARN_LIA)
+        from genesis_profile_schema.entity_type import LEGITIMATE_INTEREST, entity_rule
+        rule = entity_rule(profile, LEGITIMATE_INTEREST)
+        if rule != "public" and not b.get("lia_done_at"):
+            out.append(WARN_LIA if rule else WARN_ENTITY_TYPE)
         if not policy_url(profile):
             out.append(WARN_POLICY_URL)
         return out
@@ -289,5 +291,5 @@ ENTRY_FIELDS = tuple(DeletionTrailEntry.model_fields)
 __all__ = [
     "ProfileDeletionTrail", "DeletionTrailEntry", "ENTRY_FIELDS", "EVENTS", "EVENT_ONE", "EVENT_ALL", "EVENT_ADMIN",
     "PROOFS", "RETENTION_BASIS", "PARTITION", "MAX_REFS_PER_ENTRY", "DEFAULT_ENABLED", "WARNINGS", "WARN_WORKERS", "WARN_DPO",
-    "WARN_LIA", "WARN_POLICY_URL", "trail_enabled", "policy_url", "missing_info", "valid_policy_url",
+    "WARN_LIA", "WARN_ENTITY_TYPE", "WARN_POLICY_URL", "trail_enabled", "policy_url", "missing_info", "valid_policy_url",
 ]

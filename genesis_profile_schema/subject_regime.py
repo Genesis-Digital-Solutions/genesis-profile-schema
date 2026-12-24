@@ -28,7 +28,7 @@ Só se aplica a eventos FUTUROS (cada registo guarda o regime com que nasceu).
 PRAZO DO RASTO INTERNO
 ──────────────────────
 `compliance.retention.internal_audit_days`: por omissão 1095 dias (3 anos) num responsável privado e
-1825 (5 anos) na Administração Pública (`controller_type = "public"`), contados de cada evento;
+1825 (5 anos) numa entidade pública (regra `work_record` de `entity_type.py`), contados de cada evento;
 intervalo 180–3650. O ecrã avisa abaixo de 1 ano e abaixo de 3 anos (`internal_days_warnings`).
 """
 
@@ -37,7 +37,9 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Literal, Mapping, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer
+
+from genesis_profile_schema.entity_type import SPECIAL_CASES, WORK_RECORD, EntityRuleDecision, entity_rule
 
 REGIMES = ("external", "internal", "mixed")
 DEFAULT_REGIME = "external"
@@ -59,6 +61,8 @@ INTERNAL_DAYS_WARN_BELOW_DEFAULT = 1095
 
 MAX_SOURCES = 66                      # 64 emissores + widget + anonymous
 _SOURCE_KEY_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
+MAX_RULE_DECISIONS = 20
+_RULE_KEY_RE = re.compile(r"[a-z][a-z_]{0,39}")
 
 
 class ProfileSubjectRegime(BaseModel):
@@ -68,8 +72,41 @@ class ProfileSubjectRegime(BaseModel):
 
     # Fonte → regime. Chaves: `anonymous`, `widget`, ou o `id` de um emissor de `frontend.auth.providers`.
     sources: Dict[str, Literal["external", "internal", "mixed"]] = Field(default_factory=dict)
-    # `public` = Administração Pública (prazo do rasto interno por omissão de 5 anos). None = `private`.
+    # O TIPO DE ENTIDADE do cliente (`entity_type.py`): a única escolha entre pública e privada. None = POR CONFIRMAR,
+    # nunca «privada» — ler sempre por `entity_type.entity_type`/`entity_rule`.
     controller_type: Optional[Literal["private", "public"]] = None
+    # v0.1.229: o caso especial (assinala as regras a confirmar) e as regras decididas para esta entidade. Só vão para o
+    # blob com valor (`_entity_only_with_value`).
+    special_case: Optional[Literal[SPECIAL_CASES]] = None  # type: ignore[valid-type]
+    rule_decisions: Dict[str, EntityRuleDecision] = Field(default_factory=dict)
+
+    @model_serializer(mode="wrap")
+    def _entity_only_with_value(self, handler):
+        data = handler(self)
+        if isinstance(data, dict):
+            for k in ("special_case", "rule_decisions"):
+                if not data.get(k):
+                    data.pop(k, None)
+        return data
+
+    @field_validator("special_case", mode="wrap")
+    @classmethod
+    def _future_case(cls, v, handler):
+        # Um caso que esta versão não conhece passa como veio (um core atrás do Studio não pode recusar o perfil inteiro);
+        # a leitura (`entity_type.special_case`) ignora-o.
+        return v if isinstance(v, str) and v not in SPECIAL_CASES and _RULE_KEY_RE.fullmatch(v) else handler(v)
+
+    @field_validator("rule_decisions", mode="before")
+    @classmethod
+    def _decisions(cls, v):
+        if v is None:
+            return {}
+        if not isinstance(v, dict):
+            raise ValueError("compliance.subject_regime.rule_decisions: esperado um mapa regra → decisão")
+        # Uma regra que esta versão não conhece passa (um core atrás do Studio não pode recusar o save); não conta.
+        if len(v) > MAX_RULE_DECISIONS or any(not _RULE_KEY_RE.fullmatch(str(k)) for k in v):
+            raise ValueError("compliance.subject_regime.rule_decisions: regra inválida")
+        return {k: d for k, d in v.items() if d is not None}
 
     @field_validator("sources", mode="before")
     @classmethod
@@ -119,7 +156,8 @@ def source_regime(profile: Mapping[str, Any], source: str) -> str:
 
 
 def controller_type(profile: Mapping[str, Any]) -> str:
-    """`private` | `public`. Nunca levanta."""
+    """`private` | `public`, com `private` num campo vazio. Só para quem ainda não distingue «por confirmar»: código
+    novo lê `entity_type.entity_type`. Nunca levanta."""
     v = _block(profile).get("controller_type")
     return v if v in CONTROLLER_TYPES else DEFAULT_CONTROLLER_TYPE
 
@@ -127,7 +165,7 @@ def controller_type(profile: Mapping[str, Any]) -> str:
 def internal_audit_days(profile: Mapping[str, Any]) -> int:
     """Dias do rasto interno: `compliance.retention.internal_audit_days`, ou o de omissão do tipo de responsável
     (1095 privado, 1825 público), sempre dentro de 180–3650. Nunca levanta."""
-    default = DEFAULT_INTERNAL_AUDIT_DAYS[controller_type(profile)]
+    default = DEFAULT_INTERNAL_AUDIT_DAYS[entity_rule(profile, WORK_RECORD) or DEFAULT_CONTROLLER_TYPE]
     try:
         ret = ((profile or {}).get("compliance") or {}).get("retention") or {}
         raw = ret.get("internal_audit_days") if isinstance(ret, Mapping) else None

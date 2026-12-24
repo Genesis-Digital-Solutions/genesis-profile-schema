@@ -430,6 +430,9 @@ EXPOSURE: Dict[str, str] = {
     "compliance.retention.internal_audit_days": _R,
     "compliance.subject_regime.sources": _R,
     "compliance.subject_regime.controller_type": _R,
+    # v0.1.229: o caso especial e as regras decididas para a entidade. O cliente vê; muda-os a Genesis, com o motivo.
+    "compliance.subject_regime.special_case": _R,
+    "compliance.subject_regime.rule_decisions": _R,
     # 3 Dez 2026 (parecer do registo dos apagamentos de conversas dos colaboradores, D1): ligado por omissão; o
     # cliente vê, não altera AINDA — desligar exige motivo e a instrução do responsável, que a Genesis grava no
     # Studio (o core recusa a mudança sem o token do Studio, como o regime).

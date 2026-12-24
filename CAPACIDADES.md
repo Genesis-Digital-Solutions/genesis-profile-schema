@@ -461,10 +461,21 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 ## Registo dos apagamentos de conversas dos colaboradores — `deletion_trail.py` (3–4 Dez 2026, v0.1.199)
 `compliance.deletion_trail` (`ProfileDeletionTrail`): ligado por omissão (só um `enabled: false` explícito desliga, com `reason` obrigatório), datas da informação aos trabalhadores e ao EPD, da avaliação de interesse legítimo, `policy_url` só https e a referência da instrução do responsável; `missing_info` dá os avisos que o Studio mostra. `DeletionTrailEntry` é a lista positiva do que uma entrada pode ter (`extra="forbid"`, textos com padrão ancorado) — só o ato, nunca o texto da conversa. O cliente vê e não altera (`_R` no `exposure.py`). Contrato 385; `tests/test_deletion_trail.py`.
 
+## Tipo de entidade do cliente — `entity_type.py` (24 Dez 2026, v0.1.229)
+`compliance.subject_regime.controller_type` é a única escolha entre entidade pública e privada; ausente = **por
+confirmar**, nunca privada (sem valor novo no `Literal`: um core anterior recusava o save inteiro). Lê-se só por
+`entity_type`, `entity_rule` (regras que seguem o tipo: `work_record`, `legitimate_interest`, `results`, `queue_email`,
+`meetings`), `retention_hold` (a eliminação automática espera pelo tipo e, numa Pública ou concessionária, pela decisão)
+e `review` (o estado de cada regra e as contradições com a licença e o `archival_regime`). `rule_decisions` guarda o
+valor decidido por regra, com motivo; `special_case` (`public_company`, `concession`) só assinala o que confirmar. A
+suspensão da licença e o regime arquivístico são de decisão própria: o tipo recomenda, nunca os muda. Uma Separada de
+outro cliente tem o seu tipo e não herda (escolher o perfil é de quem chama). `tests/fixtures/entity_type_cases.json` é
+partilhado com o editor do Studio (o modelo TypeScript corre a mesma lista).
+
 ## Colaboradores e pessoas de fora — `subject_regime.py` (2 Dez 2026, v0.1.194)
 `compliance.subject_regime.sources` (fonte de login → `internal`/`external`/`mixed`; chave = id do emissor,
 `widget` ou `anonymous`; ausente = externo), `compliance.subject_regime.controller_type` (`private`/`public`) e
-`compliance.retention.internal_audit_days` (180–3650; vazio = 1095 privado / 1825 público). Regras em código: os
+`compliance.retention.internal_audit_days` (180–3650; vazio = 1825 numa entidade pública, 1095 nas outras). Regras em código: os
 anónimos só externos e o widget nunca misto (validador do modelo); um emissor de contas criadas pelo próprio (issuer
 `*.ciamlogin.com`, ou `tenantMode: ciam` num `msal`) nunca interno nem misto (`ClientProfileSchema.
 _public_sources_stay_external`). As três chaves são só leitura para o cliente (`exposure`): mudar o regime precisa de

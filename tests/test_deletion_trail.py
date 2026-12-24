@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from genesis_profile_schema import ClientProfileSchema
 from genesis_profile_schema.deletion_trail import (
-    ENTRY_FIELDS, WARN_DPO, WARN_LIA, WARN_POLICY_URL, WARN_WORKERS, DeletionTrailEntry, ProfileDeletionTrail,
+    ENTRY_FIELDS, WARN_DPO, WARN_ENTITY_TYPE, WARN_LIA, WARN_POLICY_URL, WARN_WORKERS, DeletionTrailEntry, ProfileDeletionTrail,
     missing_info, policy_url, trail_enabled)
 from genesis_profile_schema.exposure import exposure_of, unclassified_paths
 
@@ -64,7 +64,9 @@ def test_dates_url_and_reference_are_validated():
 
 
 def test_missing_info_warns_and_never_refuses():
-    p = {"compliance": {}}
+    # v0.1.229: com o tipo de entidade por confirmar pede-se o tipo; a avaliação só num cliente Privado
+    assert missing_info({"compliance": {}}) == [WARN_WORKERS, WARN_DPO, WARN_ENTITY_TYPE, WARN_POLICY_URL]
+    p = {"compliance": {"subject_regime": {"controller_type": "private"}}}
     assert missing_info(p) == [WARN_WORKERS, WARN_DPO, WARN_LIA, WARN_POLICY_URL]
     p = {"compliance": {"subject_regime": {"controller_type": "public"},
                         "deletion_trail": {"workers_informed_at": "2026-12-01", "dpo_informed_at": "2026-12-01",

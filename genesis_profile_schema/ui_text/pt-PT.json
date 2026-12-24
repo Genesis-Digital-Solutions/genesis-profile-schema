@@ -241,12 +241,24 @@
       "help": "Interno: todos os que entram assim são colaboradores. Externo (por omissão): só quem tem ficha na equipa. Misto: pessoa a pessoa. Anónimos e contas criadas pelo próprio são sempre externos; o widget nunca é misto."
     },
     "compliance.subject_regime.controller_type": {
-      "label": "Tipo de responsável",
-      "help": "Privado (empresa) ou público (Administração Pública). Muda o prazo por omissão do registo de trabalho: 3 ou 5 anos.",
+      "label": "Tipo de entidade",
+      "help": "Pública ou privada: as regras que dependem disso seguem esta escolha. Vazio é por confirmar, não é privada. Por confirmar, ou pública sem decisão, os processos não se eliminam automaticamente.",
       "options": {
-        "private": "Privado (empresa)",
-        "public": "Público (Administração Pública)"
+        "private": "Privada",
+        "public": "Pública"
       }
+    },
+    "compliance.subject_regime.special_case": {
+      "label": "Caso especial",
+      "help": "Assinala as regras a confirmar com a entidade. Numa concessionária, a eliminação automática de processos espera pela decisão.",
+      "options": {
+        "public_company": "Empresa pública ou municipal",
+        "concession": "Concessionária ou entidade privada com serviço público delegado"
+      }
+    },
+    "compliance.subject_regime.rule_decisions": {
+      "label": "Regras decididas para a entidade",
+      "help": "Regras confirmadas ou com um valor diferente do que o tipo recomenda, cada uma com a justificação e a data."
     },
     "compliance.deletion_trail": {
       "label": "Registo dos apagamentos de conversas dos colaboradores",
