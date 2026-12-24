@@ -3373,7 +3373,7 @@
     "tools.config.verify_documents.coherence": {
       "label": "Coerência entre os documentos do caso",
       "help": "Compara os documentos de cada caso entre si e mostra onde se contradizem, com a citação dos dois lados. Uma pessoa decide o que corrigir.",
-      "note": "Desligada por omissão: cada comparação concluída conta 1 execução. Hoje nenhum caso de uso a tem como opção: o interruptor fica preparado e não muda nada. O esquema «coerencia_documental» é a própria comparação e não precisa deste interruptor. Consumidor: core `tools/doc_verification/jobs/coherence.py`."
+      "note": "Desligada por omissão: cada comparação concluída conta 1 execução por cada 20 páginas dos documentos comparados (na comparação automática, só os novos ou alterados). Hoje nenhum caso de uso a tem como opção: o interruptor fica preparado e não muda nada. O esquema «coerencia_documental» é a própria comparação e não precisa deste interruptor. Consumidor: core `tools/doc_verification/jobs/coherence.py`."
     },
     "tools.config.verify_documents.coherence.enabled": {
       "label": "Ligada",

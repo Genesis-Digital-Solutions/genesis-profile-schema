@@ -3373,7 +3373,7 @@
     "tools.config.verify_documents.coherence": {
       "label": "Consistency between the case's documents",
       "help": "Compares each case's documents with each other and shows where they contradict, with the quotation from both sides. A person decides what to correct.",
-      "note": "Off by default: each completed comparison counts as 1 execution. No use case offers it as an option today: the switch is ready and changes nothing. The scheme «coerencia_documental» is the comparison itself and does not need this switch. Consumer: core `tools/doc_verification/jobs/coherence.py`."
+      "note": "Off by default: each completed comparison counts as 1 execution per 20 pages of the documents compared (in the automatic comparison, only the new or changed ones). No use case offers it as an option today: the switch is ready and changes nothing. The scheme «coerencia_documental» is the comparison itself and does not need this switch. Consumer: core `tools/doc_verification/jobs/coherence.py`."
     },
     "tools.config.verify_documents.coherence.enabled": {
       "label": "On",
