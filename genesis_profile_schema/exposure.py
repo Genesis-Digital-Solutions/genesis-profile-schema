@@ -806,6 +806,7 @@ EXPOSURE: Dict[str, str] = {
     "agentic.skills.status": _I,
     "agentic.skills.source": _I,
     "agentic.skills.fronts": _I,
+    "agentic.skills.where": _I,
     "agentic.skills.origin": _I,
     "agentic.skills.license": _I,
     "agentic.skills.license_accepted": _I,

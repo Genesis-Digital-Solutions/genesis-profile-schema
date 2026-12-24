@@ -1077,6 +1077,10 @@
       "label": "Assistentes onde vale",
       "help": "O principal e/ou as variantes onde o assistente pode usar este procedimento."
     },
+    "agentic.skills.where": {
+      "label": "Onde o assistente o usa",
+      "help": "Nas conversas, nas tarefas do agente ou nas duas. Sem nada escolhido, só nas conversas."
+    },
     "agentic.skills.origin": {
       "label": "De onde veio",
       "help": "O nome do ficheiro ou a referência de onde foi importado."

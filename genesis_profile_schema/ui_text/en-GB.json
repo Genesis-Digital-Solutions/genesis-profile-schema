@@ -1077,6 +1077,10 @@
       "label": "Assistants where it applies",
       "help": "The main assistant and/or the variants where the assistant may use this procedure."
     },
+    "agentic.skills.where": {
+      "label": "Where the assistant uses it",
+      "help": "In conversations, in the agent's tasks or in both. With nothing chosen, only in conversations."
+    },
     "agentic.skills.origin": {
       "label": "Imported from",
       "help": "The file name or reference it was imported from."

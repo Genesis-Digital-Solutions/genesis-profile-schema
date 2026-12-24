@@ -87,6 +87,14 @@ def test_aprendido_nao_precisa_de_licenca():
     assert AgenticSkill(**_approved(source="learned", license=None, license_accepted=None)).source == "learned"
 
 
+def test_onde_vale():
+    assert AgenticSkill(**_skill()).where is None                      # ausente = só nas conversas
+    assert AgenticSkill(**_skill(where=["chat", "tasks"])).where == ["chat", "tasks"]
+    for mau in ([], ["chat", "chat"], ["voz"], "tasks"):
+        with pytest.raises(ValidationError):
+            AgenticSkill(**_skill(where=mau))
+
+
 def test_duas_aprovadas_do_mesmo_nome_recusam():
     with pytest.raises(ValidationError, match="mais do que uma versão aprovada"):
         ProfileAgentic(skills=[_approved(), _approved(version=2)])

@@ -52,6 +52,9 @@ _WARNING_CODE = re.compile(r"^[a-z][a-z0-9_]{0,39}$", re.ASCII)
 
 SKILL_STATUSES = ("proposed", "approved", "retired")
 SKILL_SOURCES = ("import", "learned")
+#: Onde um procedimento vale (v0.1.226): nas conversas e/ou nas tarefas do agente. Ausente = só nas conversas, como
+#: sempre valeu. Um core que não anuncie `agent_procedures_tasks` ignora o campo (e usa-o nas conversas).
+SKILL_WHERE = ("chat", "tasks")
 
 NAME_MAX = 64
 DESCRIPTION_MAX = 1024
@@ -90,6 +93,7 @@ class AgenticSkill(BaseModel):
     status: Literal["proposed", "approved", "retired"] = "proposed"
     source: Literal["import", "learned"] = "import"
     fronts: List[str] = Field(default_factory=lambda: [SKILL_FRONT_BASE])
+    where: Optional[List[Literal["chat", "tasks"]]] = None
     origin: Optional[str] = Field(default=None, max_length=ORIGIN_MAX)
     license: Optional[str] = Field(default=None, max_length=LICENSE_MAX)
     license_accepted: Optional[bool] = None
@@ -120,6 +124,13 @@ class AgenticSkill(BaseModel):
         for f in v:
             if f != SKILL_FRONT_BASE and not _FRONT_SLUG.fullmatch(str(f or "")):
                 raise ValueError("frente inválida: `_base` ou o slug de uma variante")
+        return v
+
+    @field_validator("where")
+    @classmethod
+    def _where(cls, v: Optional[List[str]]) -> Optional[List[str]]:
+        if v is not None and (not v or len(v) != len(set(v))):
+            raise ValueError("onde vale: pelo menos um sítio, sem repetir")
         return v
 
     @field_validator("allowed_tools")
@@ -178,6 +189,6 @@ def skills_problems(skills: List[AgenticSkill]) -> List[str]:
 
 
 __all__ = ["AgenticSkill", "skill_digest", "skills_problems", "SKILL_NAME_RE", "SKILL_DIGEST_RE",
-           "SKILL_FRONT_BASE", "SKILL_STATUSES", "SKILL_SOURCES", "NAME_MAX", "DESCRIPTION_MAX", "BODY_MAX",
+           "SKILL_FRONT_BASE", "SKILL_STATUSES", "SKILL_SOURCES", "SKILL_WHERE", "NAME_MAX", "DESCRIPTION_MAX", "BODY_MAX",
            "LICENSE_MAX", "ORIGIN_MAX", "COMPATIBILITY_MAX", "MAX_SKILLS", "MAX_TOTAL_BODY", "MAX_FRONTS",
            "MAX_ALLOWED_TOOLS"]
