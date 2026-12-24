@@ -36,6 +36,7 @@ from pydantic import (AfterValidator, BaseModel, ConfigDict, Field, StrictBool, 
 
 from .doc_verification_dossier import NOT_DOSSIER_SCHEMES, DocVerificationDossierOverlay, SafeTerm, SafeText
 from .tool_doc_verification_bid import DocVerificationBidDocuments
+from .tool_doc_verification_coherence import DocVerificationCoherence
 from .field_definition import I18nHelp
 
 __all__ = ["DocVerificationAddedRule", "DocVerificationDocumentTemplate", "DocVerificationLabels",
@@ -290,7 +291,9 @@ class ProfileToolDocVerificationConfig(BaseModel):
     - inbound_mailbox_register (v0.1.208; V5 do mesmo parecer): `DocVerificationInboundMailboxRegister` — a opção
       do cliente «a caixa do canal é o registo de entrada e guarda o original»; só conta com o regime da AP.
     - bid_documents (v0.1.216): `DocVerificationBidDocuments` — os modelos dos documentos da proposta de um concurso
-      (o interruptor e os modelos da empresa); `None` = desligado."""
+      (o interruptor e os modelos da empresa); `None` = desligado.
+    - coherence (v0.1.227): `DocVerificationCoherence` — a comparação dos documentos de um caso entre si (o interruptor
+      e o modelo que confirma cada contradição); `None` = desligada."""
     model_config = ConfigDict(extra="allow")
 
     # A mesma gramática que o core aceita ao criar um caso (`create_case`). Texto
@@ -325,12 +328,15 @@ class ProfileToolDocVerificationConfig(BaseModel):
     # Os modelos dos documentos da proposta (v0.1.216, `tool_doc_verification_bid.py`). `None` = desligado (o core lê
     # só `enabled: true`); nunca vai para o blob sem valor (um core anterior lê o bloco sem a chave, como hoje).
     bid_documents: Optional[DocVerificationBidDocuments] = None
+    # A coerência entre os documentos de um caso (v0.1.227, `tool_doc_verification_coherence.py`). `None` = desligada (o
+    # core lê só `enabled: true`); nunca vai para o blob sem valor (um core anterior lê o bloco sem a chave, como hoje).
+    coherence: Optional[DocVerificationCoherence] = None
 
     @model_serializer(mode="wrap")
     def _regime_so_com_valor(self, handler):
         dados = handler(self)
         if isinstance(dados, dict):
-            for k in ("archival_regime", "inbound_mailbox_register", "bid_documents"):
+            for k in ("archival_regime", "inbound_mailbox_register", "bid_documents", "coherence"):
                 if dados.get(k) is None:
                     dados.pop(k, None)
         return dados

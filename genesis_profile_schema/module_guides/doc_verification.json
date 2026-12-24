@@ -58,6 +58,21 @@
       }
     },
     {
+      "key": "document_consistency",
+      "title": {
+        "pt": "Coerência documental",
+        "en": "Document consistency"
+      },
+      "description": {
+        "pt": "Os documentos de uma organização comparados entre si: regulamentos, tarifários, manuais internos e informação ao público. Cada contradição aparece com a citação exata dos dois documentos e a consequência de seguir só um deles; uma pessoa decide qual se corrige, e a lista de correções sai em Word por documento. No ecrã: Documentos, Contradições, Decisão e Histórico. Esquema «coerencia_documental».",
+        "en": "An organisation's documents compared with each other: regulations, price lists, internal manuals and public information. Each contradiction comes with the exact quotation from both documents and the consequence of following only one; a person decides which one is corrected, and the list of corrections comes out in Word by document. On screen: Documents, Contradictions, Decision and History. Scheme «coerencia_documental»."
+      },
+      "when": {
+        "pt": "Uma organização que vai pôr os seus documentos num assistente, rever regulamentos ou atualizar o que diz ao público, e quer saber primeiro onde os documentos se contradizem.",
+        "en": "An organisation that is about to put its documents into an assistant, review regulations or update what it tells the public, and first wants to know where the documents contradict each other."
+      }
+    },
+    {
       "key": "tender_evaluation",
       "available": false,
       "title": {
@@ -305,11 +320,12 @@
       },
       "advanced": [
         "tools.config.verify_documents.parallelism",
-        "tools.config.verify_documents.deployment"
+        "tools.config.verify_documents.deployment",
+        "tools.config.verify_documents.coherence"
       ],
       "when": {
-        "pt": "Com 4 lotes, um caderno de 226 páginas leva ~8 min (20 com 1), limitado pela quota do modelo. Modelo vazio = o do agente deste container (não segue a variante). Os limites pedidos aplicam-se no próximo rollout do cliente.",
-        "en": "With 4 batches, a 226-page specification takes ~8 min (20 with 1), bounded by the model quota. Empty model = this container's agent model (it does not follow the variant). Requested limits apply on the client's next rollout."
+        "pt": "Com 4 lotes, um caderno de 226 páginas leva ~8 min (20 com 1), limitado pela quota do modelo. Modelo vazio = o do agente deste container (não segue a variante). Os limites pedidos aplicam-se no próximo rollout do cliente. Na coerência entre documentos, um segundo modelo, mais forte, confirma cada contradição.",
+        "en": "With 4 batches, a 226-page specification takes ~8 min (20 with 1), bounded by the model quota. Empty model = this container's agent model (it does not follow the variant). Requested limits apply on the client's next rollout. In document consistency, a second, stronger model confirms each contradiction."
       }
     },
     {

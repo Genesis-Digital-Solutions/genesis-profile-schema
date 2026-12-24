@@ -3257,7 +3257,8 @@
       "help": "The use case: which documents exist, what counts as a requirement and which facts are read from the notice. Each case keeps its own from creation — changing this does not touch existing cases. «concursos@2026.10» pins the version.",
       "options": {
         "concursos": "Public tenders (programme, specifications, clarifications)",
-        "fem": "Applications for support (Excel form + documents)"
+        "fem": "Applications for support (Excel form + documents)",
+        "coerencia_documental": "Document consistency (regulations, manuals and public information compared with each other)"
       }
     },
     "tools.config.verify_documents.parallelism": {
@@ -3355,6 +3356,19 @@
     "tools.config.verify_documents.document_templates.sha256": {
       "label": "Template fingerprint",
       "help": "The approved template's SHA-256 fingerprint, returned by the core on upload. Other content under the same name is refused."
+    },
+    "tools.config.verify_documents.coherence": {
+      "label": "Consistency between the case's documents",
+      "help": "Compares each case's documents with each other and shows where they contradict, with the quotation from both sides. A person decides what to correct.",
+      "note": "Off by default: each completed comparison counts as 1 execution. No use case offers it as an option today: the switch is ready and changes nothing. The scheme «coerencia_documental» is the comparison itself and does not need this switch. Consumer: core `tools/doc_verification/jobs/coherence.py`."
+    },
+    "tools.config.verify_documents.coherence.enabled": {
+      "label": "On",
+      "help": "When on, the comparison runs at the end of each case's processing, in the use cases that support it."
+    },
+    "tools.config.verify_documents.coherence.deployment": {
+      "label": "Model that confirms the contradictions",
+      "help": "Empty uses the verification model. Confirmation needs a strong model; reading and screening stay with the verification model, which can be a light one."
     },
     "tools.config.verify_documents.bid_documents": {
       "label": "Bid document templates",

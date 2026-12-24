@@ -322,11 +322,11 @@ def test_verificacao_cobre_todos_os_campos_da_configuracao():
 def test_verificacao_casos_de_uso_e_o_que_esta_em_preparacao():
     g = mg.get_guide("doc_verification")
     cases = {c["key"]: c for c in g["cases"]}
-    assert set(cases) == {"bidder", "support_applications", "urban_preliminary", "tender_evaluation"}
+    assert set(cases) == {"bidder", "support_applications", "urban_preliminary", "document_consistency", "tender_evaluation"}
     assert cases["tender_evaluation"]["available"] is False and "preset" not in cases["tender_evaluation"]
     assert cases["bidder"]["available"] is True
     raw = _raw("doc_verification")
-    raw["cases"][3]["available"] = "false"
+    raw["cases"][4]["available"] = "false"
     with pytest.raises(ValueError):
         mg.ModuleGuide.model_validate(raw)
     assert g["steps"][0]["kind"] == "cases" and g["steps"][-1]["kind"] == "review"
@@ -342,7 +342,8 @@ def test_verificacao_ligacoes():
 
 def test_verificacao_predefinicoes_por_caso_disponivel():
     got = {(p["case"], p["lang"]): p for p in mg.list_presets("doc_verification")}
-    assert set(got) == {(c, l) for c in ("bidder", "support_applications", "urban_preliminary") for l in ("pt", "en")}
+    assert set(got) == {(c, l) for c in ("bidder", "support_applications", "urban_preliminary",
+                                                "document_consistency") for l in ("pt", "en")}
     assert got[("bidder", "pt")]["config"]["scheme"] == "concursos"
     assert got[("support_applications", "en")]["config"]["scheme"] == "fem"
     assert got[("urban_preliminary", "pt")]["config"]["scheme"] == "rjue_pt"
@@ -351,7 +352,7 @@ def test_verificacao_predefinicoes_por_caso_disponivel():
 
 def test_caso_em_preparacao_nao_tem_predefinicao():
     raw = _raw("doc_verification")
-    raw["cases"][3]["preset"] = "x"
+    raw["cases"][4]["preset"] = "x"
     with pytest.raises(ValueError, match="em preparação"):
         mg.ModuleGuide.model_validate(raw)
     doc = mg.get_preset("doc_verification", "bidder", "pt")
