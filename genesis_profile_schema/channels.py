@@ -95,7 +95,9 @@ política vive AQUI, não num `agentic.contact`), do cliente (`client_write`):
     de semana e feriados). Fora da janela, a tarefa do agente que quer perguntar ou informar uma pessoa
     (`contact.ask`/`contact.tell`) ESPERA pela próxima abertura (nada se agenda na saída). Os tipos
     transacionais (`document.deliver`) nunca esperam. A janela não atravessa a meia-noite (`start` < `end`).
-    Ausente = sem restrição (o de hoje);
+    Ausente: a pessoas de FORA, sem restrição; a COLEGAS da equipa, das 09:00 às 19:00 em dias úteis (decisão do Bruno,
+    24 Dez 2026, core do passo 11; para os contactar a qualquer hora, define-se a janela). A pergunta de uma rotina por
+    pessoa sai à hora que o cliente marcou na rotina;
   • `answer_max_hours` (1–168; ausente = 72) — quanto tempo, no máximo, o agente espera pela resposta de uma
     pessoa antes de desistir e passar o assunto a alguém da equipa; o agente pode pedir menos, nunca mais.
   • `from_chat` (v0.1.177, passo 6 peça 3; `internal` — a Genesis liga, como os tipos) — o agente do CHAT pode
@@ -126,6 +128,9 @@ política vive AQUI, não num `agentic.contact`), do cliente (`client_write`):
     agente escolhe um e o core preenche as variáveis (nunca texto livre do modelo). Numa tarefa que age por uma pessoa
     com uma autorização permanente que cubra a ação, um contacto por um modelo aprovado não vai a aprovação por ser o
     1.º nem por a tarefa ter lido dados dos sistemas. Forma e regras em `channels_templates.py`. Ausente = como hoje.
+  • `teams` (v0.1.226, passo 11; `internal`) — perguntar e avisar um COLEGA por um cartão no Microsoft Teams, com o email a
+    seguir. Só vale com a instrução documentada do cliente e o horário definido. Forma e regras em `channels_teams.py`.
+    Ausente = os colegas são contactados por email (o de hoje).
 Fora das listas de propósito: numa lista a escrita do cliente substituía também os campos internos (`kinds`).
 Grava-se só o que tem valor (um core com a v0.1.173 recusava as chaves novas, mesmo nulas).
 
@@ -150,6 +155,7 @@ from pydantic import (BaseModel, ConfigDict, Field, StrictBool, StrictInt, field
 
 from .channels_deliveries import OutboundDelivery, check_deliveries
 from .channels_qualification import OutboundQualification
+from .channels_teams import ContactTeams
 from .channels_templates import ContactTemplate, check_templates
 
 #: Canais conhecidos (allowlist). O core só LÊ os de `LIVE_CHANNELS`; os outros
@@ -500,6 +506,8 @@ class OutboundContact(BaseModel):
     qualification: Optional[OutboundQualification] = None
     #: v0.1.206 (passo 10 F2b, D8): os textos-modelo aprovados — `channels_templates.py`.
     templates: Optional[List[ContactTemplate]] = None
+    #: v0.1.226 (passo 11): perguntar e avisar colegas por cartão no Teams — `channels_teams.py`.
+    teams: Optional[ContactTeams] = None
 
     @field_validator("templates")
     @classmethod
@@ -518,7 +526,7 @@ class OutboundContact(BaseModel):
         dados = handler(self)
         if isinstance(dados, dict):
             for k in ("hours", "answer_max_hours", "from_chat", "reply_source", "channels", "sms_per_month",
-                      "qualification", "templates"):
+                      "qualification", "templates", "teams"):
                 if dados.get(k) is None:
                     dados.pop(k, None)
         return dados

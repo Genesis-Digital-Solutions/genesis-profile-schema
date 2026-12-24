@@ -922,6 +922,14 @@ EXPOSURE: Dict[str, str] = {
     # v0.1.182 (passo 9): canais do contacto (SMS custa dinheiro) e teto mensal de SMS — a Genesis liga.
     "channels.outbound.contact.channels": _I,
     "channels.outbound.contact.sms_per_month": _I,
+    # v0.1.226 (passo 11): perguntar a colegas no Teams — a Genesis liga com a instrução escrita do cliente.
+    "channels.outbound.contact.teams.enabled": _I,
+    "channels.outbound.contact.teams.free_text": _I,
+    "channels.outbound.contact.teams.instruction.given_by": _I,
+    "channels.outbound.contact.teams.instruction.role": _I,
+    "channels.outbound.contact.teams.instruction.date": _I,
+    "channels.outbound.contact.teams.instruction.text_version": _I,
+    "channels.outbound.contact.teams.instruction.reference": _I,
     # v0.1.205 (passo 10): formulários das conversas de qualificação — a Genesis configura (GAIBO no handoff do fim).
     "channels.outbound.contact.qualification.forms.id": _I,
     "channels.outbound.contact.qualification.forms.label": _I,

@@ -4019,7 +4019,7 @@
     },
     "channels.outbound.contact.hours.start": {
       "label": "Contactar a partir de",
-      "help": "Hora a partir da qual o agente pode escrever a uma pessoa (hora do cliente, HH:MM). Fora do horário, o agente espera pela abertura seguinte para enviar."
+      "help": "Hora do cliente (HH:MM) a partir da qual o agente escreve a pessoas; antes disso, espera. Sem horário definido: colegas em dias úteis, 09:00–19:00; pessoas de fora, a qualquer hora."
     },
     "channels.outbound.contact.hours.end": {
       "label": "Contactar até",
@@ -4048,6 +4048,34 @@
     "channels.outbound.contact.sms_per_month": {
       "label": "SMS do agente por mês",
       "help": "Quantos SMS o agente pode mandar por mês neste cliente (todas as frentes). Vazio = o valor de fábrica; 0 = nenhum SMS do agente. Cada SMS conta no consumo."
+    },
+    "channels.outbound.contact.teams.enabled": {
+      "label": "Perguntar a colegas no Teams",
+      "help": "Ligado, o agente das tarefas pergunta e avisa os colegas da equipa por um cartão no Microsoft Teams e usa o email quando o cartão não pode sair. Exige a instrução escrita do cliente e o horário de contacto."
+    },
+    "channels.outbound.contact.teams.free_text": {
+      "label": "Aceitar resposta escrita no cartão",
+      "help": "Desligado, o colega só responde com sim/não, opções, número ou data; uma pergunta de resposta livre segue por email. Ligado, pode escrever até 300 caracteres no cartão."
+    },
+    "channels.outbound.contact.teams.instruction.given_by": {
+      "label": "Quem deu a instrução",
+      "help": "Nome da pessoa do cliente com poderes para mandar ligar este canal."
+    },
+    "channels.outbound.contact.teams.instruction.role": {
+      "label": "Função",
+      "help": "A função dessa pessoa no cliente."
+    },
+    "channels.outbound.contact.teams.instruction.date": {
+      "label": "Data da instrução",
+      "help": "O dia em que o cliente deu a instrução (AAAA-MM-DD)."
+    },
+    "channels.outbound.contact.teams.instruction.text_version": {
+      "label": "Versão do texto",
+      "help": "A versão do texto que o cliente confirmou. Um texto novo com mudanças de fundo pede nova confirmação."
+    },
+    "channels.outbound.contact.teams.instruction.reference": {
+      "label": "Referência do documento",
+      "help": "Onde está guardada a instrução: o número do documento ou o assunto e a data da mensagem."
     },
     "channels.outbound.contact.qualification.forms.id": {
       "label": "Id do formulário",

@@ -4019,7 +4019,7 @@
     },
     "channels.outbound.contact.hours.start": {
       "label": "Contact from",
-      "help": "Time from which the agent may write to a person (client's time, HH:MM). Outside these hours the agent waits for the next opening to send."
+      "help": "Client's time (HH:MM) from which the agent writes to people; before that, it waits. With no hours set: colleagues on business days, 09:00–19:00; people outside, at any time."
     },
     "channels.outbound.contact.hours.end": {
       "label": "Contact until",
@@ -4048,6 +4048,34 @@
     "channels.outbound.contact.sms_per_month": {
       "label": "Agent SMS per month",
       "help": "How many SMS the agent may send per month for this client (all fronts). Empty = the factory value; 0 = no agent SMS. Each SMS counts in usage."
+    },
+    "channels.outbound.contact.teams.enabled": {
+      "label": "Ask colleagues on Teams",
+      "help": "On, the task agent asks and informs team colleagues with a card in Microsoft Teams, and uses email when the card cannot go out. Requires the client's written instruction and the contact hours."
+    },
+    "channels.outbound.contact.teams.free_text": {
+      "label": "Accept a written reply on the card",
+      "help": "Off, the colleague only replies with yes/no, options, a number or a date; a free-text question goes by email. On, they can write up to 300 characters on the card."
+    },
+    "channels.outbound.contact.teams.instruction.given_by": {
+      "label": "Who gave the instruction",
+      "help": "Name of the person at the client entitled to have this channel turned on."
+    },
+    "channels.outbound.contact.teams.instruction.role": {
+      "label": "Role",
+      "help": "That person's role at the client."
+    },
+    "channels.outbound.contact.teams.instruction.date": {
+      "label": "Instruction date",
+      "help": "The day the client gave the instruction (YYYY-MM-DD)."
+    },
+    "channels.outbound.contact.teams.instruction.text_version": {
+      "label": "Text version",
+      "help": "The version of the text the client confirmed. A new text with material changes needs a new confirmation."
+    },
+    "channels.outbound.contact.teams.instruction.reference": {
+      "label": "Document reference",
+      "help": "Where the instruction is kept: the document number, or the subject and date of the message."
     },
     "channels.outbound.contact.qualification.forms.id": {
       "label": "Form id",
