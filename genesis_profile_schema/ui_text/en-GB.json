@@ -3449,6 +3449,63 @@
       "label": "Model that confirms the contradictions",
       "help": "Empty uses the verification model. Confirmation needs a strong model; reading and screening stay with the verification model, which can be a light one."
     },
+    "tools.config.verify_documents.coherence.web": {
+      "label": "Websites that cases can read",
+      "help": "The pages of authorised websites that can be added to a document consistency case and compared with the documents.",
+      "note": "Off by default. Only in the scheme «coerencia_documental» and only with a retention period set on this front. A Separate variant does not inherit the main profile's websites. Consumer: core `tools/doc_verification/jobs/web_search.py`."
+    },
+    "tools.config.verify_documents.coherence.web.enabled": {
+      "label": "On",
+      "help": "When on, whoever can edit a case can search the listed websites for pages and add them to the case."
+    },
+    "tools.config.verify_documents.coherence.web.sites": {
+      "label": "Authorised websites",
+      "help": "Each website is a client request verified by Genesis. Up to 20."
+    },
+    "tools.config.verify_documents.coherence.web.sites.host": {
+      "label": "Website name",
+      "help": "Only the name, in lower case, without «https://» or a path. It also authorises the names under it. Names covering many organisations, such as «gov.pt», are refused."
+    },
+    "tools.config.verify_documents.coherence.web.sites.relation": {
+      "label": "Whose website it is",
+      "help": "The client's or a third party's. With no choice it counts as «third party», which requires grounds."
+    },
+    "tools.config.verify_documents.coherence.web.sites.requested_by": {
+      "label": "Who asked, at the client",
+      "help": "The person or role that asked for this website to be read."
+    },
+    "tools.config.verify_documents.coherence.web.sites.requested_on": {
+      "label": "Request date",
+      "help": "The day the client asked."
+    },
+    "tools.config.verify_documents.coherence.web.sites.verified_by": {
+      "label": "Who verified, at Genesis",
+      "help": "Who confirmed the request and the website name."
+    },
+    "tools.config.verify_documents.coherence.web.sites.request_ref": {
+      "label": "Request reference",
+      "help": "Where the request is kept (email, meeting, contract). Recommended, not required."
+    },
+    "tools.config.verify_documents.coherence.web.sites.basis": {
+      "label": "Grounds",
+      "help": "Required for a third-party website: the owner's licence, official texts or text mining. Today third-party websites are only read with a licence."
+    },
+    "tools.config.verify_documents.coherence.web.sites.terms_read_by": {
+      "label": "Who read the website's terms",
+      "help": "Required for a third-party website."
+    },
+    "tools.config.verify_documents.coherence.web.sites.terms_read_on": {
+      "label": "Date the terms were read",
+      "help": "Required for a third-party website."
+    },
+    "tools.config.verify_documents.coherence.web.sites.ai_input_allowed_by": {
+      "label": "Who allowed the use by AI",
+      "help": "Only for a client website whose robots.txt says «ai-input=no»: the person responsible for the website who authorises the reading. Without it, the website is not read."
+    },
+    "tools.config.verify_documents.coherence.web.sites.ai_input_allowed_on": {
+      "label": "Authorisation date",
+      "help": "The day the person responsible for the website authorised it."
+    },
     "tools.config.verify_documents.bid_documents": {
       "label": "Bid document templates",
       "help": "For each document a procurement procedure asks for, identifies the template to fill in (an annex of the procedure documents, the company template or none). The team confirms or changes it and downloads a Word file per document. Prices are always left blank.",

@@ -3449,6 +3449,63 @@
       "label": "Modelo que confirma as contradições",
       "help": "Vazio usa o modelo da verificação. A confirmação pede um modelo forte; a leitura e a triagem ficam no modelo da verificação, que pode ser leve."
     },
+    "tools.config.verify_documents.coherence.web": {
+      "label": "Sites que os casos podem ler",
+      "help": "As páginas dos sites autorizados que se podem juntar a um caso de coerência documental e comparar com os documentos.",
+      "note": "Desligado por omissão. Só no esquema «coerencia_documental» e só com um prazo de conservação definido nesta frente. Uma variante Separada não herda os sites do principal. Consumidor: core `tools/doc_verification/jobs/web_search.py`."
+    },
+    "tools.config.verify_documents.coherence.web.enabled": {
+      "label": "Ligado",
+      "help": "Ligado, quem escreve num caso pode procurar páginas nos sites da lista e juntá-las ao caso."
+    },
+    "tools.config.verify_documents.coherence.web.sites": {
+      "label": "Sites autorizados",
+      "help": "Cada site é um pedido do cliente, verificado pela Genesis. Até 20."
+    },
+    "tools.config.verify_documents.coherence.web.sites.host": {
+      "label": "Nome do site",
+      "help": "Só o nome, em minúsculas, sem «https://» nem caminho. Autoriza também os nomes por baixo dele. Nomes que abrangem muitas entidades, como «gov.pt», são recusados."
+    },
+    "tools.config.verify_documents.coherence.web.sites.relation": {
+      "label": "De quem é o site",
+      "help": "Do cliente ou de terceiros. Sem escolha vale «de terceiros», que exige fundamento."
+    },
+    "tools.config.verify_documents.coherence.web.sites.requested_by": {
+      "label": "Quem pediu, no cliente",
+      "help": "A pessoa ou o cargo que pediu a leitura deste site."
+    },
+    "tools.config.verify_documents.coherence.web.sites.requested_on": {
+      "label": "Data do pedido",
+      "help": "O dia em que o cliente pediu."
+    },
+    "tools.config.verify_documents.coherence.web.sites.verified_by": {
+      "label": "Quem verificou, na Genesis",
+      "help": "Quem confirmou o pedido e o nome do site."
+    },
+    "tools.config.verify_documents.coherence.web.sites.request_ref": {
+      "label": "Referência do pedido",
+      "help": "Onde ficou o pedido (email, reunião, contrato). Recomendada, não obrigatória."
+    },
+    "tools.config.verify_documents.coherence.web.sites.basis": {
+      "label": "Fundamento",
+      "help": "Obrigatório num site de terceiros: licença do dono, textos oficiais ou prospeção de textos. Hoje só se leem sites de terceiros com licença."
+    },
+    "tools.config.verify_documents.coherence.web.sites.terms_read_by": {
+      "label": "Quem leu os termos do site",
+      "help": "Obrigatório num site de terceiros."
+    },
+    "tools.config.verify_documents.coherence.web.sites.terms_read_on": {
+      "label": "Data da leitura dos termos",
+      "help": "Obrigatória num site de terceiros."
+    },
+    "tools.config.verify_documents.coherence.web.sites.ai_input_allowed_by": {
+      "label": "Quem autorizou o uso por IA",
+      "help": "Só num site do cliente cujo robots.txt diz «ai-input=no»: o responsável do site que autoriza a leitura. Sem isto, o site não se lê."
+    },
+    "tools.config.verify_documents.coherence.web.sites.ai_input_allowed_on": {
+      "label": "Data da autorização",
+      "help": "O dia em que o responsável do site autorizou."
+    },
     "tools.config.verify_documents.bid_documents": {
       "label": "Modelos dos documentos da proposta",
       "help": "Para cada documento pedido pelas peças de um concurso, identifica o modelo a preencher (um anexo das peças, o modelo da empresa ou nenhum). A equipa confirma ou troca o modelo e descarrega um Word por documento. Os preços ficam sempre em branco.",

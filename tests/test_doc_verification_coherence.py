@@ -35,3 +35,55 @@ def test_o_percurso_guiado_tem_o_caso_e_a_predefinicao():
     for lang in ("pt", "en"):
         cfg = mg.get_preset("doc_verification", "document_consistency", lang)["config"]
         assert Cfg(**cfg).scheme == "coerencia_documental"
+
+
+# ── sites (v0.1.230) ─────────────────────────────────────────────────────────
+
+OWN = {"host": "www.exemplo.pt", "relation": "own", "requested_by": "Gabinete de comunicação", "requested_on": "2026-12-24",
+       "verified_by": "Genesis"}
+THIRD = {"host": "outra.pt", "requested_by": "Jurídico", "requested_on": "2026-12-24", "verified_by": "Genesis", "basis": "licence",
+         "terms_read_by": "Genesis", "terms_read_on": "2026-12-24"}
+
+
+def _web(*sites, enabled=True):
+    return Cfg(coherence={"web": {"enabled": enabled, "sites": list(sites)}}).coherence.web
+
+
+def test_sites_desligados_por_omissao_e_ausentes_do_blob():
+    assert "web" not in Cfg(coherence={}).model_dump()["coherence"]
+    assert "web" not in Cfg(coherence={"web": None}).model_dump(mode="json")["coherence"]
+    assert _web(OWN, enabled=False).enabled is False
+    assert [s.relation for s in _web(OWN, THIRD).sites] == ["own", "third"]         # sem relação = de terceiros
+
+
+@pytest.mark.parametrize("host", ["pt", "gov.pt", "com.pt", "co.uk", "wordpress.com", "blogspot.com", "https://exemplo.pt", "exemplo.pt/x",
+                                  "www.facebook.com", "sites.google.com", "conta.blob.core.windows.net", "s3.amazonaws.com", "app.x.azurecontainerapps.io",
+                                  "www.wordpress.com", "www.gov.pt", "westeurope.azurestaticapps.net", "5.azurestaticapps.net",
+                                  "westeurope.5.azurestaticapps.net", "westeurope-01.azurewebsites.net", "blogspot.com.br", "eu.org", "github.com", "www.pt", "exemplo.pt:8443", "EXEMPLO.pt", "*.exemplo.pt", "10.0.0.1", "localhost", "u@exemplo.pt", "exemplo.pt\n",
+                                  ".exemplo.pt", "exemplo..pt", ""])
+def test_um_nome_largo_ou_fora_da_forma_e_recusado(host):
+    with pytest.raises(ValidationError):
+        _web({**OWN, "host": host})
+
+
+@pytest.mark.parametrize("host", ["exemplo.pt", "www.cm-exemplo.pt", "balcao.exemplo.gov.pt", "exemplo.com", "ac.exemplo.pt", "gov.exemplo.com", "exemplo.wordpress.com",
+                                  "exemplo.azurewebsites.net", "happy-rock-012.westeurope.5.azurestaticapps.net", "happy-rock-012.azurestaticapps.net"])
+def test_o_nome_completo_de_um_site_passa(host):
+    assert _web({**OWN, "host": host}).sites[0].host == host
+
+
+@pytest.mark.parametrize("bad", [
+    {k: v for k, v in OWN.items() if k != "requested_by"}, {k: v for k, v in OWN.items() if k != "verified_by"},
+    {k: v for k, v in OWN.items() if k != "relation"},                              # vale «de terceiros», sem fundamento
+    {k: v for k, v in THIRD.items() if k != "basis"}, {k: v for k, v in THIRD.items() if k != "terms_read_on"},
+    {**OWN, "basis": "tdm"}, {**OWN, "ai_input_allowed_by": "Direção"}, {**OWN, "ai_input_allowed_on": "2026-12-24"},
+    {**THIRD, "ai_input_allowed_by": "Direção", "ai_input_allowed_on": "2026-12-24"}, {**OWN, "outra": 1}])
+def test_um_site_sem_o_registo_que_a_lei_pede_e_recusado(bad):
+    with pytest.raises(ValidationError):
+        _web(bad)
+
+
+def test_ligar_sem_sites_repetir_ou_passar_do_teto_e_recusado():
+    for sites in ([], [OWN, {**OWN, "host": "exemplo.pt"}], [{**OWN, "host": "exemplo.pt"}, {**THIRD, "host": "balcao.exemplo.pt"}], [{**OWN, "host": f"s{i}.pt"} for i in range(21)]):
+        with pytest.raises(ValidationError):
+            _web(*sites)

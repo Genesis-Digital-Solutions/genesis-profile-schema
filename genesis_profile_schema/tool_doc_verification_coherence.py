@@ -10,11 +10,17 @@ sugestão: nunca muda requisitos, regras nem decisões.
   comparação e não precisa dele. Desligado por omissão: a comparação custa modelo em cada caso.
 - deployment: o modelo que CONFIRMA cada contradição. Vazio = o modelo da verificação (`verify_documents.deployment`),
   que é sempre quem lê e tria. A qualidade depende dele: medido com um modelo forte a confirmar e um leve a ler.
+- web (v0.1.230): os sites cujas páginas um caso pode juntar (`tool_doc_verification_sources.py`). Só no esquema
+  `coerencia_documental`. Ausente = sem sites, e a chave não vai para o blob.
 """
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from typing import Optional
+
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_serializer
+
+from .tool_doc_verification_sources import CoherenceWeb
 
 __all__ = ["DocVerificationCoherence"]
 
@@ -25,3 +31,11 @@ class DocVerificationCoherence(BaseModel):
 
     enabled: StrictBool = False
     deployment: str = Field(default="", max_length=128)
+    web: Optional[CoherenceWeb] = None
+
+    @model_serializer(mode="wrap")
+    def _web_so_com_valor(self, handler):
+        dados = handler(self)
+        if isinstance(dados, dict) and dados.get("web") is None:
+            dados.pop("web", None)                  # um core anterior recusa a chave (`extra="forbid"`)
+        return dados
