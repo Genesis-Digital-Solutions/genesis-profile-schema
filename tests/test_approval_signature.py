@@ -101,6 +101,9 @@ def test_a_lista_da_variante_nao_deixa_cair_a_confirmacao_do_principal():
     layer = {"actionRules": {"rules": [{"id": "r1", "action": "erp.create", "mode": "approve", "approval": {"queue": "ap"}}],
                              "signed_approval": {"mode": "off"}}}
     assert S.problems(layer, layer=True, base=main) == [{"rule_id": "r1", "code": S.WEAKER_THAN_MAIN}]
+    silent = {"actionRules": {"rules": layer["actionRules"]["rules"]}}         # sem uma palavra sobre isto na camada
+    assert S.problems(silent, layer=True, base=main) == [{"rule_id": "r1", "code": S.WEAKER_THAN_MAIN}]
+    assert S.problems(silent, layer=True, base=main, separate=True) == S.problems(silent, layer=True) == []
     layer["actionRules"]["rules"][0]["approval"]["signature"] = "off"          # escolhido
     assert S.problems(layer, layer=True, base=main) == []
 

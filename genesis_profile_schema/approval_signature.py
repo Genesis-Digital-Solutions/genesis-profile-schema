@@ -234,15 +234,17 @@ def problems(profile: Any, *, layer: bool = False, base: Any = None, separate: b
     if not isinstance(block, Mapping):
         return []
     known = isinstance(base, Mapping)
+    inherits = layer and known and not separate
     if layer and not _touches(block):
-        return []                                   # a camada não fala disto: vale o que o principal já conferiu
-    if layer and known and not separate:
+        # A camada não fala disto: vale o que o principal já conferiu, salvo numa regra dela que o tenha deixado cair.
+        return _dropped(base.get("actionRules"), _merged(base.get("actionRules"), block)) if inherits else []
+    if inherits:
         block = _merged(base.get("actionRules"), block)
     out = _shape(block)
     raw = block.get("signed_approval")
     sa = raw if isinstance(raw, Mapping) else {}
     blind = layer and not known and not separate     # o que falta aqui pode vir do principal
-    if layer and known and not separate:
+    if inherits:
         out += _dropped(base.get("actionRules"), block)
     if not modes_in_use(block):
         # Mexe na instrução ou na justificação de um modo que só o principal conhece.
