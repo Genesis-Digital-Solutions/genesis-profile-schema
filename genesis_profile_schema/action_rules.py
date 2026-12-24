@@ -36,6 +36,8 @@ from typing import Any, Dict, List, Literal, Mapping, Optional, Tuple, Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from genesis_profile_schema.approval_signature import ActionRulesSignedApproval
+
 # ── Vocabulário ──────────────────────────────────────────────────────────────
 MODES: Tuple[str, ...] = ("allow", "confirm", "approve", "block")
 OVER_MODES: Tuple[str, ...] = ("confirm", "approve", "block")
@@ -198,6 +200,10 @@ class ActionRuleApproval(BaseModel):
     expires_hours: int = Field(default=APPROVAL_EXPIRES_HOURS, ge=1, le=APPROVAL_EXPIRES_MAX_HOURS)
     # Email aos aprovadores quando chega um pedido (até 10).
     notify_emails: List[str] = Field(default_factory=list)
+    # v0.1.229: aprovação confirmada com chave de acesso, só para esta regra (`approval_signature.py`). Ausente/`null` = o
+    # que diz `actionRules.signed_approval`. `signature_reason`: porque é que o cliente a exige (só com `required`).
+    signature: Optional[Literal["off", "optional", "required"]] = None
+    signature_reason: Optional[str] = Field(default=None, max_length=500)
 
 
 class ActionRule(BaseModel):
@@ -240,6 +246,8 @@ class ProfileActionRules(BaseModel):
     rules: List[ActionRule] = Field(default_factory=list)
     # v0.1.158: ausente/`null` = `log` (só registar).
     untrusted_values: Optional[ActionRulesUntrustedValues] = None
+    # v0.1.229: ausente/`null` = desligado (ninguém confirma com chave; tudo como sempre). Regras em `approval_signature.py`.
+    signed_approval: Optional[ActionRulesSignedApproval] = None
 
 
 def untrusted_values_mode(block: Any) -> str:
@@ -493,7 +501,8 @@ def front_problems(fronts: Any, known: Optional[List[str]], allow_base: bool = T
 
 def action_rules_problems(profile: Mapping[str, Any],
                           known_fronts: Optional[List[str]] = None,
-                          layer_slug: Optional[str] = None) -> List[Dict[str, str]]:
+                          layer_slug: Optional[str] = None, *, layer_base: Any = None, layer_separate: bool = False,
+                          today: Optional[str] = None) -> List[Dict[str, str]]:
     """Problemas do bloco `actionRules` à luz do RESTO do perfil.
 
     Devolve `[{"rule_id", "code", "severity"}]` (lista vazia = tudo bem). Nunca
@@ -505,7 +514,10 @@ def action_rules_problems(profile: Mapping[str, Any],
 
     `layer_slug`: o perfil é a CAMADA dessa variante (o blob `<cliente>__<slug>.json`). No core a lista
     `actionRules.rules` da camada SUBSTITUI a do principal e corre só com o slug dela: lá só valem vazio, `*` e o
-    próprio slug (`_base` e as outras frentes nunca se aplicariam). Ganha a `known_fronts`."""
+    próprio slug (`_base` e as outras frentes nunca se aplicariam). Ganha a `known_fronts`.
+
+    `layer_base` (o perfil do principal) e `layer_separate` servem a confirmação com chave de acesso, que numa Partilhada
+    herda do principal e numa Separada não (`approval_signature.problems`)."""
     out: List[Dict[str, str]] = []
 
     def add(rule_id: str, code: str, severity: str) -> None:
@@ -514,6 +526,10 @@ def action_rules_problems(profile: Mapping[str, Any],
     try:
         block = (profile or {}).get("actionRules") or {}
         rules = block.get("rules") if isinstance(block, Mapping) else None
+        # Antes da saída por falta de regras: a opção também se liga no bloco, sem nenhuma.
+        from genesis_profile_schema.approval_signature import problems as signature_problems
+        for p in signature_problems(profile, layer=layer_slug is not None, base=layer_base, separate=layer_separate, today=today):
+            add(p["rule_id"], p["code"], ERROR)
         if not isinstance(rules, list):
             return out
         if len(rules) > MAX_RULES:

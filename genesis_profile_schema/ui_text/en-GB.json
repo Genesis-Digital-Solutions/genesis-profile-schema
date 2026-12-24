@@ -3032,6 +3032,19 @@
       "label": "Approver emails",
       "help": "Receive an email when a request arrives (up to 10). Empty = no email; the request shows in the queue."
     },
+    "actionRules.rules.approval.signature": {
+      "label": "Confirm with passkey",
+      "help": "For this rule only. Empty = whatever is set for all approvals.",
+      "options": {
+        "off": "Off",
+        "optional": "Optional",
+        "required": "Required"
+      }
+    },
+    "actionRules.rules.approval.signature_reason": {
+      "label": "Why it is required",
+      "help": "The client's reason for requiring the confirmation on this rule."
+    },
     "actionRules.rules.variants": {
       "label": "Only in these assistants",
       "help": "Empty = every assistant of this client. Each value is the address of a variant the client has, «_base» (main profile only) or «*» (all). The Studio refuses an assistant that does not exist: the rule would apply nowhere."
@@ -3056,6 +3069,47 @@
         "log": "Record only",
         "approve": "Ask for approval"
       }
+    },
+    "actionRules.signed_approval.mode": {
+      "label": "Approval confirmed with a passkey",
+      "help": "The approver confirms the exact summary of the action with their passkey, and the task's Proof shows it. Required: without the confirmation the action does not run. Rejecting never asks for a passkey. Needs the Action log.",
+      "options": {
+        "off": "Off",
+        "optional": "Optional",
+        "required": "Required"
+      }
+    },
+    "actionRules.signed_approval.refuse_synced": {
+      "label": "Refuse syncable passkeys",
+      "help": "Where the confirmation is required, do not accept passkeys that the device declares can be copied to the person's other devices. It is what the device states, not a guarantee."
+    },
+    "actionRules.signed_approval.required_reason": {
+      "label": "Why it is required for all",
+      "help": "The client's reason for requiring the confirmation on every approval. To require it only on some, use the rule's field."
+    },
+    "actionRules.signed_approval.instruction.given_by": {
+      "label": "Who gave the instruction",
+      "help": "The name of the client's person who instructed Genesis to turn on this option."
+    },
+    "actionRules.signed_approval.instruction.role": {
+      "label": "Role",
+      "help": "That person's role at the client."
+    },
+    "actionRules.signed_approval.instruction.date": {
+      "label": "Instruction date",
+      "help": "The day the client gave it."
+    },
+    "actionRules.signed_approval.instruction.text_version": {
+      "label": "Text version",
+      "help": "The version of the instruction text the client read. The Studio fills it in."
+    },
+    "actionRules.signed_approval.instruction.mode": {
+      "label": "Mode it was given for",
+      "help": "How far the client's instruction goes: optional only, or required as well. An instruction for optional does not allow requiring it."
+    },
+    "actionRules.signed_approval.instruction.reference": {
+      "label": "Where it is",
+      "help": "The email, contract or document with the instruction."
     },
     "runtime.agent_mode": {
       "label": "Default reasoning effort",

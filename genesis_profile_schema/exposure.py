@@ -1217,6 +1217,19 @@ EXPOSURE: Dict[str, str] = {
     # Genesis — passa de «só registar» a «pedir aprovação» depois de medir.
     "actionRules.rules.sensitive_params": _W,
     "actionRules.untrusted_values.mode": _R,
+    # v0.1.229 (aprovação confirmada com chave de acesso): o cliente vê o modo; muda-o a Genesis com ele, porque obriga
+    # trabalhadores dele e pede a instrução escrita antes. A justificação e a instrução são registo da Genesis.
+    "actionRules.signed_approval.mode": _R,
+    "actionRules.signed_approval.refuse_synced": _R,
+    "actionRules.signed_approval.required_reason": _I,
+    "actionRules.signed_approval.instruction.given_by": _I,
+    "actionRules.signed_approval.instruction.role": _I,
+    "actionRules.signed_approval.instruction.date": _I,
+    "actionRules.signed_approval.instruction.text_version": _I,
+    "actionRules.signed_approval.instruction.reference": _I,
+    "actionRules.signed_approval.instruction.mode": _I,
+    "actionRules.rules.approval.signature": _R,
+    "actionRules.rules.approval.signature_reason": _I,
     # Calendário de negócio (v0.1.77): os feriados municipais e as tolerâncias
     # são DO CLIENTE (quem os conhece é ele); o país e o fim de semana vê-os,
     # decidimo-los nós no arranque.

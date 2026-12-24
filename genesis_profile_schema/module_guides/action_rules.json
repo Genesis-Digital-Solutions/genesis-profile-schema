@@ -206,6 +206,37 @@
       ]
     },
     {
+      "key": "signed_approval",
+      "level": "optional",
+      "title": {
+        "pt": "Aprovação confirmada com chave de acesso",
+        "en": "Approval confirmed with a passkey"
+      },
+      "purpose": {
+        "pt": "Quem aprova confirma, com a sua chave de acesso (passkey), o resumo exato do que aprova: a ação, todos os valores, a regra e o prazo. A Prova da tarefa mostra essa confirmação e verifica-se fora da Genesis. Em linguagem jurídica é uma assinatura eletrónica não qualificada: não substitui a assinatura do ato quando a lei a exige.",
+        "en": "Whoever approves confirms, with their passkey, the exact summary of what they approve: the action, every value, the rule and the deadline. The task's Proof shows that confirmation and it can be checked outside Genesis. In legal terms it is a non-qualified electronic signature: it does not replace the signature of the act where the law requires one."
+      },
+      "when": {
+        "pt": "Desligada por omissão. Obrigatória (em todas ou só numa regra, com a justificação do cliente): sem a confirmação a ação não corre; recusar nunca pede chave. Precisa do Registo de ações e da instrução escrita do cliente, que informa antes os trabalhadores e dá a cada aprovador um meio da empresa. Cada pessoa regista a sua chave no site do assistente; ninguém o faz por ela. Num cliente de alto risco, uma chave nova só serve nas obrigatórias 24 h depois. A chave é do endereço do site: se mudar, regista-se outra.",
+        "en": "Off by default. Required (on all or on one rule only, with the client's reason): without the confirmation the action does not run; rejecting never asks for a passkey. Needs the Action log and the client's written instruction; the client informs the workers first and gives each approver a company method. Each person registers their own passkey on the assistant's site; nobody does it for them. On a high-risk client, a new passkey only works on required approvals after 24 h. It belongs to the site's address: if that changes, another one is registered."
+      },
+      "essential": [
+        "actionRules.signed_approval.mode"
+      ],
+      "advanced": [
+        "actionRules.signed_approval.refuse_synced",
+        "actionRules.signed_approval.required_reason",
+        "actionRules.signed_approval.instruction.given_by",
+        "actionRules.signed_approval.instruction.role",
+        "actionRules.signed_approval.instruction.date",
+        "actionRules.signed_approval.instruction.text_version",
+        "actionRules.signed_approval.instruction.reference",
+        "actionRules.signed_approval.instruction.mode",
+        "actionRules.rules.approval.signature",
+        "actionRules.rules.approval.signature_reason"
+      ]
+    },
+    {
       "key": "fronts",
       "level": "optional",
       "title": {

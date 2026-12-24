@@ -121,7 +121,7 @@ def test_t2a_eventos_viewed_closed_e_record_reads():
     from pydantic import ValidationError
     from genesis_profile_schema.action_ledger import EVENTS, ProfileActionLedger
     from genesis_profile_schema.exposure import EXPOSURE
-    assert EVENTS[-2:] == ("viewed", "closed")
+    assert EVENTS[13:15] == ("viewed", "closed")
     assert EVENTS.index("withdrawn") < EVENTS.index("viewed")              # acrescentados no fim
     assert ProfileActionLedger().record_reads is False
     assert ProfileActionLedger(record_reads=True).record_reads is True

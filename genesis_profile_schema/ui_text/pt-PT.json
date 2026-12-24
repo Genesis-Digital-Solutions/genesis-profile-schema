@@ -3032,6 +3032,19 @@
       "label": "Emails dos aprovadores",
       "help": "Recebem um email quando chega um pedido para aprovar (até 10). Vazio = sem email; o pedido aparece na fila."
     },
+    "actionRules.rules.approval.signature": {
+      "label": "Confirmar com chave de acesso",
+      "help": "Só para esta regra. Vazio = o que está definido para todas as aprovações.",
+      "options": {
+        "off": "Desligada",
+        "optional": "Opcional",
+        "required": "Obrigatória"
+      }
+    },
+    "actionRules.rules.approval.signature_reason": {
+      "label": "Porque é obrigatória",
+      "help": "A justificação do cliente para exigir a confirmação nesta regra."
+    },
     "actionRules.rules.variants": {
       "label": "Só nestes assistentes",
       "help": "Vazio = todos os assistentes deste cliente. Cada valor é o endereço de uma variante que o cliente tem, «_base» (só o principal) ou «*» (todos). O Studio recusa um assistente que não existe: a regra não valeria em lado nenhum."
@@ -3056,6 +3069,47 @@
         "log": "Só registar",
         "approve": "Pedir aprovação"
       }
+    },
+    "actionRules.signed_approval.mode": {
+      "label": "Aprovação confirmada com chave de acesso",
+      "help": "Quem aprova confirma o resumo exato da ação com a sua chave de acesso (passkey), e a Prova da tarefa mostra-o. Obrigatória: sem a confirmação a ação não corre. Recusar nunca pede chave. Precisa do Registo de ações.",
+      "options": {
+        "off": "Desligada",
+        "optional": "Opcional",
+        "required": "Obrigatória"
+      }
+    },
+    "actionRules.signed_approval.refuse_synced": {
+      "label": "Recusar chaves sincronizáveis",
+      "help": "Onde a confirmação é obrigatória, não aceitar chaves que o aparelho declara poderem ser copiadas para outros aparelhos da pessoa. É o que o aparelho diz: não é uma garantia."
+    },
+    "actionRules.signed_approval.required_reason": {
+      "label": "Porque é obrigatória em todas",
+      "help": "A justificação do cliente para exigir a confirmação em todas as aprovações. Para exigir só em algumas, use o campo da regra."
+    },
+    "actionRules.signed_approval.instruction.given_by": {
+      "label": "Quem deu a instrução",
+      "help": "O nome da pessoa do cliente que instruiu a Genesis a ligar esta opção."
+    },
+    "actionRules.signed_approval.instruction.role": {
+      "label": "Função",
+      "help": "A função dessa pessoa no cliente."
+    },
+    "actionRules.signed_approval.instruction.date": {
+      "label": "Data da instrução",
+      "help": "O dia em que o cliente a deu."
+    },
+    "actionRules.signed_approval.instruction.text_version": {
+      "label": "Versão do texto",
+      "help": "A versão do texto da instrução que o cliente leu. O Studio preenche-a."
+    },
+    "actionRules.signed_approval.instruction.mode": {
+      "label": "Para que modo foi dada",
+      "help": "Até onde vai a instrução do cliente: só opcional, ou também obrigatória. Uma instrução para opcional não serve para exigir."
+    },
+    "actionRules.signed_approval.instruction.reference": {
+      "label": "Onde está",
+      "help": "O email, o contrato ou o documento com a instrução."
     },
     "runtime.agent_mode": {
       "label": "Esforço de raciocínio por defeito",

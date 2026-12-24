@@ -100,8 +100,10 @@ def test_never_raises():
 def test_client_writes_the_block():
     # v0.1.158: a única exceção — o modo da proteção contra valores de origem não confiável
     # vê-o o cliente e muda-o a Genesis (passa a «aprovar» depois de medir).
+    # v0.1.229: a aprovação confirmada com chave de acesso também é da Genesis (`test_approval_signature.py`).
     read_only = {"actionRules.untrusted_values.mode"}
-    paths = [k for k in EXPOSURE if k.startswith("actionRules.") and k not in read_only]
+    paths = [k for k in EXPOSURE if k.startswith("actionRules.") and k not in read_only
+             and "signed_approval" not in k and not k.startswith("actionRules.rules.approval.signature")]
     assert paths and all(EXPOSURE[k] == CLIENT_WRITE for k in paths)
     assert all(EXPOSURE[k] == "client_read" for k in read_only)
     assert "mcp.confirm_actions" not in paths

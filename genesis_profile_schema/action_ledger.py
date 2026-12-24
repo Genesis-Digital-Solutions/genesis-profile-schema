@@ -164,7 +164,9 @@ def ledger_policy(profile: Mapping[str, Any]) -> Dict[str, Any]:
 EVENTS = ("proposed", "confirmed", "cancelled", "blocked_by_rule", "sent_for_approval", "approved",
           "rejected", "expired", "started", "executed", "failed", "checked", "withdrawn",
           # v0.1.215 (T-2a): consulta e encerramento (acrescentados no fim; a ordem nunca muda).
-          "viewed", "closed")
+          "viewed", "closed",
+          # v0.1.229 (aprovação assinada): uma pessoa registou ou retirou a chave com que assina as aprovações dela.
+          "approval_key_added", "approval_key_removed")
 
 #: Os campos que entram no hash (lista FECHADA: um campo novo não muda a conta
 #: das entradas antigas). NADA pessoal entra em claro: os valores (`params`) e
@@ -221,8 +223,15 @@ CHAIN_FIELDS_V4 = CHAIN_FIELDS_V3 + ("provenance_digest",)
 #: fila, na voz e nas tarefas do agente.
 CHAIN_V = 5
 CHAIN_FIELDS_V5 = CHAIN_FIELDS_V4 + ("via",)
+
+#: Cadeia v6 (v0.1.229, 24 Dez 2026 — «aprovação assinada pela própria pessoa»): `approval_digest` — digest COM SAL do
+#: que prova a assinatura de quem aprovou (a declaração assinada, a assinatura da passkey e a chave pública), que vive na
+#: parte apagável (`approval`, `salt.approval`). SÓ as entradas com assinatura (e as de registar/retirar uma chave) são
+#: v6: todas as outras continuam v5, e um cliente sem a opção não vê diferença nenhuma na cadeia dele.
+CHAIN_V_SIGNED = 6
+CHAIN_FIELDS_V6 = CHAIN_FIELDS_V5 + ("approval_digest",)
 _FIELDS_BY_VERSION = {None: CHAIN_FIELDS, 2: CHAIN_FIELDS_V2, 3: CHAIN_FIELDS_V3, 4: CHAIN_FIELDS_V4,
-                      CHAIN_V: CHAIN_FIELDS_V5}
+                      CHAIN_V: CHAIN_FIELDS_V5, CHAIN_V_SIGNED: CHAIN_FIELDS_V6}
 
 #: Os canais de fora que podem aparecer em `via` (lista FECHADA) e a forma do valor.
 VIA_CHANNELS = ("mcp", "a2a")
@@ -258,7 +267,9 @@ RESULT_CODE = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 #: A parte apagável de cada entrada (nunca entra no hash). Os sais são POR
 #: PAPEL (`salt.who`, `salt.approver`, `salt.params`): apagar quem só aprovou
 #: não apaga os valores nem a identidade de quem pediu.
-ERASABLE_FIELDS = ("params", "detail", "salt", "who", "effect", "why", "provenance")
+#: v0.1.229: `approval` (a assinatura, do papel de quem APROVOU) e `approval_shown` (o texto que essa pessoa leu, com os
+#: valores — do papel de quem PEDIU, como os `params`).
+ERASABLE_FIELDS = ("params", "detail", "salt", "who", "effect", "why", "provenance", "approval", "approval_shown")
 ERASED = "[apagado]"
 
 GENESIS_HASH = "0" * 64
@@ -378,6 +389,16 @@ def chain_start(first: Mapping[str, Any], now: float) -> Dict[str, Any]:
     return {"ok": False, "start_prev": "", "reason": "missing_entry"}
 
 
+def uncovered_approval(entry: Mapping[str, Any]) -> bool:
+    """A entrada traz `approval_digest` numa versão da cadeia que não o conta: alguém o pôs lá depois."""
+    if entry.get("approval_digest") is None:
+        return False
+    try:
+        return "approval_digest" not in chain_fields(entry)
+    except UnknownChainVersion:
+        return True                                  # não se sabe o que cobre: nunca passa por confirmada
+
+
 def verify_chain(entries: Iterable[Mapping[str, Any]], *, start_prev: str = GENESIS_HASH,
                  expect_seq: Optional[int] = None) -> Dict[str, Any]:
     """Verifica entradas por ordem de `seq`. `{ok, checked, broken_at, reason, last_seq, last_hash}`:
@@ -403,7 +424,8 @@ def verify_chain(entries: Iterable[Mapping[str, Any]], *, start_prev: str = GENE
         except UnknownChainVersion:
             return {"ok": False, "checked": checked, "broken_at": seq, "reason": "unknown_chain_version",
                     "last_seq": last_seq, "last_hash": prev}
-        if h != str(e.get("hash") or ""):
+        # Uma confirmação colada numa entrada cuja versão não a cobre: o hash batia e ela passava por boa.
+        if h != str(e.get("hash") or "") or uncovered_approval(e):
             return {"ok": False, "checked": checked, "broken_at": seq, "reason": "hash_mismatch",
                     "last_seq": last_seq, "last_hash": prev}
         prev, expected_seq, checked, last_seq = str(e.get("hash")), seq + 1, checked + 1, seq
