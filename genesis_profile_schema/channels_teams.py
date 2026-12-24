@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Mapping, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 
-TEXT_VERSION = "2026-12-23"
+TEXT_VERSION = "2026-12-24"
 #: As versões que ainda valem como instrução (uma mudança material tira daqui a anterior: pede-se outra vez).
 ACCEPTED_VERSIONS = (TEXT_VERSION,)
 
@@ -37,14 +37,18 @@ INSTRUCTION_TEXT: Dict[str, str] = {
     "pt": (
         "Ao ligar este canal, o cliente, responsável pelo tratamento, instrui a Genesis a enviar perguntas e avisos do "
         "assistente de IA aos membros da equipa pelo Microsoft Teams.\n"
-        "1. Dados tratados: identificadores da conta Microsoft 365, texto do cartão, resposta e data.\n"
+        "1. Dados tratados: identificadores da conta Microsoft 365, texto do cartão, resposta e data. De quem tem a app "
+        "instalada e ainda não está na equipa, a Genesis guarda só o identificador da conta, uma impressão com chave do nome "
+        "de utilizador e do email, e a data, apenas para ligar a conta à ficha quando essa pessoa entrar na equipa, sem lhe "
+        "enviar mensagens. Estes dados apagam-se nesse momento, quando a app é desinstalada, a pedido, ao desligar o canal ou "
+        "ao fim de 12 meses sem novo aviso da Microsoft.\n"
         "2. Onde: o Azure Bot é criado com definição regional na Europa Ocidental. A Microsoft indica que podem existir "
         "transferências limitadas para fora da UE e da EFTA (por exemplo, acesso remoto de suporte, segurança e "
         "identificadores técnicos). Baseiam-se na decisão de adequação UE-EUA e nas cláusulas contratuais-tipo do contrato "
         "da Microsoft.\n"
         "3. Cópias: os cartões ficam no histórico do Teams do cliente, segundo as regras de retenção dele. A Genesis não "
         "controla essas cópias.\n"
-        "4. Antes de ligar, o cliente informou a equipa; ouviu o encarregado de proteção de dados, se o tiver; atualizou o "
+        "4. Antes de ligar, o cliente informou a equipa e as pessoas a quem a app é instalada; ouviu o encarregado de proteção de dados, se o tiver; atualizou o "
         "registo de atividades e a avaliação de impacto, ou registou porque não é necessária; e definiu o horário de "
         "contacto.\n"
         "5. Utilização: as respostas não servem para avaliar o desempenho. O canal não se liga em frentes de recursos "
@@ -53,13 +57,17 @@ INSTRUCTION_TEXT: Dict[str, str] = {
     "en": (
         "By turning on this channel, the client, as controller, instructs Genesis to send questions and notices from the AI "
         "assistant to team members through Microsoft Teams.\n"
-        "1. Data processed: Microsoft 365 account identifiers, card text, reply and date.\n"
+        "1. Data processed: Microsoft 365 account identifiers, card text, reply and date. For people who have the app installed "
+        "but are not yet on the team, Genesis keeps only the account identifier, a keyed hash of the username and email, and the "
+        "date, solely to link the account to the team record when that person joins the team, without sending them messages. "
+        "This data is deleted at that point, when the app is uninstalled, on request, when the channel is turned off, or after "
+        "12 months without a new notice from Microsoft.\n"
         "2. Where: the Azure Bot is created with the West Europe regional setting. Microsoft states that limited transfers "
         "outside the EU and EFTA may take place (for example, remote support access, security and technical identifiers). "
         "They rely on the EU-US adequacy decision and on the standard contractual clauses in Microsoft's agreement.\n"
         "3. Copies: the cards stay in the client's Teams history under the client's retention rules. Genesis does not "
         "control those copies.\n"
-        "4. Before turning it on, the client informed the team; consulted the data protection officer, if there is one; "
+        "4. Before turning it on, the client informed the team and the people for whom the app is installed; consulted the data protection officer, if there is one; "
         "updated the record of processing and the impact assessment, or recorded why none is needed; and set the contact "
         "hours.\n"
         "5. Use: replies are not used to assess performance. The channel is not turned on in fronts for human resources, "

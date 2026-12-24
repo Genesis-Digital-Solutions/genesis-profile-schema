@@ -74,7 +74,7 @@ def test_forma_estrita(bad):
 
 
 def test_o_texto_da_instrucao_nao_muda_sem_versao_nova():
-    assert CT.TEXT_VERSION == "2026-12-23" and CT.TEXT_VERSION in CT.ACCEPTED_VERSIONS
+    assert CT.TEXT_VERSION == "2026-12-24" and CT.TEXT_VERSION in CT.ACCEPTED_VERSIONS
     assert (CT.text_sha256("pt"), CT.text_sha256("en")) == (SHA_PT, SHA_EN), \
         "o texto mudou: sobe TEXT_VERSION e decide se a versão anterior ainda vale (ACCEPTED_VERSIONS)"
 
@@ -86,5 +86,5 @@ def test_problemas_sem_valores_e_campos_internos():
         assert exposure_of(f"channels.outbound.contact.teams.{f}") == "internal"
 
 
-SHA_PT = "6b8d327d79986caaaca3700cf287168f531ff43fec5424537032fadcddaf9ed0"
-SHA_EN = "336fb59daad47eb71478d854c3432bb8b73ef4872fb6b1f3810537e59518c435"
+SHA_PT = "c909be8e192459073bbb92afadcce3cbf209908ac99e372962e9b92401b75ad1"
+SHA_EN = "8ea538301841361f8d85101081f16aa86c79c90347b5da94a0fa1f074e91aad8"
