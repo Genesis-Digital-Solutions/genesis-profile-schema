@@ -155,8 +155,8 @@
         "reply_mailbox"
       ],
       "when": {
-        "pt": "Decisão do cliente. Sem horário, contacta a qualquer hora; fora dele espera pela abertura seguinte. Espera 72 h por omissão (até 168); sem resposta passa o assunto a uma pessoa da equipa. O chat precisa do tipo ligado e de uma regra de ação contact.ask ou contact.tell. Respostas só de caixas Microsoft 365 e com DMARC válido.",
-        "en": "The client's decision. Without hours, it contacts at any time; outside them it waits for the next opening. Waits 72 h by default (up to 168); without an answer it hands the matter to a team member. Chat needs the kind on and a contact.ask or contact.tell action rule. Replies only from Microsoft 365 mailboxes and with valid DMARC."
+        "pt": "Decisão do cliente. Sem horário, contacta os colegas das 09:00 às 19:00 em dias úteis e as pessoas de fora a qualquer hora; fora do horário espera pela abertura seguinte. Espera 72 h por omissão (até 168); sem resposta passa o assunto a uma pessoa da equipa. O chat precisa do tipo ligado e de uma regra de ação contact.ask ou contact.tell. Respostas só de caixas Microsoft 365 e com DMARC válido.",
+        "en": "The client's decision. Without hours, it contacts colleagues from 09:00 to 19:00 on business days and people outside at any time; outside the hours it waits for the next opening. Waits 72 h by default (up to 168); without an answer it hands the matter to a team member. Chat needs the kind on and a contact.ask or contact.tell action rule. Replies only from Microsoft 365 mailboxes and with valid DMARC."
       }
     },
     {
