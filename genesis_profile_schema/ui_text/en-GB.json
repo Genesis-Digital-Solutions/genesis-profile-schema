@@ -840,6 +840,19 @@
       "help": "Adds to the log who opened a request, a call or a conversation, who ran an export, who approved the reply to the requester and who closed a request. Only with the log on.",
       "note": "Monitors the client's operators' work: switch it on with the client's agreement (workers must be informed). On high risk, in the platform routes, a view that is not logged returns no data; in the service queue it records who opened the request on screen."
     },
+    "actionLedger.rule_rehearsal": {
+      "label": "Rehearse rules on the history (Advanced)",
+      "help": "In Action rules, shows how many actions already logged would change with the rules being edited. Totals only: never the list, the values or the people. Only with the log on.",
+      "note": "It is a new use of the client's data: it is advisable to have the client's written instruction and up-to-date information to workers. It is for tuning rules, never for assessing people."
+    },
+    "actionLedger.rule_rehearsal_instruction.reference": {
+      "label": "Client's instruction: where it is",
+      "help": "The email, contract or annex where the client asked for or accepted the rehearsal. Recommended, not required."
+    },
+    "actionLedger.rule_rehearsal_instruction.date": {
+      "label": "Client's instruction: date",
+      "help": "The date of the client's written instruction."
+    },
     "actionLedger.timestamping": {
       "label": "Timestamp (Advanced)",
       "help": "Once a day, an independent time-stamping authority (TSA, RFC 3161) stamps the log's signed checkpoint: it proves to third parties that the log already existed at that time. Only a code (hash) leaves, never data. «Public» is free but not qualified; «Qualified eIDAS» carries the legal presumption of date and time across the EU.",

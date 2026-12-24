@@ -781,6 +781,10 @@ EXPOSURE: Dict[str, str] = {
     "actionLedger.timestamping": _I,
     # v0.1.215 (T-2a): registar quem consulta e encerra — só a Genesis (monitorização dos operadores do cliente).
     "actionLedger.record_reads": _I,
+    # v0.1.226: ensaiar as regras no histórico — só a Genesis (uso novo dos dados, com instrução do cliente).
+    "actionLedger.rule_rehearsal": _I,
+    "actionLedger.rule_rehearsal_instruction.reference": _I,
+    "actionLedger.rule_rehearsal_instruction.date": _I,
     # agentic.* (A1 do core agêntico, 20 Out 2026): tarefas do agente — a
     # Genesis configura tudo no Studio. Desde 4 Nov 2026 (passo 1 do épico
     # «Agente colega», P8) o cliente LIGA e DESLIGA no GAIBO (é o seu travão);

@@ -252,8 +252,8 @@
         "en": "Action log"
       },
       "purpose": {
-        "pt": "O registo durável das ações do assistente (separador Registo de ações, só no perfil principal): uma entrada por evento — proposta, confirmação, regra, aprovação, execução, resultado — encadeada, para o cliente verificar que nada foi mudado nem tirado. «Registo ligado» e «Guardar (dias)», de 180 a 3650; no Avançado, a «Testemunha selada (Locked)», o «Carimbo temporal (RFC 3161)» e «Registar consultas e encerramentos» (quem abriu, exportou, aprovou e encerrou).",
-        "en": "The durable log of the assistant's actions (Action log tab, main profile only): one entry per event — proposal, confirmation, rule, approval, execution, result — chained, so the client can check nothing was changed or removed. «Log on» and «Keep (days)», from 180 to 3650; under Advanced, «Sealed witness (Locked)», «Timestamp (RFC 3161)» and «Record views and closures» (who opened, exported, approved and closed)."
+        "pt": "O registo durável das ações do assistente (separador Registo de ações, só no perfil principal): uma entrada por evento — proposta, confirmação, regra, aprovação, execução, resultado — encadeada, para o cliente verificar que nada foi mudado nem tirado. «Registo ligado» e «Guardar (dias)», de 180 a 3650; no Avançado, a «Testemunha selada (Locked)», o «Carimbo temporal (RFC 3161)», «Registar consultas e encerramentos» (quem abriu, exportou, aprovou e encerrou) e «Ensaiar regras no histórico» (nas Regras de ações, quantas ações registadas mudariam com as regras em edição; só totais).",
+        "en": "The durable log of the assistant's actions (Action log tab, main profile only): one entry per event — proposal, confirmation, rule, approval, execution, result — chained, so the client can check nothing was changed or removed. «Log on» and «Keep (days)», from 180 to 3650; under Advanced, «Sealed witness (Locked)», «Timestamp (RFC 3161)», «Record views and closures» (who opened, exported, approved and closed) and «Rehearse rules on the history» (in Action rules, how many logged actions would change with the rules being edited; totals only)."
       },
       "when": {
         "pt": "Desligado por omissão. Num cliente de alto risco fica sempre ligado (sem registo, a ação não corre) e guarda pelo prazo do bloco de risco elevado (Conformidade). O apagamento RGPD apaga os valores e a cadeia continua válida. A testemunha só existe em produção e, selada, não tem volta atrás: o storage do cliente só se apaga quando a última cópia selada chegar ao fim do prazo. A testemunha e o carimbo temporal escolhe-os a Genesis (o qualificado eIDAS tem contrato e custo).",
@@ -266,7 +266,10 @@
       "advanced": [
         "actionLedger.witness_sealed",
         "actionLedger.timestamping",
-        "actionLedger.record_reads"
+        "actionLedger.record_reads",
+        "actionLedger.rule_rehearsal",
+        "actionLedger.rule_rehearsal_instruction.reference",
+        "actionLedger.rule_rehearsal_instruction.date"
       ]
     },
     {

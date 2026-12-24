@@ -131,6 +131,25 @@ def test_t2a_eventos_viewed_closed_e_record_reads():
     assert EXPOSURE["actionLedger.record_reads"] == "internal"
 
 
+def test_ensaiar_regras_no_historico_desligado_e_so_da_genesis():
+    """v0.1.226: só o `true` exato liga; a instrução do cliente é opcional, mas com forma."""
+    import pytest
+    from pydantic import ValidationError
+    from genesis_profile_schema.action_ledger import ProfileActionLedger
+    from genesis_profile_schema.exposure import EXPOSURE
+    assert ProfileActionLedger().rule_rehearsal is False and ProfileActionLedger().rule_rehearsal_instruction is None
+    ok = ProfileActionLedger(rule_rehearsal=True, rule_rehearsal_instruction={"reference": "email", "date": "2026-12-20"})
+    assert ok.rule_rehearsal_instruction.date == "2026-12-20"
+    assert ProfileActionLedger(rule_rehearsal=True, rule_rehearsal_instruction={}).rule_rehearsal is True
+    for bad in ({"rule_rehearsal": "true"}, {"rule_rehearsal": 1},
+                {"rule_rehearsal_instruction": {"date": "20/12/2026"}},
+                {"rule_rehearsal_instruction": {"date": "2026-12-20\n"}},
+                {"rule_rehearsal_instruction": {"reference": "x" * 201}}):
+        with pytest.raises(ValidationError):
+            ProfileActionLedger(**bad)
+    assert {v for k, v in EXPOSURE.items() if k.startswith("actionLedger.rule_rehearsal")} == {"internal"}
+
+
 def test_testemunha_selada_so_com_true_no_base():
     """v0.1.156 (passo 5A): «Testemunha selada» — só `True` exato liga; nunca levanta."""
     from genesis_profile_schema.action_ledger import witness_sealed

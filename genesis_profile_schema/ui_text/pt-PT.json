@@ -840,6 +840,19 @@
       "help": "Junta ao registo quem abriu um pedido, uma chamada ou uma conversa, quem fez uma exportação, quem aprovou a resposta ao requerente e quem encerrou um pedido. Só com o registo ligado.",
       "note": "Monitoriza o trabalho dos operadores do cliente: liga-se com o acordo dele (informação aos trabalhadores). Em alto risco, nas rotas da plataforma, uma consulta que não fica registada não devolve os dados; na fila de atendimento regista quem abriu o pedido no ecrã."
     },
+    "actionLedger.rule_rehearsal": {
+      "label": "Ensaiar regras no histórico (Avançado)",
+      "help": "Nas Regras de ações, mostra quantas ações já registadas mudariam com as regras em edição. Só totais: nunca a lista, os valores nem as pessoas. Só com o registo ligado.",
+      "note": "É um uso novo dos dados do cliente: convém ter a instrução escrita dele e a informação aos trabalhadores atualizada. Serve para afinar regras, nunca para avaliar pessoas."
+    },
+    "actionLedger.rule_rehearsal_instruction.reference": {
+      "label": "Instrução do cliente: onde está",
+      "help": "O email, contrato ou anexo em que o cliente pediu ou aceitou o ensaio. Recomendado, não obrigatório."
+    },
+    "actionLedger.rule_rehearsal_instruction.date": {
+      "label": "Instrução do cliente: data",
+      "help": "A data da instrução escrita do cliente."
+    },
     "actionLedger.timestamping": {
       "label": "Carimbo temporal (Avançado)",
       "help": "Uma vez por dia, uma autoridade de tempo independente (TSA, RFC 3161) carimba o carimbo assinado do registo: prova a terceiros que o registo já existia àquela hora. Só sai um código (hash), nunca dados. «Pública» é grátis mas não qualificada; «Qualificada eIDAS» tem presunção legal de data e hora em toda a UE.",

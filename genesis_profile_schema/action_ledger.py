@@ -41,6 +41,15 @@ MIN_RETENTION_DAYS = 180          # AI Act: registos guardados pelo menos 6 mese
 MAX_RETENTION_DAYS = 3650
 
 
+class RuleRehearsalInstruction(BaseModel):
+    """A instrução escrita do cliente para ensaiar regras no histórico: onde está (email, contrato) e de quando é.
+    O Studio sugere-a ao ligar; sem ela o ensaio corre na mesma e cada um fica marcado (Bruno, 24 Dez 2026)."""
+    model_config = ConfigDict(extra="allow")
+
+    reference: str = Field(default="", max_length=200)
+    date: str = Field(default="", pattern=r"^([0-9]{4}-[0-9]{2}-[0-9]{2})?$")
+
+
 class ProfileActionLedger(BaseModel):
     """`actionLedger` do perfil (só o BASE conta). Desligado por omissão."""
     model_config = ConfigDict(extra="allow")
@@ -66,6 +75,10 @@ class ProfileActionLedger(BaseModel):
     # munícipe. Só conta com o registo ligado (`enabled` ou alto risco) e só o `true` exato. Só a Genesis liga
     # (internal): é monitorização do trabalho dos operadores do cliente — decide-se com ele.
     record_reads: StrictBool = False
+    # v0.1.226 (24 Dez 2026): ensaiar as Regras de ações nas ações já registadas (só totais, nunca a lista nem os
+    # valores). Só com o registo ligado, só o `true` exato, só a Genesis liga (internal): é um uso novo dos dados.
+    rule_rehearsal: StrictBool = False
+    rule_rehearsal_instruction: Optional[RuleRehearsalInstruction] = None
 
 
 #: Os modos do carimbo temporal (`timestamping`), por ordem do ecrã.
