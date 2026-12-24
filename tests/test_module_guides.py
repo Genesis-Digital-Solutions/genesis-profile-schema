@@ -516,6 +516,29 @@ def test_percursos_novos_acabam_no_rever_e_ligam_so_modulos_com_percurso():
     assert {l["module"] for g in mg.list_guides() for l in g["links"]} <= modules
 
 
+def test_filas_tem_o_passo_da_rotina_do_agente():
+    steps = mg.get_guide("review_queues")["steps"]
+    keys = [s["key"] for s in steps]
+    assert keys.index("routine") == keys.index("automation") + 1
+    routine = steps[keys.index("routine")]
+    # O campo continua no passo dos automatismos (`triggers`): a rotina é um tipo deles.
+    assert routine["level"] == "advanced" and not routine.get("essential") and not routine.get("advanced")
+
+
+def test_numeros_por_pessoa_tem_passo_com_os_dois_registos():
+    placed = {f for g in mg.list_guides() for s in g["steps"] for f in s.get("essential", []) + s.get("advanced", [])}
+    from genesis_profile_schema import exposure
+    wanted = {p for p in exposure.leaf_paths() if p.startswith("team.people_numbers.")}
+    assert wanted and wanted <= placed
+
+
+def test_aprovar_no_percurso_das_regras_diz_onde_serve():
+    steps = {s["key"]: s for s in mg.get_guide("action_rules")["steps"]}
+    for text in (steps["rules"]["when"], steps["rules"]["decision"]["rule"]):
+        assert "contactos do agente" in text["pt"] and "agent contacts" in text["en"]
+    assert "calendar.create_event" in steps["rules"]["when"]["pt"]
+
+
 # ── Passos de ecrã (v0.1.207, 9 Dez 2026): a ligação ERP e os datasets tabulares vivem fora do perfil ──
 
 def test_erp_e_tabular_com_passos_de_ecra():

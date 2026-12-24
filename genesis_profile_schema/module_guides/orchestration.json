@@ -98,8 +98,8 @@
         "en": "Turns on, per front, the agent that carries on multi-step work that waits for someone: a queue automation waiting for approval carries on after the decision (rejected or expired, it stops) and, in the chat, after an approval, the agent returns to the conversation with the result. On a multi-step request, it shows the list of what it will do."
       },
       "when": {
-        "pt": "Desligado = como até aqui; desligar pausa o agente operador das filas no passo seguinte. A lista de passos e as aprovações no chat só com login. «Plano com critérios» custa mais tokens: ligar por assistente, depois de medir. «Confirmar no sistema depois de cada ação» (ausente = ligado) não tem caixa no separador.",
-        "en": "Off = as before; turning it off pauses the queue operator agent at the next step. The step list and chat approvals only with login. «Plan with criteria» costs more tokens: turn on per assistant, after measuring. «Confirm in the system after each action» (absent = on) has no checkbox on the tab."
+        "pt": "Desligado = como até aqui; desligar pausa o agente operador das filas no passo seguinte. A lista de passos e as aprovações no chat só com login. «Plano com critérios» custa mais tokens: ligar por assistente, depois de medir. «Confirmar no sistema depois de cada ação» vem ligado: relê o sistema para confirmar que a ação ficou feita; desliga-se na caixa do separador.",
+        "en": "Off = as before; turning it off pauses the queue operator agent at the next step. The step list and chat approvals only with login. «Plan with criteria» costs more tokens: turn on per assistant, after measuring. «Confirm in the system after each action» is on by default: it re-reads the system to confirm the action was done; turned off with its checkbox on the tab."
       },
       "essential": [
         "agentic.enabled",

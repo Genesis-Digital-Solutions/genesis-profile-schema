@@ -406,6 +406,9 @@ perfil nestas áreas; o bloco não secreto do SAP/Cosmos/tabular): `erp` (order 
 `tabular` (order 37 — indexar com «Datasets Tabulares», ligação do servidor, curadoria, glossário, republicar o
 catálogo, manutenção do acervo, rever). Sem ligações (um caminho de ligação devolveria os valores do bloco `erp`).
 
+**Passos da rotina e dos números por pessoa (24 Dez 2026):** `review_queues.routine` (sem campos: a rotina é um tipo de
+`triggers`, que fica no passo `automation`) e `team.people_numbers` (o interruptor e os dois registos).
+
 ## Tabelas-resumo, totais, `@same` e domínios da empresa — `queue_summaries.py` (5 Nov 2026, v0.1.157)
 
 `reviewQueues.<fila>.summaryTables`/`summaryTotals` tipados com as regras do produtor (core

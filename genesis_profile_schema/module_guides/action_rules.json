@@ -46,8 +46,8 @@
         "en": "The action, chosen from the list (the native tools that act and, with «Load actions from MCP servers», the connectors' writes), and what happens: allow, confirm, approve or block (the assistant explains the organisation's rules do not allow it)."
       },
       "when": {
-        "pt": "Aprovar só existe nas ações de um conector: numa ação nativa é recusado ao gravar. «Só registar» avalia e regista o que a regra teria feito, sem mudar nada — para ver o efeito antes de ligar. Uma ação gravada que já não existe aparece com ⚠ e nunca é apagada. «+ Exemplo: acima de 500 € outra pessoa aprova» fica ativo depois de carregar as ações MCP.",
-        "en": "Approve only exists for connector actions: on a native action it is refused on save. «Log only» evaluates and records what the rule would have done, without changing anything — to see the effect before turning it on. A saved action that no longer exists shows ⚠ and is never deleted. «+ Example: above €500 another person approves» becomes available after loading the MCP actions."
+        "pt": "Aprovar serve para as ações de um conector e para os contactos do agente (contact.ask, contact.tell); nas outras ações nativas é recusado ao gravar, e na marcação de reuniões (calendar.create_event) também não serve. «Só registar» avalia e regista o que a regra teria feito, sem mudar nada — para ver o efeito antes de ligar. Uma ação gravada que já não existe aparece com ⚠ e nunca é apagada. «+ Exemplo: acima de 500 € outra pessoa aprova» fica ativo depois de carregar as ações MCP.",
+        "en": "Approve works for connector actions and for the agent contacts (contact.ask, contact.tell); on the other native actions it is refused on save, and it does not work for booking meetings (calendar.create_event) either. «Log only» evaluates and records what the rule would have done, without changing anything — to see the effect before turning it on. A saved action that no longer exists shows ⚠ and is never deleted. «+ Example: above €500 another person approves» becomes available after loading the MCP actions."
       },
       "essential": [
         "actionRules.rules.action",
@@ -75,8 +75,8 @@
           "en": "For each action that changes data, what does the client want to happen?"
         },
         "rule": {
-          "pt": "Decisão do cliente, ação a ação. Permitir faz sem perguntar; confirmar pede «sim» a quem conversa; aprovar manda a outra pessoa, numa fila (só ações de conectores e só com login); bloquear recusa. As regras só apertam e, com várias, ganha a mais restritiva.",
-          "en": "The client's decision, action by action. Allow does it without asking; confirm asks «yes» from whoever is chatting; approve sends it to another person, in a queue (connector actions only and only with login); block refuses. Rules only tighten and, with several, the strictest wins."
+          "pt": "Decisão do cliente, ação a ação. Permitir faz sem perguntar; confirmar pede «sim» a quem conversa; aprovar manda a outra pessoa, numa fila (só com login; ações de conectores e contactos do agente, nunca marcações de reuniões); bloquear recusa. As regras só apertam e, com várias, ganha a mais restritiva.",
+          "en": "The client's decision, action by action. Allow does it without asking; confirm asks «yes» from whoever is chatting; approve sends it to another person, in a queue (only with login; connector actions and agent contacts, never meeting bookings); block refuses. Rules only tighten and, with several, the strictest wins."
         },
         "options": [
           {
@@ -108,8 +108,8 @@
               "en": "Another person's approval"
             },
             "when": {
-              "pt": "A ação precisa de outra pessoa (ex.: acima de um valor); só em ações de conectores.",
-              "en": "The action needs another person (e.g. above an amount); connector actions only."
+              "pt": "A ação precisa de outra pessoa (ex.: acima de um valor, ou a 1.ª mensagem do agente a alguém de fora); só em ações de conectores e contactos do agente.",
+              "en": "The action needs another person (e.g. above an amount, or the agent's first message to an outside person); connector actions and agent contacts only."
             }
           },
           {
@@ -189,8 +189,8 @@
         "en": "On an «approve» rule: the approval queue, the roles (Entra app roles) and/or groups that decide — at least one —, the deadline to decide and the approvers' emails."
       },
       "when": {
-        "pt": "«+ Criar fila de aprovação» cria-a pronta; uma fila que não seja de aprovação faz o Guardar recusar. Quem pediu nunca decide o próprio pedido. Prazo de 24 h por omissão (até 30 dias); até 10 emails. Só com sessão iniciada: a um visitante sem login o assistente diz que tem de entrar. Nos automatismos da fila, confirmar ou aprovar sem fila de aprovação bloqueia a chamada.",
-        "en": "«+ Create approval queue» creates it ready; a queue that is not an approval queue makes Save refuse. The requester never decides their own request. 24 h deadline by default (up to 30 days); up to 10 emails. Only with a signed-in session: a visitor without login is told to sign in. In queue automations, confirm or approve without an approval queue blocks the call."
+        "pt": "«+ Criar fila de aprovação» cria-a pronta; outra fila faz o Guardar recusar. Nos contactos do agente, a 1.ª mensagem a cada pessoa de fora pede aprovação mesmo em «Permitir». Quem pediu nunca decide o próprio pedido. Prazo de 24 h por omissão (até 30 dias); até 10 emails. Só com sessão iniciada: a um visitante sem login o assistente diz que tem de entrar. Nos automatismos da fila, confirmar ou aprovar sem fila de aprovação bloqueia a chamada.",
+        "en": "«+ Create approval queue» creates it ready; any other queue makes Save refuse. For agent contacts, the first message to each outside person needs approval even on «Allow». The requester never decides their own request. 24 h deadline by default (up to 30 days); up to 10 emails. Only with a signed-in session: a visitor without login is told to sign in. In queue automations, confirm or approve without an approval queue blocks the call."
       },
       "essential": [
         "actionRules.rules.approval.queue",
@@ -329,8 +329,8 @@
         "en": "MCP server actions"
       },
       "purpose": {
-        "pt": "As escritas dos conectores (e o «aprovar», que só existe nelas) carregam-se dos servidores MCP ligados neste assistente.",
-        "en": "Connector writes (and «approve», which only exists for them) are loaded from the MCP servers enabled on this assistant."
+        "pt": "As escritas dos conectores carregam-se dos servidores MCP ligados neste assistente.",
+        "en": "Connector writes are loaded from the MCP servers enabled on this assistant."
       }
     },
     {

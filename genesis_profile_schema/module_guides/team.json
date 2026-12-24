@@ -205,6 +205,33 @@
       }
     },
     {
+      "key": "people_numbers",
+      "level": "advanced",
+      "title": {
+        "pt": "Números por pessoa",
+        "en": "Per-person numbers"
+      },
+      "purpose": {
+        "pt": "No separador «Tarefas do agente» do perfil principal, «Ligar os números por pessoa»: cada pessoa vê no site as contagens das tarefas que pediu ao agente; as dos colegas só quem tem um papel com «Ver os números por pessoa da equipa». Só contagens, nunca pontuações nem apreciações; cada consulta fica registada e o Studio não os mostra.",
+        "en": "In the «Agent tasks» tab of the main profile, «Turn per-person numbers on»: each person sees on the site the counts of the tasks they asked the agent for; colleagues' counts only with a role that has «See the team's per-person numbers». Counts only, never scores or appraisals; every view is logged and the Studio does not show them."
+      },
+      "essential": [
+        "team.people_numbers.enabled",
+        "team.people_numbers.legal_basis.text",
+        "team.people_numbers.legal_basis.date",
+        "team.people_numbers.legal_basis.channel",
+        "team.people_numbers.legal_basis.by",
+        "team.people_numbers.workers_informed.text",
+        "team.people_numbers.workers_informed.date",
+        "team.people_numbers.workers_informed.channel",
+        "team.people_numbers.workers_informed.by"
+      ],
+      "when": {
+        "pt": "Desligados por omissão. É uma decisão do cliente, com impacto legal: o Guardar recusa sem os dois registos — a base legal e a confirmação de que os trabalhadores foram informados —, cada um com o texto, a data, o documento ou meio e quem registou. Quem os preenche é uma pessoa, nunca o assistente.",
+        "en": "Off by default. It is the client's decision, with legal impact: Save refuses without both records — the legal basis and the confirmation that workers were informed —, each with the text, the date, the document or means and who recorded it. A person fills them in, never the assistant."
+      }
+    },
+    {
       "key": "review",
       "kind": "review",
       "level": "essential",

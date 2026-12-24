@@ -310,6 +310,32 @@
       ]
     },
     {
+      "key": "routine",
+      "level": "advanced",
+      "title": {
+        "pt": "Rotina do agente",
+        "en": "Agent routine"
+      },
+      "purpose": {
+        "pt": "A horas certas, o agente trata os pedidos que precisam de atenção (ex.: parados há 48 h) e manda um relatório. Cria-se nas Automações da fila: «Adicionar automação», tipo «rotina do agente», e «Começar de um modelo». Escolhem-se os dias, a hora, que pedidos, quantos por execução, o teto mensal e quem recebe o relatório.",
+        "en": "At set times, the agent handles the requests that need attention (e.g. stalled for 48 h) and sends a report. Created in the queue's Automations: «Add automation», type «agent routine», and «Start from a template». Choose the days, the time, which requests, how many per run, the monthly cap and who receives the report."
+      },
+      "when": {
+        "pt": "Precisa dos estados próprios da fila e das Tarefas do agente ligadas na frente. As escritas seguem as Regras de ações; o relatório e as perguntas a pessoas precisam do tipo ligado nas Saídas (Canais) e, para contactar pessoas, da base legal. Nasce em pausa: usar «Testar agora (pré-visualização)» e só depois ligar. 3 falhas seguidas põem-na em pausa automática. O assistente do Studio lê o estado com get_agent_work.",
+        "en": "Needs the queue's own states and the Agent tasks on for the front. Writes follow the Action rules; the report and the questions to people need their type on in Outputs (Channels) and, to contact people, the legal basis. It starts paused: use «Test now (preview)» and only then turn it on. 3 failures in a row pause it automatically. The Studio assistant reads the state with get_agent_work."
+      },
+      "examples": [
+        {
+          "pt": "Dias úteis às 9 h: os pedidos «Novo» parados há mais de 48 h, até 10 por dia, e um relatório ao responsável do serviço.",
+          "en": "Weekdays at 9 am: «New» requests stalled for more than 48 h, up to 10 a day, and a report to the service manager."
+        },
+        {
+          "pt": "Resumo matinal: só o relatório dos pedidos em aberto, sem agente nem custo de modelo.",
+          "en": "Morning summary: only the report of open requests, with no agent and no model cost."
+        }
+      ]
+    },
+    {
       "key": "review",
       "kind": "review",
       "level": "essential",
