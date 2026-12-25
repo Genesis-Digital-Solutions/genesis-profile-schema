@@ -3449,6 +3449,51 @@
       "label": "Model that confirms the contradictions",
       "help": "Empty uses the verification model. Confirmation needs a strong model; reading and screening stay with the verification model, which can be a light one."
     },
+    "tools.config.verify_documents.coherence.applicants": {
+      "label": "Compare the documents of applications",
+      "help": "The records required to compare the documents of a funding application with each other and flag the differences.",
+      "note": "Off by default. Only in the “fem” scheme and only with every field filled in. Only for calls where organisations apply, never individuals. Consumer: core `tools/doc_verification/jobs/coherence_applicant_terms.py`."
+    },
+    "tools.config.verify_documents.coherence.applicants.applies_from": {
+      "label": "Applications submitted from",
+      "help": "Applications submitted from this date, according to the form, are compared. Earlier ones are not, and the screen says why."
+    },
+    "tools.config.verify_documents.coherence.applicants.criterion": {
+      "label": "Reason for the date",
+      "help": "Why that is the date. It must treat every application in the call the same way."
+    },
+    "tools.config.verify_documents.coherence.applicants.enabled": {
+      "label": "Compare the documents of each application",
+      "help": "Turns the comparison on for this front. It only takes effect with every record below filled in. It is independent of the tenders option."
+    },
+    "tools.config.verify_documents.coherence.applicants.impact_reviewed_on": {
+      "label": "Date of the impact assessment",
+      "help": "The date the data protection impact assessment was reviewed to include this comparison."
+    },
+    "tools.config.verify_documents.coherence.applicants.instruction_by": {
+      "label": "Who gave the instruction",
+      "help": "Who at the client asked for this comparison in writing. The position is enough."
+    },
+    "tools.config.verify_documents.coherence.applicants.instruction_on": {
+      "label": "Date of the instruction",
+      "help": "The date of the client’s written instruction."
+    },
+    "tools.config.verify_documents.coherence.applicants.instruction_ref": {
+      "label": "Instruction reference",
+      "help": "The letter, email or contract that holds the instruction."
+    },
+    "tools.config.verify_documents.coherence.applicants.notice_confirmed_by": {
+      "label": "Who confirmed the notice",
+      "help": "Who at the client confirmed the published text. The position is enough."
+    },
+    "tools.config.verify_documents.coherence.applicants.notice_on": {
+      "label": "Date of publication",
+      "help": "The date that notice was published."
+    },
+    "tools.config.verify_documents.coherence.applicants.notice_where": {
+      "label": "Where the notice is published",
+      "help": "The address of the page or call that informs applicants that the documents are compared using AI."
+    },
     "tools.config.verify_documents.coherence.knowledge_base": {
       "label": "Knowledge base documents",
       "help": "The documents in the assistant's knowledge base that can be added to a document consistency case and compared with the others.",

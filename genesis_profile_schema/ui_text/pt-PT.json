@@ -3449,6 +3449,51 @@
       "label": "Modelo que confirma as contradições",
       "help": "Vazio usa o modelo da verificação. A confirmação pede um modelo forte; a leitura e a triagem ficam no modelo da verificação, que pode ser leve."
     },
+    "tools.config.verify_documents.coherence.applicants": {
+      "label": "Comparar os documentos das candidaturas",
+      "help": "Os registos exigidos para comparar entre si os documentos de uma candidatura a um apoio e assinalar as diferenças.",
+      "note": "Desligado por omissão. Só no esquema «fem» e só com todos os campos preenchidos. Só vale num aviso em que se candidatam entidades, nunca pessoas. Consumidor: core `tools/doc_verification/jobs/coherence_applicant_terms.py`."
+    },
+    "tools.config.verify_documents.coherence.applicants.applies_from": {
+      "label": "Candidaturas apresentadas desde",
+      "help": "Comparam-se as candidaturas apresentadas a partir desta data, segundo o formulário. As anteriores não se comparam e o ecrã diz porquê."
+    },
+    "tools.config.verify_documents.coherence.applicants.criterion": {
+      "label": "Critério da data",
+      "help": "Porque é essa a data. Tem de tratar todas as candidaturas do aviso da mesma forma."
+    },
+    "tools.config.verify_documents.coherence.applicants.enabled": {
+      "label": "Comparar os documentos de cada candidatura",
+      "help": "Liga a comparação nesta frente. Só tem efeito com todos os registos abaixo preenchidos. É independente da opção dos concursos."
+    },
+    "tools.config.verify_documents.coherence.applicants.impact_reviewed_on": {
+      "label": "Data da avaliação de impacto",
+      "help": "O dia em que a avaliação de impacto sobre a proteção de dados foi revista com esta comparação."
+    },
+    "tools.config.verify_documents.coherence.applicants.instruction_by": {
+      "label": "Quem deu a instrução",
+      "help": "Quem, no cliente, pediu por escrito esta comparação. O cargo basta."
+    },
+    "tools.config.verify_documents.coherence.applicants.instruction_on": {
+      "label": "Data da instrução",
+      "help": "O dia da instrução escrita do cliente."
+    },
+    "tools.config.verify_documents.coherence.applicants.instruction_ref": {
+      "label": "Referência da instrução",
+      "help": "O ofício, email ou contrato onde ficou a instrução."
+    },
+    "tools.config.verify_documents.coherence.applicants.notice_confirmed_by": {
+      "label": "Quem confirmou a informação",
+      "help": "Quem, no cliente, confirmou o texto publicado. O cargo basta."
+    },
+    "tools.config.verify_documents.coherence.applicants.notice_on": {
+      "label": "Data da publicação",
+      "help": "O dia em que essa informação foi publicada."
+    },
+    "tools.config.verify_documents.coherence.applicants.notice_where": {
+      "label": "Onde está publicada a informação",
+      "help": "O endereço da página ou do aviso que informa quem se candidata de que os documentos são comparados com IA."
+    },
     "tools.config.verify_documents.coherence.knowledge_base": {
       "label": "Documentos da base de conhecimento",
       "help": "Os documentos da base de conhecimento do assistente que se podem juntar a um caso de coerência documental e comparar com os outros.",

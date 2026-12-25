@@ -99,3 +99,34 @@ def test_os_interruptores_desligados_ausentes_do_blob_e_estritos(key):
     for bad in ({"enabled": "true"}, {"enabled": 1}, {"outra": True}, True, None):
         with pytest.raises(ValidationError):
             Cfg(coherence={key: bad})
+
+
+# ── candidaturas (v0.1.231) ──────────────────────────────────────────────────
+
+RECORDS = {"instruction_by": "Presidência", "instruction_on": "2026-12-01", "instruction_ref": "Ofício 12/2026",
+           "notice_where": "https://www.exemplo.pt/privacidade", "notice_on": "2026-12-02", "notice_confirmed_by": "Encarregado de proteção de dados",
+           "impact_reviewed_on": "2026-12-03", "applies_from": "2027-01-01", "criterion": "Todas as candidaturas do aviso n.º 1/2027"}
+
+
+def test_os_registos_das_candidaturas_sao_todos_obrigatorios_e_ausentes_nao_vao_para_o_blob():
+    assert "applicants" not in Cfg(coherence={"enabled": True}).model_dump()["coherence"]
+    out = Cfg(coherence={"enabled": True, "applicants": RECORDS}).model_dump(mode="json")["coherence"]
+    assert out["applicants"] == {"enabled": False, **RECORDS}               # escrever os registos não liga; o interruptor é deste bloco
+    assert Cfg(coherence={"applicants": {"enabled": True, **RECORDS}}).coherence.applicants.enabled is True
+    for bad in ("true", 1, None):
+        with pytest.raises(ValidationError):
+            Cfg(coherence={"applicants": {"enabled": bad, **RECORDS}})
+    for day in (1765324800, "1765324800", "2026-12-10T00:00:00", " 2026-12-10"):
+        with pytest.raises(ValidationError):
+            Cfg(coherence={"applicants": {**RECORDS, "applies_from": day}})
+    for k in RECORDS:
+        for bad in ({x: v for x, v in RECORDS.items() if x != k}, {**RECORDS, k: ""}, {**RECORDS, k: None}):
+            with pytest.raises(ValidationError):
+                Cfg(coherence={"applicants": bad})
+
+
+@pytest.mark.parametrize("bad", [None, {**RECORDS, "outra": 1}, {**RECORDS, "instruction_on": "2999-01-01"}, {**RECORDS, "notice_on": "2999-01-01"},
+                                 {**RECORDS, "impact_reviewed_on": "2999-01-01"}, {**RECORDS, "applies_from": "janeiro"}])
+def test_registos_das_candidaturas_recusados(bad):
+    with pytest.raises(ValidationError):
+        Cfg(coherence={"applicants": bad})

@@ -14,6 +14,8 @@ sugestão: nunca muda requisitos, regras nem decisões.
   `coerencia_documental`. Ausente = sem sites, e a chave não vai para o blob.
 - knowledge_base, monthly (v0.1.231, no mesmo módulo): juntar documentos da base de conhecimento e verificar um caso uma vez por mês. Só
   no mesmo esquema. Ausentes = desligados, e as chaves não vão para o blob.
+- applicants (v0.1.231, `tool_doc_verification_applicants.py`): comparar os documentos de uma candidatura a um apoio, com o interruptor e os
+  registos exigidos. Só conta num esquema de candidaturas (`fem`), onde o `enabled` de cima não liga nada. Ausente não vai para o blob.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_serializer
 
+from .tool_doc_verification_applicants import CoherenceApplicants
 from .tool_doc_verification_sources import CoherenceKnowledgeBase, CoherenceMonthly, CoherenceWeb
 
 __all__ = ["DocVerificationCoherence"]
@@ -36,8 +39,9 @@ class DocVerificationCoherence(BaseModel):
     web: Optional[CoherenceWeb] = None
     knowledge_base: Optional[CoherenceKnowledgeBase] = None
     monthly: Optional[CoherenceMonthly] = None
+    applicants: Optional[CoherenceApplicants] = None
 
-    @field_validator("knowledge_base", "monthly", mode="before")
+    @field_validator("knowledge_base", "monthly", "applicants", mode="before")
     @classmethod
     def _nunca_null(cls, value):
         """O perfil guarda `tools.config` tal como chega: um `null` escrito ficava no blob, e um core com o pin anterior recusava-o."""
@@ -49,7 +53,7 @@ class DocVerificationCoherence(BaseModel):
     def _so_com_valor(self, handler):
         dados = handler(self)
         if isinstance(dados, dict):
-            for k in ("web", "knowledge_base", "monthly"):
+            for k in ("web", "knowledge_base", "monthly", "applicants"):
                 if dados.get(k) is None:
                     dados.pop(k, None)              # um core anterior recusa a chave (`extra="forbid"`)
         return dados
