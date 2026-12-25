@@ -429,6 +429,17 @@ def _problems(profile: Any, *, layer: bool = False, base: Any = None, separate: 
     return out
 
 
+def only_turns_off(before: Any, after: Any) -> bool:
+    """A gravação só DESLIGA inquéritos? Nunca se recusa: uma lista de termos que cresça não pode prender um inquérito ligado."""
+    try:
+        old, new = (ProfileSurveys.model_validate(b).model_dump() for b in (before, after))
+    except (AttributeError, KeyError, RecursionError, TypeError, ValueError):
+        return False
+    pairs = list(zip(old["items"] or [], new["items"] or []))
+    was, now = [a.pop("enabled") for a, _ in pairs], [b.pop("enabled") for _, b in pairs]
+    return old == new and was != now and all(a or not b for a, b in zip(was, now))
+
+
 def https_policy(profile: Any) -> str:
     """`frontend.privacyPolicyUrl` se for um https simples; '' senão."""
     url = _map(_map(profile).get("frontend")).get("privacyPolicyUrl")
@@ -508,4 +519,4 @@ __all__ = ["AFTER_QUESTIONS", "AFTER_REQUEST", "ANONYMOUS", "ANON_COMMENT", "CHO
            "PROMO_CODE", "ProfileSurveys", "QUESTION_TYPES", "SAME_MOMENT", "SCALE", "SENSITIVE_CODE", "STARTER", "SurveyComment",
            "SurveyItem", "SurveyOption", "SurveyQuestion", "SurveyWorkersInformed", "WORKERS_FUTURE", "WORKERS_MISSING",
            "WORKER_CODE", "YES_NO", "YES_NO_VALUES", "active_surveys", "allowed_values", "has_controller", "https_ok",
-           "https_policy", "in_language", "question_key", "survey_problems"]
+           "https_policy", "in_language", "only_turns_off", "question_key", "survey_problems"]

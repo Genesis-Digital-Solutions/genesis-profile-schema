@@ -56,6 +56,18 @@ def test_uma_opcao_que_e_uma_pessoa_e_uma_que_so_parece():
         assert (T.refused_kind(text, option=True) == T.WORKER) is person, text
 
 
+def test_so_desligar_reconhece_se():
+    on, off = _profile()["surveys"], _profile()["surveys"]
+    off["items"][0]["enabled"] = False
+    assert S.only_turns_off(on, off) and not S.only_turns_off(off, on) and not S.only_turns_off(on, on)
+    other = copy.deepcopy(off)
+    other["items"][0]["questions"][0]["text"]["pt"] = "Ganhe um vale"
+    assert not S.only_turns_off(on, other) and not S.only_turns_off(None, off) and not S.only_turns_off(on, {"items": 3})
+    swap = copy.deepcopy(off)
+    swap["items"][1]["enabled"] = True
+    assert not S.only_turns_off(on, swap) and not S.only_turns_off(on, {**off, "items": off["items"][:1]})
+
+
 def test_a_chave_da_pergunta_nunca_levanta():
     assert len(S.question_key({"id": "q", "type": "scale", "text": {"pt": "\ud800"}})) == 16
 
