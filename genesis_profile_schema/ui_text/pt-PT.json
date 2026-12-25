@@ -4824,6 +4824,103 @@
     "tools.config.create_document.letterhead.footer": {
       "label": "Linha de rodapé",
       "help": "Uma linha, até 200 caracteres, por língua (ex.: morada e contactos)."
+    },
+    "surveys.items": {
+      "label": "Inquéritos",
+      "help": "Até 5. Só um pode estar ligado para cada momento. O inquérito avalia o assistente, nunca quem trata os pedidos."
+    },
+    "surveys.items.id": {
+      "label": "Código do inquérito",
+      "help": "Minúsculas, algarismos, «-» e «_». Mudá-lo recomeça a contagem."
+    },
+    "surveys.items.name": {
+      "label": "Nome",
+      "help": "Só a equipa o vê, na configuração e nos resultados."
+    },
+    "surveys.items.enabled": {
+      "label": "Ligado",
+      "help": "Só se liga com a política de privacidade publicada, o responsável pelo tratamento identificado e a confirmação de que os trabalhadores foram informados."
+    },
+    "surveys.items.moment": {
+      "label": "Quando perguntar",
+      "help": "Depois de um pedido registado, ainda ninguém o tratou: pergunta-se se foi fácil fazê-lo, nunca se ficou resolvido.",
+      "options": {
+        "after_request": "Depois de um pedido registado",
+        "after_questions": "Depois de uma conversa só de perguntas"
+      }
+    },
+    "surveys.items.mode": {
+      "label": "Respostas",
+      "help": "Confidenciais: ligadas à conversa por um código durante 90 dias. Anónimas: só se somam totais, sem comentário nem resultados por assunto.",
+      "options": {
+        "confidential": "Confidenciais",
+        "anonymous": "Anónimas"
+      }
+    },
+    "surveys.items.questions": {
+      "label": "Perguntas",
+      "help": "De 1 a 4, sempre de resposta fechada."
+    },
+    "surveys.items.questions.id": {
+      "label": "Código da pergunta",
+      "help": "Identifica a pergunta nos resultados."
+    },
+    "surveys.items.questions.type": {
+      "label": "Tipo de resposta",
+      "help": "Mudar o tipo recomeça a contagem desta pergunta.",
+      "options": {
+        "scale": "Escala de 1 a 5",
+        "yes_no": "Sim ou não",
+        "choice": "Escolha"
+      }
+    },
+    "surveys.items.questions.text": {
+      "label": "Pergunta",
+      "help": "Sobre o assistente. Sem promoções, dados pessoais, endereços nem avaliação de quem atende. Mudar o texto em português recomeça a contagem; as outras línguas não."
+    },
+    "surveys.items.questions.low": {
+      "label": "Legenda do 1",
+      "help": "O que significa a classificação mais baixa."
+    },
+    "surveys.items.questions.high": {
+      "label": "Legenda do 5",
+      "help": "O que significa a classificação mais alta."
+    },
+    "surveys.items.questions.options": {
+      "label": "Opções",
+      "help": "De 2 a 6, só numa pergunta de escolha."
+    },
+    "surveys.items.questions.options.id": {
+      "label": "Código da opção",
+      "help": "É o que se conta. Não se repete na mesma pergunta."
+    },
+    "surveys.items.questions.options.text": {
+      "label": "Opção",
+      "help": "Até 60 caracteres por língua."
+    },
+    "surveys.items.comment": {
+      "label": "Comentário",
+      "help": "A única resposta aberta, opcional e sempre no fim. Não existe num inquérito anónimo."
+    },
+    "surveys.items.comment.label": {
+      "label": "Texto do comentário",
+      "help": "O que a pessoa lê por cima da caixa. O aviso para não escrever nomes nem dados de saúde aparece sempre."
+    },
+    "surveys.workers_informed": {
+      "label": "Informação aos trabalhadores",
+      "help": "O cliente confirma que os informou: há resultados em conjunto, nunca por pessoa, e não servem para avaliação nem disciplina."
+    },
+    "surveys.workers_informed.by": {
+      "label": "Quem confirmou",
+      "help": "A pessoa do cliente que o confirmou, com a função."
+    },
+    "surveys.workers_informed.date": {
+      "label": "Data",
+      "help": "Quando os trabalhadores foram informados."
+    },
+    "surveys.complaint_url": {
+      "label": "Ligação para reclamações",
+      "help": "Endereço https onde se apresenta uma reclamação. Vazio: indica-se que o inquérito não é uma reclamação, sem ligação."
     }
   }
 }

@@ -1,0 +1,176 @@
+{
+  "module": "surveys",
+  "order": 91,
+  "title": {
+    "pt": "Inquéritos",
+    "en": "Surveys"
+  },
+  "summary": {
+    "pt": "Uma a quatro perguntas no fim da conversa, no site e no widget, sobre o assistente: se foi fácil fazer o pedido, ou se a pessoa encontrou o que procurava. São perguntas fixas, sem modelo de IA e sem custo por resposta. Os resultados veem-se em Resultados, no bloco Satisfação, em conjunto e só de meses fechados. Nunca há resultados por colaborador.",
+    "en": "One to four questions at the end of the conversation, on the site and in the widget, about the assistant: whether it was easy to make the request, or whether the person found what they were looking for. The questions are fixed, with no AI model and no cost per response. Results are in Results, in the Satisfaction block, aggregated and for closed months only. There are never results per worker."
+  },
+  "scope": "profile",
+  "root": "surveys",
+  "steps": [
+    {
+      "key": "questions",
+      "level": "essential",
+      "title": {
+        "pt": "Perguntas e momento",
+        "en": "Questions and moment"
+      },
+      "purpose": {
+        "pt": "Que inquéritos existem, quando se perguntam e com que perguntas: escala de 1 a 5, sim ou não, ou escolha até 6 opções. O comentário é a única resposta aberta, sempre opcional.",
+        "en": "Which surveys exist, when they are asked and with which questions: scale from 1 to 5, yes or no, or a choice of up to 6 options. The comment is the only open answer, always optional."
+      },
+      "essential": [
+        "surveys.items.name",
+        "surveys.items.enabled",
+        "surveys.items.moment",
+        "surveys.items.questions"
+      ],
+      "advanced": [
+        "surveys.items.id",
+        "surveys.items.comment"
+      ],
+      "when": {
+        "pt": "Começar pelo modelo «Assistente», que cria dois inquéritos desligados. Depois de um pedido registado ainda ninguém o tratou: pergunta-se se foi fácil, nunca se ficou resolvido. Só um inquérito ligado por momento. Não se grava um texto com promoção, prémio, pedido de avaliação pública, dados pessoais, endereços ou avaliação de quem atende. Escrever em português e nas outras línguas do assistente.",
+        "en": "Start from the «Assistant» template, which creates two surveys, both off. After a request is registered nobody has handled it yet: ask whether it was easy, never whether it was resolved. Only one survey on per moment. A text with a promotion, a prize, a request for a public review, personal data, addresses or a rating of staff is not saved. Write it in Portuguese and in the assistant's other languages."
+      },
+      "examples": [
+        {
+          "pt": "Município: «Foi fácil fazer o pedido?», de 1 a 5, e um comentário opcional.",
+          "en": "Municipality: «Was it easy to make your request?», from 1 to 5, and an optional comment."
+        },
+        {
+          "pt": "Loja: «Encontrou o que procurava?», sim ou não, numa conversa só de perguntas.",
+          "en": "Shop: «Did you find what you were looking for?», yes or no, in a conversation with questions only."
+        }
+      ]
+    },
+    {
+      "key": "mode",
+      "level": "essential",
+      "title": {
+        "pt": "Respostas confidenciais ou anónimas",
+        "en": "Confidential or anonymous responses"
+      },
+      "purpose": {
+        "pt": "Confidenciais: a resposta fica ligada à conversa por um código durante 90 dias, permite comentário e resultados por assunto, e a pessoa pode pedir o apagamento. Anónimas: só se somam totais do mês, sem comentário nem assuntos, e não se consegue encontrar a resposta de alguém.",
+        "en": "Confidential: the response is linked to the conversation by a code for 90 days, allows a comment and results by topic, and the person can ask for it to be erased. Anonymous: only monthly totals are added up, with no comment or topics, and no one's response can be found."
+      },
+      "essential": [
+        "surveys.items.mode"
+      ],
+      "when": {
+        "pt": "Confidenciais por omissão. Passar a anónimas retira o comentário e recomeça a contagem.",
+        "en": "Confidential by default. Switching to anonymous removes the comment and restarts the count."
+      },
+      "decision": {
+        "key": "survey_mode",
+        "question": {
+          "pt": "As respostas são confidenciais ou anónimas?",
+          "en": "Are the responses confidential or anonymous?"
+        },
+        "rule": {
+          "pt": "Confidenciais quando interessa ler comentários e comparar assuntos. Anónimas quando o assunto da conversa é delicado ou o cliente prometeu anonimato: o produto só diz «anónimo» quando nada liga a resposta à conversa.",
+          "en": "Confidential when reading comments and comparing topics matters. Anonymous when the subject of the conversation is delicate or the client promised anonymity: the product only says «anonymous» when nothing links the response to the conversation."
+        },
+        "options": [
+          {
+            "key": "confidential",
+            "title": {
+              "pt": "Confidenciais",
+              "en": "Confidential"
+            },
+            "when": {
+              "pt": "Com comentário e resultados por assunto; ligação à conversa durante 90 dias.",
+              "en": "With a comment and results by topic; linked to the conversation for 90 days."
+            }
+          },
+          {
+            "key": "anonymous",
+            "title": {
+              "pt": "Anónimas",
+              "en": "Anonymous"
+            },
+            "when": {
+              "pt": "Só totais do mês; sem comentário, sem assuntos e sem forma de apagar uma resposta.",
+              "en": "Monthly totals only; no comment, no topics and no way to erase a response."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "conditions",
+      "level": "essential",
+      "title": {
+        "pt": "Condições para ligar",
+        "en": "Conditions for turning on"
+      },
+      "purpose": {
+        "pt": "O cliente confirma que informou os trabalhadores de que existem resultados em conjunto, nunca por pessoa, e que não servem para avaliação nem disciplina: fica quem confirmou e a data. A ligação para reclamações é opcional.",
+        "en": "The client confirms that workers were informed that results exist in aggregate, never per person, and are not used for appraisal or discipline: who confirmed it and the date are recorded. The complaints link is optional."
+      },
+      "essential": [
+        "surveys.workers_informed"
+      ],
+      "advanced": [
+        "surveys.complaint_url"
+      ],
+      "links": [
+        "privacy",
+        "controller"
+      ],
+      "when": {
+        "pt": "Sem a confirmação, sem política de privacidade publicada ou sem o responsável pelo tratamento identificado, um inquérito ligado não se grava. Desligado, grava-se.",
+        "en": "Without the confirmation, a published privacy policy or the controller identified, a survey that is on cannot be saved. Turned off, it can."
+      }
+    },
+    {
+      "key": "review",
+      "kind": "review",
+      "level": "essential",
+      "title": {
+        "pt": "Rever e testar",
+        "en": "Review and test"
+      },
+      "purpose": {
+        "pt": "Uma conversa de teste no site: registar um pedido, responder ao inquérito e confirmar que não volta a aparecer na mesma conversa. As conversas do Agent Tester nunca recebem inquéritos. Os resultados aparecem depois de o mês fechar, a partir de 5 respostas.",
+        "en": "A test conversation on the site: register a request, answer the survey and check that it does not appear again in the same conversation. Agent Tester conversations never get surveys. Results appear after the month closes, from 5 responses."
+      }
+    }
+  ],
+  "links": [
+    {
+      "key": "privacy",
+      "direction": "in",
+      "module": "frontend",
+      "path": "frontend.privacyPolicyUrl",
+      "required": true,
+      "title": {
+        "pt": "Política de privacidade publicada",
+        "en": "Published privacy policy"
+      },
+      "purpose": {
+        "pt": "O inquérito mostra a ligação antes da primeira pergunta. Sem um endereço https publicado não se liga.",
+        "en": "The survey shows the link before the first question. Without a published https address it cannot be turned on."
+      }
+    },
+    {
+      "key": "controller",
+      "direction": "in",
+      "module": "compliance",
+      "path": "compliance.data_subject_rights.controller_name",
+      "title": {
+        "pt": "Responsável pelo tratamento",
+        "en": "Controller"
+      },
+      "purpose": {
+        "pt": "O nome que a pessoa lê como responsável. Vazio, vale o nome da empresa em Identidade, se não for o de fábrica.",
+        "en": "The name the person reads as controller. If empty, the company name in Identity is used, unless it is the factory one."
+      }
+    }
+  ]
+}

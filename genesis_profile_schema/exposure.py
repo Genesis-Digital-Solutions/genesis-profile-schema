@@ -998,6 +998,23 @@ EXPOSURE: Dict[str, str] = {
     "channels.outbound.deliveries.route.message.template": _I,
     "channels.outbound.deliveries.route.deadline_days": _I,
     "channels.outbound.deliveries.route.confidential": _I,
+    # Inquéritos de satisfação (v0.1.232, 25 Dez 2026): na fase 1 só a Genesis os configura, no Studio; o GAIBO na fase 3.
+    "surveys.items.id": _I,
+    "surveys.items.name": _I,
+    "surveys.items.enabled": _I,
+    "surveys.items.moment": _I,
+    "surveys.items.mode": _I,
+    "surveys.items.questions.id": _I,
+    "surveys.items.questions.type": _I,
+    "surveys.items.questions.text": _I,
+    "surveys.items.questions.low": _I,
+    "surveys.items.questions.high": _I,
+    "surveys.items.questions.options.id": _I,
+    "surveys.items.questions.options.text": _I,
+    "surveys.items.comment.label": _I,
+    "surveys.workers_informed.by": _I,
+    "surveys.workers_informed.date": _I,
+    "surveys.complaint_url": _I,
     # A-3b (Dez 2026): assuntos e freguesias de um pedido, por frente. É o vocabulário do domínio do cliente
     # (`_W`); as regras e as rotas citam o `id`. Os serviços e as caixas não vivem aqui (ficam nas rotas).
     "request_catalog.subjects.id": _W,

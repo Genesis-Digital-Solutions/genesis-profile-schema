@@ -696,6 +696,7 @@ from genesis_profile_schema.channels import ProfileChannels  # noqa: E402
 from genesis_profile_schema.request_catalog import ProfileRequestCatalog  # noqa: E402
 from genesis_profile_schema.request_priority import ProfileRequestPriority, catalog_errors as _priority_catalog_errors  # noqa: E402
 from genesis_profile_schema.voice_call_register import ProfileVoiceCallRegister  # noqa: E402
+from genesis_profile_schema.surveys import ProfileSurveys  # noqa: E402
 from genesis_profile_schema.error_summary import error_summary_without_values  # noqa: E402
 from genesis_profile_schema import ingest_repeated_images as _ingest_repeated_images  # noqa: E402
 from genesis_profile_schema import ingest_source_enabled as _ingest_source_enabled  # noqa: E402
@@ -3625,6 +3626,9 @@ class ClientProfileSchema(BaseModel):
     # a allowlist do core; os assuntos/freguesias citados existem no `request_catalog` desta frente. None/null = sem
     # regras = a urgência de hoje. Por frente. Ver `request_priority.py`.
     request_priority: Optional[ProfileRequestPriority] = None
+    # Inquéritos de satisfação no fim da conversa (v0.1.232): perguntas fixas sobre o assistente, sem modelo. None/null =
+    # nenhum. Por frente. As travas ao gravar são de `surveys.survey_problems` (core e Studio). Ver `surveys.py`.
+    surveys: Optional[ProfileSurveys] = None
     reviewQueues: Dict[str, ProfileReviewQueue] = Field(default_factory=dict)
 
     @field_validator("reviewQueues")

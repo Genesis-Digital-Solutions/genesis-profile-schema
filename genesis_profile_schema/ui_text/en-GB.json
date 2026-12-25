@@ -4824,6 +4824,103 @@
     "tools.config.create_document.letterhead.footer": {
       "label": "Footer line",
       "help": "One line, up to 200 characters, per language (e.g. address and contacts)."
+    },
+    "surveys.items": {
+      "label": "Surveys",
+      "help": "Up to 5. Only one can be on for each moment. The survey rates the assistant, never the people who handle requests."
+    },
+    "surveys.items.id": {
+      "label": "Survey code",
+      "help": "Lowercase, digits, «-» and «_». Changing it restarts the count."
+    },
+    "surveys.items.name": {
+      "label": "Name",
+      "help": "Only the team sees it, in the configuration and the results."
+    },
+    "surveys.items.enabled": {
+      "label": "On",
+      "help": "Can only be turned on with a published privacy policy, the controller identified and confirmation that workers were informed."
+    },
+    "surveys.items.moment": {
+      "label": "When to ask",
+      "help": "After a request is registered nobody has handled it yet: ask whether it was easy to make, never whether it was resolved.",
+      "options": {
+        "after_request": "After a request is registered",
+        "after_questions": "After a conversation with questions only"
+      }
+    },
+    "surveys.items.mode": {
+      "label": "Responses",
+      "help": "Confidential: linked to the conversation by a code for 90 days. Anonymous: only totals are added up, with no comment and no results by topic.",
+      "options": {
+        "confidential": "Confidential",
+        "anonymous": "Anonymous"
+      }
+    },
+    "surveys.items.questions": {
+      "label": "Questions",
+      "help": "1 to 4, always with fixed answers."
+    },
+    "surveys.items.questions.id": {
+      "label": "Question code",
+      "help": "Identifies the question in the results."
+    },
+    "surveys.items.questions.type": {
+      "label": "Answer type",
+      "help": "Changing the type restarts the count for this question.",
+      "options": {
+        "scale": "Scale from 1 to 5",
+        "yes_no": "Yes or no",
+        "choice": "Choice"
+      }
+    },
+    "surveys.items.questions.text": {
+      "label": "Question",
+      "help": "About the assistant. No promotions, personal data, addresses or ratings of staff. Changing the Portuguese text restarts the count; other languages do not."
+    },
+    "surveys.items.questions.low": {
+      "label": "Label for 1",
+      "help": "What the lowest rating means."
+    },
+    "surveys.items.questions.high": {
+      "label": "Label for 5",
+      "help": "What the highest rating means."
+    },
+    "surveys.items.questions.options": {
+      "label": "Options",
+      "help": "2 to 6, only in a choice question."
+    },
+    "surveys.items.questions.options.id": {
+      "label": "Option code",
+      "help": "This is what is counted. Unique within the question."
+    },
+    "surveys.items.questions.options.text": {
+      "label": "Option",
+      "help": "Up to 60 characters per language."
+    },
+    "surveys.items.comment": {
+      "label": "Comment",
+      "help": "The only open answer, optional and always last. Not available in an anonymous survey."
+    },
+    "surveys.items.comment.label": {
+      "label": "Comment label",
+      "help": "What the person reads above the box. The notice not to write names or health data always appears."
+    },
+    "surveys.workers_informed": {
+      "label": "Information to workers",
+      "help": "The client confirms they were informed: results are aggregated, never per person, and are not used for appraisal or discipline."
+    },
+    "surveys.workers_informed.by": {
+      "label": "Confirmed by",
+      "help": "The person at the client who confirmed it, with their role."
+    },
+    "surveys.workers_informed.date": {
+      "label": "Date",
+      "help": "When workers were informed."
+    },
+    "surveys.complaint_url": {
+      "label": "Complaints link",
+      "help": "https address where a complaint can be made. Empty: the survey says it is not a complaint, with no link."
     }
   }
 }

@@ -60,6 +60,9 @@ def _sample() -> Set[str]:
         # são `extra="allow"` desde a 1.ª versão, por isso as chaves dele podem entrar na lista — mas ficam vistas.
         "mcpServer": {"app_id": "11111111-2222-3333-4444-555555555555",
                       "clients": [{"id": "c", "app_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}]},
+        # Os inquéritos (v0.1.232): secção nova, `extra="allow"` desde a 1.ª versão.
+        "surveys": {"items": [{"id": "s", "name": "S", "moment": "after_questions",
+                               "questions": [{"id": "q", "text": {"pt": "Encontrou?"}}]}]},
     }).to_blob_dict()
     # O valor escolhido (regime ligado) sai sempre — é um valor, não um default: só o desta amostra não conta. Nas
     # outras a chave continua a contar (se o serializer regredir e gravar `none`, a trava parte).
