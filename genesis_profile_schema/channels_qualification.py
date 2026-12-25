@@ -13,6 +13,7 @@ Forma:
   qualification: {
     forms: [{id, label, goal?, fields: [{name, label, help?, type, required, choices?}]}],   # 1 a 10 formulários
     max_messages?: 4–30   # mensagens da pessoa por conversa; ausente = o valor do core (12)
+    answers_enabled?, answers_front?, …   # v0.1.233: responder também a dúvidas, só no principal — `public_answers.py`
   }
 
   • `id` — o que o agente escolhe (o modelo nunca inventa campos: só escolhe um formulário daqui);
@@ -27,7 +28,8 @@ Forma:
 
 O que NÃO é configurável (constantes do core, menos superfície): o prazo do link (o da pergunta), o tamanho de cada
 mensagem, as instruções do assistente (fixas: identifica-se como IA, não promete nada, não pede dados sensíveis,
-não tem acesso a nada do cliente) e que a conversa não usa a base de conhecimento nem ferramentas além da entrega.
+não tem acesso a nada do cliente) e que a conversa não usa a base de conhecimento interna. As ferramentas são uma lista
+fechada no core: a entrega e, com `answers_enabled`, a pesquisa nos documentos confirmados para o público.
 
 Exposição `internal` (a Genesis configura; o GAIBO pelo handoff do fim do épico). Grava-se só com valor.
 Ordem de rollout: core com este pin primeiro (os modelos de `channels` são `extra="forbid"`); o Studio só grava
@@ -40,6 +42,10 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_serializer, \
     model_validator
+
+from .public_answers import FIELDS as ANSWERS_FIELDS
+from .public_answers import FRONT_PATTERN, MAX_DOCUMENTS, AnswersDocument, HandoffReply, clean_documents, clean_text, \
+    clean_topics
 
 #: v0.1.207 (passo 10 F3, D4): `slot` = a pessoa escolhe UM dos horários livres que o core propõe da agenda
 #: (`agentic.calendar`); no máximo um por formulário, nunca com opções escritas aqui.
@@ -196,6 +202,29 @@ class OutboundQualification(BaseModel):
 
     forms: List[QualificationForm] = Field(min_length=1, max_length=MAX_FORMS)
     max_messages: Optional[StrictInt] = Field(default=None, ge=MAX_MESSAGES_MIN, le=MAX_MESSAGES_CAP)
+    #: v0.1.233: responder também a dúvidas (só no principal; as travas ao gravar são de `public_answers.answers_problems`).
+    answers_enabled: Optional[StrictBool] = None
+    answers_front: Optional[str] = Field(default=None, pattern=FRONT_PATTERN)
+    answers_text: Optional[str] = None
+    answers_documents: Optional[List[AnswersDocument]] = Field(default=None, max_length=MAX_DOCUMENTS)
+    handoff_topics: Optional[List[str]] = None
+    handoff_reply: Optional[HandoffReply] = None
+    answers_improve: Optional[StrictBool] = None
+
+    @field_validator("answers_text", mode="before")
+    @classmethod
+    def _texto(cls, v):
+        return clean_text(v)
+
+    @field_validator("handoff_topics", mode="before")
+    @classmethod
+    def _assuntos(cls, v):
+        return clean_topics(v)
+
+    @field_validator("answers_documents")
+    @classmethod
+    def _documentos(cls, v):
+        return clean_documents(v)
 
     @field_validator("forms")
     @classmethod
@@ -208,8 +237,10 @@ class OutboundQualification(BaseModel):
     @model_serializer(mode="wrap")
     def _so_com_valor(self, handler):
         dados = handler(self)
-        if isinstance(dados, dict) and dados.get("max_messages") is None:
-            dados.pop("max_messages", None)
+        if isinstance(dados, dict):
+            for k in ("max_messages", *ANSWERS_FIELDS):
+                if dados.get(k) is None:
+                    dados.pop(k, None)
         return dados
 
 

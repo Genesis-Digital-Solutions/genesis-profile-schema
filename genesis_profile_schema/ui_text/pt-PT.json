@@ -4338,6 +4338,62 @@
       "label": "Mensagens por conversa",
       "help": "Quantas mensagens a pessoa pode escrever numa conversa de qualificação (4 a 30). Vazio = 12. Ao chegar ao limite, o assistente entrega o que já recolheu."
     },
+    "channels.outbound.contact.qualification.answers_enabled": {
+      "label": "Responder também a dúvidas",
+      "help": "A pessoa pode fazer perguntas durante a conversa e o assistente responde só com os documentos confirmados para o público, mostrando sempre a fonte. O que não souber passa a uma pessoa. Só se liga com pelo menos um documento confirmado."
+    },
+    "channels.outbound.contact.qualification.answers_front": {
+      "label": "Documentos para o público",
+      "help": "A variante que guarda os documentos para o público. Tem de ser Partilhada, ter um índice só dela e estar desligada, porque serve só para guardar documentos. O assistente nunca procura nos documentos internos."
+    },
+    "channels.outbound.contact.qualification.answers_text": {
+      "label": "O que dizer a quem está de fora",
+      "help": "Uma nota curta ao assistente sobre como falar com pessoas de fora (até 400 caracteres). Não serve para dar informação: essa vem dos documentos."
+    },
+    "channels.outbound.contact.qualification.answers_documents.source": {
+      "label": "Documento",
+      "help": "O ficheiro no índice da variante dos documentos para o público."
+    },
+    "channels.outbound.contact.qualification.answers_documents.title": {
+      "label": "Nome que a pessoa vê",
+      "help": "O nome do documento mostrado como fonte junto da resposta."
+    },
+    "channels.outbound.contact.qualification.answers_documents.version": {
+      "label": "Versão confirmada",
+      "help": "A impressão do texto que foi lido e confirmado. Se o documento mudar, deixa de responder até ser confirmado de novo."
+    },
+    "channels.outbound.contact.qualification.answers_documents.updated": {
+      "label": "Data do documento",
+      "help": "A data da última alteração do documento, mostrada junto da fonte."
+    },
+    "channels.outbound.contact.qualification.answers_documents.valid_until": {
+      "label": "Válido até",
+      "help": "O último dia em que o documento responde. Vazio: 12 meses depois da confirmação."
+    },
+    "channels.outbound.contact.qualification.answers_documents.confirmed_by": {
+      "label": "Confirmado por",
+      "help": "Quem leu o documento e confirmou que pode ser usado com o público."
+    },
+    "channels.outbound.contact.qualification.answers_documents.confirmed_at": {
+      "label": "Confirmado em",
+      "help": "Quando foi confirmado (hora do servidor)."
+    },
+    "channels.outbound.contact.qualification.handoff_topics": {
+      "label": "Assuntos a passar sempre a uma pessoa",
+      "help": "Assuntos deste cliente a que o assistente não responde e que passam à equipa (até 20). Juntam-se aos do produto, que não se podem tirar."
+    },
+    "channels.outbound.contact.qualification.handoff_reply.who": {
+      "label": "Quem responde",
+      "help": "A equipa que responde às perguntas passadas, como a pessoa a vai ler (por exemplo, «a equipa comercial»)."
+    },
+    "channels.outbound.contact.qualification.handoff_reply.business_days": {
+      "label": "Prazo de resposta (dias úteis)",
+      "help": "Em quantos dias úteis a equipa responde. Só se diz à pessoa com a equipa preenchida."
+    },
+    "channels.outbound.contact.qualification.answers_improve": {
+      "label": "Guardar perguntas sem resposta",
+      "help": "As perguntas que o assistente não soube responder ficam guardadas 90 dias, com nomes e contactos tapados e sem ligação a quem perguntou, para melhorar os documentos. Só com instrução do cliente."
+    },
     "channels.outbound.contact.templates.id": {
       "label": "Id do modelo",
       "help": "Identificador curto do texto-modelo (minúsculas, dígitos, «-» e «_»). É o que o agente escolhe ao contactar uma pessoa."

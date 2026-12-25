@@ -4338,6 +4338,62 @@
       "label": "Messages per conversation",
       "help": "How many messages the person may write in a qualification conversation (4 to 30). Empty = 12. At the limit, the assistant hands in what it has collected."
     },
+    "channels.outbound.contact.qualification.answers_enabled": {
+      "label": "Also answer questions",
+      "help": "The person can ask questions during the conversation and the assistant answers only from the documents confirmed for the public, always showing the source. What it does not know goes to a person. It can only be switched on with at least one confirmed document."
+    },
+    "channels.outbound.contact.qualification.answers_front": {
+      "label": "Documents for the public",
+      "help": "The variant that holds the documents for the public. It must be Shared, have an index of its own and be switched off, because it only stores documents. The assistant never searches the internal documents."
+    },
+    "channels.outbound.contact.qualification.answers_text": {
+      "label": "What to say to people outside",
+      "help": "A short note to the assistant on how to speak with people outside (up to 400 characters). It is not for giving information: that comes from the documents."
+    },
+    "channels.outbound.contact.qualification.answers_documents.source": {
+      "label": "Document",
+      "help": "The file in the index of the variant that holds the documents for the public."
+    },
+    "channels.outbound.contact.qualification.answers_documents.title": {
+      "label": "Name the person sees",
+      "help": "The document name shown as the source next to the answer."
+    },
+    "channels.outbound.contact.qualification.answers_documents.version": {
+      "label": "Confirmed version",
+      "help": "The fingerprint of the text that was read and confirmed. If the document changes, it stops being used until it is confirmed again."
+    },
+    "channels.outbound.contact.qualification.answers_documents.updated": {
+      "label": "Document date",
+      "help": "The date the document was last changed, shown next to the source."
+    },
+    "channels.outbound.contact.qualification.answers_documents.valid_until": {
+      "label": "Valid until",
+      "help": "The last day the document is used to answer. Empty: 12 months after confirmation."
+    },
+    "channels.outbound.contact.qualification.answers_documents.confirmed_by": {
+      "label": "Confirmed by",
+      "help": "Who read the document and confirmed that it can be used with the public."
+    },
+    "channels.outbound.contact.qualification.answers_documents.confirmed_at": {
+      "label": "Confirmed on",
+      "help": "When it was confirmed (server time)."
+    },
+    "channels.outbound.contact.qualification.handoff_topics": {
+      "label": "Topics that always go to a person",
+      "help": "This client's topics that the assistant does not answer and that go to the team (up to 20). They are added to the product's own, which cannot be removed."
+    },
+    "channels.outbound.contact.qualification.handoff_reply.who": {
+      "label": "Who replies",
+      "help": "The team that answers the questions passed on, as the person will read it (for example, «the sales team»)."
+    },
+    "channels.outbound.contact.qualification.handoff_reply.business_days": {
+      "label": "Reply time (business days)",
+      "help": "In how many business days the team replies. The person is only told when the team is filled in."
+    },
+    "channels.outbound.contact.qualification.answers_improve": {
+      "label": "Keep unanswered questions",
+      "help": "Questions the assistant could not answer are kept for 90 days, with names and contact details hidden and no link to who asked, to improve the documents. Only on the client's instruction."
+    },
     "channels.outbound.contact.templates.id": {
       "label": "Template id",
       "help": "Short identifier of the template (lowercase, digits, «-» and «_»). It is what the agent picks when contacting a person."

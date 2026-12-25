@@ -210,6 +210,46 @@
       }
     },
     {
+      "key": "public_answers",
+      "level": "optional",
+      "title": {
+        "pt": "Responder a dúvidas nas conversas",
+        "en": "Answer questions in the conversations"
+      },
+      "purpose": {
+        "pt": "Nas conversas de qualificação, a pessoa de fora também pode fazer perguntas. O assistente responde só com os documentos que alguém leu e confirmou para o público, um a um, mostra sempre a fonte e a data, e passa a uma pessoa o que não souber ou não puder responder. Nunca procura nos documentos internos nem usa as ferramentas do cliente.",
+        "en": "In the qualification conversations, the person outside can also ask questions. The assistant answers only from the documents someone read and confirmed for the public, one by one, always shows the source and the date, and passes to a person what it does not know or may not answer. It never searches the internal documents or uses the client's tools."
+      },
+      "essential": [
+        "channels.outbound.contact.qualification.answers_enabled",
+        "channels.outbound.contact.qualification.answers_front",
+        "channels.outbound.contact.qualification.answers_documents.source",
+        "channels.outbound.contact.qualification.answers_documents.title",
+        "channels.outbound.contact.qualification.answers_documents.version",
+        "channels.outbound.contact.qualification.answers_documents.confirmed_by",
+        "channels.outbound.contact.qualification.answers_documents.confirmed_at"
+      ],
+      "advanced": [
+        "channels.outbound.contact.qualification.answers_text",
+        "channels.outbound.contact.qualification.answers_documents.valid_until",
+        "channels.outbound.contact.qualification.answers_documents.updated",
+        "channels.outbound.contact.qualification.handoff_topics",
+        "channels.outbound.contact.qualification.handoff_reply.who",
+        "channels.outbound.contact.qualification.handoff_reply.business_days",
+        "channels.outbound.contact.qualification.answers_improve"
+      ],
+      "when": {
+        "pt": "Quando quem é contactado costuma fazer perguntas gerais. Por ordem: criar uma variante Partilhada só para estes documentos e desligá-la; dar-lhe um índice próprio e carregar lá os documentos para o público; escolhê-la aqui; ler e confirmar cada documento; ligar; experimentar. Precisa de pelo menos um formulário e da política de privacidade publicada. Um documento novo ou alterado não responde até ser confirmado.",
+        "en": "When the people contacted usually ask general questions. In order: create a Shared variant just for these documents and switch it off; give it an index of its own and load the documents for the public there; choose it here; read and confirm each document; switch on; try it. It needs at least one form and the published privacy policy. A new or changed document is not used until it is confirmed."
+      },
+      "examples": [
+        {
+          "pt": "Formação para empresas: o guia da formação e a tabela de preços confirmados. «Dão certificado?» tem resposta com a fonte; «Fazem 20 % de desconto?» passa à equipa comercial.",
+          "en": "Training for companies: the training guide and the price list confirmed. «Do you give a certificate?» is answered with the source; «Can you give a 20% discount?» goes to the sales team."
+        }
+      ]
+    },
+    {
       "key": "templates",
       "level": "advanced",
       "title": {
