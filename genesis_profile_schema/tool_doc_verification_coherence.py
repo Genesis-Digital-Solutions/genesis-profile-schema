@@ -12,15 +12,17 @@ sugestão: nunca muda requisitos, regras nem decisões.
   que é sempre quem lê e tria. A qualidade depende dele: medido com um modelo forte a confirmar e um leve a ler.
 - web (v0.1.230): os sites cujas páginas um caso pode juntar (`tool_doc_verification_sources.py`). Só no esquema
   `coerencia_documental`. Ausente = sem sites, e a chave não vai para o blob.
+- knowledge_base, monthly (v0.1.231, no mesmo módulo): juntar documentos da base de conhecimento e verificar um caso uma vez por mês. Só
+  no mesmo esquema. Ausentes = desligados, e as chaves não vão para o blob.
 """
 
 from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_serializer
 
-from .tool_doc_verification_sources import CoherenceWeb
+from .tool_doc_verification_sources import CoherenceKnowledgeBase, CoherenceMonthly, CoherenceWeb
 
 __all__ = ["DocVerificationCoherence"]
 
@@ -32,10 +34,22 @@ class DocVerificationCoherence(BaseModel):
     enabled: StrictBool = False
     deployment: str = Field(default="", max_length=128)
     web: Optional[CoherenceWeb] = None
+    knowledge_base: Optional[CoherenceKnowledgeBase] = None
+    monthly: Optional[CoherenceMonthly] = None
+
+    @field_validator("knowledge_base", "monthly", mode="before")
+    @classmethod
+    def _nunca_null(cls, value):
+        """O perfil guarda `tools.config` tal como chega: um `null` escrito ficava no blob, e um core com o pin anterior recusava-o."""
+        if value is None:
+            raise ValueError("omite a chave para a deixar desligada, em vez de a escrever vazia")
+        return value
 
     @model_serializer(mode="wrap")
-    def _web_so_com_valor(self, handler):
+    def _so_com_valor(self, handler):
         dados = handler(self)
-        if isinstance(dados, dict) and dados.get("web") is None:
-            dados.pop("web", None)                  # um core anterior recusa a chave (`extra="forbid"`)
+        if isinstance(dados, dict):
+            for k in ("web", "knowledge_base", "monthly"):
+                if dados.get(k) is None:
+                    dados.pop(k, None)              # um core anterior recusa a chave (`extra="forbid"`)
         return dados

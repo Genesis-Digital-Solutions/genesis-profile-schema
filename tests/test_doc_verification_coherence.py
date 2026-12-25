@@ -87,3 +87,15 @@ def test_ligar_sem_sites_repetir_ou_passar_do_teto_e_recusado():
     for sites in ([], [OWN, {**OWN, "host": "exemplo.pt"}], [{**OWN, "host": "exemplo.pt"}, {**THIRD, "host": "balcao.exemplo.pt"}], [{**OWN, "host": f"s{i}.pt"} for i in range(21)]):
         with pytest.raises(ValidationError):
             _web(*sites)
+
+
+# ── base de conhecimento e verificação mensal (v0.1.231) ─────────────────────
+
+@pytest.mark.parametrize("key", ["knowledge_base", "monthly"])
+def test_os_interruptores_desligados_ausentes_do_blob_e_estritos(key):
+    assert key not in Cfg(coherence={}).model_dump()["coherence"]
+    assert Cfg(coherence={key: {}}).model_dump()["coherence"][key] == {"enabled": False}
+    assert Cfg(coherence={key: {"enabled": True}}).model_dump()["coherence"][key] == {"enabled": True}
+    for bad in ({"enabled": "true"}, {"enabled": 1}, {"outra": True}, True, None):
+        with pytest.raises(ValidationError):
+            Cfg(coherence={key: bad})

@@ -3439,7 +3439,7 @@
     "tools.config.verify_documents.coherence": {
       "label": "Coerência entre os documentos do caso",
       "help": "Compara os documentos de cada caso entre si e mostra onde se contradizem, com a citação dos dois lados. Uma pessoa decide o que corrigir.",
-      "note": "Desligada por omissão: cada comparação concluída conta 1 execução por cada 20 páginas dos documentos comparados (na comparação automática, só os novos ou alterados). Hoje nenhum caso de uso a tem como opção: o interruptor fica preparado e não muda nada. O esquema «coerencia_documental» é a própria comparação e não precisa deste interruptor. Consumidor: core `tools/doc_verification/jobs/coherence.py`."
+      "note": "Desligada por omissão: cada comparação concluída conta 1 execução por cada 20 páginas dos documentos comparados (na comparação automática, só os novos ou alterados). Só o caso de uso dos concursos a tem como opção; nos outros o interruptor não muda nada. O esquema «coerencia_documental» é a própria comparação e não precisa deste interruptor. Consumidor: core `tools/doc_verification/jobs/coherence.py`."
     },
     "tools.config.verify_documents.coherence.enabled": {
       "label": "Ligada",
@@ -3448,6 +3448,24 @@
     "tools.config.verify_documents.coherence.deployment": {
       "label": "Modelo que confirma as contradições",
       "help": "Vazio usa o modelo da verificação. A confirmação pede um modelo forte; a leitura e a triagem ficam no modelo da verificação, que pode ser leve."
+    },
+    "tools.config.verify_documents.coherence.knowledge_base": {
+      "label": "Documentos da base de conhecimento",
+      "help": "Os documentos da base de conhecimento do assistente que se podem juntar a um caso de coerência documental e comparar com os outros.",
+      "note": "Desligado por omissão. Só no esquema «coerencia_documental». Quem escreve num caso passa a ver a lista dos documentos indexados desta frente. Compara-se o texto que está no índice. Uma variante Separada só vê a base dela. Consumidor: core `tools/doc_verification/jobs/kb_sources.py`."
+    },
+    "tools.config.verify_documents.coherence.knowledge_base.enabled": {
+      "label": "Ligado",
+      "help": "Ligado, quem escreve num caso pode escolher documentos da base de conhecimento e juntá-los ao caso."
+    },
+    "tools.config.verify_documents.coherence.monthly": {
+      "label": "Verificação mensal",
+      "help": "Volta a ler, uma vez por mês, as páginas de sites e os documentos da base de conhecimento dos casos em que alguém a ligou.",
+      "note": "Desligada por omissão. Só no esquema «coerencia_documental», e liga-se caso a caso. Só conta execuções quando algum texto mudou. Consumidor: core `tools/doc_verification/sources/watch.py`."
+    },
+    "tools.config.verify_documents.coherence.monthly.enabled": {
+      "label": "Ligada",
+      "help": "Ligada, quem escreve num caso pode ligar nele a verificação mensal e escolher quem recebe o aviso."
     },
     "tools.config.verify_documents.coherence.web": {
       "label": "Sites que os casos podem ler",

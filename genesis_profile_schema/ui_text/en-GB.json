@@ -3439,7 +3439,7 @@
     "tools.config.verify_documents.coherence": {
       "label": "Consistency between the case's documents",
       "help": "Compares each case's documents with each other and shows where they contradict, with the quotation from both sides. A person decides what to correct.",
-      "note": "Off by default: each completed comparison counts as 1 execution per 20 pages of the documents compared (in the automatic comparison, only the new or changed ones). No use case offers it as an option today: the switch is ready and changes nothing. The scheme «coerencia_documental» is the comparison itself and does not need this switch. Consumer: core `tools/doc_verification/jobs/coherence.py`."
+      "note": "Off by default: each completed comparison counts as 1 execution per 20 pages of the documents compared (in the automatic comparison, only the new or changed ones). Only the tenders use case offers it as an option; in the others the switch changes nothing. The scheme «coerencia_documental» is the comparison itself and does not need this switch. Consumer: core `tools/doc_verification/jobs/coherence.py`."
     },
     "tools.config.verify_documents.coherence.enabled": {
       "label": "On",
@@ -3448,6 +3448,24 @@
     "tools.config.verify_documents.coherence.deployment": {
       "label": "Model that confirms the contradictions",
       "help": "Empty uses the verification model. Confirmation needs a strong model; reading and screening stay with the verification model, which can be a light one."
+    },
+    "tools.config.verify_documents.coherence.knowledge_base": {
+      "label": "Knowledge base documents",
+      "help": "The documents in the assistant's knowledge base that can be added to a document consistency case and compared with the others.",
+      "note": "Off by default. Only in the scheme «coerencia_documental». Whoever can edit a case then sees the list of this front's indexed documents. The text in the index is what is compared. A Separate variant only sees its own knowledge base. Consumer: core `tools/doc_verification/jobs/kb_sources.py`."
+    },
+    "tools.config.verify_documents.coherence.knowledge_base.enabled": {
+      "label": "On",
+      "help": "When on, whoever can edit a case can choose documents from the knowledge base and add them to the case."
+    },
+    "tools.config.verify_documents.coherence.monthly": {
+      "label": "Monthly check",
+      "help": "Once a month, reads again the website pages and knowledge base documents of the cases where someone turned it on.",
+      "note": "Off by default. Only in the scheme «coerencia_documental», and turned on case by case. It only counts executions when some text changed. Consumer: core `tools/doc_verification/sources/watch.py`."
+    },
+    "tools.config.verify_documents.coherence.monthly.enabled": {
+      "label": "On",
+      "help": "When on, whoever can edit a case can turn on the monthly check for it and choose who receives the notice."
     },
     "tools.config.verify_documents.coherence.web": {
       "label": "Websites that cases can read",

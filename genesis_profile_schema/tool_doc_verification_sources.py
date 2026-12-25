@@ -10,6 +10,10 @@ terceiros leva ainda o fundamento e quem leu os termos dele. Desligado por omiss
   * relation: `own` (do cliente) ou `third`. Sem ela vale `third`, que é a regra mais apertada;
   * ai_input_allowed_by/on: a autorização do responsável do site quando o robots.txt dele diz `ai-input=no`. Só num site do cliente.
 
+Ao lado dos sites, dois interruptores (v0.1.231, 25 Dez 2026), cada um no seu bloco para poder crescer sem mudar de sítio:
+`coherence.knowledge_base` (juntar documentos da base de conhecimento do assistente) e `coherence.monthly` (voltar a verificar um caso
+uma vez por mês). Sem registos a guardar: a base é a da própria frente, e quem liga a verificação de um caso é quem escreve nele.
+
 O genai-core volta a verificar tudo ao ler (`tools/doc_verification/sources/web/sites.py`). A regra «sem prazo de conservação não há
 sites» (R5) não está aqui: a camada de uma variante Partilhada herda o prazo do principal e só o core vê os dois juntos.
 """
@@ -24,7 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, 
 
 from .doc_verification_dossier import SafeTerm, SafeText
 
-__all__ = ["CoherenceSite", "CoherenceWeb", "MAX_SITES", "site_problem"]
+__all__ = ["CoherenceKnowledgeBase", "CoherenceMonthly", "CoherenceSite", "CoherenceWeb", "MAX_SITES", "site_problem"]
 
 MAX_SITES = 20
 _HOST = re.compile(r"(?=.{4,253}\Z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]")
@@ -123,3 +127,18 @@ class CoherenceWeb(BaseModel):
         if self.enabled and not self.sites:
             raise ValueError("ligar exige pelo menos um site autorizado")
         return self
+
+
+class CoherenceKnowledgeBase(BaseModel):
+    """`coherence.knowledge_base`: quem escreve num caso pode juntar-lhe documentos da base de conhecimento do assistente. Compara-se o texto
+    que está no índice, que é o que o assistente usa."""
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: StrictBool = False
+
+
+class CoherenceMonthly(BaseModel):
+    """`coherence.monthly`: quem escreve num caso pode ligar nele a verificação mensal das páginas de sites e dos documentos da base."""
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: StrictBool = False
