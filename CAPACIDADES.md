@@ -428,6 +428,10 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 
 `reviewQueues.<fila>.columnPlaceholders` (`{tabela: {coluna: texto | {língua: texto}}}`: exemplo de formato nas células vazias e editáveis, ex.: «1000 KG» na unidade do preço) e `reviewQueues.<fila>.leadColumns` (`{tabela: [colunas]}`: as colunas que abrem a tabela quando existem, a 1.ª fixa no scroll). Só ecrã, nunca valor nem gravação; ausentes = como hoje. Produtor: core `public_column_placeholders`/`public_lead_columns` → `queue_options[<fila>].column_placeholders`/`lead_columns` → fecore. Mesmas regras do core, mas aqui RECUSAM o perfil: até 5 tabelas; nomes ASCII `[A-Za-z0-9][A-Za-z0-9._-]{0,63}` (nunca `_…`); exemplos até 30 colunas × 10 línguas, texto 1–40 caracteres sem controlo nem invisíveis; `leadColumns` 1–10 colunas sem repetidas. No passo `fields` (avançado) do percurso `review_queues`.
 
+## Um caso decidido cria um pedido na fila — `queue_case_decided.py` (26 Dez 2026, v0.1.234)
+
+`reviewQueues.<fila>.onCaseDecided = {enabled}`: a decisão de um caso da Verificação Documental da mesma frente cria um pedido de seguimento nesta fila, só com a referência, o resultado, o dia, o prazo legal e a ligação ao caso. Ausente ou `null` = desligado. Uma fila por frente (o core usa a primeira). Um caso de acesso restrito e um recrutamento público nunca criam pedidos. O Studio só o grava num core que anuncie `queue_case_decided`. Contrato 495.
+
 ## Documentos feitos por uma ação da fila — `queue_documents.py` (25 Dez 2026, v0.1.233)
 
 `reviewQueues.<fila>.documents[]` = `{id, when, title, text}`: um modelo de texto da entidade, com os dados do pedido entre chavetas, que o core preenche quando a ação `when` se conclui (nunca `create`). Até 20 por fila, ids únicos, título até 150 numa linha, texto até 12 000, sem carateres de controlo nem marcas de dados internos (`{payload._x}`). Nada é escrito por IA. O Studio só o grava num core que anuncie `queue_documents`; edita-se na página Fluxos.

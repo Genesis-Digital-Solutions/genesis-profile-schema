@@ -137,7 +137,8 @@
         "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes, action rules — or uploading a document by hand."
       },
       "advanced": [
-        "onIngest"
+        "onIngest",
+        "onCaseDecided"
       ],
       "links": [
         "ingest_email",
