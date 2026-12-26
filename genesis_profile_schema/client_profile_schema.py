@@ -682,6 +682,7 @@ from genesis_profile_schema.queue_summaries import (  # noqa: E402
     QueueSummaryTables, QueueSummaryTotals, check_summary_references)
 from genesis_profile_schema.queue_line_amounts import QueueLineAmounts  # noqa: E402
 from genesis_profile_schema.queue_column_display import QueueColumnPlaceholders, QueueLeadColumns  # noqa: E402
+from genesis_profile_schema.queue_action_decision import QueueActionDecision  # noqa: E402
 from genesis_profile_schema.queue_case_decided import QueueCaseDecided  # noqa: E402
 from genesis_profile_schema.queue_documents import QueueDocuments  # noqa: E402
 from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
@@ -3212,6 +3213,8 @@ class ProfileReviewQueueAction(BaseModel):
     to: str = ""
     note_required: bool = False
     label: str = ""
+    # O que a ação decide para fora (v0.1.235; ver queue_action_decision.py). Null/ausente = por classificar, como antes.
+    decision: Optional[QueueActionDecision] = None
 
 
 #: Para onde vai um email da fila: `requester` (quem fez o pedido, pelo login ou por um email de remetente provado), um dado
