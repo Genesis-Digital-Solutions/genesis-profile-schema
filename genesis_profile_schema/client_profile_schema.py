@@ -682,6 +682,7 @@ from genesis_profile_schema.queue_summaries import (  # noqa: E402
     QueueSummaryTables, QueueSummaryTotals, check_summary_references)
 from genesis_profile_schema.queue_line_amounts import QueueLineAmounts  # noqa: E402
 from genesis_profile_schema.queue_column_display import QueueColumnPlaceholders, QueueLeadColumns  # noqa: E402
+from genesis_profile_schema.queue_documents import QueueDocuments  # noqa: E402
 from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
 from genesis_profile_schema.team import ProfileTeam  # noqa: E402
@@ -3375,6 +3376,8 @@ class ProfileReviewQueue(BaseModel):
     # tabela. Só ecrã. Null/ausente = como hoje.
     columnPlaceholders: Optional[QueueColumnPlaceholders] = None
     leadColumns: Optional[QueueLeadColumns] = None
+    # Documentos que uma ação faz (v0.1.233; ver queue_documents.py). Null/ausente = nenhum.
+    documents: Optional[QueueDocuments] = None
 
     @model_validator(mode="after")
     def _summary_refs(self):

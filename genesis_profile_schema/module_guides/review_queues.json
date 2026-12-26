@@ -272,7 +272,9 @@
         "pt": "Avisar quem fez o pedido quando ele muda de estado, e definir o prazo de resposta da equipa.",
         "en": "Notify the requester when the request changes state, and set the team's response deadline."
       },
-      "advanced": [],
+      "advanced": [
+        "documents"
+      ],
       "when": {
         "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis).",
         "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days)."
