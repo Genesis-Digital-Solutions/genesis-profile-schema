@@ -927,7 +927,8 @@ class ProfileRetrieval(BaseModel):
     # gerados por LLM na indexação e uma frase comum ("emprego público")
     # reduzia a KB a 0,24% do índice. Ligar só em clientes com pastas a sério.
     category_filter: bool = False
-    min_score: float = Field(default=0.15, ge=0.0, le=1.0)     # KB_MIN_SCORE
+    # DEPRECADO (26 Dez 2026): nenhum consumidor o lê; fica por retrocompat (está nos perfis gravados).
+    min_score: float = Field(default=0.15, ge=0.0, le=1.0, json_schema_extra={"deprecated": True})
     enable_rerank: bool = True                                  # KB_ENABLE_RERANK
     chars_per_chunk: int = Field(default=5000, ge=0)           # KB_CHARS_PER_CHUNK
     rerank_chars_per_source: int = Field(default=3000, ge=0)   # RAG_PHASE1_CHARS_PER_SOURCE

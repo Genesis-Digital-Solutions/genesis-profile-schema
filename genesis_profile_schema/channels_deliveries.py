@@ -1,7 +1,7 @@
 """
 genesis_profile_schema/channels_deliveries.py — `channels.outbound.deliveries[]` (v0.1.172, carril
 C2-mín fase 5, §6.6/§6.8 do pack dos canais): ENTREGAR um documento a um sistema de gestão documental
-(GED) quando um módulo emite um evento. O primeiro caso é o da CCDR: parecer emitido na Verificação
+(GED) quando um módulo emite um evento. O primeiro caso: parecer emitido na Verificação
 Documental → registo no Filedoc, pelo servidor MCP com o adaptador `dms` (família `dms_*`).
 
 Forma (combinada a 17 Nov 2026 com a sessão do adaptador Filedoc, ditada pelo que o adaptador aceita):

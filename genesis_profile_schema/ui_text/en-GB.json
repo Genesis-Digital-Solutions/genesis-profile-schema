@@ -34,7 +34,7 @@
     },
     "audio.live_max_duration_min": {
       "label": "Maximum duration of a live meeting (minutes)",
-      "help": "Cap of one real-time transcription session. 240 (4 hours) by default and never below that; the screen ends the session when the cap is reached.",
+      "help": "Cap of one real-time transcription session. 240 (4 hours) by default and at least, 720 (12 hours) at most; the screen ends the session when the cap is reached.",
       "note": "Mirrors the core credits clamp (4 h); the value reaches the fecore via /client-config (`transcription.maxDurationMin`)."
     },
     "audio.max_duration_min": {
@@ -2852,7 +2852,8 @@
       "label": "Year segment regex (path strategy)"
     },
     "retrieval.min_score": {
-      "label": "Minimum score"
+      "label": "Minimum score (not used)",
+      "note": "Deprecated (26 Dec 2026): nothing reads it."
     },
     "retrieval.neighbor_expansion": {
       "label": "Neighbor expansion",

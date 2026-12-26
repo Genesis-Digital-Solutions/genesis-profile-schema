@@ -34,7 +34,7 @@
     },
     "audio.live_max_duration_min": {
       "label": "Duração máxima de uma reunião ao vivo (minutos)",
-      "help": "Teto de uma sessão de transcrição em tempo real. 240 (4 horas) por defeito e nunca abaixo disso; o ecrã termina a sessão ao chegar ao teto.",
+      "help": "Teto de uma sessão de transcrição em tempo real. 240 (4 horas) por omissão e no mínimo, 720 (12 horas) no máximo; o ecrã termina a sessão ao chegar ao teto.",
       "note": "Espelha o clamp de créditos (4 h) do core; o valor chega ao fecore pelo /client-config (`transcription.maxDurationMin`)."
     },
     "audio.max_duration_min": {
@@ -2852,7 +2852,8 @@
       "label": "Expressão regular do ano (estratégia path)"
     },
     "retrieval.min_score": {
-      "label": "Pontuação mínima"
+      "label": "Pontuação mínima (não usado)",
+      "note": "DEPRECADO (26 Dez 2026): nada o lê."
     },
     "retrieval.neighbor_expansion": {
       "label": "Expansão de vizinhos",

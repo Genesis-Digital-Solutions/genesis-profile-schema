@@ -200,6 +200,7 @@ def test_o_campo_deprecado_esta_marcado_no_proprio_schema():
 
     js = ClientProfileSchema.model_json_schema()
     for defn, prop in (("ProfileIdentity", "default_language"), ("ProfileAudio", "max_duration_min"),
+                       ("ProfileRetrieval", "min_score"),
                        ("ProfileVoiceTranscription", "model")):
         campo = js["$defs"][defn]["properties"][prop]
         assert campo.get("deprecated") is True, (defn, prop, campo)
