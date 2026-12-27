@@ -417,7 +417,9 @@ como falta, e só em passos essenciais à vista (`missing_steps`, `summary`). O 
 (`Front`), como o CORE o serve (Conformidade e `access` incluídos), nunca uma fusão simples: quem chama monta-o; caixas, canais, Intake e variantes vivem no principal, a equipa também, salvo numa
 Separada. O que o perfil não prova vem em `facts`; sem eles é `unknown`, nunca `done`. Só lê e nunca devolve valores.
 Armadilhas: `login.py` é espelho do `config/login_check.py` do core (casos em `tests/fixtures/login_check_cases.json`); um
-login validado só pelas variáveis do servidor é `unknown`; uma ligação `on` diz que está feita, não que chegam pedidos (a fila
+login validado só pelas variáveis do servidor é `unknown`; sem Client ID, a identidade passada pelo site do cliente
+(`widget_identity` completa) dispensa a app, mas nunca conta como login de conta nos módulos que o exigem (exceção ao `unknown`: com `secret_ref` válido e o servidor por ler dá
+`done`, e só com `widget_env_mode` se vê que as variáveis do servidor têm erros); uma ligação `on` diz que está feita, não que chegam pedidos (a fila
 só fica feita com uma entrada viva, `mailboxes.entries_of`); o que não depende do item calcula-se uma vez (`Ctx.memo`); os nomes da Genesis que vêm de origem não contam como feitos.
 Regras aprovadas pelo Bruno: `codigo/CONTEXT_PACK_F6_cliente_novo.md`, §4.5; uma que mude volta a ele.
 

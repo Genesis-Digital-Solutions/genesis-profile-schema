@@ -253,11 +253,56 @@ def test_login_passos():
     assert _state("auth", "publish", _auth(**LOGIN), facts={"auth.publish": True}) == "done"
 
 
+def test_a_identidade_do_site_do_cliente_dispensa_a_app_de_login():
+    good = {"enabled": True, "secret_ref": "WIDGET-IDENTITY-SECRET"}
+    for mode in ("required", "optional"):
+        r = mp.evaluate_module("auth", _auth(mode=mode, clientId="", widget_identity=good))
+        assert mp.missing_steps(r) == []
+    assert _state("auth", "app", _auth(widget_identity=good)) == "done"        # sem modo escrito
+    # desligada ou com um segredo que o core recusa não identifica ninguém: continua por fazer
+    for bad in ({**good, "enabled": False}, {**good, "secret_ref": "BACKEND-API-KEY"}, None):
+        assert _state("auth", "app", _auth(mode="required", widget_identity=bad)) == "todo"
+    # só com ela, os módulos que exigem uma conta continuam sem login
+    for module in ("team", "doc_verification"):
+        links = mp.evaluate_module(module, _auth(mode="required", widget_identity=good))["links"]
+        assert [x["state"] for x in links if x["key"] == "login"] == ["off"]
+
+
+def test_a_identidade_do_site_segue_o_que_o_servidor_valida():
+    good, bare = {"enabled": True, "secret_ref": "WIDGET-IDENTITY-SECRET"}, {"enabled": True}
+
+    def app(identity, mode=None, front=None):
+        kw = {"front": front} if front else {}
+        return _state("auth", "app", _auth(mode="required", widget_identity=identity),
+                      facts={"widget_env_mode": mode} if mode else {}, **kw)
+
+    assert app(bare, "jwks") == "done" and app({"enabled": False}, "jwks") == "todo"
+    assert app(bare, "hs256") == "todo" and app(bare) == "unknown"             # sem ler o servidor não se diz que falta
+    # variáveis do servidor inválidas: o core recusa todos os tokens, com ou sem segredo
+    assert app(good, "invalid") == "todo" and app(good, "unknown") == "unknown"
+    # numa Separada a chave do site não vale: precisa do segredo dela
+    own = Front("a", separate=True)
+    assert app(bare, "jwks", own) == app(bare, None, own) == "todo"
+    assert all(app(good, m, own) == "done" for m in ("jwks", "invalid", "unknown"))
+    row = next(s for s in mp.evaluate_module("auth", _auth(mode="required", widget_identity=bare),
+                                             facts={"widget_env_mode": "hs256"})["steps"] if s["key"] == "app")
+    assert row["missing"] == ["frontend.auth.widget_identity.secret_ref"]
+
+
+def test_a_app_escrita_e_o_login_a_meio_da_conversa_nao_se_dispensam():
+    good = {"enabled": True, "secret_ref": "WIDGET-IDENTITY-SECRET"}
+    # com uma app escrita, é ela que conta: a identidade do site não esconde uma app mal configurada
+    assert _state("auth", "app", _auth(mode="required", clientId="x", tenantMode="ciam", widget_identity=good)) == "todo"
+    # o core só oferece o login a meio da conversa com a app do site
+    assert _state("auth", "step_up", _auth(mode="optional", stepUp=True, widget_identity=good)) == "todo"
+
+
 def test_login_opcionais_nunca_sao_falta_mas_o_que_nao_funciona_ve_se():
     assert _state("auth", "issuers", _auth(mode="optional")) is None
     assert _state("auth", "issuers", _auth(tenantMode="multi")) == "todo"
     assert _state("auth", "step_up", _auth(mode="required", stepUp=True)) == "todo"
-    assert _state("auth", "step_up", _auth(stepUp=True), facts={"server_auth_mode": ""}) == "done"
+    assert _state("auth", "step_up", _auth(stepUp=True), facts={"server_auth_mode": ""}) == "todo"
+    assert _state("auth", "step_up", _auth(**{**LOGIN, "mode": "optional"}, stepUp=True)) == "done"
     w = _auth(widget_identity={"enabled": True, "secret_ref": "CHAVE-QUALQUER"})
     assert _state("auth", "widget", w) == "todo"
     assert _state("auth", "widget", w, facts={"widget_env_mode": "jwks"}) == "done"

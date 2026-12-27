@@ -58,18 +58,27 @@ def auth_mode(ctx: Ctx) -> Outcome:
     return decide("frontend.auth.mode", code="mode_on_server" if ctx.fact("server_auth_mode") else None)
 
 
-def auth_app(ctx: Ctx) -> Outcome:
-    if login_mode(ctx) == "none":
-        return done("no_login")
+def _own_app(ctx: Ctx) -> Outcome:
+    """A app com que o site faz o login, e que o core valida."""
     state = L.login_state(ctx.profile, separate=ctx.front.separate)
     if state == L.READY:
         return done()
     if state == L.ENV:
         return unknown("server_login")
-    auth = L.auth_of(ctx.profile)
-    if not text(auth.get("clientId")):
+    if not text(L.auth_of(ctx.profile).get("clientId")):
         return todo("frontend.auth.clientId")
     return todo("frontend.auth.providers", code=L.login_problem(ctx.profile))
+
+
+def auth_app(ctx: Ctx) -> Outcome:
+    if login_mode(ctx) == "none":
+        return done("no_login")
+    if not text(L.auth_of(ctx.profile).get("clientId")):
+        # Sem app própria, quem diz quem é a pessoa é o site do cliente: vale o estado dessa identidade.
+        site = auth_widget(ctx)
+        if site.state:
+            return site
+    return _own_app(ctx)
 
 
 def auth_issuers(ctx: Ctx) -> Outcome:
@@ -84,20 +93,30 @@ def auth_access(ctx: Ctx) -> Outcome:
 
 
 def auth_step_up(ctx: Ctx) -> Outcome:
-    """O core só pede o login a meio da conversa com o modo opcional: ligado com outro modo não faz nada."""
+    """O core só pede o login a meio da conversa com o modo opcional e com a app do site: sem um dos dois não faz nada."""
     if L.auth_of(ctx.profile).get("stepUp") is not True:
         return NOTHING
     mode = login_mode(ctx)
-    return unknown("mode_not_read") if mode is None else done() if mode == "optional" else todo("frontend.auth.mode")
+    if mode is None:
+        return unknown("mode_not_read")
+    return _own_app(ctx) if mode == "optional" else todo("frontend.auth.mode")
 
 
 def auth_widget(ctx: Ctx) -> Outcome:
+    """`widget_env_mode` = o que as variáveis do servidor dizem: `jwks` (valida pela chave publicada do site, sem segredo),
+    `hs256`, `invalid` (o core recusa todos os tokens) ou `unknown`. Numa Separada o core ignora essas variáveis."""
     w = mapping(L.auth_of(ctx.profile).get("widget_identity"))
     if w.get("enabled") is not True:
         return NOTHING
-    # O servidor valida pela chave publicada do site: não há segredo.
-    if ctx.fact("widget_env_mode") == "jwks" or L.widget_secret_ok(w.get("secret_ref")):
+    server, ref = None if ctx.front.separate else ctx.fact("widget_env_mode"), w.get("secret_ref")
+    if server == "invalid":
+        return todo(code="widget_server_invalid")
+    if server == "unknown":
+        return unknown("widget_server_unread")
+    if server == "jwks" or L.widget_secret_ok(ref):
         return done()
+    if server is None and not ctx.front.separate and not text(ref):
+        return unknown("widget_server_unread")                 # pode validar pela chave do site
     return todo("frontend.auth.widget_identity.secret_ref")
 
 
