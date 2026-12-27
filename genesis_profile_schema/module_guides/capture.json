@@ -58,7 +58,7 @@
       "key": "legal_basis",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Para que vão usar os dados de contacto recolhidos pelo assistente, e com que base legal (consentimento, contrato ou interesse legítimo)?", "en": "What will you use the contact details collected by the assistant for, and on what legal basis (consent, contract or legitimate interest)?"},
+      "ask": {"pt": "Para que vão usar os dados de contacto recolhidos pelo assistente, e com que fundamento jurídico (consentimento, contrato ou interesse legítimo)?", "en": "What will you use the contact details collected by the assistant for, and on what legal basis (consent, contract or legitimate interest)?"},
       "done": {"check": "capture_legal_basis"},
       "title": {
         "pt": "Base legal e finalidade",

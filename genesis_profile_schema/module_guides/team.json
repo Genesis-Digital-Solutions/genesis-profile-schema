@@ -79,7 +79,7 @@
       "key": "people",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Nome, email e função de cada pessoa da vossa equipa que vai trabalhar com o assistente.", "en": "Name, email and role of each person on your team who will work with the assistant."},
+      "ask": {"pt": "O nome e o email de cada pessoa da vossa equipa que vai trabalhar com o assistente, e o papel que terá (por exemplo, tratar pedidos, aprovar ou gerir a equipa).", "en": "The name and email of each person on your team who will work with the assistant, and the role they will have (for example, handling requests, approving or managing the team)."},
       "after": ["team.enable_areas"],
       "done": {"outside": true},
       "title": {

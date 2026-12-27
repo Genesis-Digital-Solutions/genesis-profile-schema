@@ -15,7 +15,7 @@
       "key": "adapter",
       "level": "essential",
       "who": "client_it",
-      "ask": {"pt": "Que sistema usam (SAP, PHC ou outro) e quem é o contacto técnico para a ligação.", "en": "Which system you use (SAP, PHC or another) and who is the technical contact for the connection."},
+      "ask": {"pt": "Que sistema de gestão (ERP) usam, por exemplo SAP ou PHC, e quem é o contacto técnico para a ligação?", "en": "Which management system (ERP) do you use, for example SAP or PHC, and who is the technical contact for the connection?"},
       "kind": "screen",
       "title": {"pt": "Servidor e adaptador", "en": "Server and adapter"},
       "purpose": {

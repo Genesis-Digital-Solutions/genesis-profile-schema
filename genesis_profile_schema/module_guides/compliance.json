@@ -45,7 +45,7 @@
       "key": "entity_type",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "A vossa entidade é pública ou privada?", "en": "Is your organisation public or private?"},
+      "ask": {"pt": "A vossa entidade é pública ou privada? Se for uma empresa pública ou municipal, ou uma concessionária, indiquem-no, por favor.", "en": "Is your organisation public or private? If it is a public or municipal company, or a concession holder, please let us know."},
       "done": {"check": "compliance_entity_type"},
       "title": {
         "pt": "Tipo de entidade",
@@ -106,7 +106,7 @@
       "key": "classification",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Para que vai ser usado o assistente e por quem? Diga-nos se vai apoiar decisões sobre emprego, ensino, acesso a apoios ou serviços essenciais, saúde, polícia, migração ou justiça.", "en": "What will the assistant be used for, and by whom? Tell us if it will support decisions on employment, education, access to benefits or essential services, health, policing, migration or justice."},
+      "ask": {"pt": "Para que vai ser usado o assistente, e por quem? Indiquem-nos também se vai apoiar decisões sobre emprego, ensino, acesso a apoios ou serviços essenciais, saúde, atividade policial, migração ou justiça, ou se envolve biometria ou infraestruturas críticas (como água, energia ou trânsito).", "en": "What will the assistant be used for, and by whom? Please also tell us if it will support decisions on employment, education, access to benefits or essential services, health, policing, migration or justice, or if it involves biometrics or critical infrastructure (such as water, energy or traffic)."},
       "done": {"check": "compliance_classification"},
       "title": {
         "pt": "Classificação de risco (AI Act)",
@@ -223,7 +223,7 @@
       "key": "data_subject",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Que entidade é responsável pelos dados pessoais tratados pelo assistente, e para onde podem as pessoas enviar pedidos sobre os seus dados, como ver, corrigir ou apagar (email ou página)?", "en": "Which organisation is responsible for the personal data the assistant handles, and where can people send requests about their data, such as seeing, correcting or deleting it (email or page)?"},
+      "ask": {"pt": "Que entidade é responsável pelo tratamento dos dados pessoais no assistente? E para que email ou página podem as pessoas enviar pedidos sobre os seus dados, por exemplo para os consultar, corrigir ou apagar?", "en": "Which organisation is responsible for the processing of personal data in the assistant? And to which email address or web page can people send requests about their data, for example to see, correct or delete it?"},
       "after": ["frontend.language_legal"],
       "done": {"check": "compliance_data_subject"},
       "title": {

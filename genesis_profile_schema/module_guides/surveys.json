@@ -112,7 +112,7 @@
       "key": "conditions",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "A confirmação de que os trabalhadores foram informados de que os resultados dos inquéritos se veem em conjunto, nunca por pessoa, e não servem para avaliação nem disciplina. Diga-nos quem confirma e em que data.", "en": "Confirmation that workers were told that survey results are seen together, never per person, and are not used for appraisal or discipline. Tell us who confirms it and on what date."},
+      "ask": {"pt": "A confirmação de que os trabalhadores foram informados de que os resultados dos inquéritos só são vistos em conjunto, nunca por pessoa, e não são usados para avaliação nem para fins disciplinares. Indiquem-nos quem confirma e em que data.", "en": "Confirmation that workers have been told that survey results are only seen in aggregate, never per person, and are not used for appraisal or disciplinary purposes. Please tell us who confirms this and on what date."},
       "after": ["frontend.language_legal", "surveys.questions"],
       "done": {"check": "surveys_conditions"},
       "title": {

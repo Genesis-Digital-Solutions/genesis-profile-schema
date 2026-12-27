@@ -141,7 +141,7 @@
       "key": "legal_model",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "A lista oficial de membros do órgão, com os cargos e quem preside.", "en": "The official list of members, with roles and who presides."},
+      "ask": {"pt": "A lista oficial de membros do órgão cujas reuniões vão ter ata, com os cargos e a indicação de quem preside.", "en": "The official list of members of the body whose meetings will be minuted, with their roles and who chairs it."},
       "after": ["audio.purpose"],
       "done": {"check": "audio_legal_model"},
       "title": {
@@ -215,7 +215,7 @@
       "key": "retention",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Durante quantos dias se guardam as reuniões, as transcrições e as atas? E o áudio?", "en": "For how many days are meetings, transcripts and minutes kept? And the audio?"},
+      "ask": {"pt": "Durante quantos dias devem ser guardadas as reuniões, as transcrições e as atas? E durante quantos dias deve ser guardado o áudio? O máximo é de 180 dias, e o áudio não pode ser guardado durante mais tempo do que as atas.", "en": "For how many days should meetings, transcripts and minutes be kept? And for how many days should the audio be kept? The maximum is 180 days, and the audio cannot be kept for longer than the minutes."},
       "done": {"check": "audio_retention"},
       "title": {
         "pt": "Quanto tempo se guardam",

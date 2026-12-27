@@ -18,7 +18,7 @@
       "key": "app",
       "level": "essential",
       "who": "client_it",
-      "ask": {"pt": "Um administrador do Microsoft Entra que autorize a ligação de outras aplicações ao assistente.", "en": "A Microsoft Entra administrator to authorise other applications to connect to the assistant."},
+      "ask": {"pt": "O nome e o contacto de um administrador do Microsoft Entra que possa autorizar a ligação de outras aplicações ao assistente.", "en": "The name and contact details of a Microsoft Entra administrator who can authorise other applications to connect to the assistant."},
       "after": ["auth.app"],
       "done": {"check": "mcp_server_app"},
       "title": {
@@ -41,7 +41,7 @@
       "key": "clients",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Que outras aplicações de inteligência artificial podem consultar o assistente em nome de quem as usa?", "en": "Which other AI applications may consult the assistant on behalf of the people who use them?"},
+      "ask": {"pt": "Que outras aplicações de inteligência artificial querem autorizar a consultar o assistente em nome de quem as usa?", "en": "Which other AI applications do you want to allow to consult the assistant on behalf of the people who use them?"},
       "after": ["mcp_server.app"],
       "done": {"check": "mcp_server_clients"},
       "title": {

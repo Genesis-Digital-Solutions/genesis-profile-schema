@@ -146,7 +146,7 @@
       "key": "matrix_decisions",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Peça ao apoio jurídico que confirme os tipos de pedido que ainda estão por decidir.", "en": "Ask your legal team to confirm the request types still undecided."},
+      "ask": {"pt": "A confirmação, pelo vosso apoio jurídico, das regras a aplicar aos tipos de pedido que ainda estão por decidir, com a indicação do parecer ou despacho em que se baseia.", "en": "Confirmation from your legal team of the rules to apply to the request types that are still undecided, stating the legal opinion or order it is based on."},
       "after": ["doc_verification.purpose"],
       "done": {"check": "docver_matrix"},
       "title": {
@@ -292,7 +292,7 @@
       "key": "retention",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Durante quanto tempo se guardam os processos de verificação de documentos já decididos? Sem um prazo, nada se apaga.", "en": "For how long are document verification cases kept after they are decided? With no period, nothing is deleted."},
+      "ask": {"pt": "Durante quanto tempo devem ser guardados os processos de verificação de documentos, depois de decididos? Se não indicarem um prazo, nada será apagado.", "en": "For how long should document verification cases be kept after they are decided? If you do not give a period, nothing will be deleted."},
       "done": {"all": [{"path": "tools.config.verify_documents.retention_months"}], "otherwise": "decide"},
       "decision": {
         "key": "case_retention",

@@ -310,7 +310,7 @@
       "key": "retention",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Durante quanto tempo se guarda cada processo depois de decidido? No fim desse prazo, apaga-se automaticamente?", "en": "For how long is each case kept after it is decided? When that period ends, is it deleted automatically?"},
+      "ask": {"pt": "Durante quanto tempo deve ser guardado cada processo tratado no assistente, depois de decidido? No fim desse prazo, deve ser apagado automaticamente?", "en": "For how long should each case handled in the assistant be kept after it is decided? When that period ends, should it be deleted automatically?"},
       "done": {"check": "intake_retention"},
       "title": {
         "pt": "Prazo de conservação",

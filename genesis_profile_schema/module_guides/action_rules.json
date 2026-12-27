@@ -42,7 +42,7 @@
       "key": "rules",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Quando o assistente grava ou altera dados (por exemplo, uma encomenda), o que deve acontecer: fazer logo, pedir confirmação, esperar pela aprovação de alguém, ou nunca o fazer?", "en": "When the assistant writes or changes data (for example, an order), what should happen: do it at once, ask for confirmation, wait for someone's approval, or never do it?"},
+      "ask": {"pt": "Para cada ação em que o assistente grava ou altera dados (por exemplo, registar uma encomenda), indiquem-nos se basta a confirmação de quem faz o pedido, se é necessária a aprovação de outra pessoa ou se o assistente nunca a deve realizar.", "en": "For each action in which the assistant writes or changes data (for example, recording an order), please tell us whether confirmation from the person making the request is enough, whether another person's approval is needed, or whether the assistant should never do it."},
       "done": {"check": "action_rules_rules"},
       "title": {
         "pt": "Uma regra por ação",
