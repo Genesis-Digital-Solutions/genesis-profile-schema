@@ -1,6 +1,7 @@
 {
   "module": "team",
-  "order": 65,
+  "order": 14,
+  "area": "base",
   "title": {
     "pt": "Equipa e papéis",
     "en": "Team and roles"
@@ -16,6 +17,7 @@
     {
       "key": "login_first",
       "level": "essential",
+      "who": "genesis",
       "done": {"follows": "auth.app"},
       "title": {
         "pt": "Login primeiro",
@@ -36,6 +38,8 @@
     {
       "key": "enable_areas",
       "level": "essential",
+      "who": "genesis",
+      "after": ["auth.app"],
       "done": {"check": "team_enable_areas"},
       "title": {
         "pt": "Ligar a equipa e as áreas",
@@ -74,6 +78,9 @@
     {
       "key": "people",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Nome, email e função de cada pessoa da vossa equipa que vai trabalhar com o assistente.", "en": "Name, email and role of each person on your team who will work with the assistant."},
+      "after": ["team.enable_areas"],
       "done": {"outside": true},
       "title": {
         "pt": "Pessoas e convites",
@@ -91,6 +98,7 @@
     {
       "key": "entry",
       "level": "essential",
+      "who": "client",
       "done": {"default_ok": true},
       "title": {
         "pt": "Quem pode usar o assistente",

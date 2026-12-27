@@ -1,6 +1,7 @@
 {
   "module": "response",
   "order": 20,
+  "area": "base",
   "title": {
     "pt": "Respostas e regras",
     "en": "Answers & rules"
@@ -15,6 +16,7 @@
     {
       "key": "shape",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "O que acompanha a resposta",
@@ -79,6 +81,7 @@
     {
       "key": "bounds",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Fora dos documentos",

@@ -1,6 +1,7 @@
 {
   "module": "retrieval",
-  "order": 45,
+  "order": 30,
+  "area": "knowledge",
   "title": {
     "pt": "Pesquisa no conhecimento",
     "en": "Knowledge search"
@@ -16,6 +17,7 @@
     {
       "key": "indexes",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "retrieval_indexes"},
       "title": {
         "pt": "De onde vem o conhecimento",
@@ -42,6 +44,7 @@
     {
       "key": "amount",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Quanto se vai buscar",

@@ -1,6 +1,7 @@
 {
   "module": "compliance",
-  "order": 98,
+  "order": 16,
+  "area": "base",
   "title": {
     "pt": "Conformidade",
     "en": "Compliance"
@@ -15,6 +16,7 @@
     {
       "key": "identification",
       "level": "essential",
+      "who": "genesis",
       "done": {"all": [{"path": "compliance.sector"}, {"path": "compliance.use_case"}]},
       "title": {
         "pt": "Setor e caso de uso",
@@ -42,6 +44,8 @@
     {
       "key": "entity_type",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "A vossa entidade é pública ou privada?", "en": "Is your organisation public or private?"},
       "done": {"check": "compliance_entity_type"},
       "title": {
         "pt": "Tipo de entidade",
@@ -101,6 +105,8 @@
     {
       "key": "classification",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Para que vai ser usado o assistente e por quem? Diga-nos se vai apoiar decisões sobre emprego, ensino, acesso a apoios ou serviços essenciais, saúde, polícia, migração ou justiça.", "en": "What will the assistant be used for, and by whom? Tell us if it will support decisions on employment, education, access to benefits or essential services, health, policing, migration or justice."},
       "done": {"check": "compliance_classification"},
       "title": {
         "pt": "Classificação de risco (AI Act)",
@@ -189,6 +195,7 @@
     {
       "key": "retention",
       "level": "essential",
+      "who": "client",
       "done": {"default_ok": true},
       "title": {
         "pt": "Retenção das conversas (RGPD)",
@@ -215,6 +222,9 @@
     {
       "key": "data_subject",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Que entidade é responsável pelos dados pessoais tratados pelo assistente, e para onde podem as pessoas enviar pedidos sobre os seus dados, como ver, corrigir ou apagar (email ou página)?", "en": "Which organisation is responsible for the personal data the assistant handles, and where can people send requests about their data, such as seeing, correcting or deleting it (email or page)?"},
+      "after": ["frontend.language_legal"],
       "done": {"check": "compliance_data_subject"},
       "title": {
         "pt": "Direitos dos titulares",
@@ -265,6 +275,7 @@
     {
       "key": "staff",
       "level": "optional",
+      "who": "client",
       "title": {
         "pt": "Colaboradores e pessoas de fora",
         "en": "Staff and outside people"
@@ -432,6 +443,8 @@
     {
       "key": "annex_iv",
       "level": "essential",
+      "who": "genesis",
+      "after": ["compliance.identification", "compliance.classification"],
       "done": {"all": [{"path": "compliance.annex_iv_generated_at"}]},
       "title": {
         "pt": "Documentação técnica (Anexo IV)",

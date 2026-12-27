@@ -1,6 +1,7 @@
 {
   "module": "channels",
-  "order": 78,
+  "order": 72,
+  "area": "channels",
   "title": {
     "pt": "Canais",
     "en": "Channels"
@@ -16,6 +17,8 @@
     {
       "key": "inputs",
       "level": "essential",
+      "who": "genesis",
+      "after": ["ingest.mailbox"],
       "done": {"check": "channels_inputs"},
       "title": {
         "pt": "Entradas",
@@ -45,6 +48,7 @@
     {
       "key": "routes",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Rotas",

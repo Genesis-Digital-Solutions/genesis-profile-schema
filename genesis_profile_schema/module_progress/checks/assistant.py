@@ -154,7 +154,10 @@ def retrieval_indexes(ctx: Ctx) -> Outcome:
         return done() if main else unknown("main_index_not_seen")        # o do principal vem do servidor: não se compara
     if ctx.front.separate:                                  # o core tira-lhe a pesquisa: não usa o índice do servidor
         return todo("retrieval.search_index_names")
-    return unknown("server_index")
+    server = ctx.fact("server_index")                       # o índice do servidor: vale quando o perfil não escreve nenhum
+    if server is True:
+        return done("index_on_server")
+    return todo("retrieval.search_index_names", code="no_index") if server is False else unknown("server_index")
 
 
 def retrieval_multi_index(ctx: Ctx) -> Outcome:

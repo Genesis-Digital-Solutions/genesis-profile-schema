@@ -1,6 +1,7 @@
 {
   "module": "orchestration",
   "order": 38,
+  "area": "knowledge",
   "title": {
     "pt": "Agente e tarefas",
     "en": "Agent and tasks"
@@ -15,6 +16,7 @@
     {
       "key": "sources",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Ordem das fontes",

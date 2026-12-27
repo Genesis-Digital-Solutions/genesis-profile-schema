@@ -1,6 +1,7 @@
 {
   "module": "frontend",
-  "order": 50,
+  "order": 18,
+  "area": "base",
   "title": {
     "pt": "Frontend",
     "en": "Frontend"
@@ -15,6 +16,7 @@
     {
       "key": "branding",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "frontend_branding"},
       "title": {
         "pt": "Marca",
@@ -56,6 +58,8 @@
     {
       "key": "language_legal",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "O endereço (https) da vossa política de privacidade.", "en": "The https address of your privacy policy."},
       "done": {"all": [{"path": "frontend.privacyPolicyUrl", "https": true}]},
       "title": {
         "pt": "Línguas e avisos legais",
@@ -86,6 +90,7 @@
     {
       "key": "theme",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Tema",
@@ -153,6 +158,7 @@
     {
       "key": "features",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Funcionalidades do chat",
@@ -407,6 +413,7 @@
     {
       "key": "models",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Modelos",

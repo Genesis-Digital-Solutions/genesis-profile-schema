@@ -178,14 +178,16 @@ def surveys_conditions(ctx: Ctx) -> Outcome:
 # ── Voz ──────────────────────────────────────────────────────────────────────
 
 def voice_phone(ctx: Ctx) -> Outcome:
-    """Ligado e com modelo. O número e a rota não estão no perfil: dizem-se à parte (`get_voice_phone`)."""
+    """Ligado e com modelo. O número e a rota não estão no perfil: sem o facto `voice.route` diz-se que não se viram."""
     if ctx.front.variant:                                    # o telefone atende sempre com o perfil principal
         return MAIN
     v = mapping(ctx.profile.get("voice"))
     if v.get("enabled") is not True:
         # Só a voz do site: o telefone não faz falta.
         return NOTHING if mapping(v.get("web")).get("enabled") is True else todo("voice.enabled")
-    return done("number_not_seen") if text(v.get("deployment")) else todo("voice.deployment")
+    if not text(v.get("deployment")):
+        return todo("voice.deployment")
+    return done(None if ctx.fact("voice.route") is True else "number_not_seen")
 
 
 CHECKS = {f.__name__: f for f in (

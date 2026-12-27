@@ -1,6 +1,7 @@
 {
   "module": "contacts",
-  "order": 88,
+  "order": 60,
+  "area": "processes",
   "title": {
     "pt": "Contactos",
     "en": "Contacts"
@@ -16,6 +17,7 @@
     {
       "key": "enable",
       "level": "essential",
+      "who": "genesis",
       "done": {"all": [{"path": "contacts.enabled", "equals": true}]},
       "title": {
         "pt": "Resolver contactos",

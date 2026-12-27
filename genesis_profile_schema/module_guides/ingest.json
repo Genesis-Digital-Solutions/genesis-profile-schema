@@ -1,6 +1,7 @@
 {
   "module": "ingest",
-  "order": 75,
+  "order": 70,
+  "area": "channels",
   "title": {
     "pt": "Ingestão de email",
     "en": "Email ingestion"
@@ -64,6 +65,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "who": "genesis",
       "done": {"all": [{"path": "mailbox"}]},
       "title": {
         "pt": "Para que é a caixa?",
@@ -77,6 +79,7 @@
     {
       "key": "mailbox",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "ingest_mailbox"},
       "title": {
         "pt": "Caixa e fila",
@@ -109,6 +112,9 @@
     {
       "key": "connection",
       "level": "essential",
+      "who": "client_it",
+      "ask": {"pt": "Permissão de leitura para a caixa de correio que o assistente vai acompanhar.", "en": "Read permission for the mailbox the assistant will watch."},
+      "after": ["ingest.mailbox"],
       "done": {"check": "ingest_connection"},
       "title": {
         "pt": "Ligação à caixa",
@@ -199,6 +205,8 @@
     {
       "key": "extraction",
       "level": "essential",
+      "who": "genesis",
+      "after": ["ingest.mailbox"],
       "done": {"check": "ingest_extraction"},
       "decision": {
         "key": "what_is_read",

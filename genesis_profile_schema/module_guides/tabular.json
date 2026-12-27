@@ -1,6 +1,7 @@
 {
   "module": "tabular",
-  "order": 37,
+  "order": 36,
+  "area": "knowledge",
   "title": {"pt": "Datasets tabulares", "en": "Tabular datasets"},
   "summary": {
     "pt": "As folhas de cálculo do cliente consultáveis pelo bot por alias, através do servidor MCP tabular, para perguntas quantitativas (valores exatos, somas, comparações entre anos): a indexação com «Datasets Tabulares», a ligação do servidor, a curadoria (descrições, colunas, métricas), o glossário dos códigos internos do cliente e a republicação do catálogo. A curadoria e o glossário vivem no storage do cliente, não no perfil.",
@@ -13,6 +14,7 @@
     {
       "key": "indexing",
       "level": "essential",
+      "who": "genesis",
       "kind": "screen",
       "title": {"pt": "Indexar com «Datasets Tabulares»", "en": "Index with «Tabular Datasets»"},
       "purpose": {
@@ -30,6 +32,8 @@
     {
       "key": "connection",
       "level": "essential",
+      "who": "genesis",
+      "after": ["tabular.indexing"],
       "done": {"check": "tabular_connection"},
       "title": {"pt": "Ligação do servidor tabular", "en": "Tabular server connection"},
       "purpose": {
@@ -45,6 +49,8 @@
     {
       "key": "curation",
       "level": "essential",
+      "who": "genesis",
+      "after": ["tabular.connection"],
       "kind": "screen",
       "title": {"pt": "Curadoria dos datasets", "en": "Dataset curation"},
       "purpose": {
@@ -89,6 +95,8 @@
     {
       "key": "republish",
       "level": "essential",
+      "who": "genesis",
+      "after": ["tabular.curation"],
       "kind": "screen",
       "title": {"pt": "Republicar o catálogo", "en": "Republish the catalogue"},
       "purpose": {

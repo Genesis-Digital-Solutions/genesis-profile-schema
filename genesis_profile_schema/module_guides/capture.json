@@ -1,6 +1,7 @@
 {
   "module": "capture",
-  "order": 90,
+  "order": 62,
+  "area": "processes",
   "title": {
     "pt": "Captura",
     "en": "Capture"
@@ -16,6 +17,7 @@
     {
       "key": "fields",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "capture_fields"},
       "title": {
         "pt": "Tipo de registo e campos a recolher",
@@ -55,6 +57,8 @@
     {
       "key": "legal_basis",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Para que vão usar os dados de contacto recolhidos pelo assistente, e com que base legal (consentimento, contrato ou interesse legítimo)?", "en": "What will you use the contact details collected by the assistant for, and on what legal basis (consent, contract or legitimate interest)?"},
       "done": {"check": "capture_legal_basis"},
       "title": {
         "pt": "Base legal e finalidade",
@@ -126,6 +130,7 @@
     {
       "key": "retention",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Retenção",

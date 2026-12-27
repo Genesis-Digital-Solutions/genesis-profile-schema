@@ -1,6 +1,7 @@
 {
   "module": "mcp_server",
-  "order": 62,
+  "order": 86,
+  "area": "rules",
   "title": {
     "pt": "Assistente por MCP",
     "en": "Assistant over MCP"
@@ -16,6 +17,9 @@
     {
       "key": "app",
       "level": "essential",
+      "who": "client_it",
+      "ask": {"pt": "Um administrador do Microsoft Entra que autorize a ligação de outras aplicações ao assistente.", "en": "A Microsoft Entra administrator to authorise other applications to connect to the assistant."},
+      "after": ["auth.app"],
       "done": {"check": "mcp_server_app"},
       "title": {
         "pt": "App MCP no Entra",
@@ -36,6 +40,9 @@
     {
       "key": "clients",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Que outras aplicações de inteligência artificial podem consultar o assistente em nome de quem as usa?", "en": "Which other AI applications may consult the assistant on behalf of the people who use them?"},
+      "after": ["mcp_server.app"],
       "done": {"check": "mcp_server_clients"},
       "title": {
         "pt": "Aplicações autorizadas",
@@ -74,6 +81,8 @@
     {
       "key": "enable",
       "level": "essential",
+      "who": "genesis",
+      "after": ["mcp_server.clients"],
       "done": {"check": "mcp_server_enable"},
       "title": {
         "pt": "Ligar e escolher as ferramentas",

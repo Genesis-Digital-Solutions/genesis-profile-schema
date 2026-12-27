@@ -1,6 +1,7 @@
 {
   "module": "action_rules",
-  "order": 40,
+  "order": 80,
+  "area": "rules",
   "title": {
     "pt": "Regras de ações",
     "en": "Action rules"
@@ -16,6 +17,7 @@
     {
       "key": "switch",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Ligar as regras",
@@ -39,6 +41,8 @@
     {
       "key": "rules",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Quando o assistente grava ou altera dados (por exemplo, uma encomenda), o que deve acontecer: fazer logo, pedir confirmação, esperar pela aprovação de alguém, ou nunca o fazer?", "en": "When the assistant writes or changes data (for example, an order), what should happen: do it at once, ask for confirmation, wait for someone's approval, or never do it?"},
       "done": {"check": "action_rules_rules"},
       "title": {
         "pt": "Uma regra por ação",

@@ -1,6 +1,7 @@
 {
   "module": "mcp",
-  "order": 35,
+  "order": 34,
+  "area": "knowledge",
   "title": {
     "pt": "MCP",
     "en": "MCP"
@@ -16,6 +17,7 @@
     {
       "key": "switch",
       "level": "essential",
+      "who": "genesis",
       "done": {"all": [{"path": "mcp.enabled", "equals": true}]},
       "title": {
         "pt": "Ligar o MCP",
@@ -40,6 +42,7 @@
     {
       "key": "server",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "mcp_server"},
       "title": {
         "pt": "Servidor",
@@ -73,6 +76,9 @@
     {
       "key": "auth",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Quando o assistente consulta os vossos sistemas (por exemplo, o ERP), com que conta entra: uma conta da vossa organização, ou a de cada pessoa que o usa?", "en": "When the assistant looks things up in your systems (for example, the ERP), which account does it use: one account for your organisation, or that of each person who uses it?"},
+      "after": ["mcp.server"],
       "done": {"check": "mcp_auth"},
       "title": {
         "pt": "Autenticação",

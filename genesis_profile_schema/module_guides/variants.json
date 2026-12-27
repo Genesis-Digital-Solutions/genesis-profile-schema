@@ -1,6 +1,7 @@
 {
   "module": "variants",
-  "order": 60,
+  "order": 84,
+  "area": "rules",
   "title": {
     "pt": "Variantes",
     "en": "Variants"
@@ -16,6 +17,7 @@
     {
       "key": "mode",
       "level": "essential",
+      "who": "genesis",
       "done": {"all": [{"path": "multiProfile.enabled", "equals": true}]},
       "title": {
         "pt": "Modo multi-perfil",
@@ -36,6 +38,9 @@
     {
       "key": "create",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "A nova área do assistente é para a vossa organização, ou para outra entidade, que não pode ver nada do que é vosso?", "en": "Is the new area of the assistant for your organisation, or for another entity that must not see anything of yours?"},
+      "after": ["variants.mode"],
       "done": {"check": "variants_create"},
       "title": {
         "pt": "Criar a variante: Partilhada ou Separada",
@@ -105,6 +110,7 @@
     {
       "key": "activate",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Ativar, desativar e testar",

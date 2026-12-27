@@ -1,6 +1,7 @@
 {
   "module": "review_queues",
-  "order": 80,
+  "order": 50,
+  "area": "processes",
   "title": {
     "pt": "Filas de revisão",
     "en": "Review queues"
@@ -82,6 +83,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Para que é a fila?",
@@ -95,6 +97,7 @@
     {
       "key": "identity",
       "level": "essential",
+      "who": "genesis",
       "done": {"all": [{"path": "label"}]},
       "title": {
         "pt": "Nome da fila",
@@ -127,6 +130,7 @@
     {
       "key": "sources",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "queue_sources"},
       "title": {
         "pt": "De onde chegam os pedidos",
@@ -168,6 +172,7 @@
     {
       "key": "lifecycle",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Estados do pedido",
@@ -199,6 +204,7 @@
     {
       "key": "fields",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Campos do pedido",
@@ -234,6 +240,7 @@
     {
       "key": "erp",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "queue_erp"},
       "title": {
         "pt": "Gravar noutro sistema",

@@ -1,6 +1,7 @@
 {
   "module": "audio",
-  "order": 96,
+  "order": 58,
+  "area": "processes",
   "title": {
     "pt": "Reuniões e atas",
     "en": "Meetings and minutes"
@@ -94,6 +95,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "audio_purpose"},
       "title": {
         "pt": "Para que é?",
@@ -107,6 +109,7 @@
     {
       "key": "live",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "audio_live"},
       "title": {
         "pt": "Transcrição ao vivo e o espaço",
@@ -137,6 +140,9 @@
     {
       "key": "legal_model",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "A lista oficial de membros do órgão, com os cargos e quem preside.", "en": "The official list of members, with roles and who presides."},
+      "after": ["audio.purpose"],
       "done": {"check": "audio_legal_model"},
       "title": {
         "pt": "O órgão e os membros",
@@ -208,6 +214,8 @@
     {
       "key": "retention",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Durante quantos dias se guardam as reuniões, as transcrições e as atas? E o áudio?", "en": "For how many days are meetings, transcripts and minutes kept? And the audio?"},
       "done": {"check": "audio_retention"},
       "title": {
         "pt": "Quanto tempo se guardam",

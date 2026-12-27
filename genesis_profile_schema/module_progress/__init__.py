@@ -17,6 +17,8 @@ FACTOS DE FORA (`facts`), todos opcionais — sem eles a resposta é «não se c
     equipa…); num módulo de mapa, `<módulo>.<passo>:<item>`;
   • `mcp_chat_login` → "yes" | "no" | "unknown"; `widget_env_mode` → "jwks" quando o servidor valida pela chave do site;
   • `server_auth_mode` → o `AUTH_MODE` do servidor ("" = não definido), para um perfil sem o modo do login escrito;
+  • `server_index` → True/False: o servidor tem um índice de pesquisa definido, que vale quando o perfil não escreve nenhum;
+  • `voice.route` → True: uma pessoa confirmou a rota do telefone (sem ele o passo fica feito com `number_not_seen`);
   • `docver_matrix_pending` → quantos tipos de pedido têm decisões da matriz por tomar.
 
 SEGURANÇA: só lê, não faz pedidos e não devolve valores do perfil (nem o nome de um segredo): só estados, códigos,
@@ -25,11 +27,11 @@ caminhos e chaves. O genai-core não lê este módulo.
 
 from __future__ import annotations
 
-from .evaluate import evaluate_module, evaluate_profile, missing_links, missing_steps, profile_cases, summary
+from .evaluate import evaluate_module, evaluate_profile, missing_links, missing_steps, profile_cases, summary, unsure_links
 from .links import LINK_STATES
 from .model import (DECIDE, DONE, MISSING_STATES, NOTE_DEFAULT, NOTE_FOLLOWS, NOTE_MAIN, NOTES, STATES, TODO, UNKNOWN,
                     Front)
 
 __all__ = ["DECIDE", "DONE", "Front", "LINK_STATES", "MISSING_STATES", "NOTES", "NOTE_DEFAULT", "NOTE_FOLLOWS", "NOTE_MAIN",
            "STATES", "TODO", "UNKNOWN", "evaluate_module", "evaluate_profile", "missing_links", "missing_steps",
-           "profile_cases", "summary"]
+           "profile_cases", "summary", "unsure_links"]

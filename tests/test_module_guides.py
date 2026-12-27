@@ -16,10 +16,13 @@ def _raw(module="review_queues"):
 
 
 #: A ordem de configuração de um cliente novo (v0.1.202, 6 Dez 2026): o planeador do Studio segue-a. `mcp_server`
-#: (v0.1.219, passo 13): depois das variantes — liga-se por frente.
-ORDEM = ["identity", "response", "tools", "mcp", "erp", "tabular", "orchestration", "action_rules", "retrieval", "frontend", "auth",
-         "variants", "mcp_server", "team", "ingest", "channels", "review_queues", "intake", "contacts", "capture", "surveys", "voice",
-         "cv_screening", "doc_verification", "audio", "compliance", "limits"]
+#: (v0.1.219, passo 13): depois das variantes — liga-se por frente. Desde a v0.1.237 segue as cinco áreas do ecrã «O que falta»,
+#: com as filas antes das caixas que entregam nelas.
+ORDEM = ["identity", "auth", "team", "compliance", "frontend", "response", "tools", "limits",
+         "retrieval", "erp", "mcp", "tabular", "orchestration",
+         "review_queues", "intake", "doc_verification", "cv_screening", "audio", "contacts", "capture",
+         "ingest", "channels", "voice",
+         "action_rules", "surveys", "variants", "mcp_server"]
 
 
 def test_todos_os_percursos_carregam():

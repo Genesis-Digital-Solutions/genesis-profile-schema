@@ -1,6 +1,7 @@
 {
   "module": "tools",
-  "order": 30,
+  "order": 22,
+  "area": "base",
   "title": {
     "pt": "Ferramentas",
     "en": "Tools"
@@ -15,6 +16,7 @@
     {
       "key": "enabled",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Que ferramentas ligar",

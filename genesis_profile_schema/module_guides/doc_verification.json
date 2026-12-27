@@ -1,6 +1,7 @@
 {
   "module": "doc_verification",
-  "order": 95,
+  "order": 54,
+  "area": "processes",
   "title": {
     "pt": "Verificação documental",
     "en": "Document verification"
@@ -95,6 +96,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "docver_purpose"},
       "title": {
         "pt": "Para que é?",
@@ -118,6 +120,8 @@
     {
       "key": "prepare",
       "level": "essential",
+      "who": "genesis",
+      "after": ["auth.mode", "auth.app"],
       "done": {"check": "docver_prepare"},
       "title": {
         "pt": "Preparar o cliente",
@@ -141,6 +145,9 @@
     {
       "key": "matrix_decisions",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Peça ao apoio jurídico que confirme os tipos de pedido que ainda estão por decidir.", "en": "Ask your legal team to confirm the request types still undecided."},
+      "after": ["doc_verification.purpose"],
       "done": {"check": "docver_matrix"},
       "title": {
         "pt": "Decisões do apoio jurídico",
@@ -284,6 +291,8 @@
     {
       "key": "retention",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "Durante quanto tempo se guardam os processos de verificação de documentos já decididos? Sem um prazo, nada se apaga.", "en": "For how long are document verification cases kept after they are decided? With no period, nothing is deleted."},
       "done": {"all": [{"path": "tools.config.verify_documents.retention_months"}], "otherwise": "decide"},
       "decision": {
         "key": "case_retention",

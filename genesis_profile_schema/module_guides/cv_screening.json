@@ -1,6 +1,7 @@
 {
   "module": "cv_screening",
-  "order": 94,
+  "order": 56,
+  "area": "processes",
   "title": {
     "pt": "Triagem de CVs",
     "en": "CV screening"
@@ -16,6 +17,8 @@
     {
       "key": "prepare",
       "level": "essential",
+      "who": "genesis",
+      "after": ["auth.mode", "auth.app", "compliance.classification"],
       "done": {"check": "cv_prepare"},
       "title": {
         "pt": "Preparar o cliente",
@@ -39,6 +42,7 @@
     {
       "key": "domain",
       "level": "essential",
+      "who": "client",
       "done": {"default_ok": true},
       "title": {
         "pt": "Área de recrutamento",
@@ -88,6 +92,8 @@
     {
       "key": "notices",
       "level": "essential",
+      "who": "client",
+      "ask": {"pt": "O contacto que os candidatos devem usar para pedir esclarecimentos.", "en": "The contact candidates should use to ask questions."},
       "done": {"check": "cv_notices"},
       "title": {
         "pt": "Avisos ao candidato",

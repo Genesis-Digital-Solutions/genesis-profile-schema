@@ -11,6 +11,8 @@ CADA campo; esta diz em que ORDEM se configura um módulo e o que é essencial:
     serve», «quando usar», os campos essenciais e os avançados, a condição para aparecer,
     o que conta como feito (`done`, ver `guide_done.py`; quem o calcula é o `module_progress`)
     e exemplos;
+  * quem trata de cada passo, o texto do pedido a quem não é da Genesis e o que tem de vir antes
+    (`who`, `ask`, `after`, ver `guide_order.py`), e a área de cada módulo;
   * ligações a outros módulos (ex.: o email da Ingestão que entra numa fila) — onde ficam
     guardadas, para o ecrã as mostrar dos dois lados e as escolher numa lista.
 
@@ -39,6 +41,7 @@ from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 from .guide_done import GuideDone
+from .guide_order import REF_RE, check_ask, check_guides, check_step_owner
 
 _CLOSED = ConfigDict(extra="forbid")
 _KEY_RE = r"^[a-z][a-z0-9_]{0,39}$"
@@ -204,6 +207,12 @@ class GuideStep(BaseModel):
     model_config = _CLOSED
     key: str = Field(pattern=_KEY_RE)
     level: Literal["essential", "optional", "advanced"]
+    #: Quem trata do passo (v0.1.237). Todo o passo essencial o diz, e todo o que pede uma decisão.
+    who: Optional[Literal["genesis", "client", "client_it"]] = None
+    #: O pedido a enviar ao cliente ou ao IT dele, em linguagem de quem o recebe.
+    ask: Optional[Text] = None
+    #: Os passos (`módulo.passo`) que têm de estar feitos antes deste.
+    after: List[str] = Field(default_factory=list, max_length=4)
     title: Text
     purpose: Text
     when: Optional[Text] = None
@@ -238,6 +247,19 @@ class GuideStep(BaseModel):
     def _examples(cls, v):
         return [_text(x) for x in v]
 
+    @field_validator("ask")
+    @classmethod
+    def _ask(cls, v):
+        return None if v is None else check_ask(_text(v))
+
+    @field_validator("after")
+    @classmethod
+    def _after(cls, v):
+        bad = [r for r in v if not re.fullmatch(REF_RE, r)]
+        if bad or len(v) != len(set(v)):
+            raise ValueError(f"`after` leva `módulo.passo`, sem repetições: {bad or v}")
+        return v
+
     @model_validator(mode="after")
     def _screen_coherent(self):
         if (self.kind == "screen") != (self.screen is not None):
@@ -248,6 +270,7 @@ class GuideStep(BaseModel):
             raise ValueError(f"passo {self.key!r}: o «Rever» não tem «feito»")
         if self.level == "essential" and self.kind in ("fields", "cases") and self.done is None:
             raise ValueError(f"passo {self.key!r}: um passo essencial diz o que conta como feito (`done`)")
+        check_step_owner(self)
         return self
 
 
@@ -257,6 +280,8 @@ class ModuleGuide(BaseModel):
     model_config = _CLOSED
     module: str = Field(pattern=_KEY_RE)
     order: int
+    #: O grupo do módulo na ordem recomendada (`guide_order.GUIDE_AREAS`, v0.1.237).
+    area: Literal["base", "knowledge", "processes", "channels", "rules"]
     title: Text
     summary: Text
     scope: Literal["profile", "map"]
@@ -444,6 +469,7 @@ def _load() -> Tuple[Dict[str, Any], ...]:
             doc = json.loads(entry.read_text(encoding="utf-8"))
             docs.append(_check(doc, entry.name).model_dump(exclude_none=True))
     docs.sort(key=lambda d: (d["order"], d["module"]))
+    check_guides(docs)
     return tuple(docs)
 
 

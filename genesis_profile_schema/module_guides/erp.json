@@ -1,6 +1,7 @@
 {
   "module": "erp",
-  "order": 36,
+  "order": 32,
+  "area": "knowledge",
   "title": {"pt": "Ligação ERP", "en": "ERP connection"},
   "summary": {
     "pt": "Liga o sistema do cliente (ERP, base de dados, gestão documental, folhas de cálculo) a um servidor MCP gerido pela Genesis, pelo assistente «🔌 Ligar ERP» da página MCP: SAP, PHC, Filedoc, Cosmos DB, tabular e Xero. A ligação vive no próprio servidor MCP (variáveis e segredos da Container App), não no perfil; só o bloco não secreto do SAP, do Cosmos DB e do tabular é copiado para o perfil, no Guardar da ficha do servidor.",
@@ -13,6 +14,8 @@
     {
       "key": "adapter",
       "level": "essential",
+      "who": "client_it",
+      "ask": {"pt": "Que sistema usam (SAP, PHC ou outro) e quem é o contacto técnico para a ligação.", "en": "Which system you use (SAP, PHC or another) and who is the technical contact for the connection."},
       "kind": "screen",
       "title": {"pt": "Servidor e adaptador", "en": "Server and adapter"},
       "purpose": {

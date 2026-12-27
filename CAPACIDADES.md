@@ -423,6 +423,14 @@ login validado só pelas variáveis do servidor é `unknown`; sem Client ID, a i
 só fica feita com uma entrada viva, `mailboxes.entries_of`); o que não depende do item calcula-se uma vez (`Ctx.memo`); os nomes da Genesis que vêm de origem não contam como feitos.
 Regras aprovadas pelo Bruno: `codigo/CONTEXT_PACK_F6_cliente_novo.md`, §4.5; uma que mude volta a ele.
 
+**Por que ordem e quem trata — `guide_order.py` (27 Dez 2026, v0.1.237):** cada percurso tem uma `area` (as cinco de
+`GUIDE_AREAS`, com título e frase PT/EN) e a `order` segue-as, com as filas antes das caixas que entregam nelas; o
+carregamento recusa uma `order` repetida ou fora das áreas. Cada passo essencial, e cada um com `decision`, diz `who` (`genesis`,
+`client`, `client_it`); o que não é da Genesis e pode faltar leva `ask`, o pedido a enviar a quem trata, sem nomes nossos e sem
+pedir segredos (ambos com teste; os textos são revistos pelo Bruno); `after` = os passos (`módulo.passo`) que vêm antes, sem
+rodas. Serve o ecrã «O que falta» do Studio, o agente e um backoffice futuro. Factos novos do avaliador: `server_index` (o índice
+do servidor vale quando o perfil não escreve nenhum, nunca numa Separada) e `voice.route` (rota do telefone confirmada por uma pessoa).
+
 **Passos da rotina e dos números por pessoa (24 Dez 2026):** `review_queues.routine` (sem campos: a rotina é um tipo de
 `triggers`, que fica no passo `automation`) e `team.people_numbers` (o interruptor e os dois registos).
 

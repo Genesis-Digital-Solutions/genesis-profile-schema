@@ -1,6 +1,7 @@
 {
   "module": "voice",
-  "order": 92,
+  "order": 74,
+  "area": "channels",
   "title": {
     "pt": "Voz",
     "en": "Voice"
@@ -16,6 +17,7 @@
     {
       "key": "phone",
       "level": "essential",
+      "who": "genesis",
       "done": {"check": "voice_phone"},
       "title": {
         "pt": "Atender chamadas",
@@ -43,6 +45,7 @@
     {
       "key": "speech",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Voz, saudação e instruções",
@@ -247,6 +250,7 @@
     {
       "key": "call_records",
       "level": "optional",
+      "who": "client",
       "title": {
         "pt": "Transcrição das chamadas e autorização",
         "en": "Call transcripts and authorisation"

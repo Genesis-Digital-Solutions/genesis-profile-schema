@@ -774,7 +774,7 @@ def test_pre_requisito_desligado_conta_como_falta():
 def test_um_modulo_so_esta_feito_com_os_pre_requisitos_confirmados():
     row = {"links": [{"key": "login", "required": True, "state": "unknown"}],
            "steps": [{"key": "a", "level": "essential", "state": "done"}]}
-    assert mp.summary(row) == {"state": "unknown", "done": ["a"]}
+    assert mp.summary(row) == {"state": "unknown", "done": ["a"], "prerequisites_unknown": ["login"]}
     row["links"][0]["state"] = "broken"
     assert mp.summary(row) == {"state": "todo", "done": ["a"], "prerequisites": ["login"]}
     in_main = mp.evaluate_module("channels", {}, front=Front("a", base={}))

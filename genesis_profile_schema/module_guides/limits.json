@@ -1,6 +1,7 @@
 {
   "module": "limits",
-  "order": 99,
+  "order": 24,
+  "area": "base",
   "title": {
     "pt": "Limites",
     "en": "Limits"
@@ -82,6 +83,7 @@
     {
       "key": "memory",
       "level": "essential",
+      "who": "genesis",
       "done": {"default_ok": true},
       "title": {
         "pt": "Memória do utilizador",

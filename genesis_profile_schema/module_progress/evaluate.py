@@ -35,6 +35,9 @@ def _rule(raw: Any) -> Optional[GuideDone]:
 
 #: Um passo feito num ecrã do Studio: o perfil não o guarda.
 _OUTSIDE = GuideDone(outside=True)
+#: O porquê quando quem lê fora do perfil diz que não está feito (`facts["módulo.passo"]` False).
+OUTSIDE_CODES = {"auth.publish": "site_not_published", "team.people": "no_people"}
+NOT_DONE_OUTSIDE = "not_done_outside"
 
 
 def _apply(rule: GuideDone, ctx: Ctx, essential: bool) -> Outcome:
@@ -46,7 +49,8 @@ def _apply(rule: GuideDone, ctx: Ctx, essential: bool) -> Outcome:
         return Outcome(note=NOTE_FOLLOWS, code=rule.follows)
     if rule.outside:
         fact = ctx.fact(f"{ctx.module}.{ctx.step}")
-        return Outcome(DONE) if fact is True else Outcome(TODO) if fact is False else unknown("outside_profile")
+        return Outcome(DONE) if fact is True else unknown("outside_profile") if fact is not False else \
+            Outcome(TODO, code=OUTSIDE_CODES.get(f"{ctx.module}.{ctx.step}", NOT_DONE_OUTSIDE))
     where = ctx.profile if ctx.item is None else ctx.item
     bad = [t.path for t in rule.all if not test_ok(where, t)]
     if rule.any and not any(test_ok(where, t) for t in rule.any):
@@ -250,8 +254,13 @@ def missing_links(result: Mapping[str, Any]) -> List[str]:
     return [lk["key"] for lk in result["links"] if lk.get("required") and lk["state"] in (OFF, BROKEN)]
 
 
+def unsure_links(result: Mapping[str, Any]) -> List[str]:
+    """Os pré-requisitos (ligações `required`) que não se confirmam."""
+    return [lk["key"] for lk in result["links"] if lk.get("required") and lk["state"] == UNKNOWN]
+
+
 def summary(result: Mapping[str, Any]) -> Dict[str, Any]:
-    """Um módulo em poucas chaves: `{state, todo, decide, unknown, done, prerequisites}` (só passos essenciais à vista).
+    """Um módulo em poucas chaves: `{state, todo, decide, unknown, done, prerequisites, prerequisites_unknown}` (só passos essenciais à vista).
     `state`: `todo` com alguma falta, `decide` se só faltam decisões, `unknown` se só há o que não se confirma (também um
     pré-requisito), `done`. Um módulo que vive no principal não tem estado aqui: `{state: None, lives_in_main: True}`."""
     if result.get("lives_in_main"):
@@ -261,7 +270,7 @@ def summary(result: Mapping[str, Any]) -> Dict[str, Any]:
         if s["level"] == "essential" and s.get("visible", True) and s["state"]:
             out[s["state"]].append(s["key"])
     out["prerequisites"] = missing_links(result)
-    unsure = any(lk.get("required") and lk["state"] == UNKNOWN for lk in result["links"])
+    unsure = out["prerequisites_unknown"] = unsure_links(result)
     state = (TODO if out[TODO] or out["prerequisites"] else DECIDE if out[DECIDE] else UNKNOWN if out[UNKNOWN] or unsure
              else DONE)
     return {"state": state, **{k: v for k, v in out.items() if v}}
@@ -282,4 +291,5 @@ def evaluate_profile(profile: Any, *, front: Optional[Front] = None, facts: Opti
     return out
 
 
-__all__ = ["evaluate_module", "evaluate_profile", "missing_links", "missing_steps", "profile_cases", "step_outcome", "summary"]
+__all__ = ["evaluate_module", "evaluate_profile", "missing_links", "missing_steps", "profile_cases", "step_outcome", "summary",
+           "unsure_links"]
