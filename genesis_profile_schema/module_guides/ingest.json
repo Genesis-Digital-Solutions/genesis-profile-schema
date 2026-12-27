@@ -64,6 +64,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "done": {"all": [{"path": "mailbox"}]},
       "title": {
         "pt": "Para que é a caixa?",
         "en": "What is the mailbox for?"
@@ -76,6 +77,7 @@
     {
       "key": "mailbox",
       "level": "essential",
+      "done": {"check": "ingest_mailbox"},
       "title": {
         "pt": "Caixa e fila",
         "en": "Mailbox and queue"
@@ -93,10 +95,6 @@
       "advanced": [
         "variant_slug"
       ],
-      "done_if": [
-        "id",
-        "mailbox"
-      ],
       "when": {
         "pt": "O identificador não se muda depois de a fonte correr: guarda onde a leitura parou, e mudá-lo recomeça a leitura da caixa. Sem fila, os pedidos vão para uma fila com o nome do identificador. Avançado: a variante dona da fonte (a fonte corre no âmbito dela).",
         "en": "The identifier is not changed once the source has run: it keeps where reading stopped, and changing it restarts reading the mailbox. Without a queue, requests go to a queue named after the identifier. Advanced: the variant that owns the source (the source runs in its scope)."
@@ -111,6 +109,7 @@
     {
       "key": "connection",
       "level": "essential",
+      "done": {"check": "ingest_connection"},
       "title": {
         "pt": "Ligação à caixa",
         "en": "Mailbox connection"
@@ -200,6 +199,53 @@
     {
       "key": "extraction",
       "level": "essential",
+      "done": {"check": "ingest_extraction"},
+      "decision": {
+        "key": "what_is_read",
+        "question": {
+          "pt": "O que se lê de cada email que chega a esta caixa?",
+          "en": "What is read from each email that reaches this mailbox?"
+        },
+        "rule": {
+          "pt": "Só se pergunta numa fila sem dados nem estados próprios: aí, sem escolha, leem-se os campos de uma encomenda. Uma fila com dados próprios lê os dela e não precisa desta decisão.",
+          "en": "Only asked for a queue with no data or states of its own: there, with no choice made, the fields of an order are read. A queue with its own data reads those and does not need this decision."
+        },
+        "options": [
+          {
+            "key": "order",
+            "title": {
+              "pt": "Uma encomenda",
+              "en": "An order"
+            },
+            "when": {
+              "pt": "Os emails trazem encomendas: cliente, NIF, data de entrega e linhas de artigos. Definem-se esses campos na caixa.",
+              "en": "The emails bring orders: customer, VAT number, delivery date and item lines. Those fields are defined in the mailbox."
+            }
+          },
+          {
+            "key": "other_document",
+            "title": {
+              "pt": "Outro documento com campos certos",
+              "en": "Another document with fixed fields"
+            },
+            "when": {
+              "pt": "Faturas, guias ou formulários: definem-se na caixa os campos a ler.",
+              "en": "Invoices, delivery notes or forms: the fields to read are defined in the mailbox."
+            }
+          },
+          {
+            "key": "request",
+            "title": {
+              "pt": "Pedidos de pessoas",
+              "en": "Requests from people"
+            },
+            "when": {
+              "pt": "Emails escritos por munícipes ou clientes: definem-se na fila os dados do pedido, e o texto do email fica no pedido.",
+              "en": "Emails written by citizens or customers: the request data is defined in the queue, and the email text stays in the request."
+            }
+          }
+        ]
+      },
       "title": {
         "pt": "O que se extrai",
         "en": "What is extracted"
@@ -215,8 +261,8 @@
         "max_body_chars"
       ],
       "when": {
-        "pt": "Sem campos definidos, extraem-se os de uma encomenda. Campos obrigatórios em falta fazem repetir a leitura uma vez com OCR. Avançado: o tamanho máximo do corpo do email lido (por omissão 20 000 caracteres, nunca menos). Com anexos ligados, as imagens que se repetem em vários emails (assinaturas, banners) podem ficar fora da leitura, por fonte: desligado por omissão; não ligar em filas onde a mesma imagem reenviada é informação.",
-        "en": "With no fields defined, those of an order are extracted. Missing required fields make the reading repeat once with OCR. Advanced: the maximum size of the email body read (20,000 characters by default, never less). With attachments on, images repeated across several emails (signatures, banners) can be left out of the reading, per source: off by default; do not turn it on in queues where the same resent image is information."
+        "pt": "Sem campos definidos aqui, uma fila com dados ou estados próprios recebe o texto do email e os dados que ela declara; nas outras extraem-se os campos de uma encomenda. Campos obrigatórios em falta fazem repetir a leitura uma vez com OCR. Avançado: o tamanho máximo do corpo do email lido (por omissão 20 000 caracteres, nunca menos). Com anexos ligados, as imagens que se repetem em vários emails (assinaturas, banners) podem ficar fora da leitura, por fonte: desligado por omissão; não ligar em filas onde a mesma imagem reenviada é informação.",
+        "en": "With no fields defined here, a queue with its own data or states receives the email text and the data it declares; in the others, the fields of an order are extracted. Missing required fields make the reading repeat once with OCR. Advanced: the maximum size of the email body read (20,000 characters by default, never less). With attachments on, images repeated across several emails (signatures, banners) can be left out of the reading, per source: off by default; do not turn it on in queues where the same resent image is information."
       },
       "examples": [
         {

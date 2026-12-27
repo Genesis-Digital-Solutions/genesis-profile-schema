@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "multiProfile",
+  "used": {"any": [{"path": "multiProfile.enabled"}, {"path": "multiProfile.slugs"}]},
   "steps": [
     {
       "key": "mode",
       "level": "essential",
+      "done": {"all": [{"path": "multiProfile.enabled", "equals": true}]},
       "title": {
         "pt": "Modo multi-perfil",
         "en": "Multi-profile mode"
@@ -34,6 +36,7 @@
     {
       "key": "create",
       "level": "essential",
+      "done": {"check": "variants_create"},
       "title": {
         "pt": "Criar a variante: Partilhada ou Separada",
         "en": "Create the variant: Shared or Separate"
@@ -102,6 +105,7 @@
     {
       "key": "activate",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Ativar, desativar e testar",
         "en": "Enable, disable and test"

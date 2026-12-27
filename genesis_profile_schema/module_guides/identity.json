@@ -15,6 +15,7 @@
     {
       "key": "who",
       "level": "essential",
+      "done": {"check": "identity_who"},
       "title": {
         "pt": "Quem é o cliente e o assistente",
         "en": "Who the client and the assistant are"
@@ -46,6 +47,7 @@
     {
       "key": "tone",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Tom e tratamento",
         "en": "Tone and form of address"
@@ -99,6 +101,7 @@
     {
       "key": "domain",
       "level": "essential",
+      "done": {"all": [{"path": "domain.description"}]},
       "title": {
         "pt": "Domínio",
         "en": "Domain"
@@ -164,6 +167,7 @@
     {
       "key": "language",
       "level": "essential",
+      "done": {"check": "identity_language"},
       "title": {
         "pt": "Língua das respostas",
         "en": "Answer language"
@@ -199,6 +203,7 @@
     {
       "key": "instructions",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Custom Instructions",
         "en": "Custom Instructions"

@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "surveys",
+  "used": {"any": [{"path": "surveys.items.id"}]},
   "steps": [
     {
       "key": "questions",
       "level": "essential",
+      "done": {"check": "surveys_questions"},
       "title": {
         "pt": "Perguntas e momento",
         "en": "Questions and moment"
@@ -51,6 +53,7 @@
     {
       "key": "mode",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Respostas confidenciais ou anónimas",
         "en": "Confidential or anonymous responses"
@@ -105,6 +108,7 @@
     {
       "key": "conditions",
       "level": "essential",
+      "done": {"check": "surveys_conditions"},
       "title": {
         "pt": "Condições para ligar",
         "en": "Conditions for turning on"

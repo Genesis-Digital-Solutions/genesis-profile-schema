@@ -1,0 +1,345 @@
+{
+ "_doc": "Os casos `login_check` do genai-core (tests/fixtures/variant_rules_cases.json) sem as variáveis do servidor: o `module_progress/login.py` tem de responder o mesmo que `config/login_check.py`.",
+ "cases": [
+  {
+   "name": "sem_login_none",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "none",
+      "clientId": "x"
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "sem_client_id_demos",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": ""
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "msal_simples_ok",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantId": "11111111-2222-3333-4444-555555555555",
+      "apiScopes": [
+       "api://x/a"
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "msal_tenant_dominio",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantId": "contoso.onmicrosoft.com",
+      "apiScopes": [
+       "api://x/a"
+      ]
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "msal_multi_organizations",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "tenantId": "organizations",
+      "apiScopes": [
+       "api://x/a"
+      ]
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "msal_multi_com_guid_vale_para_esse_tenant",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "tenantId": "11111111-2222-3333-4444-555555555555",
+      "apiScopes": [
+       "api://x/a"
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "msal_ciam_sem_emissores",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": "x",
+      "tenantMode": "ciam",
+      "tenantId": "11111111-2222-3333-4444-555555555555",
+      "apiScopes": [
+       "api://x/a"
+      ]
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "msal_sem_scope",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantId": "11111111-2222-3333-4444-555555555555"
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "msal_multi_com_emissores",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "type": "entra",
+        "tenant_id": "11111111-2222-3333-4444-555555555555",
+        "audience": "api://x"
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "emissor_sem_audience_nao_conta",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "issuer": "https://i",
+        "audience": ""
+       }
+      ]
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "oidc_sem_authority",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "provider": "oidc",
+      "clientId": "x"
+     }
+    }
+   },
+   "expect": "oidc_without_authority"
+  },
+  {
+   "name": "oidc_sem_emissores",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "provider": "oidc",
+      "clientId": "x",
+      "authority": "https://idp"
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "oidc_com_emissor",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "optional",
+      "provider": "oidc",
+      "clientId": "x",
+      "authority": "https://idp",
+      "providers": [
+       {
+        "issuer": "https://idp",
+        "audience": "a",
+        "allowed_client_ids": [
+         "x"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "oidc_sem_allowed_client_ids",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "provider": "oidc",
+      "mode": "required",
+      "clientId": "chat",
+      "authority": "https://kc.empresa.pt/realms/a",
+      "providers": [
+       {
+        "type": "oidc",
+        "issuer": "https://kc.empresa.pt/realms/a",
+        "audience": "account"
+       }
+      ]
+     }
+    }
+   },
+   "expect": "oidc_without_client_ids"
+  },
+  {
+   "name": "oidc_com_allowed_client_ids",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "provider": "oidc",
+      "mode": "required",
+      "clientId": "chat",
+      "authority": "https://kc.empresa.pt/realms/a",
+      "providers": [
+       {
+        "type": "oidc",
+        "issuer": "https://kc.empresa.pt/realms/a",
+        "audience": "account",
+        "allowed_client_ids": [
+         "chat"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "oidc_sem_type_fora_da_microsoft",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "provider": "oidc",
+      "mode": "required",
+      "clientId": "chat",
+      "authority": "https://kc.empresa.pt/realms/a",
+      "providers": [
+       {
+        "issuer": "https://kc.empresa.pt/realms/a",
+        "audience": "account"
+       }
+      ]
+     }
+    }
+   },
+   "expect": "oidc_without_client_ids"
+  },
+  {
+   "name": "oidc_com_id_invalido",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "provider": "oidc",
+      "mode": "required",
+      "clientId": "chat",
+      "authority": "https://kc.empresa.pt/realms/a",
+      "providers": [
+       {
+        "type": "oidc",
+        "issuer": "https://kc.empresa.pt/realms/a",
+        "audience": "account",
+        "allowed_client_ids": [
+         "chat app"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": "oidc_without_client_ids"
+  },
+  {
+   "name": "type_oidc_com_emissor_entra_fica_isento",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "provider": "msal",
+      "mode": "required",
+      "clientId": "x",
+      "providers": [
+       {
+        "type": "oidc",
+        "issuer": "https://login.microsoftonline.com/2038ea50-51bd-494b-86fd-b6578827347a/v2.0",
+        "tenant_id": "2038ea50-51bd-494b-86fd-b6578827347a",
+        "audience": "api://x"
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "entra_em_http_sem_tenant_nao_fica_isento",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "provider": "oidc",
+      "mode": "required",
+      "clientId": "x",
+      "authority": "https://kc.empresa.pt/realms/a",
+      "providers": [
+       {
+        "type": "oidc",
+        "issuer": "http://login.microsoftonline.com/common/v2.0",
+        "audience": "api://x"
+       }
+      ]
+     }
+    }
+   },
+   "expect": "oidc_without_client_ids"
+  }
+ ]
+}

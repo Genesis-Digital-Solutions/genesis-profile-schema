@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "tools.config.record_contact_details",
+  "used": {"any": [{"path": "tools.enabled", "equals": "record_contact_details"}, {"path": "tools.config.record_contact_details.fields.key"}]},
   "steps": [
     {
       "key": "fields",
       "level": "essential",
+      "done": {"check": "capture_fields"},
       "title": {
         "pt": "Tipo de registo e campos a recolher",
         "en": "Record type and fields to collect"
@@ -53,6 +55,7 @@
     {
       "key": "legal_basis",
       "level": "essential",
+      "done": {"check": "capture_legal_basis"},
       "title": {
         "pt": "Base legal e finalidade",
         "en": "Legal basis and purpose"
@@ -123,6 +126,7 @@
     {
       "key": "retention",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Retenção",
         "en": "Retention"
@@ -135,8 +139,8 @@
         "tools.config.record_contact_details.retention_days"
       ],
       "when": {
-        "pt": "Vazio guarda sem prazo; com valor, mínimo 1 dia.",
-        "en": "Empty keeps records indefinitely; with a value, at least 1 day."
+        "pt": "Vazio, cada registo apaga-se ao fim de 365 dias; com valor, mínimo 1 dia.",
+        "en": "Left empty, each record is deleted after 365 days; with a value, at least 1 day."
       }
     },
     {

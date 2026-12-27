@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "mcpServer",
+  "used": {"any": [{"path": "mcpServer.enabled"}, {"path": "mcpServer.a2a.enabled"}, {"path": "mcpServer.app_id"}, {"path": "mcpServer.clients.id"}]},
   "steps": [
     {
       "key": "app",
       "level": "essential",
+      "done": {"check": "mcp_server_app"},
       "title": {
         "pt": "App MCP no Entra",
         "en": "MCP app in Entra"
@@ -34,6 +36,7 @@
     {
       "key": "clients",
       "level": "essential",
+      "done": {"check": "mcp_server_clients"},
       "title": {
         "pt": "Aplicações autorizadas",
         "en": "Allowed applications"
@@ -71,6 +74,7 @@
     {
       "key": "enable",
       "level": "essential",
+      "done": {"check": "mcp_server_enable"},
       "title": {
         "pt": "Ligar e escolher as ferramentas",
         "en": "Turn on and choose the tools"

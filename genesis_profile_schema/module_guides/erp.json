@@ -8,6 +8,7 @@
   },
   "scope": "profile",
   "root": "mcp.servers.erp",
+  "used": {"check": "erp_in_use"},
   "steps": [
     {
       "key": "adapter",

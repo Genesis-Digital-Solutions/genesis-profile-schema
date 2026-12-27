@@ -9,7 +9,8 @@ CADA campo; esta diz em que ORDEM se configura um módulo e o que é essencial:
   * casos de uso («Para que é?») — o ponto de partida, cada um com a sua predefinição;
   * passos por ordem lógica, cada um `essential` | `optional` | `advanced`, com «para que
     serve», «quando usar», os campos essenciais e os avançados, a condição para aparecer,
-    o que conta como feito e exemplos;
+    o que conta como feito (`done`, ver `guide_done.py`; quem o calcula é o `module_progress`)
+    e exemplos;
   * ligações a outros módulos (ex.: o email da Ingestão que entra numa fila) — onde ficam
     guardadas, para o ecrã as mostrar dos dois lados e as escolher numa lista.
 
@@ -36,6 +37,8 @@ from importlib import resources
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
+
+from .guide_done import GuideDone
 
 _CLOSED = ConfigDict(extra="forbid")
 _KEY_RE = r"^[a-z][a-z0-9_]{0,39}$"
@@ -208,7 +211,9 @@ class GuideStep(BaseModel):
     advanced: List[str] = Field(default_factory=list)
     links: List[str] = Field(default_factory=list)
     show_if: Optional[GuideCondition] = None
-    done_if: List[str] = Field(default_factory=list)       # feito = todos com valor
+    #: O que conta como feito (v0.1.236). Todo o passo essencial o declara, salvo o «Rever» e os passos de ecrã, que o
+    #: perfil não guarda; sem ele não se diz nada do passo.
+    done: Optional[GuideDone] = None
     examples: List[Text] = Field(default_factory=list, max_length=4)
     #: Passo sem campos próprios (o «Para que é?», o «Rever e testar»).
     #: `screen` (v0.1.207): passo feito num ecrã do Studio, fora do perfil — leva `screen` e nenhum campo.
@@ -237,8 +242,12 @@ class GuideStep(BaseModel):
     def _screen_coherent(self):
         if (self.kind == "screen") != (self.screen is not None):
             raise ValueError(f"passo {self.key!r}: `screen` só (e sempre) num passo de ecrã")
-        if self.kind == "screen" and (self.essential or self.advanced or self.done_if or self.links):
+        if self.kind == "screen" and (self.essential or self.advanced or self.done or self.links):
             raise ValueError(f"passo {self.key!r}: um passo de ecrã não tem campos do perfil, ligações nem «feito»")
+        if self.kind == "review" and self.done:
+            raise ValueError(f"passo {self.key!r}: o «Rever» não tem «feito»")
+        if self.level == "essential" and self.kind in ("fields", "cases") and self.done is None:
+            raise ValueError(f"passo {self.key!r}: um passo essencial diz o que conta como feito (`done`)")
         return self
 
 
@@ -260,6 +269,9 @@ class ModuleGuide(BaseModel):
     cases: List[GuideCase] = Field(default_factory=list)
     steps: List[GuideStep] = Field(min_length=1)
     links: List[GuideLink] = Field(default_factory=list)
+    #: Quando é que o cliente usa o módulo (v0.1.236): um módulo por usar não conta como falta. Ausente = sempre. Num
+    #: módulo de mapa não se declara: está em uso se tiver itens.
+    used: Optional[GuideDone] = None
 
     @field_validator("title", "summary")
     @classmethod
@@ -281,6 +293,8 @@ class ModuleGuide(BaseModel):
         unique([s.decision.key for s in self.steps if s.decision], "decisão")
         if (self.scope == "map") != bool(self.item_model):
             raise ValueError(f"{self.module}: `item_model` só (e sempre) num módulo de mapa")
+        if self.used and (self.scope == "map" or not (self.used.tests() or self.used.check)):
+            raise ValueError(f"{self.module}: `used` só num módulo de perfil, com condições ou uma função")
         placed: Dict[str, str] = {}
         for s in self.steps:
             if s.kind == "cases" and not self.cases:
@@ -343,10 +357,20 @@ def _step_refs(g: ModuleGuide) -> List[str]:
     """Os campos citados pelas condições e pelo «feito» dos passos."""
     out: List[str] = []
     for s in g.steps:
-        out += list(s.done_if)
+        out += [t.path for t in s.done.tests()] if s.done else []
         if s.show_if:
             out += list(s.show_if.any_present)
+    out += [t.path for t in g.used.tests()] if g.used else []
     return out
+
+
+def _check_done_names(g: ModuleGuide) -> None:
+    """As funções citadas existem no `module_progress.checks` (uma gralha deixava o passo sem estado)."""
+    from .module_progress.checks import CHECKS
+    names = [s.done.check for s in g.steps if s.done and s.done.check] + ([g.used.check] if g.used and g.used.check else [])
+    bad = sorted(set(names) - set(CHECKS))
+    if bad:
+        raise ValueError(f"{g.module}: regras de «feito» que não existem {bad}")
 
 
 def _intake_templates() -> frozenset:
@@ -407,6 +431,7 @@ def _check(doc: Any, name: str) -> ModuleGuide:
         raise ValueError(f"{name}: `module` diferente do nome do ficheiro")
     _check_paths(g)
     _check_case_presets(g)
+    _check_done_names(g)
     return g
 
 
@@ -420,6 +445,11 @@ def _load() -> Tuple[Dict[str, Any], ...]:
             docs.append(_check(doc, entry.name).model_dump(exclude_none=True))
     docs.sort(key=lambda d: (d["order"], d["module"]))
     return tuple(docs)
+
+
+def loaded_guides() -> Tuple[Dict[str, Any], ...]:
+    """Os percursos carregados, SEM cópia: só para ler (o `module_progress` passa por eles muitas vezes)."""
+    return _load()
 
 
 def list_guides() -> List[Dict[str, Any]]:

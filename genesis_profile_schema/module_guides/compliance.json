@@ -15,6 +15,7 @@
     {
       "key": "identification",
       "level": "essential",
+      "done": {"all": [{"path": "compliance.sector"}, {"path": "compliance.use_case"}]},
       "title": {
         "pt": "Setor e caso de uso",
         "en": "Sector and use case"
@@ -41,6 +42,7 @@
     {
       "key": "entity_type",
       "level": "essential",
+      "done": {"check": "compliance_entity_type"},
       "title": {
         "pt": "Tipo de entidade",
         "en": "Entity type"
@@ -99,6 +101,7 @@
     {
       "key": "classification",
       "level": "essential",
+      "done": {"check": "compliance_classification"},
       "title": {
         "pt": "Classificação de risco (AI Act)",
         "en": "Risk classification (AI Act)"
@@ -186,6 +189,7 @@
     {
       "key": "retention",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Retenção das conversas (RGPD)",
         "en": "Conversation retention (GDPR)"
@@ -211,6 +215,7 @@
     {
       "key": "data_subject",
       "level": "essential",
+      "done": {"check": "compliance_data_subject"},
       "title": {
         "pt": "Direitos dos titulares",
         "en": "Data subject rights"
@@ -427,6 +432,7 @@
     {
       "key": "annex_iv",
       "level": "essential",
+      "done": {"all": [{"path": "compliance.annex_iv_generated_at"}]},
       "title": {
         "pt": "Documentação técnica (Anexo IV)",
         "en": "Technical documentation (Annex IV)"

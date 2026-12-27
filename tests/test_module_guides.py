@@ -148,7 +148,7 @@ def test_predefinicao_invalida(mutate, match):
 
 
 def test_condicao_ou_feito_com_gralha():
-    _invalid(lambda d: d["steps"][1]["done_if"].append("labell"), "condições ou «feito»")
+    _invalid(lambda d: d["steps"][1]["done"]["all"].append({"path": "labell"}), "condições ou «feito»")
 
 
 def test_extra_que_o_core_le_entra_num_passo():
@@ -301,7 +301,7 @@ def test_reunioes_e_atas():
     assert g["steps"][0]["kind"] == "cases" and g["steps"][-1]["kind"] == "review"
     assert set(steps["legal_model"]["show_if"]["case_in"]) == {"municipal", "public_body", "private_body"}   # F4
     # nada depende de um booleano «com valor» (no Studio um `false` gravado conta como valor)
-    assert not steps["legal_model"]["show_if"].get("any_present") and not steps["live"].get("done_if")
+    assert not steps["legal_model"]["show_if"].get("any_present")
     tool = [l for l in g["links"] if l["key"] == "tool"][0]
     assert tool["path"] == "tools.enabled" and tool["expects"] == "transcribe_audio"
     links = {(l["key"], l["direction"], l["module"]) for l in mg.links_for("audio")}
@@ -386,7 +386,7 @@ def test_verificacao_caso_de_dossie_e_os_seus_passos():
     assert order[:5] == ["purpose", "prepare", "matrix_decisions", "municipal_rules", "case_entry"]
     for k in ("matrix_decisions", "municipal_rules", "case_entry"):
         assert steps[k]["show_if"]["case_in"] == ["urban_preliminary"]
-        assert not steps[k].get("essential") and not steps[k].get("advanced") and not steps[k].get("done_if")
+        assert not steps[k].get("essential") and not steps[k].get("advanced") and "all" not in (steps[k].get("done") or {})
     assert steps["matrix_decisions"]["level"] == "essential"
     assert steps["case_entry"]["links"] == ["workspace", "email"]
     preset = mg.get_preset("doc_verification", "urban_preliminary", "en")
@@ -548,7 +548,7 @@ def test_erp_e_tabular_com_passos_de_ecra():
         for s in g["steps"]:
             if s.get("kind") == "screen":
                 assert s["screen"]["where"]["pt"] and s["screen"]["where"]["en"]
-                assert not (s.get("essential") or s.get("advanced") or s.get("done_if")), s["key"]
+                assert not (s.get("essential") or s.get("advanced") or s.get("done")), s["key"]
     reads = {t for g in (erp, tab) for s in g["steps"] for t in (s.get("screen") or {}).get("reads", [])}
     assert {"get_sap_adapter_options", "get_erp_connection", "get_tabular_glossary",
             "list_tabular_datasets"} <= reads

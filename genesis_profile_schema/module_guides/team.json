@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "team",
+  "used": {"any": [{"path": "team.enabled"}]},
   "steps": [
     {
       "key": "login_first",
       "level": "essential",
+      "done": {"follows": "auth.app"},
       "title": {
         "pt": "Login primeiro",
         "en": "Login first"
@@ -34,6 +36,7 @@
     {
       "key": "enable_areas",
       "level": "essential",
+      "done": {"check": "team_enable_areas"},
       "title": {
         "pt": "Ligar a equipa e as áreas",
         "en": "Turn the team and the areas on"
@@ -71,6 +74,7 @@
     {
       "key": "people",
       "level": "essential",
+      "done": {"outside": true},
       "title": {
         "pt": "Pessoas e convites",
         "en": "People and invitations"
@@ -87,6 +91,7 @@
     {
       "key": "entry",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Quem pode usar o assistente",
         "en": "Who can use the assistant"

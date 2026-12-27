@@ -395,7 +395,7 @@ mostra (separadores, registo) é do ESQUEMA no core, não do perfil. **v0.1.197 
 urbanística» (`urban_preliminary`, esquema de dossiê `rjue_pt`) com três passos só dele (`show_if.case_in`, sem campos —
 o overlay vive em `rules`, campo do «Para que é?», mas num caso de dossiê o Studio mostra-o nestes passos e o `when` do «Para que é?» di-lo): «Decisões do apoio jurídico» (essencial; matriz «a confirmar», só
 pessoas), «Regras do município» e «Como entram os pedidos» (ligações `workspace` + `email`); ligação nova `email`
-(`channels.routes.to.module` = `doc_verification`). O «feito» desses passos é do Studio (catálogo do pack no core).
+(`channels.routes.to.module` = `doc_verification`). O «feito» das decisões da matriz precisa do catálogo do pack no core (facto `docver_matrix_pending`).
 **v0.1.207 (9 Dez 2026) — passos de ecrã e os percursos `erp` e `tabular`:** `GuideStep.kind = "screen"` com
 `screen = {where{pt,en}, reads[≤8 nomes de tools]}` — um passo que se faz num ecrã do Studio e que o perfil não guarda
 (a ligação PHC/Filedoc vive no servidor MCP; a curadoria e o glossário no storage do cliente): sem campos nem «feito»
@@ -405,6 +405,21 @@ perfil nestas áreas; o bloco não secreto do SAP/Cosmos/tabular): `erp` (order 
 `erp_adapter` sap/phc/filedoc/cosmos/tabular/xero; SAP; PHC ou Filedoc; Cosmos DB; Xero; bloco no perfil; verificar) e
 `tabular` (order 37 — indexar com «Datasets Tabulares», ligação do servidor, curadoria, glossário, republicar o
 catálogo, manutenção do acervo, rever). Sem ligações (um caminho de ligação devolveria os valores do bloco `erp`).
+
+**O que conta como feito — `guide_done.py` + `module_progress/` (27 Dez 2026, v0.1.236):** a ÚNICA regra que diz se um
+passo está feito e se uma ligação está ligada; o editor e o agente do Studio leem daqui (um teste no Studio recusa uma
+regra nova fora daqui). No JSON do percurso, `steps[].done` tem um só tipo: `all`/`any` (condições: ter valor, `equals`,
+`https`, `not_values`), `check` (função com nome em `module_progress/checks/`), `default_ok` (vale a omissão: nunca é
+falta), `outside` (o perfil não o prova) ou `follows` (sai de outro passo); `used` diz quando o módulo está em uso. Todo o
+passo essencial o declara (o carregamento recusa). Substituiu o `done_if`. `evaluate_module`/`evaluate_profile` devolvem
+quatro estados (`done`, `todo`, `decide`, `unknown`) e as notas `default`, `main`, `follows`; só `todo` e `decide` contam
+como falta, e só em passos essenciais à vista (`missing_steps`, `summary`). O perfil é sempre o EFETIVO da frente
+(`Front`), como o CORE o serve (Conformidade e `access` incluídos), nunca uma fusão simples: quem chama monta-o; caixas, canais, Intake e variantes vivem no principal, a equipa também, salvo numa
+Separada. O que o perfil não prova vem em `facts`; sem eles é `unknown`, nunca `done`. Só lê e nunca devolve valores.
+Armadilhas: `login.py` é espelho do `config/login_check.py` do core (casos em `tests/fixtures/login_check_cases.json`); um
+login validado só pelas variáveis do servidor é `unknown`; uma ligação `on` diz que está feita, não que chegam pedidos (a fila
+só fica feita com uma entrada viva, `mailboxes.entries_of`); o que não depende do item calcula-se uma vez (`Ctx.memo`); os nomes da Genesis que vêm de origem não contam como feitos.
+Regras aprovadas pelo Bruno: `codigo/CONTEXT_PACK_F6_cliente_novo.md`, §4.5; uma que mude volta a ele.
 
 **Passos da rotina e dos números por pessoa (24 Dez 2026):** `review_queues.routine` (sem campos: a rotina é um tipo de
 `triggers`, que fica no passo `automation`) e `team.people_numbers` (o interruptor e os dois registos).

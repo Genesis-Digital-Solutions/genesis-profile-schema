@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "retrieval",
+  "used": {"check": "retrieval_in_use"},
   "steps": [
     {
       "key": "indexes",
       "level": "essential",
+      "done": {"check": "retrieval_indexes"},
       "title": {
         "pt": "De onde vem o conhecimento",
         "en": "Where knowledge comes from"
@@ -40,6 +42,7 @@
     {
       "key": "amount",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Quanto se vai buscar",
         "en": "How much is fetched"
@@ -103,6 +106,7 @@
     {
       "key": "multi_index",
       "level": "optional",
+      "done": {"check": "retrieval_multi_index"},
       "title": {
         "pt": "Vários índices",
         "en": "Several indexes"
@@ -118,6 +122,7 @@
     {
       "key": "priority",
       "level": "optional",
+      "done": {"all": [{"path": "retrieval.source_priority.enabled", "equals": true}]},
       "title": {
         "pt": "Fontes com mais autoridade",
         "en": "More authoritative sources"
@@ -137,6 +142,7 @@
     {
       "key": "latest",
       "level": "optional",
+      "done": {"all": [{"path": "retrieval.latest_version.enabled", "equals": true}]},
       "title": {
         "pt": "A versão mais recente",
         "en": "The latest version"

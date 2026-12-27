@@ -11,6 +11,7 @@
   },
   "scope": "profile",
   "root": "tools.config.verify_documents",
+  "used": {"any": [{"path": "tools.enabled", "equals": "verify_documents"}, {"path": "tools.config.verify_documents.scheme"}]},
   "cases": [
     {
       "key": "bidder",
@@ -94,6 +95,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "done": {"check": "docver_purpose"},
       "title": {
         "pt": "Para que é?",
         "en": "What is it for?"
@@ -108,9 +110,6 @@
       "advanced": [
         "tools.config.verify_documents.rules"
       ],
-      "done_if": [
-        "tools.config.verify_documents.scheme"
-      ],
       "when": {
         "pt": "Cada caso guarda o seu esquema ao nascer: mudar isto só muda os casos novos. Para fixar uma versão do esquema escolhe «fixado na versão». Num caso de dossiê, as regras do município mudam-se nos passos «Decisões do apoio jurídico» e «Regras do município», não aqui.",
         "en": "Each case keeps its scheme from creation: changing this only changes new cases. To pin a scheme version choose «pinned to version». In a dossier case, the municipal rules are changed in the «Legal support decisions» and «Municipal rules» steps, not here."
@@ -119,6 +118,7 @@
     {
       "key": "prepare",
       "level": "essential",
+      "done": {"check": "docver_prepare"},
       "title": {
         "pt": "Preparar o cliente",
         "en": "Prepare the client"
@@ -141,6 +141,7 @@
     {
       "key": "matrix_decisions",
       "level": "essential",
+      "done": {"check": "docver_matrix"},
       "title": {
         "pt": "Decisões do apoio jurídico",
         "en": "Legal support decisions"
@@ -193,6 +194,7 @@
     {
       "key": "case_entry",
       "level": "optional",
+      "done": {"check": "docver_case_entry"},
       "title": {
         "pt": "Como entram os pedidos",
         "en": "How requests come in"
@@ -218,6 +220,7 @@
     {
       "key": "names",
       "level": "optional",
+      "done": {"all": [{"path": "tools.config.verify_documents.labels"}]},
       "title": {
         "pt": "Nomes no ecrã",
         "en": "Names on screen"
@@ -281,6 +284,42 @@
     {
       "key": "retention",
       "level": "essential",
+      "done": {"all": [{"path": "tools.config.verify_documents.retention_months"}], "otherwise": "decide"},
+      "decision": {
+        "key": "case_retention",
+        "question": {
+          "pt": "Durante quanto tempo se guardam os casos decididos?",
+          "en": "For how long are decided cases kept?"
+        },
+        "rule": {
+          "pt": "Decisão do cliente (responsável pelo tratamento), antes de usar dados reais. O prazo conta da decisão do caso. A sugestão são 24 meses, mas vale o prazo que a lei ou o arquivo do cliente mandarem.",
+          "en": "The client's decision (the controller), before using real data. The period counts from the case decision. The suggestion is 24 months, but the period required by law or by the client's records policy prevails."
+        },
+        "options": [
+          {
+            "key": "months",
+            "title": {
+              "pt": "Um prazo em meses",
+              "en": "A period in months"
+            },
+            "when": {
+              "pt": "No fim, o caso apaga-se, com aviso 30 dias antes. Numa entidade pública não se apaga sozinho: fica à espera do destino final.",
+              "en": "When it ends, the case is deleted, with a notice 30 days before. In a public entity it is not deleted by itself: it waits for its final disposal."
+            }
+          },
+          {
+            "key": "none",
+            "title": {
+              "pt": "Sem prazo",
+              "en": "No period"
+            },
+            "when": {
+              "pt": "Nada se apaga. É o que acontece enquanto ninguém decidir.",
+              "en": "Nothing is deleted. This is what happens until someone decides."
+            }
+          }
+        ]
+      },
       "title": {
         "pt": "Conservação dos casos",
         "en": "Case retention"

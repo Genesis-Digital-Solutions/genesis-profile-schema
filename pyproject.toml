@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "genesis-profile-schema"
-version = "0.1.235"
+version = "0.1.236"
 description = "Contrato partilhado do ClientProfile (Genesis AI): control plane (Console) + data plane (genai-core). Fonte de verdade única do perfil."
 requires-python = ">=3.10"
 dependencies = ["pydantic>=2,<3"]
 
 [tool.setuptools]
-packages = ["genesis_profile_schema", "genesis_profile_schema.gaibo_index"]
+packages = ["genesis_profile_schema", "genesis_profile_schema.gaibo_index", "genesis_profile_schema.module_progress", "genesis_profile_schema.module_progress.checks"]
 
 # Os catálogos de texto são dados, não código: sem isto o wheel instala o
 # pacote SEM os JSON e `ui_text.catalogue()` devolve vazio em produção — em

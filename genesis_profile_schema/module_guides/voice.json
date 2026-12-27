@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "voice",
+  "used": {"any": [{"path": "voice.enabled"}, {"path": "voice.web.enabled"}, {"path": "voice.deployment"}]},
   "steps": [
     {
       "key": "phone",
       "level": "essential",
+      "done": {"check": "voice_phone"},
       "title": {
         "pt": "Atender chamadas",
         "en": "Answer calls"
@@ -41,6 +43,7 @@
     {
       "key": "speech",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Voz, saudação e instruções",
         "en": "Voice, greeting and instructions"

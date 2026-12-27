@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "contacts",
+  "used": {"any": [{"path": "contacts.enabled"}]},
   "steps": [
     {
       "key": "enable",
       "level": "essential",
+      "done": {"all": [{"path": "contacts.enabled", "equals": true}]},
       "title": {
         "pt": "Resolver contactos",
         "en": "Resolve contacts"

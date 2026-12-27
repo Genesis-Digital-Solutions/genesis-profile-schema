@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "channels",
+  "used": {"any": [{"path": "channels.inputs.id"}, {"path": "channels.routes.id"}]},
   "steps": [
     {
       "key": "inputs",
       "level": "essential",
+      "done": {"check": "channels_inputs"},
       "title": {
         "pt": "Entradas",
         "en": "Inputs"
@@ -43,6 +45,7 @@
     {
       "key": "routes",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Rotas",
         "en": "Routes"

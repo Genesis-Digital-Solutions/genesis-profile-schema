@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "mcp",
+  "used": {"any": [{"path": "mcp.enabled"}, {"path": "mcp.servers.name"}]},
   "steps": [
     {
       "key": "switch",
       "level": "essential",
+      "done": {"all": [{"path": "mcp.enabled", "equals": true}]},
       "title": {
         "pt": "Ligar o MCP",
         "en": "Turn MCP on"
@@ -38,6 +40,7 @@
     {
       "key": "server",
       "level": "essential",
+      "done": {"check": "mcp_server"},
       "title": {
         "pt": "Servidor",
         "en": "Server"
@@ -70,6 +73,7 @@
     {
       "key": "auth",
       "level": "essential",
+      "done": {"check": "mcp_auth"},
       "title": {
         "pt": "Autenticação",
         "en": "Authentication"

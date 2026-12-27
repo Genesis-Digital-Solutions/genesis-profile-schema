@@ -82,6 +82,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Para que é a fila?",
         "en": "What is the queue for?"
@@ -94,6 +95,7 @@
     {
       "key": "identity",
       "level": "essential",
+      "done": {"all": [{"path": "label"}]},
       "title": {
         "pt": "Nome da fila",
         "en": "Queue name"
@@ -111,9 +113,6 @@
       "advanced": [
         "businessKey"
       ],
-      "done_if": [
-        "label"
-      ],
       "when": {
         "pt": "Numeração dos pedidos (Avançado): liga-a quando a equipa ou o cliente precisam de uma referência para falar de um pedido (ex.: T-2026-0001).",
         "en": "Request numbering (Advanced): turn it on when the team or the customer need a reference to talk about a request (e.g. T-2026-0001)."
@@ -128,6 +127,7 @@
     {
       "key": "sources",
       "level": "essential",
+      "done": {"check": "queue_sources"},
       "title": {
         "pt": "De onde chegam os pedidos",
         "en": "Where requests come from"
@@ -168,6 +168,7 @@
     {
       "key": "lifecycle",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Estados do pedido",
         "en": "Request states"
@@ -198,6 +199,7 @@
     {
       "key": "fields",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Campos do pedido",
         "en": "Request fields"
@@ -232,6 +234,7 @@
     {
       "key": "erp",
       "level": "essential",
+      "done": {"check": "queue_erp"},
       "title": {
         "pt": "Gravar noutro sistema",
         "en": "Post to another system"

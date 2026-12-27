@@ -115,6 +115,7 @@
       "key": "purpose",
       "kind": "cases",
       "level": "essential",
+      "done": {"check": "intake_started"},
       "title": {
         "pt": "Para que é o questionário?",
         "en": "What is the questionnaire for?"
@@ -127,6 +128,7 @@
     {
       "key": "questions",
       "level": "essential",
+      "done": {"all": [{"path": "questions"}]},
       "title": {
         "pt": "Perguntas",
         "en": "Questions"
@@ -144,9 +146,6 @@
       ],
       "advanced": [
         "glossary"
-      ],
-      "done_if": [
-        "questions"
       ],
       "when": {
         "pt": "O tipo de questionário (adesão, consentimento, elegibilidade…) é obrigatório e aparece no Anexo Metodológico. Avançado: o glossário (no editor) — termos explicados a quem responde, ao lado da pergunta — e, nesta tab, carregar um questionário preparado pela Genesis (.json).",
@@ -198,6 +197,7 @@
     {
       "key": "texts",
       "level": "essential",
+      "done": {"check": "intake_texts"},
       "title": {
         "pt": "Textos para quem responde",
         "en": "Texts for the respondent"
@@ -212,9 +212,6 @@
       "advanced": [
         "presentation"
       ],
-      "done_if": [
-        "texts"
-      ],
       "when": {
         "pt": "Os modelos trazem textos de exemplo com [entidade], [finalidade]… para trocar — o texto jurídico é sempre revisto por uma pessoa. Avançado: a apresentação (ex.: mostrar também a outra língua, por baixo).",
         "en": "Templates bring sample texts with [entity], [purpose]… to replace — legal text is always reviewed by a person. Advanced: the presentation (e.g. also showing the other language, underneath)."
@@ -223,6 +220,7 @@
     {
       "key": "decision",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Quem decide e como",
         "en": "Who decides and how"
@@ -255,6 +253,7 @@
     {
       "key": "invite",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Como chega a quem responde",
         "en": "How it reaches the respondent"
@@ -304,6 +303,7 @@
     {
       "key": "retention",
       "level": "essential",
+      "done": {"check": "intake_retention"},
       "title": {
         "pt": "Prazo de conservação",
         "en": "Retention period"

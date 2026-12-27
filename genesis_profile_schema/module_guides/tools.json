@@ -15,6 +15,7 @@
     {
       "key": "enabled",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Que ferramentas ligar",
         "en": "Which tools to turn on"

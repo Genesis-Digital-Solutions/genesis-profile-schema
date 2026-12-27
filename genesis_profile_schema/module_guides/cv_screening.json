@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "tools.config.analyse_cv",
+  "used": {"any": [{"path": "tools.enabled", "equals": "analyse_cv"}]},
   "steps": [
     {
       "key": "prepare",
       "level": "essential",
+      "done": {"check": "cv_prepare"},
       "title": {
         "pt": "Preparar o cliente",
         "en": "Prepare the client"
@@ -37,6 +39,7 @@
     {
       "key": "domain",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Área de recrutamento",
         "en": "Recruitment area"
@@ -59,6 +62,7 @@
     {
       "key": "jobs",
       "level": "optional",
+      "done": {"all": [{"path": "tools.config.analyse_cv.job_templates"}]},
       "title": {
         "pt": "Vagas-tipo",
         "en": "Job templates"
@@ -84,6 +88,7 @@
     {
       "key": "notices",
       "level": "essential",
+      "done": {"check": "cv_notices"},
       "title": {
         "pt": "Avisos ao candidato",
         "en": "Candidate notices"
@@ -104,6 +109,7 @@
     {
       "key": "operation",
       "level": "advanced",
+      "done": {"all": [{"path": "tools.config.analyse_cv.retention_days"}]},
       "title": {
         "pt": "Retenção e capacidade",
         "en": "Retention and capacity"

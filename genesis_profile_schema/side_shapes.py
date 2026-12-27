@@ -33,6 +33,7 @@ SIDE_SHAPES: Dict[str, str] = {
 NOT_PROFILE: Dict[str, str] = {
     "deletion_trail": "DeletionTrailEntry é a entrada do registo de apagamentos (Cosmos do core), não o perfil",
     "module_guides": "percursos de configuração (module_guides/*.json), não o perfil",
+    "guide_done": "a regra do «feito» de um passo de um percurso (module_guides/*.json), não o perfil",
     # O contrato do índice do GAIBO (mensagens entre GAIBO, Studio e core), um módulo de cada vez: um modelo de perfil
     # que nasça noutro módulo do `gaibo_index` continua a ser apanhado.
     "gaibo_index.invites": "pedidos e resultados de convites (GAIBO), não o perfil",

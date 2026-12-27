@@ -8,6 +8,7 @@
   },
   "scope": "profile",
   "root": "mcp.servers.erp",
+  "used": {"check": "tabular_in_use"},
   "steps": [
     {
       "key": "indexing",
@@ -29,6 +30,7 @@
     {
       "key": "connection",
       "level": "essential",
+      "done": {"check": "tabular_connection"},
       "title": {"pt": "Ligação do servidor tabular", "en": "Tabular server connection"},
       "purpose": {
         "pt": "Na página «MCP — Servers do cliente» → «Editar» no cartão do servidor tabular (ou «🔌 Ligar ERP» → passo «Configuração»), a secção «📊 Datasets tabulares (leitura)»: a lista de aliases (gerada pela indexação, nunca escrita à mão), o SQL livre (desligado por omissão), a conta de storage e o container dos Parquet. O «Aplicar ao servidor MCP» nunca encolhe a configuração por engano; o bloco fica no perfil no «Guardar» da ficha.",

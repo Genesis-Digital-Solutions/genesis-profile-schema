@@ -11,10 +11,12 @@
   },
   "scope": "profile",
   "root": "actionRules",
+  "used": {"any": [{"path": "actionRules.enabled"}]},
   "steps": [
     {
       "key": "switch",
       "level": "essential",
+      "done": {"default_ok": true},
       "title": {
         "pt": "Ligar as regras",
         "en": "Turn the rules on"
@@ -37,6 +39,7 @@
     {
       "key": "rules",
       "level": "essential",
+      "done": {"check": "action_rules_rules"},
       "title": {
         "pt": "Uma regra por ação",
         "en": "One rule per action"
