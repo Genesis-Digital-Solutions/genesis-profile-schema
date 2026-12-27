@@ -90,7 +90,7 @@
       "summary": "Os dados que o assistente pode recolher (nome, contacto, morada) são os campos declarados na configuração da tool de captura; o que não é campo declarado é descartado em código.",
       "boundary": "Para pedir um dado novo, declara-se o campo na configuração da captura, não em prosa. Uma instrução que mande recolher um dado não declarado não faz nada.",
       "example_conflict": "Pede sempre o número de contribuinte e a data de nascimento antes de responder.",
-      "example_ok": "Declarar 'nif' como campo da captura, com a finalidade e a base legal."
+      "example_ok": "Declarar 'nif' como campo da captura, com a finalidade e o fundamento jurídico."
     },
     "action_confirmation": {
       "title": "Confirmar antes de agir",

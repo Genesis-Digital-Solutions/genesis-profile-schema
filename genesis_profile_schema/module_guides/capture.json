@@ -7,7 +7,7 @@
     "en": "Capture"
   },
   "summary": {
-    "pt": "Guarda o que o próprio visitante diz sobre si (nome, contacto, intenção) nos campos definidos e só nesses: um registo por conversa, com os campos a acumular. Base legal obrigatória, finalidade, retenção, aviso por email e, opcionalmente, um pedido numa fila por cada lead. As leads veem-se na página Capturas.",
+    "pt": "Guarda o que o próprio visitante diz sobre si (nome, contacto, intenção) nos campos definidos e só nesses: um registo por conversa, com os campos a acumular. Fundamento jurídico obrigatório, finalidade, conservação, aviso por email e, opcionalmente, um pedido numa fila por cada lead. As leads veem-se na página Capturas.",
     "en": "Records what the visitor says about themselves (name, contact, intent) in the defined fields and only those: one record per conversation, fields accumulating. Mandatory legal basis, purpose, retention, email notice and, optionally, a queue request for each lead. Leads show on the Captures page."
   },
   "scope": "profile",
@@ -58,39 +58,53 @@
       "key": "legal_basis",
       "level": "essential",
       "who": "client",
-      "ask": {"pt": "Para que vão usar os dados de contacto recolhidos pelo assistente, e com que fundamento jurídico (consentimento, contrato ou interesse legítimo)?", "en": "What will you use the contact details collected by the assistant for, and on what legal basis (consent, contract or legitimate interest)?"},
+      "ask": {"pt": "Para que vão usar os contactos recolhidos pelo assistente e qual é o fundamento jurídico: funções de interesse público (indiquem a lei que as prevê), contrato ou pedido de proposta, consentimento, ou interesse legítimo (em regra, só entidades privadas)? Em caso de dúvida, perguntem ao vosso encarregado de proteção de dados.", "en": "What will you use the contact details collected by the assistant for, and what is the legal basis: a public-interest task (please name the law that provides for it), a contract or a request for a quote, consent, or legitimate interest (as a rule, private organisations only)? If in doubt, please ask your data protection officer."},
       "done": {"check": "capture_legal_basis"},
       "title": {
-        "pt": "Base legal e finalidade",
+        "pt": "Fundamento jurídico e finalidade",
         "en": "Legal basis and purpose"
       },
       "purpose": {
-        "pt": "A base legal do tratamento, escolhida pelo cliente: com consentimento o assistente pede autorização e respeita a recusa; com contrato ou interesse legítimo recolhe sem pedir e informa no aviso de privacidade. Fica registado quem escolheu e quando. Com consentimento, a finalidade apresentada ao visitante, por língua.",
-        "en": "The legal basis for processing, chosen by the client: with consent the assistant asks permission and honours refusal; with contract or legitimate interest it collects without asking and informs in the privacy notice. Who chose it and when is recorded. With consent, the purpose shown to the visitor, per language."
+        "pt": "O fundamento jurídico do tratamento, escolhido pelo cliente. Com consentimento, o assistente pede autorização e respeita a recusa. Com os outros, mostra um aviso curto antes do primeiro registo, uma vez por conversa, e regista na mesma resposta; no interesse público e no interesse legítimo, o aviso diz que a pessoa se pode opor, e o registo para se ela o fizer. A finalidade aparece na pergunta e no aviso, por língua.",
+        "en": "The legal basis for processing, chosen by the client. With consent, the assistant asks permission and honours refusal. With the others, it shows a short notice before the first record, once per conversation, and records in the same answer; with a public-interest task or legitimate interest, the notice says the person may object, and recording stops if they do. The purpose appears in the question and in the notice, per language."
       },
       "essential": [
         "tools.config.record_contact_details.legal_basis",
         "tools.config.record_contact_details.purpose"
       ],
       "advanced": [
+        "tools.config.record_contact_details.legal_basis_norm",
+        "tools.config.record_contact_details.legal_basis_assessed_on",
+        "tools.config.record_contact_details.legal_basis_reason",
         "tools.config.record_contact_details.legal_basis_set_by",
         "tools.config.record_contact_details.legal_basis_set_at"
       ],
       "when": {
-        "pt": "Sem base legal o perfil não grava quando há campos; com consentimento, também não sem finalidade. A finalidade diz o que acontece a seguir, em concreto («para que um consultor o contacte sobre a venda do seu imóvel»), nunca «melhorar a sua experiência». Sem texto numa língua, o assistente traduz e a tradução fica por rever aqui. Quem escolheu e quando é carimbado pelo Studio.",
-        "en": "Without a legal basis the profile does not save when there are fields; with consent, not without a purpose either. The purpose says what happens next, concretely («so that an agent can contact you about selling your property»), never «to improve your experience». With no text in a language, the assistant translates it and the translation shows here for review. Who chose and when is stamped by the Studio."
+        "pt": "Uma escolha nova só se grava com a finalidade e com a política de privacidade publicada (separador Frontend). O interesse público pede a lei que prevê a função; o interesse legítimo, a data da avaliação e, numa empresa municipal, o motivo. Uma autoridade pública não pode escolher interesse legítimo, nem um cliente com o tipo de entidade por confirmar. Uma configuração antiga continua a funcionar, com aviso. A finalidade é concreta («para que um consultor o contacte sobre a venda do seu imóvel»); sem texto numa língua, o assistente traduz e a tradução fica por rever aqui.",
+        "en": "A new choice only saves with the purpose and with the privacy policy published (Frontend tab). A public-interest task needs the law that provides for it; legitimate interest, the date of the assessment and, in a municipal company, the reason. A public authority cannot choose legitimate interest, nor can a client whose entity type is unconfirmed. An old configuration keeps working, with a warning. The purpose is concrete («so that an agent can contact you about selling your property»); with no text in a language, the assistant translates it and it shows here for review."
       },
       "decision": {
         "key": "legal_basis",
         "question": {
-          "pt": "Qual é a base legal do tratamento destes dados?",
+          "pt": "Qual é o fundamento jurídico do tratamento destes dados?",
           "en": "What is the legal basis for processing this data?"
         },
         "rule": {
-          "pt": "Decisão do cliente (responsável pelo tratamento), não da plataforma: não há opção pré-escolhida. Consentimento num site público com visitantes anónimos; contrato quando já existe relação contratual (cliente, fornecedor, colaborador); interesse legítimo quando o interesse do cliente foi ponderado. Para dados de colaboradores o consentimento é, em regra, a base errada.",
-          "en": "The client's decision (the controller), not the platform's: there is no pre-selected option. Consent on a public site with anonymous visitors; contract when a contractual relationship already exists (customer, supplier, employee); legitimate interest when the client's interest has been balanced. For employee data, consent is usually the wrong basis."
+          "pt": "Decisão do cliente (responsável pelo tratamento), não da plataforma: não há opção pré-escolhida. Depende do tipo de entidade: numa entidade pública, o normal são as funções de interesse público, com a lei que as prevê; o consentimento só serve ao que for opcional e se possa recusar sem prejuízo; o interesse legítimo é, em regra, só de privadas. Para dados de colaboradores o consentimento é, em regra, o fundamento errado.",
+          "en": "The client's decision (the controller), not the platform's: there is no pre-selected option. It depends on the entity type: in a public body, the usual one is the public-interest task, with the law that provides for it; consent only suits what is optional and can be declined without disadvantage; legitimate interest is, as a rule, for private organisations. For employee data, consent is usually the wrong basis."
         },
         "options": [
+          {
+            "key": "public_interest",
+            "title": {
+              "pt": "Funções de interesse público",
+              "en": "Public-interest task"
+            },
+            "when": {
+              "pt": "Entidade pública, ou privada com um serviço público atribuído por lei: pede a lei que prevê a função; avisa antes de registar e para se a pessoa se opuser.",
+              "en": "Public body, or a private one with a public service given by law: needs the law that provides for the task; gives notice before recording and stops if the person objects."
+            }
+          },
           {
             "key": "consent",
             "title": {
@@ -98,19 +112,19 @@
               "en": "Consent"
             },
             "when": {
-              "pt": "Site público, visitantes anónimos: o assistente pede autorização e respeita a recusa; exige a finalidade.",
-              "en": "Public site, anonymous visitors: the assistant asks permission and honours refusal; requires the purpose."
+              "pt": "Serviço opcional, que se recusa sem prejuízo (boletins, convites, contacto comercial): o assistente pede autorização e respeita a recusa.",
+              "en": "Optional service that can be declined without disadvantage (newsletters, invitations, sales contact): the assistant asks permission and honours refusal."
             }
           },
           {
             "key": "contract",
             "title": {
-              "pt": "Execução de contrato",
-              "en": "Contract"
+              "pt": "Contrato ou pedido prévio",
+              "en": "Contract or prior request"
             },
             "when": {
-              "pt": "Já existe relação contratual (cliente, fornecedor, colaborador): recolhe sem pedir e informa no aviso de privacidade.",
-              "en": "A contractual relationship already exists (customer, supplier, employee): collects without asking and informs in the privacy notice."
+              "pt": "Já há contrato com a pessoa, ou é ela que pede uma proposta ou um orçamento. Não serve a licenças, apoios nem reclamações: avisa antes de registar.",
+              "en": "There is already a contract with the person, or they are asking for a proposal or a quote. It does not suit licences, grants or complaints: gives notice before recording."
             }
           },
           {
@@ -120,8 +134,8 @@
               "en": "Legitimate interest"
             },
             "when": {
-              "pt": "Interesse do cliente devidamente ponderado: recolhe sem pedir e informa no aviso de privacidade.",
-              "en": "Duly balanced legitimate interest of the client: collects without asking and informs in the privacy notice."
+              "pt": "Em regra, só entidades privadas, com a avaliação feita pelo cliente e datada: avisa antes de registar e para se a pessoa se opuser.",
+              "en": "As a rule, private organisations only, with the client's assessment done and dated: gives notice before recording and stops if the person objects."
             }
           }
         ]
@@ -133,7 +147,7 @@
       "who": "genesis",
       "done": {"default_ok": true},
       "title": {
-        "pt": "Retenção",
+        "pt": "Prazo de conservação",
         "en": "Retention"
       },
       "purpose": {
@@ -199,7 +213,7 @@
         "en": "By voice"
       },
       "purpose": {
-        "pt": "Pedir autorização e registar também por voz, só no widget do site com o motor GPT-Live: a pergunta é dita palavra por palavra, o «sim» só conta logo a seguir a ela e o que foi dito fica como prova. Só conta com a base legal «consentimento»; as outras já registam por voz.",
+        "pt": "Pedir autorização e registar também por voz, só no widget do site com o motor GPT-Live: a pergunta é dita palavra por palavra, o «sim» só conta logo a seguir a ela e o que foi dito fica como prova. Só conta com o fundamento «consentimento»; as outras já registam por voz.",
         "en": "Ask for consent and record by voice too, only in the website widget with the GPT-Live engine: the question is read word for word, a yes only counts right after it and what was said is kept as proof. Only matters with the «consent» legal basis; the others already record by voice."
       },
       "essential": [
@@ -240,7 +254,7 @@
         "en": "Tool turned on"
       },
       "purpose": {
-        "pt": "Sem a ferramenta record_contact_details ligada na tab Ferramentas nada é recolhido; sem campos ou sem base legal ela nem chega ao assistente.",
+        "pt": "Sem a ferramenta record_contact_details ligada na tab Ferramentas nada é recolhido; sem campos ou sem fundamento jurídico ela nem chega ao assistente.",
         "en": "Without the record_contact_details tool turned on in the Tools tab nothing is collected; without fields or a legal basis it does not even reach the assistant."
       }
     },

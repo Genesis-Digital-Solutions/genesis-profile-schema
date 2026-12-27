@@ -70,7 +70,7 @@ def channels_inputs(ctx: Ctx) -> Outcome:
 # ── Filas (o item é uma fila) ────────────────────────────────────────────────
 
 def _captures(ctx: Ctx) -> bool:
-    """A captura só grava com campos e com a base legal escrita (`is_available` do core)."""
+    """A captura só grava com campos e com o fundamento jurídico escrito (`is_available` do core)."""
     return capture_fields(ctx).state == DONE and bool(text(tool_config(ctx.profile, "record_contact_details").get("legal_basis")))
 
 
@@ -135,14 +135,25 @@ def capture_fields(ctx: Ctx) -> Outcome:
     return done() if any(text(f.get("key")) for f in fields) else todo(f"{_CAPTURE}.fields.key")
 
 
+def _entity(ctx: Ctx) -> Any:
+    """O perfil de onde se lê o tipo de entidade da frente: o principal, salvo numa Separada de outro cliente."""
+    own = not ctx.front.variant or (ctx.front.separate and ctx.front.foreign)
+    return ctx.profile if own else (ctx.front.base or {})
+
+
 def capture_legal_basis(ctx: Ctx) -> Outcome:
+    from ...capture_basis import has_purpose
     cfg = tool_config(ctx.profile, "record_contact_details")
     basis = text(cfg.get("legal_basis"))
     if not basis:
         return decide(f"{_CAPTURE}.legal_basis")
-    purpose = cfg.get("purpose")
-    written = any(text(v) for v in purpose.values()) if isinstance(purpose, Mapping) else bool(text(purpose))
-    return todo(f"{_CAPTURE}.purpose") if basis == "consent" and not written else done()
+    from ...capture_basis import REFUSED_PUBLIC, REFUSED_UNCONFIRMED, capture_problems
+    probs = capture_problems(ctx.profile, entity=_entity(ctx))
+    if any(p["code"] in (REFUSED_PUBLIC, REFUSED_UNCONFIRMED) for p in probs):
+        return decide(f"{_CAPTURE}.legal_basis")                # o cliente escolhe outro fundamento
+    if not has_purpose(cfg):                                    # também com a ferramenta ainda desligada
+        return todo(f"{_CAPTURE}.purpose")
+    return todo(*dict.fromkeys(p["loc"] for p in probs)) if probs else done()
 
 
 # ── Inquéritos ───────────────────────────────────────────────────────────────
@@ -168,10 +179,14 @@ def surveys_questions(ctx: Ctx) -> Outcome:
 def surveys_conditions(ctx: Ctx) -> Outcome:
     """Os trabalhadores informados e, com um inquérito ligado, o que o core exige à volta dele (a política de privacidade em
     https e o responsável pelo tratamento)."""
+    from ...entity_type import entity_type
     from ...surveys import _date_of
     informed = mapping(dig(ctx.profile, "surveys.workers_informed"))
     bad = [] if _date_of(informed.get("date")) and text(informed.get("by")) else ["surveys.workers_informed"]
     bad += [p["loc"] for p in _survey_codes(ctx) if not p["loc"].startswith("surveys.items") and p["loc"] != "surveys"]
+    on = any(mapping(s).get("enabled") is True for s in items(dig(ctx.profile, "surveys.items")))
+    if on and entity_type(_entity(ctx)) is None:             # o aviso do inquérito diz o fundamento, que depende do tipo
+        bad.append("compliance.subject_regime.controller_type")
     return todo(*dict.fromkeys(bad)) if bad else done()
 
 

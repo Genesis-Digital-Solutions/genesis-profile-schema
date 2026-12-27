@@ -461,7 +461,7 @@ class ProfileToolCaptureConfig(BaseModel):
     # cheia de candidaturas de recrutamento.
     capture_type: str = ""
 
-    # Base legal do tratamento — decisão do CLIENTE (responsável pelo
+    # Fundamento jurídico do tratamento — decisão do CLIENTE (responsável pelo
     # tratamento), nunca do código. Guarda-se o valor SEMÂNTICO e não o rótulo
     # de UI ("interno"/"externo") para não obrigar a migração quando aparecer o
     # terceiro caso: uma candidatura é de gente externa mas com base diferente
@@ -470,20 +470,29 @@ class ProfileToolCaptureConfig(BaseModel):
     #   consent             → a tool PEDE consentimento e respeita a recusa.
     #   contract            → recolhe sem pedir; informa no disclaimer.
     #   legitimate_interest → idem.
+    #   public_interest     → idem (v0.1.238): funções de interesse público, com a norma em `legal_basis_norm`.
+    # Que fundamento serve a cada tipo de entidade: `capture_basis.TABLE`. Não se valida aqui: recusava o perfil
+    # inteiro de um cliente com uma escolha antiga. Quem trava uma escolha nova é o Studio.
     # NOTA (contexto laboral): `consent` é normalmente a base ERRADA para
     # colaboradores — o desequilíbrio de poder faz com que o consentimento não
     # seja "livremente prestado". Pedir a um trabalhador é pior do que não
     # pedir: cria escolha ilusória e, se recusar, fica-se sem base legal.
-    legal_basis: Literal["", "consent", "contract", "legitimate_interest"] = ""
+    legal_basis: Literal["", "consent", "contract", "legitimate_interest", "public_interest"] = ""
 
-    # Quem escolheu a base legal e quando (preenchido pelo Studio ao gravar).
-    # Protege a Genesis (subcontratante) e é argumento de venda: a plataforma
-    # obriga a documentar a decisão.
+    # A norma que atribui a função ao cliente (diploma, artigo, função): obrigatória com `public_interest`.
+    legal_basis_norm: str = Field(default="", max_length=300)
+    # Interesse legítimo: a data da avaliação (AAAA-MM-DD) e, numa empresa pública ou municipal, porque é que a recolha
+    # está fora das funções públicas. Conferidos em `capture_basis.capture_problems`.
+    legal_basis_assessed_on: str = Field(default="", max_length=10)
+    legal_basis_reason: str = Field(default="", max_length=300)
+
+    # A conta do Studio que registou a escolha e quando (carimbo do Studio ao
+    # gravar). Não é quem decidiu no cliente.
     legal_basis_set_by: str = ""
     legal_basis_set_at: str = ""
 
     # Finalidade ESPECÍFICA, na voz do cliente. Entra no pedido de
-    # consentimento. "Recolher dados para melhorar a sua experiência" NÃO é
+    # consentimento e no aviso que o core mostra antes do primeiro registo. "Recolher dados para melhorar a sua experiência" NÃO é
     # finalidade válida e mina a base legal; "para que um consultor o contacte
     # sobre a venda do seu imóvel" é. Aceita mapa i18n.
     purpose: Union[str, Dict[str, str]] = ""
@@ -494,8 +503,8 @@ class ProfileToolCaptureConfig(BaseModel):
         json_schema_extra={"requires_tool": "record_contact_details"},
     )
 
-    # Retenção do registo, em dias. "" / 0 = sem expiração (o container tem
-    # DefaultTimeToLive=-1, logo o `ttl` por documento é que decide).
+    # Conservação do registo, em dias. "" / 0 = 365 dias (o default do core,
+    # `captures_store._default_capture_retention_days`), nunca «sem prazo».
     # ATENÇÃO à semântica: o Cosmos conta o TTL a partir da ÚLTIMA
     # modificação, e a captura faz upsert incremental por conversa — a
     # retenção é "N dias após o último contacto", não após a criação.
@@ -529,14 +538,27 @@ class ProfileToolCaptureConfig(BaseModel):
         if not fields:
             return self          # inerte — nada a validar
 
-        # A base legal é OBRIGATÓRIA a partir do momento em que há campos.
+        # O fundamento é OBRIGATÓRIO a partir do momento em que há campos.
         # Sem ela não há como declarar o tratamento, e a tool ficaria a
         # recolher dados pessoais sem fundamento documentado.
         if not (self.legal_basis or "").strip():
             raise ValueError(
                 "legal_basis é obrigatório quando há campos configurados "
-                "(consent | contract | legitimate_interest)"
+                "(consent | contract | legitimate_interest | public_interest)"
             )
+        # O valor novo não tem perfis antigos: pode exigir-se já no modelo.
+        if self.legal_basis == "public_interest":
+            from .capture_basis import has_purpose, written_text
+            if not written_text(self.legal_basis_norm):
+                raise ValueError(
+                    "legal_basis='public_interest' exige `legal_basis_norm` — "
+                    "a lei ou o regulamento que atribui a função ao cliente"
+                )
+            if not has_purpose({"purpose": self.purpose}):
+                raise ValueError(
+                    "legal_basis='public_interest' exige `purpose` — a "
+                    "finalidade específica que é apresentada ao utilizador"
+                )
         # Notificação ligada sem destinatários é uma armadilha silenciosa:
         # o cliente pensa que está a ser avisado e não está.
         if self.notify_on_capture and not [

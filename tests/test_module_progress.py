@@ -593,18 +593,33 @@ def test_captura():
     cfg = {"fields": [{"key": "full_name"}], "legal_basis": "consent"}
     assert _state("capture", "fields", _tool("record_contact_details", cfg)) == "done"
     assert _step("capture", "legal_basis", _tool("record_contact_details", cfg))["missing"][0].endswith(".purpose")
-    assert _state("capture", "legal_basis", _tool("record_contact_details", {**cfg, "purpose": {"pt": "contacto"}})) == "done"
-    assert _state("capture", "legal_basis", _tool("record_contact_details", {**cfg, "legal_basis": "contract"})) == "done"
+    # a finalidade e a política de privacidade, seja qual for o fundamento (v0.1.238)
+    assert _step("capture", "legal_basis", _tool("record_contact_details", {**cfg, "legal_basis": "contract"}))["missing"][0].endswith(".purpose")
+    full = {**cfg, "purpose": {"pt": "contacto"}}
+    assert _step("capture", "legal_basis", _tool("record_contact_details", full))["missing"] == ["frontend.privacyPolicyUrl"]
+    site = {"frontend": {"privacyPolicyUrl": "https://exemplo.pt/p"}}
+    assert _state("capture", "legal_basis", _tool("record_contact_details", full, **site)) == "done"
     assert _state("capture", "legal_basis", _tool("record_contact_details", {})) == "decide"
+    # um fundamento que a lei exclui volta a ser uma decisão do cliente; o tipo é o da entidade da frente
+    li = _tool("record_contact_details", {**full, "legal_basis": "legitimate_interest", "legal_basis_assessed_on": "2026-01-10"}, **site)
+    private = {"compliance": {"subject_regime": {"controller_type": "private"}}}
+    assert _state("capture", "legal_basis", li) == "decide"
+    assert _state("capture", "legal_basis", {**li, **private}) == "done"
+    assert _state("capture", "legal_basis", li, front=Front("a", base=private)) == "done"
+    assert _state("capture", "legal_basis", {**li, **private}, front=Front("a", separate=True, foreign=False, base={})) == "decide"
+    assert _state("capture", "legal_basis", {**li, **private}, front=Front("a", separate=True, foreign=True, base={})) == "done"
 
 
 def test_inqueritos():
     item = {"id": "fim", "name": "Satisfação", "enabled": True, "moment": "after_questions", "mode": "confidential",
             "questions": [{"id": "q1", "type": "scale", "text": {"pt": "Ficou esclarecido?"}}]}
     p = {"surveys": {"items": [item], "workers_informed": {"by": "Ana", "date": "2026-01-10"}},
-         "frontend": {"privacyPolicyUrl": "https://exemplo.pt/p"}, "identity": {"company_name": "Exemplo"}}
+         "frontend": {"privacyPolicyUrl": "https://exemplo.pt/p"}, "identity": {"company_name": "Exemplo"},
+         "compliance": {"subject_regime": {"controller_type": "private"}}}
     ClientProfileSchema.model_validate(p)
     assert _state("surveys", "questions", p) == "done" and _state("surveys", "conditions", p) == "done"
+    # com o tipo por confirmar o aviso não sabe que fundamento dizer: o core não mostra o inquérito
+    assert _step("surveys", "conditions", {**p, "compliance": {}})["missing"] == ["compliance.subject_regime.controller_type"]
     off = copy.deepcopy(p)
     off["surveys"]["items"][0]["enabled"] = False
     assert _state("surveys", "questions", off) == "todo" and _state("surveys", "conditions", off) == "done"

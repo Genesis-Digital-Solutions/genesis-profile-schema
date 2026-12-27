@@ -515,6 +515,15 @@ suspensão da licença e o regime arquivístico são de decisão própria: o tip
 outro cliente tem o seu tipo e não herda (escolher o perfil é de quem chama). `tests/fixtures/entity_type_cases.json` é
 partilhado com o editor do Studio (o modelo TypeScript corre a mesma lista).
 
+## Fundamento jurídico da captura de contactos — `capture_basis.py` (27 Dez 2026, v0.1.238)
+`TABLE` diz que fundamentos servem a cada tipo de entidade (`show`, `warn`, `refuse`): o interesse legítimo é recusado a uma
+autoridade pública e com o tipo por confirmar. Valor novo `public_interest` com `legal_basis_norm`; `legal_basis_assessed_on` e
+`legal_basis_reason` para o interesse legítimo. `capture_problems(perfil efetivo, entity=)` diz o que falta e `is_new_choice` se a
+escrita mexe na captura: o MODELO não recusa uma configuração antiga (recusava o perfil inteiro), quem trava é o Studio, só em
+escolhas novas. No modelo só se exige a norma e a finalidade ao valor novo, que nenhum perfil antigo tem. Tudo interno (o cliente não
+o vê nem altera). `tests/fixtures/capture_basis_cases.json` é partilhado com o editor do Studio. Conservação vazia = 365 dias (do core).
+O passo «Condições para ligar» dos inquéritos pede também o tipo de entidade confirmado.
+
 ## Colaboradores e pessoas de fora — `subject_regime.py` (2 Dez 2026, v0.1.194)
 `compliance.subject_regime.sources` (fonte de login → `internal`/`external`/`mixed`; chave = id do emissor,
 `widget` ou `anonymous`; ausente = externo), `compliance.subject_regime.controller_type` (`private`/`public`) e

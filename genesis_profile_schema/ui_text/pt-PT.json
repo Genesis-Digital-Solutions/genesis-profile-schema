@@ -3683,7 +3683,7 @@
     },
     "tools.config.record_contact_details": {
       "label": "Captura de contactos",
-      "help": "Recolha estruturada de dados durante a conversa. Os campos são fixos; o modelo só decide quando os preenche. Sem campos ou sem base legal, a ferramenta fica inerte."
+      "help": "Recolha estruturada de dados durante a conversa. Os campos são fixos; o modelo só decide quando os preenche. Sem campos ou sem fundamento jurídico, a ferramenta fica inerte."
     },
     "tools.config.record_contact_details.capture_type": {
       "label": "Tipo de registo",
@@ -3710,19 +3710,35 @@
       "help": "Não bloqueia a gravação — uma captura parcial é guardada na mesma. Só entra no cálculo do grau de preenchimento do registo."
     },
     "tools.config.record_contact_details.legal_basis": {
-      "label": "Base legal do tratamento",
-      "help": "Decisão do cliente, enquanto responsável pelo tratamento. Em contexto laboral o consentimento é normalmente a base errada: o desequilíbrio de poder impede que seja livremente prestado.",
+      "label": "Fundamento jurídico do tratamento",
+      "help": "Decisão do cliente, enquanto responsável pelo tratamento. Uma autoridade pública não pode, em regra, invocar o interesse legítimo. Com colaboradores, o consentimento é normalmente o fundamento errado: o desequilíbrio de poder impede que seja livremente prestado.",
       "options": {
-        "": "Não definida — a tool fica inerte"
+        "": "Não definido — a ferramenta fica inerte",
+        "consent": "Consentimento",
+        "contract": "Contrato ou pedido prévio",
+        "legitimate_interest": "Interesse legítimo",
+        "public_interest": "Funções de interesse público"
       }
     },
+    "tools.config.record_contact_details.legal_basis_assessed_on": {
+      "label": "Data da avaliação do interesse legítimo",
+      "help": "Obrigatória com interesse legítimo em escolhas novas. A avaliação é do cliente."
+    },
+    "tools.config.record_contact_details.legal_basis_norm": {
+      "label": "Norma que prevê a função",
+      "help": "Diploma, artigo e função, indicados pelo cliente. Obrigatória com funções de interesse público. Confere-se que está preenchida, não que está certa."
+    },
+    "tools.config.record_contact_details.legal_basis_reason": {
+      "label": "Porque está fora das funções públicas",
+      "help": "Numa empresa pública ou municipal, o interesse legítimo só serve ao que for comercial ou acessório."
+    },
     "tools.config.record_contact_details.legal_basis_set_at": {
-      "label": "Data da escolha da base legal",
-      "help": "Preenchida automaticamente ao gravar; documenta quando a decisão foi tomada."
+      "label": "Data do registo do fundamento jurídico",
+      "help": "Preenchida automaticamente ao gravar; documenta quando a escolha foi registada."
     },
     "tools.config.record_contact_details.legal_basis_set_by": {
-      "label": "Autor da escolha da base legal",
-      "help": "Preenchido automaticamente ao gravar; documenta quem tomou a decisão."
+      "label": "Quem registou o fundamento jurídico",
+      "help": "A conta do Studio que registou a escolha, preenchida automaticamente ao gravar. Não é quem decidiu no cliente."
     },
     "tools.config.record_contact_details.notify_emails": {
       "label": "Destinatários do aviso",
@@ -3745,11 +3761,11 @@
     },
     "tools.config.record_contact_details.purpose": {
       "label": "Finalidade da recolha",
-      "help": "Específica e na voz do cliente — é o que aparece no pedido de consentimento. Obrigatória quando a base legal é o consentimento."
+      "help": "Específica e na voz do cliente: é o que aparece no pedido de consentimento e no aviso antes do primeiro registo. Obrigatória em escolhas novas, seja qual for o fundamento."
     },
     "tools.config.record_contact_details.retention_days": {
       "label": "Retenção do registo (dias)",
-      "help": "Contados a partir do último contacto e não da criação, porque o registo vai sendo atualizado ao longo da conversa. Vazio ou 0 significa sem expiração."
+      "help": "Contados a partir do último contacto e não da criação, porque o registo vai sendo atualizado ao longo da conversa. Vazio ou 0 significa 365 dias."
     },
     "tools.config.run_code": {
       "label": "Análise com código"

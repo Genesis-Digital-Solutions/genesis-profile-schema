@@ -3711,18 +3711,34 @@
     },
     "tools.config.record_contact_details.legal_basis": {
       "label": "Legal basis for processing",
-      "help": "The client’s decision as data controller. In an employment context consent is usually the wrong basis: the imbalance of power stops it being freely given.",
+      "help": "The client’s decision as data controller. A public authority cannot, as a rule, rely on legitimate interest. For employees, consent is usually the wrong basis: the imbalance of power stops it being freely given.",
       "options": {
-        "": "Not set — the tool stays inactive"
+        "": "Not set — the tool stays inactive",
+        "consent": "Consent",
+        "contract": "Contract or prior request",
+        "legitimate_interest": "Legitimate interest",
+        "public_interest": "Public-interest task"
       }
     },
+    "tools.config.record_contact_details.legal_basis_assessed_on": {
+      "label": "Date of the legitimate interest assessment",
+      "help": "Required with legitimate interest in new choices. The assessment is the client’s."
+    },
+    "tools.config.record_contact_details.legal_basis_norm": {
+      "label": "Law that provides for the task",
+      "help": "Act, article and task, given by the client. Required with a public-interest task. The product checks that it is filled in, not that it is right."
+    },
+    "tools.config.record_contact_details.legal_basis_reason": {
+      "label": "Why it falls outside the public task",
+      "help": "In a public or municipal company, legitimate interest only suits what is commercial or ancillary."
+    },
     "tools.config.record_contact_details.legal_basis_set_at": {
-      "label": "When the legal basis was chosen",
-      "help": "Filled in automatically on save; it records when the decision was taken."
+      "label": "When the legal basis was recorded",
+      "help": "Filled in automatically on save; it documents when the choice was recorded."
     },
     "tools.config.record_contact_details.legal_basis_set_by": {
-      "label": "Who chose the legal basis",
-      "help": "Filled in automatically on save; it records who took the decision."
+      "label": "Who recorded the legal basis",
+      "help": "The Studio account that recorded the choice, filled in automatically on save. It is not who decided at the client."
     },
     "tools.config.record_contact_details.notify_emails": {
       "label": "Notification recipients",
@@ -3745,11 +3761,11 @@
     },
     "tools.config.record_contact_details.purpose": {
       "label": "Purpose of the collection",
-      "help": "Specific and in the client’s own voice — it is what appears in the consent request. Required when the legal basis is consent."
+      "help": "Specific and in the client’s voice: it is what appears in the consent request and in the notice before the first record. Required in new choices, whatever the legal basis."
     },
     "tools.config.record_contact_details.retention_days": {
       "label": "Record retention (days)",
-      "help": "Counted from the last contact rather than from creation, because the record is updated as the conversation goes on. Empty or 0 means no expiry."
+      "help": "Counted from the last contact and not from creation, because the record is updated as the conversation goes on. Empty or 0 means 365 days."
     },
     "tools.config.run_code": {
       "label": "Code analysis"
