@@ -7,8 +7,8 @@
     "en": "Capture"
   },
   "summary": {
-    "pt": "Guarda o que o próprio visitante diz sobre si (nome, contacto, intenção) nos campos definidos e só nesses: um registo por conversa, com os campos a acumular. Fundamento jurídico obrigatório, finalidade, conservação, aviso por email e, opcionalmente, um pedido numa fila por cada lead. As leads veem-se na página Capturas.",
-    "en": "Records what the visitor says about themselves (name, contact, intent) in the defined fields and only those: one record per conversation, fields accumulating. Mandatory legal basis, purpose, retention, email notice and, optionally, a queue request for each lead. Leads show on the Captures page."
+    "pt": "Guarda o que o próprio visitante diz sobre si (nome, contacto, intenção) nos campos definidos e só nesses: um registo por conversa, com os campos a acumular. Fundamento jurídico obrigatório, finalidade, conservação, aviso por email e um pedido numa fila por cada lead: opcional, salvo com o regime da Administração Pública ligado. As leads veem-se na página Capturas.",
+    "en": "Records what the visitor says about themselves (name, contact, intent) in the defined fields and only those: one record per conversation, fields accumulating. Mandatory legal basis, purpose, retention, email notice and a queue request for each lead: optional, unless the Public Administration regime is on. Leads show on the Captures page."
   },
   "scope": "profile",
   "root": "tools.config.record_contact_details",
@@ -59,14 +59,15 @@
       "level": "essential",
       "who": "client",
       "ask": {"pt": "Para que vão usar os contactos recolhidos pelo assistente e qual é o fundamento jurídico: funções de interesse público (indiquem a lei que as prevê), contrato ou pedido de proposta, consentimento, ou interesse legítimo (em regra, só entidades privadas)? Em caso de dúvida, perguntem ao vosso encarregado de proteção de dados.", "en": "What will you use the contact details collected by the assistant for, and what is the legal basis: a public-interest task (please name the law that provides for it), a contract or a request for a quote, consent, or legitimate interest (as a rule, private organisations only)? If in doubt, please ask your data protection officer."},
+      "after": ["compliance.entity_type"],
       "done": {"check": "capture_legal_basis"},
       "title": {
         "pt": "Fundamento jurídico e finalidade",
         "en": "Legal basis and purpose"
       },
       "purpose": {
-        "pt": "O fundamento jurídico do tratamento, escolhido pelo cliente. Com consentimento, o assistente pede autorização e respeita a recusa. Com os outros, mostra um aviso curto antes do primeiro registo, uma vez por conversa, e regista na mesma resposta; no interesse público e no interesse legítimo, o aviso diz que a pessoa se pode opor, e o registo para se ela o fizer. A finalidade aparece na pergunta e no aviso, por língua.",
-        "en": "The legal basis for processing, chosen by the client. With consent, the assistant asks permission and honours refusal. With the others, it shows a short notice before the first record, once per conversation, and records in the same answer; with a public-interest task or legitimate interest, the notice says the person may object, and recording stops if they do. The purpose appears in the question and in the notice, per language."
+        "pt": "Antes de ligar a captura, confirmar o tipo de entidade (Conformidade): sem ele, não se liga. O fundamento jurídico é escolhido pelo cliente. Com consentimento, o assistente pede autorização e respeita a recusa. Com os outros, mostra um aviso curto antes do primeiro registo, uma vez por conversa, e regista na mesma resposta; no interesse público e no interesse legítimo, o aviso diz que a pessoa se pode opor, e o registo para se ela o fizer. A finalidade aparece na pergunta e no aviso, por língua.",
+        "en": "Before turning capture on, confirm the entity type (Compliance): without it, it cannot be turned on. The legal basis is chosen by the client. With consent, the assistant asks permission and honours refusal. With the others, it shows a short notice before the first record, once per conversation, and records in the same answer; with a public-interest task or legitimate interest, the notice says the person may object, and recording stops if they do. The purpose appears in the question and in the notice, per language."
       },
       "essential": [
         "tools.config.record_contact_details.legal_basis",
@@ -145,14 +146,14 @@
       "key": "retention",
       "level": "essential",
       "who": "genesis",
-      "done": {"default_ok": true},
+      "done": {"check": "capture_retention"},
       "title": {
         "pt": "Prazo de conservação",
         "en": "Retention"
       },
       "purpose": {
-        "pt": "Apagar automaticamente cada registo ao fim de N dias. O prazo conta a partir do último contacto na conversa, não da criação: cada dado novo do visitante recomeça a contagem.",
-        "en": "Automatically delete each record after N days. The period counts from the last contact in the conversation, not from creation: each new detail from the visitor restarts the clock."
+        "pt": "Apagar automaticamente cada registo ao fim de N dias. O prazo conta a partir do último contacto na conversa, não da criação: cada dado novo do visitante recomeça a contagem. Com o regime da Administração Pública ligado é preciso também uma fila em «Pedido na fila»: é nela que se definem o prazo e o destino final.",
+        "en": "Automatically delete each record after N days. The period counts from the last contact in the conversation, not from creation: each new detail from the visitor restarts the clock. With the Public Administration regime on, a queue under «Queue request» is needed too: that is where the period and the final disposal are set."
       },
       "essential": [
         "tools.config.record_contact_details.retention_days"
@@ -201,8 +202,8 @@
         "tools.config.record_contact_details.queue"
       ],
       "when": {
-        "pt": "Vazio (omissão) = só o email e a lista de Capturas. Se o visitante corrigir dados, o pedido atualiza-se enquanto nenhum operador lhe pegou. Uma captura com o consentimento recusado nunca vira pedido. Uma fila apagada deixa de receber pedidos e o ecrã avisa.",
-        "en": "Empty (default) = only the email and the Captures list. If the visitor corrects details, the request is updated while no operator has claimed it. A capture with refused consent never becomes a request. A deleted queue stops receiving requests and the screen warns."
+        "pt": "Com o regime da Administração Pública ligado é obrigatório: criar primeiro a fila (separador Filas) e escolhê-la aqui; sem ela, a captura não se liga nem se altera, e uma fila em uso não se retira do perfil. Nos outros casos, vazio = só o email e a lista de Capturas. Se o visitante corrigir dados, o pedido atualiza-se enquanto nenhum operador lhe pegou. Uma captura com o consentimento recusado nunca vira pedido. Uma fila apagada deixa de receber pedidos e o ecrã avisa.",
+        "en": "With the Public Administration regime on it is mandatory: create the queue first (Queues tab) and choose it here; without it, capture cannot be turned on or changed, and a queue in use cannot be removed from the profile. Otherwise, empty = only the email and the Captures list. If the visitor corrects details, the request is updated while no operator has claimed it. A capture with refused consent never becomes a request. A deleted queue stops receiving requests and the screen warns."
       }
     },
     {

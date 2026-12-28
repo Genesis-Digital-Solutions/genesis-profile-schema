@@ -534,6 +534,10 @@ autoridade pública e com o tipo por confirmar. Valor novo `public_interest` com
 escrita mexe na captura: o MODELO não recusa uma configuração antiga (recusava o perfil inteiro), quem trava é o Studio, só em
 escolhas novas. No modelo só se exige a norma e a finalidade ao valor novo, que nenhum perfil antigo tem. Tudo interno (o cliente não
 o vê nem altera). `tests/fixtures/capture_basis_cases.json` é partilhado com o editor do Studio. Conservação vazia = 365 dias (do core).
+O percurso pede o que o Studio exige para a ligar (v0.1.241, contrato 517): o tipo de entidade confirmado (passo `legal_basis`) e, com o
+regime arquivístico ligado, uma fila que exista (passo `retention`, código `capture_queue_missing`; `capture_archive.py`, que lê o regime
+como o core: a Verificação Documental ganha ao Intake). O passo `queue` continua opcional, porque só é obrigatório com o regime. Numa variante que segue o tipo do principal, o código é
+`entity_type_in_main` (também nos inquéritos); sem se ler de quem é a frente, o passo fica `unknown`.
 O passo «Condições para ligar» dos inquéritos pede também o tipo de entidade confirmado.
 
 ## Colaboradores e pessoas de fora — `subject_regime.py` (2 Dez 2026, v0.1.194)

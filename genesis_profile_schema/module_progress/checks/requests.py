@@ -141,19 +141,51 @@ def _entity(ctx: Ctx) -> Any:
     return ctx.profile if own else (ctx.front.base or {})
 
 
+def _entity_unread(ctx: Ctx) -> Optional[str]:
+    """Porque não se sabe de que entidade é a frente, ou None = sabe-se."""
+    if not ctx.front.variant or (ctx.front.separate and ctx.front.foreign):
+        return None
+    if ctx.front.separate and ctx.front.foreign is None:
+        return "front_owner"
+    return "main_not_read" if ctx.front.base is None else None
+
+
+_ENTITY_TYPE = "compliance.subject_regime.controller_type"
+
+
+def _todo_with_type(ctx: Ctx, missing: List[str]) -> Outcome:
+    """O que falta, com o tipo de entidade no fim. Se só faltar ele e a frente seguir o do principal, diz-se que é lá que se confirma."""
+    in_main = ctx.front.shared or (ctx.front.variant and ctx.front.foreign is False)
+    return todo(*dict.fromkeys(missing), code="entity_type_in_main" if missing == [_ENTITY_TYPE] and in_main else None)
+
+
 def capture_legal_basis(ctx: Ctx) -> Outcome:
     from ...capture_basis import has_purpose
+    from ...entity_type import entity_type
     cfg = tool_config(ctx.profile, "record_contact_details")
     basis = text(cfg.get("legal_basis"))
     if not basis:
         return decide(f"{_CAPTURE}.legal_basis")
     from ...capture_basis import REFUSED_PUBLIC, REFUSED_UNCONFIRMED, capture_problems
-    probs = capture_problems(ctx.profile, entity=_entity(ctx))
-    if any(p["code"] in (REFUSED_PUBLIC, REFUSED_UNCONFIRMED) for p in probs):
-        return decide(f"{_CAPTURE}.legal_basis")                # o cliente escolhe outro fundamento
+    probs, unread = capture_problems(ctx.profile, entity=_entity(ctx)), _entity_unread(ctx)
+    refused = any(p["code"] in (REFUSED_PUBLIC, REFUSED_UNCONFIRMED) for p in probs)
+    if refused:                                                 # o cliente escolhe outro fundamento
+        return unknown(unread) if unread else decide(f"{_CAPTURE}.legal_basis")
     if not has_purpose(cfg):                                    # também com a ferramenta ainda desligada
         return todo(f"{_CAPTURE}.purpose")
-    return todo(*dict.fromkeys(p["loc"] for p in probs)) if probs else done()
+    missing = list(dict.fromkeys(p["loc"] for p in probs))
+    if unread and not missing:
+        return unknown(unread)
+    if not unread and entity_type(_entity(ctx)) is None:        # por confirmar, o Studio não deixa ligar a captura
+        missing.append(_ENTITY_TYPE)
+    return _todo_with_type(ctx, missing) if missing else done()
+
+
+def capture_retention(ctx: Ctx) -> Outcome:
+    """Sem prazo escrito valem 365 dias. Com o regime arquivístico ligado, o prazo e o destino final são os da fila que recebe os
+    contactos: sem uma que exista, o Studio não deixa ligar nem mudar a captura."""
+    from ...capture_archive import queue_missing
+    return todo(f"{_CAPTURE}.queue", code="capture_queue_missing") if queue_missing(ctx.profile) else DEFAULT
 
 
 # ── Inquéritos ───────────────────────────────────────────────────────────────
@@ -185,9 +217,12 @@ def surveys_conditions(ctx: Ctx) -> Outcome:
     bad = [] if _date_of(informed.get("date")) and text(informed.get("by")) else ["surveys.workers_informed"]
     bad += [p["loc"] for p in _survey_codes(ctx) if not p["loc"].startswith("surveys.items") and p["loc"] != "surveys"]
     on = any(mapping(s).get("enabled") is True for s in items(dig(ctx.profile, "surveys.items")))
-    if on and entity_type(_entity(ctx)) is None:             # o aviso do inquérito diz o fundamento, que depende do tipo
-        bad.append("compliance.subject_regime.controller_type")
-    return todo(*dict.fromkeys(bad)) if bad else done()
+    unread = _entity_unread(ctx) if on else None
+    if unread and not bad:
+        return unknown(unread)
+    if on and not unread and entity_type(_entity(ctx)) is None:      # o aviso do inquérito diz o fundamento, que depende do tipo
+        bad.append(_ENTITY_TYPE)
+    return _todo_with_type(ctx, bad) if bad else done()
 
 
 # ── Voz ──────────────────────────────────────────────────────────────────────
@@ -207,5 +242,5 @@ def voice_phone(ctx: Ctx) -> Outcome:
 
 CHECKS = {f.__name__: f for f in (
     ingest_mailbox, ingest_connection, ingest_extraction, channels_inputs, queue_sources, queue_erp,
-    intake_started, intake_texts, intake_retention, capture_fields, capture_legal_basis, surveys_questions, surveys_conditions,
-    voice_phone)}
+    intake_started, intake_texts, intake_retention, capture_fields, capture_legal_basis, capture_retention,
+    surveys_questions, surveys_conditions, voice_phone)}
