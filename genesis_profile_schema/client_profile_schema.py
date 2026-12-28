@@ -925,6 +925,15 @@ class ProfileRetrieval(BaseModel):
     # qualquer cliente via Studio com efeito em ≤TTL, sem redeploy do CA.
     search_index_names: List[str] = Field(default_factory=list)
 
+    @field_validator("search_index_names")
+    @classmethod
+    def _reserved_index(cls, v: List[str]) -> List[str]:
+        # O índice dos documentos dos fluxos (contrato 519) nunca se pesquisa a partir do perfil.
+        from .flow_documents import reserved_index_problem
+        if reserved_index_problem(v):
+            raise ValueError("reserved_index: o índice dos documentos dos fluxos não pode ser um índice do assistente")
+        return v
+
     # Tecto 200 (v0.1.54) — ver regra 3 no docstring. NÃO é o limite útil (esse
     # é 50, onde o reranker satura); é a rede que apanha o zero a mais. 200 é
     # ~6× o máximo da frota (35) e 4× a saturação, logo não estorva ninguém.
