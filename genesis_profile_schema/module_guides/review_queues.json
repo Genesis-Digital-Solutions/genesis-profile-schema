@@ -219,6 +219,8 @@
       ],
       "advanced": [
         "operatorNotes",
+        "comments",
+        "attachments",
         "numberFields",
         "summaryTables",
         "summaryTotals",
@@ -227,8 +229,8 @@
         "columnPlaceholders"
       ],
       "when": {
-        "pt": "Sem campos declarados a fila mostra os dados com o nome técnico. Avançado: as observações da equipa (notas internas em cada pedido), as colunas numéricas (convertidas em número ao gravar), as tabelas-resumo e totais calculados a partir das linhas (ex.: linhas de transporte agrupadas, total da encomenda com o transporte), o valor de cada linha calculado ao vivo a partir do preço e da quantidade (ex.: 98,93 EUR por 1000 KG × 24 000 KG), as colunas que abrem cada tabela (ex.: o material primeiro) e um exemplo de formato nas células vazias (ex.: «1000 KG» na unidade do preço).",
-        "en": "Without declared fields the queue shows the data with technical names. Advanced: team notes (internal notes on each request), numeric columns (converted to numbers on save), summary tables and totals computed from the lines (e.g. transport lines grouped, order total with transport), each line's value computed live from its price and quantity (e.g. EUR 98.93 per 1000 KG × 24,000 KG), the columns that open each table (e.g. the material first) and a format example in empty cells (e.g. «1000 KG» in the price unit)."
+        "pt": "Sem campos declarados a fila mostra os dados com o nome técnico. Avançado: as observações da equipa (uma nota por pedido), os comentários entre colegas (a equipa não os edita nem apaga), juntar ficheiros a um pedido já criado, as colunas numéricas (convertidas em número ao gravar), as tabelas-resumo e os totais das linhas (ex.: total da encomenda com o transporte), o valor de cada linha calculado a partir do preço e da quantidade, as colunas que abrem cada tabela (ex.: o material primeiro) e um exemplo de formato nas células vazias (ex.: «1000 KG» na unidade do preço).",
+        "en": "Without declared fields the queue shows the data with technical names. Advanced: team notes (one note per request), comments between colleagues (the team cannot edit or delete them), adding files to an existing request, numeric columns (converted to numbers on save), summary tables and line totals (e.g. order total with transport), each line's value computed from its price and quantity, the columns that open each table (e.g. the material first) and a format example in empty cells (e.g. «1000 KG» in the price unit)."
       },
       "examples": [
         {
@@ -284,12 +286,13 @@
         "en": "Notify the requester when the request changes state, and set the team's response deadline."
       },
       "advanced": [
+        "citizenMessages",
         "documents",
         "conservation"
       ],
       "when": {
-        "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis).",
-        "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days)."
+        "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis). Avançado: a equipa escrever a quem fez o pedido com modelos aprovados; sem isso, um aviso com modelo não sai.",
+        "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days). Advanced: the team writing to the requester with approved templates; without it, a notice that uses a template is not sent."
       },
       "examples": [
         {

@@ -166,7 +166,10 @@ EVENTS = ("proposed", "confirmed", "cancelled", "blocked_by_rule", "sent_for_app
           # v0.1.215 (T-2a): consulta e encerramento (acrescentados no fim; a ordem nunca muda).
           "viewed", "closed",
           # v0.1.229 (aprovação assinada): uma pessoa registou ou retirou a chave com que assina as aprovações dela.
-          "approval_key_added", "approval_key_removed")
+          "approval_key_added", "approval_key_removed",
+          # v0.1.239: a equipa escreveu a quem fez o pedido, a partir da fila (modelo e versão, ou texto livre, e o canal).
+          # Nunca o texto nem o destino. A resposta da IA a um email, aprovada por uma pessoa, continua a ser `approved`.
+          "replied")
 
 #: Os campos que entram no hash (lista FECHADA: um campo novo não muda a conta
 #: das entradas antigas). NADA pessoal entra em claro: os valores (`params`) e

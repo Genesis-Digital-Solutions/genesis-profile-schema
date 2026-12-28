@@ -708,6 +708,7 @@ from genesis_profile_schema.queue_action_decision import QueueActionDecision  # 
 from genesis_profile_schema.queue_case_decided import QueueCaseDecided  # noqa: E402
 from genesis_profile_schema.queue_conservation import QueueConservation  # noqa: E402
 from genesis_profile_schema.queue_documents import QueueDocuments  # noqa: E402
+from genesis_profile_schema.queue_team_tools import QueueAttachments, check_template  # noqa: E402
 from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
 from genesis_profile_schema.team import ProfileTeam  # noqa: E402
@@ -3256,6 +3257,13 @@ class ProfileReviewQueueNotification(BaseModel):
     to: str = ""                   # dot-path (ex.: payload.citizen.telefone); num email, ver QUEUE_EMAIL_TO_RE
     subject: str = ""              # só no email; vazio = o assunto do core
     text: str = ""
+    # Id de um modelo aprovado (v0.1.239; ver queue_team_tools.py): o texto e o assunto vêm dele. Vazio = `text`.
+    template: str = ""
+
+    @model_validator(mode="after")
+    def _template(self):
+        check_template(self.template, self.channel)
+        return self
 
     @model_validator(mode="after")
     def _email(self):
@@ -3389,6 +3397,11 @@ class ProfileReviewQueue(BaseModel):
     # Auditoria Jul 2026: campo de observações do operador na /fila (lido pelo
     # _queue_options do backend; vale também para filas legado sem spec).
     operatorNotes: bool = False
+    # O que a equipa pode fazer num pedido já criado (v0.1.239; ver queue_team_tools.py): comentários internos, juntar
+    # ficheiros e escrever a quem fez o pedido com modelos aprovados. Falso/ausente = como antes.
+    comments: StrictBool = False
+    attachments: Optional[QueueAttachments] = None
+    citizenMessages: StrictBool = False
     onIngest: Optional[Dict[str, Any]] = None
     # Prazo da fila (v0.1.77) — ver ProfileReviewQueueSla.
     sla: Optional[ProfileReviewQueueSla] = None

@@ -82,6 +82,15 @@ CAPABILITIES: Tuple[Dict[str, Any], ...] = (
          "Ver os pedidos da fila e descarregar os anexos, sem os poder tratar.",
          "See the queue's requests and download their attachments, without handling them.",
          target="queue"),
+    # v0.1.239: escrever sem modelo aprovado. Em nenhum papel pronto: é a entidade que o dá. O core exige também tratar a
+    # mesma fila.
+    _cap("queue.reply_free", MODULE_QUEUES, "Escrever em texto livre a quem fez o pedido",
+         "Write free text to the requester",
+         "Enviar uma mensagem sem modelo aprovado. Exige também poder tratar a fila. Cada envio fica registado como "
+         "texto livre.",
+         "Send a message without an approved template. Also requires being able to handle the queue. Every send is "
+         "recorded as free text.",
+         target="queue"),
     # v0.1.239 (28 Dez 2026): os pedidos que são documentos de arquivo (`queue_conservation.py`). Sem alvo: o arquivo é da
     # entidade, não de uma fila. Tratar ou ver uma fila não o inclui.
     _cap("queue.archive", MODULE_QUEUES, "Arquivo dos pedidos", "Request archive",
@@ -141,6 +150,8 @@ INVALID_ROLE_ID = "invalid_role_id"
 DUPLICATE_ROLE_ID = "duplicate_role_id"
 UNKNOWN_CAPABILITY = "unknown_capability"
 INVALID_TARGET = "invalid_target"
+#: Capacidades que só acrescentam a outra do mesmo módulo (v0.1.239): sozinhas não contam como «o módulo tem papel».
+_ADD_ONS = frozenset({"queue.reply_free"})
 INVALID_ENTRA = "invalid_entra"
 TOO_MANY = "too_many"
 MODULE_WITHOUT_ROLE = "module_without_role"     # módulo ligado, nenhum papel com capacidade dele
@@ -437,7 +448,7 @@ def team_problems(profile: Mapping[str, Any]) -> List[Dict[str, str]]:
             mods = team.get("modules") or {}
             for m in MODULES:
                 if isinstance(mods, Mapping) and mods.get(m) is True and not any(
-                        capability_module(c) == m for c in granted):
+                        capability_module(c) == m for c in granted - _ADD_ONS):
                     add(m, MODULE_WITHOUT_ROLE, WARNING)
     except Exception:  # noqa: BLE001 — nunca levanta
         add("", INVALID_ROLE_ID, ERROR)

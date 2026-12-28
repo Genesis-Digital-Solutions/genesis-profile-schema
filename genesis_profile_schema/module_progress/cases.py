@@ -47,12 +47,14 @@ def queue_has(q: Mapping[str, Any], field: str) -> bool:
         return bool(dicts(v)) if isinstance(v, list) else v is not None
     if field in ("leadColumns", "columnPlaceholders"):
         return len(v) > 0 if isinstance(v, Mapping) else v is not None
-    if field == "documents":
+    if field in ("documents", "conservation"):
         return v is not None
     if field == "onCaseDecided":
         return mapping(v).get("enabled") is True
-    if field == "operatorNotes":
+    if field in ("operatorNotes", "comments", "citizenMessages"):
         return v is True
+    if field == "attachments":
+        return mapping(v).get("add") is True
     if field == "numberFields":
         return any(text(x) for x in items(v))
     if field == "onValidate":

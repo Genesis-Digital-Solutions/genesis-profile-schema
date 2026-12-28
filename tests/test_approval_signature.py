@@ -224,4 +224,4 @@ def test_cadeia_v6_so_nas_entradas_com_assinatura():
     # Valores fixos: uma mudança nos campos de uma versão antiga partia a verificação do que já está gravado.
     assert al.entry_hash(al.GENESIS_HASH, {**v5, "chain_v": 4}) == V4_HASH and e1["hash"] == V5_HASH
     assert "approval_digest" in al.CHAIN_FIELDS_ALL and {"approval", "approval_shown"} <= set(al.ERASABLE_FIELDS)
-    assert al.EVENTS[-2:] == ("approval_key_added", "approval_key_removed")
+    assert al.EVENTS[15:17] == ("approval_key_added", "approval_key_removed")      # a ordem nunca muda: só cresce no fim
