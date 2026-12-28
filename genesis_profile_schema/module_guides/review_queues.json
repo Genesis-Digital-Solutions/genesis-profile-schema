@@ -137,12 +137,14 @@
         "en": "Where requests come from"
       },
       "purpose": {
-        "pt": "Uma fila sem entrada fica vazia. Liga um ou mais canais: email, chat, telefone, captura de contactos, atas, regras de ação — ou carregar um documento à mão.",
-        "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes, action rules — or uploading a document by hand."
+        "pt": "Uma fila sem entrada fica vazia. Liga um ou mais canais: email, chat, telefone, captura de contactos, atas, regras de ação, um questionário respondido, a triagem de CVs — ou carregar um documento à mão.",
+        "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes, action rules, an answered questionnaire, CV screening — or uploading a document by hand."
       },
       "advanced": [
         "onIngest",
-        "onCaseDecided"
+        "onCaseDecided",
+        "onQuestionnaire",
+        "onCandidate"
       ],
       "links": [
         "ingest_email",

@@ -49,7 +49,9 @@ def queue_has(q: Mapping[str, Any], field: str) -> bool:
         return len(v) > 0 if isinstance(v, Mapping) else v is not None
     if field in ("documents", "conservation", "expiry"):
         return v is not None
-    if field == "onCaseDecided":
+    if field == "onQuestionnaire":
+        return bool(dicts(v)) if isinstance(v, list) else v is not None
+    if field in ("onCaseDecided", "onCandidate"):
         return mapping(v).get("enabled") is True
     if field in ("operatorNotes", "comments", "citizenMessages"):
         return v is True

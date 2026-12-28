@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any, List, Mapping, Optional
 
+from ... import queue_candidate as QC, queue_questionnaire as QQ
+from ...entity_type import entity_type
 from ..cases import definition_has, source_queue
 from ..links import MAIN as IN_MAIN, ON, step_links_state, tool_on
 from ..mailboxes import entries_of, on_ingest_channels
@@ -82,13 +84,43 @@ def _case_queue(ctx: Ctx) -> Optional[str]:
     return ctx.memo["case_queue"]
 
 
+def _managed(ctx: Ctx) -> bool:
+    return QQ.queues_managed(ctx.front.base if ctx.front.variant else ctx.profile)
+
+
+def _questionnaire_queues(ctx: Ctx) -> Optional[set]:
+    """As filas que recebem pedidos de um questionário que funciona. None = os questionários são do principal, e não se leu."""
+    if "questionnaire_queues" not in ctx.memo:
+        main = ctx.front.base if ctx.front.variant else ctx.profile
+        found = None
+        if main is not None:
+            queues = queues_of(ctx.profile)
+            bad = {(p.queue, p.definition) for p in QQ.problems(queues, mapping(main.get("intake")).get("definitions"), team_managed=_managed(ctx),
+                                                                         foreign=ctx.front.separate and ctx.front.foreign is not False)}
+            found = {str(q) for q, cfg in queues.items() for e in QQ.entries(cfg) if (str(q), str(e["definition"])) not in bad}
+        ctx.memo["questionnaire_queues"] = found
+    return ctx.memo["questionnaire_queues"]
+
+
+def _candidate_queue(ctx: Ctx) -> Optional[str]:
+    """A fila que recebe os candidatos marcados com «Avança»: só a primeira que o ligue, e só se nada o impedir."""
+    if not tool_on(ctx.profile, "analyse_cv"):
+        return None
+    queues = queues_of(ctx.profile)
+    first = next((str(q) for q, cfg in queues.items() if QC.is_on(cfg)), None)
+    bad = {q for q, _code, _detail in QC.problems(queues, entity=entity_type(ctx.profile), team_managed=_managed(ctx))}
+    return first if first not in bad else None
+
+
 def queue_sources(ctx: Ctx) -> Outcome:
-    """Chega MESMO algum pedido a esta fila? Uma entrada a funcionar, o carregamento à mão ou um caso decidido na Verificação
-    Documental. Uma ligação feita a uma entrada parada (caixa desligada, rota sem caixa) não chega."""
+    """Chega MESMO algum pedido a esta fila? Uma entrada a funcionar, o carregamento à mão, um caso decidido na Verificação
+    Documental, um questionário respondido ou um candidato marcado com «Avança». Uma ligação feita a uma entrada parada (caixa desligada, rota sem caixa) não chega."""
     q = ctx.item or {}
     if "manual" in (on_ingest_channels(q) or []):
         return done()
     if _case_queue(ctx) == ctx.item_key and tool_on(ctx.profile, "verify_documents"):
+        return done()
+    if ctx.item_key in (_questionnaire_queues(ctx) or ()) or _candidate_queue(ctx) == ctx.item_key:
         return done()
     states = step_links_state(ctx, "email_content")          # essa ligação lê a fila, não lhe entrega pedidos
     entries, here = entries_of(ctx), (ctx.front.slug, ctx.item_key)

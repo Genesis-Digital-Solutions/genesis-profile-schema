@@ -457,6 +457,10 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 
 `reviewQueues.<fila>.actions[].decision` = `favourable | partial | unfavourable | none`; ausente ou `null` = por classificar, como antes. Numa entidade que não seja privada, o core só comunica o resultado de uma ação que decide depois de registada a decisão assinada. O Studio só o grava num core que anuncie `queue_decision_signature`. Contrato 501.
 
+## Um questionário ou um candidato cria um pedido na fila — `queue_questionnaire.py`, `queue_candidate.py` (28 Dez 2026, v0.1.242)
+
+`reviewQueues.<fila>.onQuestionnaire` (lista: que questionário, com a entrega ou depois da validação, com que resultados, que respostas em que campos) e `onCandidate = {enabled}` («Avança» na triagem de CVs). Ausentes = desligado. As regras que cruzam blocos estão em `problems`, pura, para o core, o Studio e os percursos dizerem o mesmo: respostas só numa fila gerida pela equipa e nunca nos tipos `REFERENCE_ONLY`; com regras, só depois da validação; candidatos só numa entidade privada confirmada, com uma função em cada passo. `BLOCKING` recusa-se ao gravar. Um tipo novo em `INTAKE_USE_CASES` parte `tests/test_queue_origins.py` até se decidir se as respostas dele podem sair. O Studio só os grava num core que anuncie `queue_origins`. Contratos 520 e 521.
+
 ## Um caso decidido cria um pedido na fila — `queue_case_decided.py` (26 Dez 2026, v0.1.234)
 
 `reviewQueues.<fila>.onCaseDecided = {enabled}`: a decisão de um caso da Verificação Documental da mesma frente cria um pedido de seguimento nesta fila, só com a referência, o resultado, o dia, o prazo legal e a ligação ao caso. Ausente ou `null` = desligado. Uma fila por frente (o core usa a primeira). Um caso de acesso restrito e um recrutamento público nunca criam pedidos. O Studio só o grava num core que anuncie `queue_case_decided`. Contrato 495.

@@ -538,6 +538,26 @@ def test_so_a_primeira_fila_recebe_os_casos_decididos():
     assert [next(s for s in i["steps"] if s["key"] == "sources")["state"] for i in r["items"]] == ["todo", "done", "todo"]
 
 
+def test_uma_fila_que_recebe_questionarios_ou_candidatos_tem_entrada():
+    d = {"use_case": "eligibility", "questions": [], "review": {"outcomes": [{"key": "ok", "kind": "positive"}]}}
+    q = lambda **e: {"pedidos": {"onQuestionnaire": [{"definition": "q1", **e}]}}                     # noqa: E731
+    main = {"intake": {"definitions": {"q1": d}}}
+    assert _state("review_queues", "sources", {**main, "reviewQueues": q(outcomes=["ok"])}) == "done"
+    assert _state("review_queues", "sources", {**main, "reviewQueues": q()}) == "todo"                # sem resultado escolhido não cria nenhum
+    own = {"reviewQueues": q(outcomes=["ok"])}                                                        # os questionários são do principal
+    assert _state("review_queues", "sources", own, front=Front("a", separate=True, base=main)) == "done"
+    assert _state("review_queues", "sources", own, front=Front("a", separate=True, base={})) == "todo"
+    assert _state("review_queues", "sources", own, front=Front("a", separate=True, foreign=True, base=main)) == "todo"       # são de outro cliente
+    rh = {"pedidos": {"onCandidate": {"enabled": True}, "states": [{"id": "novo", "kind": "open", "decides": {"roles": ["rh"]}}, {"id": "fim", "kind": "final"}],
+                      "actions": [{"id": "marcar", "from": ["novo"], "to": "fim"}]}}
+    ok = _tool("analyse_cv", reviewQueues=rh, team={"enabled": True, "modules": {"queues": True}}, compliance={"subject_regime": {"controller_type": "private"}})
+    assert _state("review_queues", "sources", ok) == "done"
+    assert _state("review_queues", "sources", {**ok, "compliance": {}}) == "todo"
+    assert _state("review_queues", "sources", {**ok, "reviewQueues": {"pedidos": {"onCandidate": {"enabled": True}}}}) == "todo"   # sem funções
+    assert _state("review_queues", "sources", {**ok, "tools": {}}) == "todo"
+    assert _state("review_queues", "sources", {**ok, "team": {"enabled": False, "modules": {"queues": True}}}) == "todo"
+
+
 def test_a_voz_de_uma_variante_e_do_principal():
     p = {"voice": {"enabled": True, "queue": "pedidos", "deployment": "x"}, "reviewQueues": {"pedidos": {}}}
     for f in (Front("a", base={}), Front("a", separate=True, base={})):

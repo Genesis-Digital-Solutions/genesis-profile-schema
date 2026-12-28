@@ -47,7 +47,7 @@ warnings.filterwarnings(
 )
 
 from typing import Annotated, Any, Dict, List, Literal, Optional, Union
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer, model_validator, StrictBool, StrictInt
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_serializer, model_validator, StrictBool, StrictInt
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -706,6 +706,8 @@ from genesis_profile_schema.queue_line_amounts import QueueLineAmounts  # noqa: 
 from genesis_profile_schema.queue_column_display import QueueColumnPlaceholders, QueueLeadColumns  # noqa: E402
 from genesis_profile_schema.queue_action_decision import QueueActionDecision  # noqa: E402
 from genesis_profile_schema.queue_case_decided import QueueCaseDecided  # noqa: E402
+from genesis_profile_schema.queue_candidate import QueueCandidate  # noqa: E402
+from genesis_profile_schema.queue_questionnaire import MAX_QUESTIONNAIRES, QueueQuestionnaire, one_each  # noqa: E402
 from genesis_profile_schema.queue_conservation import QueueConservation  # noqa: E402
 from genesis_profile_schema.queue_documents import QueueDocuments  # noqa: E402
 from genesis_profile_schema.queue_expiry import CONFIRMATION_TEXT, QueueExpiry, problem as expiry_problem  # noqa: E402
@@ -3431,6 +3433,10 @@ class ProfileReviewQueue(BaseModel):
     documents: Optional[QueueDocuments] = None
     # Um caso decidido na Verificação Documental cria um pedido (v0.1.234; ver queue_case_decided.py). Null/ausente = não.
     onCaseDecided: Optional[QueueCaseDecided] = None
+    # Um questionário respondido (v0.1.242; ver queue_questionnaire.py) ou um «Avança» na triagem de CVs (queue_candidate.py) cria um pedido.
+    # Null/ausente = não.
+    onQuestionnaire: Annotated[Optional[List[QueueQuestionnaire]], Field(max_length=MAX_QUESTIONNAIRES), AfterValidator(one_each)] = None
+    onCandidate: Optional[QueueCandidate] = None
     # Prazo e destino final dos pedidos, com o regime arquivístico (v0.1.239; ver queue_conservation.py). Null/ausente = por definir.
     conservation: Optional[QueueConservation] = None
     # Prazo dos pedidos concluídos, numa entidade privada (v0.1.240; ver queue_expiry.py). Null/ausente = nada se apaga.
