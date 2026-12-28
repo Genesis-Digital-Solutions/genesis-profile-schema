@@ -706,6 +706,7 @@ from genesis_profile_schema.queue_line_amounts import QueueLineAmounts  # noqa: 
 from genesis_profile_schema.queue_column_display import QueueColumnPlaceholders, QueueLeadColumns  # noqa: E402
 from genesis_profile_schema.queue_action_decision import QueueActionDecision  # noqa: E402
 from genesis_profile_schema.queue_case_decided import QueueCaseDecided  # noqa: E402
+from genesis_profile_schema.queue_conservation import QueueConservation  # noqa: E402
 from genesis_profile_schema.queue_documents import QueueDocuments  # noqa: E402
 from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
@@ -3407,6 +3408,8 @@ class ProfileReviewQueue(BaseModel):
     documents: Optional[QueueDocuments] = None
     # Um caso decidido na Verificação Documental cria um pedido (v0.1.234; ver queue_case_decided.py). Null/ausente = não.
     onCaseDecided: Optional[QueueCaseDecided] = None
+    # Prazo e destino final dos pedidos, com o regime arquivístico (v0.1.239; ver queue_conservation.py). Null/ausente = por definir.
+    conservation: Optional[QueueConservation] = None
 
     @model_validator(mode="after")
     def _summary_refs(self):

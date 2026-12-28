@@ -284,7 +284,8 @@
         "en": "Notify the requester when the request changes state, and set the team's response deadline."
       },
       "advanced": [
-        "documents"
+        "documents",
+        "conservation"
       ],
       "when": {
         "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis).",

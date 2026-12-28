@@ -82,6 +82,13 @@ CAPABILITIES: Tuple[Dict[str, Any], ...] = (
          "Ver os pedidos da fila e descarregar os anexos, sem os poder tratar.",
          "See the queue's requests and download their attachments, without handling them.",
          target="queue"),
+    # v0.1.239 (28 Dez 2026): os pedidos que são documentos de arquivo (`queue_conservation.py`). Sem alvo: o arquivo é da
+    # entidade, não de uma fila. Tratar ou ver uma fila não o inclui.
+    _cap("queue.archive", MODULE_QUEUES, "Arquivo dos pedidos", "Request archive",
+         "Consultar os pedidos em arquivo, também com o prazo de conservação terminado. É para o serviço de arquivo da "
+         "entidade; cada consulta fica registada.",
+         "View archived requests, also after their retention period has ended. It is for the entity's archive service; "
+         "every view is logged."),
     _cap("intake.view", MODULE_INTAKE, "Intake: ver processos", "Intake: view cases",
          "Ver os processos e as respostas.", "See cases and answers."),
     _cap("intake.create", MODULE_INTAKE, "Intake: criar e convidar", "Intake: create and invite",
@@ -244,6 +251,8 @@ _TEMPLATES: Dict[str, List[Dict[str, Any]]] = {
         {"id": "operador-fila", "label": "Operador da fila", "capabilities": ["queue.operate"]},
         # v0.1.122: só ver (supervisão/consulta).
         {"id": "consulta-fila", "label": "Consulta da fila", "capabilities": ["queue.view"]},
+        # v0.1.239: o serviço de arquivo da entidade.
+        {"id": "arquivo-fila", "label": "Arquivo dos pedidos", "capabilities": ["queue.archive"]},
     ],
     MODULE_CV: [{"id": "recrutador", "label": "Recrutador", "capabilities": ["cv.use"]}],
     MODULE_MINUTES: [{"id": "utilizador-atas", "label": "Utilizador de atas", "capabilities": ["minutes.use"]}],
