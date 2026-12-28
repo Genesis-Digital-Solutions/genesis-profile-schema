@@ -288,7 +288,8 @@
       "advanced": [
         "citizenMessages",
         "documents",
-        "conservation"
+        "conservation",
+        "expiry"
       ],
       "when": {
         "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis). Avançado: a equipa escrever a quem fez o pedido com modelos aprovados; sem isso, um aviso com modelo não sai.",

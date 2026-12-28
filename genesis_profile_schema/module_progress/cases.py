@@ -47,7 +47,7 @@ def queue_has(q: Mapping[str, Any], field: str) -> bool:
         return bool(dicts(v)) if isinstance(v, list) else v is not None
     if field in ("leadColumns", "columnPlaceholders"):
         return len(v) > 0 if isinstance(v, Mapping) else v is not None
-    if field in ("documents", "conservation"):
+    if field in ("documents", "conservation", "expiry"):
         return v is not None
     if field == "onCaseDecided":
         return mapping(v).get("enabled") is True

@@ -465,6 +465,10 @@ domínio (`_I`). Campos novos no passo `fields` (avançado) do percurso `review_
 
 `reviewQueues.<fila>.conservation`, só para entidades com o regime arquivístico ligado: `{classes: single, classification, years (1–100), count_from: close|other, destination: E|C|CP}` ou `{classes: mixed}` (a classe é a de cada pedido). Os dados são os da tabela de seleção, indicados pelo serviço de arquivo; ausente ou `null` = por definir, nunca «sem prazo». Capacidade nova da equipa `queue.archive` («Arquivo dos pedidos», sem alvo; não vem com tratar nem com ver a fila) e papel pronto `arquivo-fila`. Contrato 513.
 
+## Prazo dos pedidos concluídos numa entidade privada — `queue_expiry.py` (28 Dez 2026, v0.1.240)
+
+`reviewQueues.<fila>.expiry`: `{months (6–240), commercial, originals_kept, reference}`. No fim do prazo o core apaga o pedido, com aviso de 45 dias. Ausente ou `null` = nada se apaga; nunca há valor sugerido. Uma fila comercial (grava no ERP, ou `commercial`) com menos de 132 meses só se grava com `originals_kept`. Chave à parte da `conservation`, de propósito. `months_of` é a leitura em bruto que o core usa. Capacidade `queue.retain` (por fila) e papel pronto `administrador-fila`.
+
 ## O que a equipa pode fazer num pedido já criado — `queue_team_tools.py` (28 Dez 2026, v0.1.239)
 
 `reviewQueues.<fila>`: `comments` (comentários internos), `attachments {add}` (juntar ficheiros) e `citizenMessages` (escrever a quem fez o pedido com modelos aprovados), todos desligados por omissão; `notifications[].template` = o id de um modelo aprovado do catálogo do core, em vez de `text`, só por SMS e email (`TEMPLATE_CHANNELS`; o WhatsApp entra quando o core o enviar). Os limites são do core, nunca do perfil. Capacidade `queue.reply_free` (texto livre, por fila, em nenhum papel pronto; o core exige também `queue.operate`) e evento `replied` no fim de `EVENTS` (`CHAIN_V` igual). O Studio só pode gravar cada chave num core que anuncie `queue_comments`, `queue_attachments_add` ou `queue_citizen_messages`. Contrato 514.

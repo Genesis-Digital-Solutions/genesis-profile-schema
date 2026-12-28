@@ -708,6 +708,7 @@ from genesis_profile_schema.queue_action_decision import QueueActionDecision  # 
 from genesis_profile_schema.queue_case_decided import QueueCaseDecided  # noqa: E402
 from genesis_profile_schema.queue_conservation import QueueConservation  # noqa: E402
 from genesis_profile_schema.queue_documents import QueueDocuments  # noqa: E402
+from genesis_profile_schema.queue_expiry import CONFIRMATION_TEXT, QueueExpiry, problem as expiry_problem  # noqa: E402
 from genesis_profile_schema.queue_team_tools import QueueAttachments, check_template  # noqa: E402
 from genesis_profile_schema.intake_schema import ProfileIntake  # noqa: E402
 from genesis_profile_schema.action_rules import ProfileActionRules  # noqa: E402
@@ -3423,10 +3424,18 @@ class ProfileReviewQueue(BaseModel):
     onCaseDecided: Optional[QueueCaseDecided] = None
     # Prazo e destino final dos pedidos, com o regime arquivístico (v0.1.239; ver queue_conservation.py). Null/ausente = por definir.
     conservation: Optional[QueueConservation] = None
+    # Prazo dos pedidos concluídos, numa entidade privada (v0.1.240; ver queue_expiry.py). Null/ausente = nada se apaga.
+    expiry: Optional[QueueExpiry] = None
 
     @model_validator(mode="after")
     def _summary_refs(self):
         check_summary_references(self.summaryTables, self.summaryTotals)
+        return self
+
+    @model_validator(mode="after")
+    def _expiry_confirmed(self):
+        if self.expiry and expiry_problem({"onValidate": self.onValidate, "expiry": self.expiry.model_dump()}):
+            raise ValueError(CONFIRMATION_TEXT)
         return self
 
 

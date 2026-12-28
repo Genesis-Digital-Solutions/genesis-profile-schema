@@ -98,6 +98,13 @@ CAPABILITIES: Tuple[Dict[str, Any], ...] = (
          "entidade; cada consulta fica registada.",
          "View archived requests, also after their retention period has ended. It is for the entity's archive service; "
          "every view is logged."),
+    # v0.1.240 (28 Dez 2026): quem decide guardar um pedido para lá do prazo da fila (`queue_expiry.py`).
+    _cap("queue.retain", MODULE_QUEUES, "Reter pedidos", "Hold requests",
+         "Impedir que um pedido concluído seja apagado no fim do prazo, por exemplo por causa de um litígio, e levantar essa "
+         "retenção. Inclui ver a fila e receber o aviso mensal dos pedidos a apagar.",
+         "Stop a completed request from being deleted at the end of its period, for instance because of a dispute, and lift "
+         "that hold. Includes viewing the queue and the monthly notice of requests about to be deleted.",
+         target="queue"),
     _cap("intake.view", MODULE_INTAKE, "Intake: ver processos", "Intake: view cases",
          "Ver os processos e as respostas.", "See cases and answers."),
     _cap("intake.create", MODULE_INTAKE, "Intake: criar e convidar", "Intake: create and invite",
@@ -264,6 +271,8 @@ _TEMPLATES: Dict[str, List[Dict[str, Any]]] = {
         {"id": "consulta-fila", "label": "Consulta da fila", "capabilities": ["queue.view"]},
         # v0.1.239: o serviço de arquivo da entidade.
         {"id": "arquivo-fila", "label": "Arquivo dos pedidos", "capabilities": ["queue.archive"]},
+        # v0.1.240: quem retém pedidos e recebe o aviso do que se vai apagar.
+        {"id": "administrador-fila", "label": "Administrador da fila", "capabilities": ["queue.retain"]},
     ],
     MODULE_CV: [{"id": "recrutador", "label": "Recrutador", "capabilities": ["cv.use"]}],
     MODULE_MINUTES: [{"id": "utilizador-atas", "label": "Utilizador de atas", "capabilities": ["minutes.use"]}],
