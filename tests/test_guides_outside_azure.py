@@ -48,6 +48,8 @@ def test_what_to_do_without_the_buttons(lang, add, client, box):
     # copia as chaves da instalação: indicá-lo para a chave de um servidor MCP deixava-o sem credencial, sem erro.
     auth = _text("mcp", "auth", lang)
     assert f"{client}-secrets" in auth and box in auth and "genesis.env" not in auth
+    # Fora do Azure o core não manda o token de um adaptador (`token_binding.py`), salvo o do tabular do chart.
+    assert {"pt": "só no Azure, o token do adaptador", "en": "on Azure only, the adapter token"}[lang] in auth
     assert "TABULAR-S3-KEY-ID" in _text("tabular", "indexing", lang)
     connection = _text("tabular", "connection", lang)
     for piece in ("mcpTabular.enabled", "mcpTabular.datasets", "mcpTabular.s3Egress.cidrs", f"http://{client}-mcp-tabular/mcp", "TABULAR_MCP_TOKEN"):
