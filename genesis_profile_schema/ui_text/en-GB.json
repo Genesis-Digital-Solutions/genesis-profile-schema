@@ -1417,6 +1417,10 @@
       "help": "The full theme: the sidebar applies to both modes; the light and dark sub-themes cover the rest.",
       "note": "UI element colours. Sidebar colours apply to both modes (light/dark) by default; light/dark can override."
     },
+    "frontend.branding.theme.bgPage": {
+      "label": "Conversation background",
+      "help": "General background behind the messages, the queue and the shared conversation. Applies to both modes, when the mode has no colour of its own."
+    },
     "frontend.branding.theme.bgSidebar": {
       "label": "User menu background",
       "help": "Only the menu that opens from the avatar, with the sidebar collapsed. Not the conversation list background. Applies to both modes.",
@@ -1554,6 +1558,10 @@
     "frontend.branding.theme.dark.welcomeCardBg": {
       "label": "Welcome cards",
       "help": "The home screen suggestions. Empty uses the cards background."
+    },
+    "frontend.branding.theme.headerBg": {
+      "label": "Header background",
+      "help": "The top bar, with the logo. Applies to both modes, when the mode has no colour of its own. Empty uses the conversation background."
     },
     "frontend.branding.theme.light": {
       "label": "Light mode",

@@ -113,6 +113,8 @@
         "frontend.branding.primaryTextColor",
         "frontend.branding.theme.light",
         "frontend.branding.theme.dark",
+        "frontend.branding.theme.bgPage",
+        "frontend.branding.theme.headerBg",
         "frontend.branding.theme.bgSidebar",
         "frontend.branding.theme.bgSidebarSubtle",
         "frontend.branding.theme.textSidebarPrimary",

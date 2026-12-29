@@ -230,6 +230,7 @@ EXPOSURE: Dict[str, str] = {
     # Bruno, 7 Out 2026). Um cliente a acertar 50 cores soltas estraga o
     # contraste; edita a marca (primaryColor, logos, texto do cabeçalho) e o
     # acabamento, e a Genesis afina o resto no Studio (Essencial/presets).
+    "frontend.branding.theme.bgPage": _R,
     "frontend.branding.theme.bgSidebar": _R,
     "frontend.branding.theme.bgSidebarSubtle": _R,
     "frontend.branding.theme.finish": _W,
@@ -259,6 +260,7 @@ EXPOSURE: Dict[str, str] = {
     "frontend.branding.theme.dark.traceBubbleBg": _R,
     "frontend.branding.theme.dark.userBubble": _R,
     "frontend.branding.theme.dark.welcomeCardBg": _R,
+    "frontend.branding.theme.headerBg": _R,
     "frontend.branding.theme.light.accent": _R,
     "frontend.branding.theme.light.bgPage": _R,
     "frontend.branding.theme.light.bgSidebar": _R,

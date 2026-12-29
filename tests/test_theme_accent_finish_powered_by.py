@@ -34,6 +34,26 @@ def test_destaque_por_modo_so_aceita_hex_completo():
             ProfileFrontendThemeMode(accent=bad)
 
 
+def test_fundo_e_cabecalho_comuns_aos_dois_modos():
+    """v0.1.245: o fecore usa-os quando o modo não tem valor; o cliente vê-os, não os edita."""
+    vazio = ProfileFrontendTheme()
+    assert vazio.bgPage is None and vazio.headerBg is None
+    tema = ProfileFrontendTheme(bgPage="#0E1117", headerBg="#ffffff")
+    assert (tema.bgPage, tema.headerBg) == ("#0E1117", "#ffffff")
+    assert tema.light.bgPage is None and tema.dark.headerBg is None     # nunca copiados para os modos
+    base = Path(exposure.__file__).parent / "ui_text"
+    for key in ("bgPage", "headerBg"):
+        for bad in ("#fff", "0E1117", "red", "#000000;}"):
+            with pytest.raises(ValidationError):
+                ProfileFrontendTheme(**{key: bad})
+        path = f"frontend.branding.theme.{key}"
+        assert exposure.exposure_of(path) == exposure.CLIENT_READ and not exposure.is_client_writable(path)
+        for loc in ("pt-PT", "en-GB"):
+            campos = json.loads((base / f"{loc}.json").read_text(encoding="utf-8"))["fields"]
+            assert campos[path]["label"] == campos[f"frontend.branding.theme.light.{key}"]["label"]
+            assert campos[path]["help"]
+
+
 def test_exposicao_e_textos():
     assert exposure.exposure_of("frontend.branding.showPoweredBy") == exposure.INTERNAL
     # O cliente edita o acabamento; as cores de pormenor (destaque por modo

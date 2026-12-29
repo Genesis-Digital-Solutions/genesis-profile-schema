@@ -1417,6 +1417,10 @@
       "help": "Tema completo: a barra lateral aplica-se a ambos os modos; os sub-temas claro e escuro tratam o resto.",
       "note": "Cores dos elementos da UI. As cores da sidebar aplicam-se a ambos os modos (light/dark) por defeito; light/dark podem override."
     },
+    "frontend.branding.theme.bgPage": {
+      "label": "Fundo da conversa",
+      "help": "Fundo geral atrás das mensagens, da fila e da conversa partilhada. Vale para os dois modos, quando o modo não tem cor própria."
+    },
     "frontend.branding.theme.bgSidebar": {
       "label": "Fundo do menu do utilizador",
       "help": "Só o menu que abre ao clicar no avatar, com a barra recolhida. Não é o fundo da lista de conversas. Vale para os dois modos.",
@@ -1554,6 +1558,10 @@
     "frontend.branding.theme.dark.welcomeCardBg": {
       "label": "Cartões de boas-vindas",
       "help": "As sugestões do ecrã inicial. Vazio usa o fundo dos cartões."
+    },
+    "frontend.branding.theme.headerBg": {
+      "label": "Fundo do cabeçalho",
+      "help": "A barra do topo, com o logótipo. Vale para os dois modos, quando o modo não tem cor própria. Vazio usa o fundo da conversa."
     },
     "frontend.branding.theme.light": {
       "label": "Modo claro",

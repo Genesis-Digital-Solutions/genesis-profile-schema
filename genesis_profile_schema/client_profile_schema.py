@@ -1794,9 +1794,13 @@ class ProfileFrontendThemeMode(BaseModel):
 
 
 class ProfileFrontendTheme(BaseModel):
-    """Tema completo: sidebar (aplica a ambos os modos) + light + dark."""
+    """Tema completo: sidebar, fundo e cabeçalho (aplicam a ambos os modos) + light + dark."""
     model_config = ConfigDict(extra="allow")
 
+    # Valem para os dois modos quando o modo não tem valor (v0.1.245): o fecore já os lia (`theme-accent.ts`,
+    # `accentTokensByMode`), mas sem declaração o GAIBO não os podia mostrar.
+    bgPage: Optional[str] = Field(default=None, pattern=_HEX_COLOR_REGEX)
+    headerBg: Optional[str] = Field(default=None, pattern=_HEX_COLOR_REGEX)
     bgSidebar: Optional[str] = Field(default=None, pattern=_HEX_COLOR_REGEX)
     bgSidebarSubtle: Optional[str] = Field(default=None, pattern=_HEX_COLOR_REGEX)
     textSidebarPrimary: Optional[str] = Field(default=None, pattern=_HEX_COLOR_REGEX)
