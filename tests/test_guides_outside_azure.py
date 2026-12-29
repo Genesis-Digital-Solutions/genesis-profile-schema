@@ -44,8 +44,8 @@ def test_a_step_with_an_azure_button_says_so(lang):
 def test_what_to_do_without_the_buttons(lang, add, client, box):
     for module, key in (("erp", "adapter"), ("mcp", "server"), ("tabular", "connection")):
         assert add in _text(module, key, lang), (module, key)
-    # O core lê `<cliente>-secrets`. O `genesis.env` alimenta outro Secret, de onde o agente on-prem só copia as chaves da
-    # instalação: indicá-lo para a chave de um servidor MCP deixava-o sem credencial, sem erro.
+    # O core lê `<cliente>-secrets`. O `genesis.env` alimenta outro Secret, de onde um agente on-prem anterior ao 0.38.0 só
+    # copia as chaves da instalação: indicá-lo para a chave de um servidor MCP deixava-o sem credencial, sem erro.
     auth = _text("mcp", "auth", lang)
     assert f"{client}-secrets" in auth and box in auth and "genesis.env" not in auth
     assert "TABULAR-S3-KEY-ID" in _text("tabular", "indexing", lang)
