@@ -19,10 +19,6 @@ def _active(profile: Any) -> List[Mapping[str, Any]]:
     return [s for s in servers_of(profile) if s.get("enabled") is not False]
 
 
-def _is_tabular(server: Mapping[str, Any]) -> bool:
-    return mapping(server.get("erp")).get("kind") == "tabular"
-
-
 def _address(url: Any) -> str:
     """`https` · `http` a um nome sem domínio (o core só o aceita ao servidor do pacote light dentro do cluster) · "" o resto."""
     try:
@@ -32,6 +28,16 @@ def _address(url: Any) -> str:
         return ""
     scheme = parts.scheme.lower()
     return scheme if host and (scheme == "https" or (scheme == "http" and "." not in host)) else ""
+
+
+def _is_chart_tabular(server: Mapping[str, Any]) -> bool:
+    """O servidor tabular que o chart do pacote light instala (`http://<cliente>-mcp-tabular/mcp`), sem bloco `erp`."""
+    url = text(server.get("url"))
+    return _address(url) == "http" and (urlsplit(url).hostname or "").endswith("-mcp-tabular")
+
+
+def _is_tabular(server: Mapping[str, Any]) -> bool:
+    return mapping(server.get("erp")).get("kind") == "tabular" or _is_chart_tabular(server)
 
 
 def _path(raw: str) -> str:
@@ -116,13 +122,23 @@ def tabular_in_use(ctx: Ctx) -> Outcome:
     return done() if any(_is_tabular(s) for s in servers_of(ctx.profile)) else todo()
 
 
+def tabular_on_chart(ctx: Ctx) -> bool:
+    """Um cliente fora do Azure: os datasets ligam-se nos valores do chart, sem indexação, curadoria nem catálogo a republicar."""
+    return any(_is_chart_tabular(s) for s in servers_of(ctx.profile))
+
+
 def tabular_connection(ctx: Ctx) -> Outcome:
-    """A indexação só escreve no perfil quando há exatamente UM servidor tabular."""
-    tab = [s for s in servers_of(ctx.profile) if _is_tabular(s)]
-    if len(tab) != 1:
+    """A indexação só escreve no perfil quando há exatamente UM servidor tabular. Os datasets do servidor do chart vivem nos
+    valores do chart, que o perfil não mostra: por confirmar, nunca em falta. Com ele, um do Azure que tenha sobrado não conta."""
+    servers = servers_of(ctx.profile)
+    chart = [s for s in servers if _is_chart_tabular(s)]
+    tab = chart or [s for s in servers if _is_tabular(s)]
+    if not chart and len(tab) != 1:
         return todo("mcp.servers.erp", code="several_servers" if tab else None)
-    if dig(ctx.profile, "mcp.enabled") is not True or tab[0].get("enabled") is False:
+    if dig(ctx.profile, "mcp.enabled") is not True or all(s.get("enabled") is False for s in tab):
         return todo("mcp.enabled" if dig(ctx.profile, "mcp.enabled") is not True else "mcp.servers.enabled")
+    if chart:
+        return unknown("internal_address")
     return done() if mapping(mapping(tab[0].get("erp")).get("datasets")) else todo("mcp.servers.erp", code="no_datasets")
 
 

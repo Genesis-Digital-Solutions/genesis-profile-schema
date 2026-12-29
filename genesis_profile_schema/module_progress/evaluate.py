@@ -12,6 +12,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Set, Tuple
 from ..guide_done import GuideDone
 from . import cases as C
 from .checks import CHECKS
+from .checks.connections import tabular_on_chart
 from .links import BROKEN, OFF, link_state, lives_in_main, owner_of
 from .model import (DECIDE, DEFAULT, DONE, MAIN, MISSING_STATES, NOTE_FOLLOWS, NOTHING, STATES, TODO, UNKNOWN, Ctx, Front,
                     Outcome, as_row, unknown, worst)
@@ -38,6 +39,12 @@ _OUTSIDE = GuideDone(outside=True)
 #: O porquê quando quem lê fora do perfil diz que não está feito (`facts["módulo.passo"]` False).
 OUTSIDE_CODES = {"auth.publish": "site_not_published", "team.people": "no_people"}
 NOT_DONE_OUTSIDE = "not_done_outside"
+#: Módulos cujos passos de ecrã podem não existir neste cliente: aí não aparecem (`visible: false`) nem têm estado.
+_NO_SCREENS = {"tabular": tabular_on_chart}
+
+
+def _screen_missing(step: Mapping[str, Any], ctx: Ctx) -> bool:
+    return step.get("kind") == "screen" and ctx.module in _NO_SCREENS and _NO_SCREENS[ctx.module](ctx)
 
 
 def _apply(rule: GuideDone, ctx: Ctx, essential: bool) -> Outcome:
@@ -67,6 +74,8 @@ def step_outcome(step: Mapping[str, Any], ctx: Ctx) -> Outcome:
     try:
         rule = _rule(step.get("done"))
         if rule is None and step.get("kind") == "screen":
+            if _screen_missing(step, ctx):
+                return NOTHING
             rule = _OUTSIDE
         if rule is None:
             return NOTHING
@@ -211,7 +220,7 @@ def evaluate_module(module: str, profile: Any, *, front: Optional[Front] = None,
         # As Reuniões decidem os passos só pelo caso de uso.
         has = (lambda f: False) if module == "audio" else (lambda f: present_at(prof, f))
         outcomes = {s["key"]: step_outcome(s, ctx_of(s["key"])) for s in guide["steps"]}
-        shown = {s["key"] for s in guide["steps"] if _visible(s, has, cases)}
+        shown = {s["key"] for s in guide["steps"] if _visible(s, has, cases) and not _screen_missing(s, ctx_of(s["key"]))}
         return {**out, "in_use": _in_use(guide, ctx_of(""), None), "steps": _step_rows(guide, outcomes, shown),
                 "links": _links(guide, ctx_of(""))}
 

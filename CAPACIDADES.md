@@ -407,7 +407,9 @@ perfil nestas áreas; o bloco não secreto do SAP/Cosmos/tabular): `erp` (order 
 catálogo, manutenção do acervo, rever). Sem ligações (um caminho de ligação devolveria os valores do bloco `erp`).
 **Fora do Azure (v0.1.244, 29 Dez 2026):** os passos de `erp`, `mcp` e `tabular` que citam botões só do Azure dizem o que se faz sem eles
 (`tests/test_guides_outside_azure.py`). A chave de um servidor MCP vai no Secret `<cliente>-secrets`, o que o core lê: um agente on-prem anterior ao
-0.38.0 só copia do `genesis.env` as chaves da instalação (e as S3 do tabular), nunca uma `MCP-…`; do 0.38.0 em diante copia-a. O estado (`tabular_in_use`) ainda não reconhece o servidor tabular do chart, que não tem bloco `erp`.
+0.38.0 só copia do `genesis.env` as chaves da instalação (e as S3 do tabular), nunca uma `MCP-…`; do 0.38.0 em diante copia-a. O servidor tabular do chart não tem bloco `erp`: o estado
+reconhece-o pelo endereço (`_is_chart_tabular`) e a ligação fica por confirmar, porque os datasets estão nos valores do chart;
+os passos de ecrã do percurso (indexação, curadoria, republicação) não aparecem (`visible: false`), porque lá não existem (`evaluate._NO_SCREENS`).
 
 **O que conta como feito — `guide_done.py` + `module_progress/` (27 Dez 2026, v0.1.236):** a ÚNICA regra que diz se um
 passo está feito e se uma ligação está ligada; o editor e o agente do Studio leem daqui (um teste no Studio recusa uma
