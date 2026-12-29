@@ -77,8 +77,7 @@ def test_never_raises_on_garbage():
 
 
 def test_fleet_shapes_measured_on_25_nov_stay_valid():
-    # Medido a 25 Nov 2026 (find_clients_by_profile): só demogenweb001-dev (variants []) e genpolar-dev
-    # (variants ["_base"], multi-perfil desligado sem slugs) têm regras.
+    # As duas formas em uso: variants [] com frentes, e variants ["_base"] com o multi-perfil desligado e sem slugs.
     assert _problems(_profile([], {"enabled": True, "slugs": ["triagemcv", "verdocs", "atas", "concursos"],
                                    "disabledSlugs": []})) == []
     assert _problems(_profile(["_base"], {"enabled": False, "slugs": [], "disabledSlugs": []})) == []

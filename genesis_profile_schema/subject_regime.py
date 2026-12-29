@@ -10,10 +10,10 @@ O apagamento RGPD trata de forma diferente duas pessoas (decisão do Bruno, 2 De
     preferências, conversas); o REGISTO DE TRABALHO (quem fez, o quê, porquê, quem aprovou) fica
     pseudonimizado até ao prazo do rasto interno (art. 17.º, n.º 3, als. b) e e) do RGPD).
 
-A FORMA da identidade não decide (na Remax quem entra pelo widget são colaboradores; a Contera vai ser
-mista). Decide a FONTE, declarada pelo responsável no perfil:
+A FORMA da identidade não decide (num cliente, quem entra pelo widget são colaboradores; noutro há dos
+dois). Decide a FONTE, declarada pelo responsável no perfil:
   • `external` (por omissão) — a pessoa só é interna com prova própria: uma ficha na equipa;
-  • `internal` — toda a gente desta fonte é colaborador (ex.: o widget da intranet da Remax);
+  • `internal` — toda a gente desta fonte é colaborador (ex.: o widget de uma intranet);
   • `mixed`   — interno só com prova por pessoa no momento do evento: ficha na equipa, papel do diretório
     do cliente, ou email verificado de um domínio da equipa do emissor.
 

@@ -6,7 +6,6 @@ Nasce com a verificação liminar de pedidos urbanísticos (RJUE) de um municíp
 mas é genérico: um esquema de dossiê é um pedido com um tipo, uma checklist de
 documentos por tipo, uma matriz de procedimento (prazos, mecanismo de correção,
 consequência), consultas externas e um desfecho proposto que uma pessoa valida.
-Revisão do desenho: `codigo/docs/cmtv/REVISAO_plano_CMTV_19nov2026.md`.
 
 Duas camadas, de propósito:
   * o PACK — a lei nacional (matriz, itens da Portaria, receitas de consulta,

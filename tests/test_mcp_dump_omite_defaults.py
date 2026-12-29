@@ -1,7 +1,7 @@
 """`mcp.servers[]`: `chat`, `read_tools`, `trusted_data` e `chat_tools_off` só saem no dump quando NÃO
 são o default (v0.1.161, 8 Nov 2026) — o mesmo que o `MCPServerConfig` do core faz.
 
-Medido na Indaqua dev: uma aprovação do Studio gravou pelo `/admin/profile/save`
+Medido num cliente: uma aprovação do Studio gravou pelo `/admin/profile/save`
 (`to_blob_dict`) `"chat": true, "read_tools": [], "trusted_data": false` num servidor
 que não os tinha. Um core anterior a um destes campos (`extra="forbid"`) recusava a
 config MCP inteira numa promoção ou num rollback."""

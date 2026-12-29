@@ -1,4 +1,4 @@
-"""v0.1.133 (Quadrantis 27 Out 2026): fundo «em subscrição», fonte oficial das
+"""v0.1.133 (28 Out 2026): fundo «em subscrição», fonte oficial das
 paridades fixas e prazo dos nunca submetidos a contar do convite."""
 import pytest
 from pydantic import ValidationError

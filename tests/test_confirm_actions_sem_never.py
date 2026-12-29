@@ -1,4 +1,4 @@
-"""`mcp.confirm_actions` sem «never» (v0.1.137, relatório STEP, risco 4) nem
+"""`mcp.confirm_actions` sem «never» (v0.1.137, revisão externa, risco 4) nem
 «destructive_only» (v0.1.167, F-20, 13 Nov 2026): um perfil antigo com um deles
 lê-se como «all_writes» — nunca falha a validação, e nunca volta a sair no dump."""
 

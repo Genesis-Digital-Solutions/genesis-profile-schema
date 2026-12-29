@@ -978,7 +978,7 @@ EXPOSURE: Dict[str, str] = {
     "channels.outbound.contact.templates.approved_by": _W,
     "channels.outbound.contact.templates.approved_at": _W,
     "channels.outbound.contact.templates.client_ref": _W,
-    # channels.outbound.deliveries (v0.1.172, C2-mín fase 5): entregas a um GED (o mapeamento do Filedoc da CCDR).
+    # channels.outbound.deliveries (v0.1.172, C2-mín fase 5): entregas a um GED (o mapeamento do Filedoc).
     "channels.outbound.deliveries.id": _I,
     "channels.outbound.deliveries.enabled": _I,
     "channels.outbound.deliveries.label": _I,

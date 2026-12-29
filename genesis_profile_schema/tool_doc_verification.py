@@ -103,7 +103,7 @@ class DocVerificationDocumentTemplate(BaseModel):
 
 #: Regras de um esquema que o cliente mudou (F2 das regras configuráveis, 6 Nov 2026). O FEM tem 21; com folga.
 MAX_RULE_OVERRIDES = 200
-#: Os 90 municípios do FEM são a lista maior medida; com folga para outros avisos.
+#: Uma lista de municípios de um aviso chega aos 90; com folga.
 MAX_RULE_LIST_ITEMS = 1000
 MAX_RULE_TEXT = 200
 

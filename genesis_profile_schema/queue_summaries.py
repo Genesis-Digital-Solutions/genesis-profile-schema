@@ -33,7 +33,7 @@ ou do payload):
       "hideSourceColumns": [...],           # colunas da tabela de origem escondidas
       "editable": [...],                    # só colunas de groupBy/carry
       "columnLabels": {"toneladas": "Toneladas" | {"pt": …}},
-      "valueLabels": {"codigo_transporte": {"920306": "920306 Granel"}}
+      "valueLabels": {"codigo_transporte": {"T1": "T1 Granel"}}
     }
 Forma de um total:
     {

@@ -1,7 +1,6 @@
 # Análise estática de segurança do Python — Bandit (7 Dez 2026).
 #
-# Porquê: a resposta à MEO (Sovereign AI) e o due diligence perguntam por SAST, e não havia nenhum. É a camada de
-# custo zero antes do pentest externo (que nunca se fez): não o substitui e não se chama pentest a isto.
+# Porquê: análise de código em cada alteração. Não substitui um teste de intrusão, nem se chama isso a isto.
 #
 # Corre na imagem base do genai-core (este pacote entra nas imagens do core e do Studio; o Bandit delas não varre o site-packages), com o Bandit e as
 # dependências presos com hashes (`.github/sast/requirements-sast.lock`; Apache-2.0/MIT/BSD). Gravidade média ou alta

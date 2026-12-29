@@ -11,15 +11,15 @@ NOW = datetime(2026, 10, 13, 22, 0, tzinfo=timezone.utc)
 
 
 def _req(**over):
-    base = {"invite_id": "inv-abcdefgh12", "client_id": "remax-v2-prod", "requested_at": NOW.isoformat(),
-            "requested_by_ref": "u-123", "email": "Ana.Silva@Remax.PT", "display_name": "Ana  Silva"}
+    base = {"invite_id": "inv-abcdefgh12", "client_id": "cliente-exemplo-prod", "requested_at": NOW.isoformat(),
+            "requested_by_ref": "u-123", "email": "Ana.Silva@Exemplo.PT", "display_name": "Ana  Silva"}
     base.update(over)
     return base
 
 
 def test_pedido_valido_normaliza_email_e_nome():
     r = gi.InviteRequest.model_validate(_req())
-    assert r.email == "ana.silva@remax.pt" and r.display_name == "Ana Silva" and r.schema_version == 1
+    assert r.email == "ana.silva@exemplo.pt" and r.display_name == "Ana Silva" and r.schema_version == 1
 
 
 @pytest.mark.parametrize("email", ["sem-arroba", "a@b", "a b@x.pt", "a@x..pt", "<a>@x.pt", "a@-x.pt",

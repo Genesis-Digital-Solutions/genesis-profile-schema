@@ -3,7 +3,7 @@ deletion_trail.py — registo de que um COLABORADOR apagou conversas no assisten
 
 PORQUÊ
 ──────
-Na sodarca-dev uma conversa foi apagada e ninguém conseguiu saber quem foi: o único rasto era uma linha de consola
+Num cliente, uma conversa foi apagada e ninguém conseguiu saber quem foi: o único rasto era uma linha de consola
 com um fragmento do id. Parecer `juridico/pareceres/2026-12-03-registo-apagamento-conversas-colaboradores.md`
 (D1–D8) e decisões do Bruno de 3 Dez 2026, que mandam sobre o parecer:
   1. LIGADO POR OMISSÃO (o parecer recomendava desligado). `compliance.deletion_trail.enabled` vem `true`; o cliente

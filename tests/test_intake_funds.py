@@ -1,4 +1,4 @@
-"""Lista de fundos por questionário (próximo bump; Quadrantis 21 Out 2026)."""
+"""Lista de fundos por questionário (v0.1.130)."""
 import copy
 
 import pytest

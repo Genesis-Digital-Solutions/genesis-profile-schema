@@ -4,7 +4,7 @@ Dez 2026; genesis-handoffs PR #21).
 
 PORQUÊ
 ──────
-Caderno, Anexo Técnico 1.2 b): a prioridade segue «regras aprovadas pelo Município»; 3 f): sem atributos sensíveis.
+A prioridade segue regras que o cliente aprova, sem atributos sensíveis.
 O core já tem o motor (`core/platform/inbound/priority_rules.py`, `parse_rules` + `decide_priority`); faltava o
 sítio do perfil onde as regras se escrevem. Por frente, ao lado do `request_catalog` (os assuntos são por frente; a
 variante «Separada» não herda).

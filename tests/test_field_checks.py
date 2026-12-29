@@ -32,10 +32,10 @@ VALIDAS = [
     "https://intranet",                   # host de rotulo unico COM esquema
     "https://portal_interno.cliente.pt",  # underscore no host
     "https://192.168.1.10:8080",
-    # Apps moveis hibridas (4 Nov 2026, app do MaxWork no iOS).
-    "capacitor://app.maxwork.pt",
-    "capacitor://realestate-dev-v2-backoffice.azurewebsites.net",
-    "capacitor://app.maxwork.pt:8100",
+    # Apps moveis hibridas (4 Nov 2026, iOS).
+    "capacitor://app.exemplo.pt",
+    "capacitor://exemplo-backoffice.azurewebsites.net",
+    "capacitor://app.exemplo.pt:8100",
     "localhost",                          # um SITE em localhost (dev) continua a passar
     "http://localhost:5000",
 ]
@@ -60,13 +60,13 @@ INVALIDAS = [
     "intranet",
     "https://evil.com/a;b",               # caminho nao serve de veiculo
     # Esquemas de app: so os da allowlist, sem caminho nem wildcard.
-    "capacitor://*.maxwork.pt",
-    "capacitor://app.maxwork.pt/embed",
+    "capacitor://*.exemplo.pt",
+    "capacitor://app.exemplo.pt/embed",
     "capacitor:",
     "capacitor://",
-    "file://app.maxwork.pt",
-    "cordova://app.maxwork.pt",
-    "capacitor://app.maxwork.pt\n",      # o `$` deixava passar a quebra final
+    "file://app.exemplo.pt",
+    "cordova://app.exemplo.pt",
+    "capacitor://app.exemplo.pt\n",      # o `$` deixava passar a quebra final
     "https://www.cliente.pt\n",
     # A origem por omissão de TODAS as apps Capacitor/Ionic (13 Nov 2026; até aí só um aviso).
     "capacitor://localhost",
@@ -78,7 +78,7 @@ INVALIDAS = [
     # Dígitos não ASCII numa porta (o `\d` do Python casa-os; 13 Nov 2026).
     "https://cliente.pt:٨٠",
     "https://cliente.pt:８０",
-    "capacitor://app.maxwork.pt:８１００",
+    "capacitor://app.exemplo.pt:８１００",
     "localhost:٤٢٠٠",
     "cliente.pt:٤٤٣",
 ]
@@ -128,17 +128,17 @@ def test_lista_vazia_ou_lixo_nao_rebenta():
 
 
 def test_origem_de_app_e_reconhecida_a_parte():
-    assert fc.is_app_origin("capacitor://app.maxwork.pt")
+    assert fc.is_app_origin("capacitor://app.exemplo.pt")
     assert not fc.is_app_origin("ionic://localhost")       # recusada (13 Nov 2026)
     assert fc.is_app_origin("ionic://app.cliente.pt")
-    assert not fc.is_app_origin("https://app.maxwork.pt")
-    assert not fc.is_app_origin("capacitor://*.maxwork.pt")
+    assert not fc.is_app_origin("https://app.exemplo.pt")
+    assert not fc.is_app_origin("capacitor://*.exemplo.pt")
     assert not fc.is_app_origin(None)
 
 
 def test_origem_de_app_perde_a_barra_final():
-    aceites, recusados = fc.sanitise_csp_sources(["capacitor://app.maxwork.pt/"])
-    assert aceites == ["capacitor://app.maxwork.pt"] and recusados == []
+    aceites, recusados = fc.sanitise_csp_sources(["capacitor://app.exemplo.pt/"])
+    assert aceites == ["capacitor://app.exemplo.pt"] and recusados == []
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -269,7 +269,7 @@ def test_canario_caminho_so_com_a_allowlist(token):
     "https://cliente.pt/embed/widget",
     "https://cliente.pt/a%20b",                     # outras codificações continuam
     "https://cliente.pt/~user/a_b.c-d",
-    "https://www.dgaep.gov.pt/vitor",               # da frota (27 Nov 2026)
+    "https://www.exemplo.gov.pt/vitor",               # da frota (27 Nov 2026)
 ])
 def test_caminhos_legitimos_continuam_a_passar(token):
     assert fc.is_valid_csp_source(token), token

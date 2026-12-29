@@ -11,7 +11,7 @@ Por isso estas funções nunca levantam nem rejeitam sozinhas. Devolvem o que é
 seguro e o que não é, e quem chama decide:
   - o Studio, ao ESCREVER o cabeçalho, descarta o que não passa e regista;
   - o backoffice (GAIBO) recusa no save o `widget.allowed_origins` que não
-    passa; o editor do Studio ainda não verifica ao gravar (F-S187);
+    passa;
   - o core continua a carregar tudo, como sempre carregou.
 
 ─────────────────────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ _NO_SCHEME = re.compile(rf"^{_DOTTED}{_PORT}{_PATH}$")
 # `localhost:4200` não tem ponto e é legítimo em dev, mesmo sem esquema.
 _LOCAL = re.compile(rf"^(?:https?://)?localhost{_PORT}{_PATH}$")
 
-# Origem de uma app móvel híbrida (4 Nov 2026, app do MaxWork da Remax): a
+# Origem de uma app móvel híbrida (4 Nov 2026): a
 # WebView do Capacitor no iOS serve as páginas em `capacitor://<host>` (e a do
 # Ionic antigo em `ionic://<host>`). Esquema obrigatório e da allowlist, sem
 # caminho nem wildcard — só serve para o `frame-ancestors` deixar a app embeber

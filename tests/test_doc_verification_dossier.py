@@ -7,7 +7,7 @@ O que protege:
     escalamentos) — um código fora deles é recusado;
   * o overlay do município vive em `rules["<esquema>"].dossier` e valida no
     perfil inteiro;
-  * as regras já gravadas (o FEM da CCDR) saem do dump EXATAMENTE como antes:
+  * as regras já gravadas saem do dump EXATAMENTE como antes:
     sem `dossier`, nem `null` — um core com o pin anterior recusava o perfil;
   * as recusas que são segurança ou integridade: item sem norma, condição sobre
     factos que não são do dossiê, limiares que atrasam o aviso, «escalar» como
@@ -96,7 +96,7 @@ def test_overlay_completo_valida_no_perfil_inteiro():
 
 
 def test_regras_sem_dossier_saem_do_dump_como_antes():
-    """As regras do FEM (CCDR) gravadas antes da v0.1.175 dão o MESMO dump: nem `dossier`, nem `null`."""
+    """As regras gravadas antes da v0.1.175 dão o MESMO dump: nem `dossier`, nem `null`."""
     fem = {"overrides": {"fem.foto.local": {"params": {"max_km": 2.5}}}, "added": []}
     m = DocVerificationSchemeRules.model_validate(fem)
     assert "dossier" not in m.model_dump() and "dossier" not in m.model_dump(mode="json")

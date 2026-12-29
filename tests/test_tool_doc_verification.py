@@ -189,8 +189,8 @@ def _rules(rules):
 
 def test_regras_validas_e_vazio_por_omissao():
     ok = {"fem": {"overrides": {
-        "fem.territorio": {"params": {"values": ["Leiria", "Pombal"]}, "source": "Despacho X, n.º 2"},
-        "fem.janela_evento": {"params": {"from": "2026-01-27", "to": "2026-03-15"}},
+        "fem.territorio": {"params": {"values": ["Município A", "Município B"]}, "source": "Despacho X, n.º 2"},
+        "fem.janela_evento": {"params": {"from": "2026-02-01", "to": "2026-03-15"}},
         "fem.foto.local": {"params": {"max_km": 2.5}, "severity": "critical"},
         "fem.foto.repetida": {"enabled": False, "params": {"max_hamming": 4}},
     }}}
@@ -238,7 +238,7 @@ def test_regras_acrescentadas_validas_e_lista_por_omissao():
     ok = {"fem": {"overrides": {}, "added": [_added(), _added(id="c.foto_ate", layer="photo",
                                                                 check="photo_date_window", table=None,
                                                                 doc_types=["Fotografias"],
-                                                                params={"not_before": "2026-01-27"},
+                                                                params={"not_before": "2026-02-01"},
                                                                 severity="critical", enabled=False)]}}
     _rules(ok)
     m = DocVerificationSchemeRules.model_validate({"overrides": {}})

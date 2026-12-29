@@ -11,7 +11,7 @@ SRC = gi.source_file_for("j-abcdefgh", "A RE_MAX.pdf")
 
 
 def _notice(**kw):
-    base = dict(notice_id="gr-abcdefgh12", client_id="remax-v2-dev", environment="dev",
+    base = dict(notice_id="gr-abcdefgh12", client_id="cliente-exemplo-dev", environment="dev",
                 source_file=SRC, origin_ref="run-abcdefgh", removed_chunks=4, original_removed=True,
                 removed_at=datetime(2026, 10, 31, 1, 0, tzinfo=timezone.utc))
     base.update(kw)

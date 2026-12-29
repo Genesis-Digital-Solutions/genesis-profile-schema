@@ -140,7 +140,7 @@ def test_destinatario_do_registo_sem_grupo():
         d["record"]["to"] = to
         _bad(d)
     d = _delivery()
-    d["record"]["to"] = {"email": "ana.ferreira@ccdr.example.test"}
+    d["record"]["to"] = {"email": "ana.ferreira@cliente.example.test"}
     _ok(d)
 
 

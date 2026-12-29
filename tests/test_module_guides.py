@@ -237,7 +237,7 @@ def test_ingestao_ligacoes_dos_dois_lados():
 def test_forma_da_fonte_ida_e_volta_sem_perder_nada():
     from genesis_profile_schema.ingest_source import IngestSource
     src = {"id": "enc", "mailbox": "a@b.pt", "queue": "encomendas", "transport": "imap", "imap": {"folder": "INBOX"},
-           "accept": {"rules": [{"in": ["subject"], "contains": ["Omya"]}], "ocr": False},
+           "accept": {"rules": [{"in": ["subject"], "contains": ["Exemplo"]}], "ocr": False},
            "extraction": {"schema": {"header": [{"key": "cliente", "hint": "h"}]}, "numbers_rule": "verbatim",
                           "reconcile": {"qty": "q"}, "attachments": {"ocr": "auto", "vision_dpi": 200}},
            "reply": {"enabled": True, "channel": "graph", "agent": {"enabled": True, "mode": "draft"}},

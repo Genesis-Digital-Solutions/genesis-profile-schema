@@ -9,8 +9,8 @@ O PRODUTOR do contrato é o genai-core:
     quantidade na coluna `target` de cada linha (o Guardar grava-a), lendo os
     números como o `price_number` do genesis-mcp lê na gravação.
 
-PORQUE (Salmon, 25 Nov 2026): o preço de cada linha vem do ERP (PR00 do SAP,
-ex.: 98,93 EUR por «1000 KG») e o operador pode mudá-lo; o valor da linha tem
+PORQUE (25 Nov 2026): o preço de cada linha vem do ERP (PR00 do SAP,
+ex.: 100,00 EUR por «1000 KG») e o operador pode mudá-lo; o valor da linha tem
 de acompanhar a mudança no ecrã. Genérico: qualquer fila com linhas de preço.
 
 O core larga uma entrada partida em silêncio (só aviso no log) e a fila

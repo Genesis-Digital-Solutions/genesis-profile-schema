@@ -267,7 +267,7 @@ class ProfileToolSearchWebConfig(BaseModel):
     allowed_domains: List[str] = Field(default_factory=list)
     # v0.1.136 (29 Out 2026) — tecto de chamadas `search_web` por resposta
     # (core `tools/web_search/turn_limit.py`). Antes só o orçamento global de
-    # tools (20) travava: medido na DGAEP v2, 7 chamadas / 26 pesquisas / 86 s
+    # tools (20) travava: medido num cliente, 7 chamadas / 26 pesquisas / 86 s
     # num turno. Ao atingir o tecto a tool sai do schema e o modelo é mandado
     # responder com o que tem (nunca corte em silêncio).
     max_calls_per_turn: int = Field(default=2, ge=1)
@@ -316,7 +316,7 @@ class ProfileLegalExtractFieldSpec(BaseModel):
 class ProfileToolLegalExtractConfig(BaseModel):
     """tools.config.extract_legal_terms — motor de extração documental com
     schema por perfil (épico BOQ+Legal, Jul 2026). Cada campo é extraído com
-    saída {value, reference} (referência de página/cláusula — padrão ADIC).
+    saída {value, reference} (referência de página/cláusula).
 
     `schema` aceita, por campo, o objeto {label, hint} OU a forma abreviada
     string (só o hint) — normalizada pelo genai-core. Vazio = schema default
@@ -953,7 +953,7 @@ class ProfileRetrieval(BaseModel):
     # Injeta no contexto de cada chunk as linhas Source:/Url:/Page:/Tier:/
     # Entity: (estilo legacy format_docs), ANTES do Content:. Alimenta as
     # custom_instructions do cliente que formatam o CAMINHO da fonte como
-    # link (ex.: Indaqua). False = contexto da frota intacto (comportamento
+    # link (num cliente). False = contexto da frota intacto (comportamento
     # histórico). Opt-in por cliente. Tier/Entity vêm do classify_source
     # (mesma lógica do source_priority).
     context_include_source_fields: bool = False               # KB_CONTEXT_SOURCE_FIELDS
@@ -982,7 +982,7 @@ class ProfileRetrieval(BaseModel):
     # abaixo disto, o bot recusa em vez de gerar sobre grounding fraco.
     # Formalizado a 19 Ago 2026 (v0.1.42) — antes vivia via extra="allow" e o
     # default era o hardcoded do core (1.5). 1.6 é decisão de produto (Bruno):
-    # a 1.5 o bot às vezes respondia o que não devia (caso real, remax-v2).
+    # a 1.5 o bot às vezes respondia o que não devia (caso real).
     # 0 = desativado; o core aplica clamp a [1.0, 3.0] para valores > 0.
     refuse_pregen_min_score: float = Field(default=1.6, ge=0.0, le=3.0)  # KB_REFUSE_PREGEN_MIN_SCORE
     # Teto da ZONA FRACA de grounding (par do refuse_pregen): entre o gate de
@@ -1519,7 +1519,7 @@ class ProfileMCPServer(BaseModel):
     # registry não o descobre nem o põe no chat e a voz não o anuncia;
     # triggers, gates e resolver chamam-no pelo invoker como sempre. Tipado em
     # v0.1.80 (pedido da revisão do PR #2 do core). Default True = o
-    # comportamento de sempre. As forks (Salmon, Demos) ainda não o declaram e
+    # comportamento de sempre. As forks ainda não o declaram e
     # são `extra="forbid"`: ficam por sincronizar com o base (decisão do
     # Bruno, 2 Out 2026).
     chat: bool = True
@@ -1557,8 +1557,8 @@ class ProfileMCPServer(BaseModel):
     # silêncio. Escrever este campo (Studio/GAIBO) SÓ depois de a frota ter o
     # core que o aceita.
     protocol_era: Literal["auto", "legacy", "modern"] = "auto"
-    # read_tools — leituras DECLARADAS PELA ORGANIZAÇÃO (v0.1.136, relatório
-    # STEP, risco 3, 29 Out 2026): nomes brutos das tools deste server (sem o
+    # read_tools — leituras DECLARADAS PELA ORGANIZAÇÃO (v0.1.136, revisão
+    # externa, risco 3, 29 Out 2026): nomes brutos das tools deste server (sem o
     # prefixo) que a Genesis confirma serem só-leitura. No genai-core o
     # fail-safe de nome passou a valer também em servers `trusted`; uma tool
     # desta lista fica isenta dele (ex.: `db_run_sql`, `erp_get_sales_order`).
@@ -1566,7 +1566,7 @@ class ProfileMCPServer(BaseModel):
     # ⚠️ ORDEM DE ROLLOUT (a do `protocol_era`): o `MCPServerConfig` do core é
     # `extra="forbid"` — escrever este campo SÓ depois de a frota ter o core
     # que o aceita, e nunca vazio (lista vazia = omitir a chave). As forks
-    # (Salmon, Demos) não o conhecem: não escrever nos perfis delas.
+    # não o conhecem: não escrever nos perfis delas.
     read_tools: List[str] = Field(default_factory=list, max_length=500)
     # signing — «Assinar os pedidos do agente» (v0.1.154, épico «Agente colega»,
     # I3, 4 Nov 2026): no genai-core cada POST a este servidor leva uma assinatura
@@ -1649,7 +1649,7 @@ class ProfileMCPServer(BaseModel):
         if isinstance(dados, dict) and not (self.signing and self.signing.enabled):
             dados.pop("signing", None)
         # O mesmo para os três campos com «ordem de rollout» que o `MCPServerConfig` do
-        # core já tira do dump dele (v0.1.161, 8 Nov 2026): MEDIDO na Indaqua dev — uma
+        # core já tira do dump dele (v0.1.161, 8 Nov 2026): MEDIDO num cliente — uma
         # gravação pelo `/admin/profile/save` (aprovação do Studio) escreveu
         # `"chat": true, "read_tools": [], "trusted_data": false` num servidor que não os
         # tinha. Mesmo comportamento hoje (são os defaults), mas um core anterior a
@@ -1683,7 +1683,7 @@ class ProfileMCP(BaseModel):
     # (_confirm_actions_policy). Só há um valor: "all_writes" = pede confirmação em
     # qualquer tool que não seja só-leitura (escritas e apagamentos, sempre).
     # Valores RETIRADOS, que um perfil antigo pode trazer e se leem "all_writes",
-    # nunca falham: "never" (v0.1.137, relatório STEP, risco 4, 29 Out 2026) e
+    # nunca falham: "never" (v0.1.137, revisão externa, risco 4, 29 Out 2026) e
     # "destructive_only" (v0.1.167, decisão do Bruno a 13 Nov 2026 com o F-20:
     # deixava correr sem confirmação as escritas não destrutivas; medido nesse
     # dia, nenhum perfil o usava).
@@ -1815,7 +1815,7 @@ class ProfileFrontendTheme(BaseModel):
 # Teto das imagens que viajam no /client-config público (20 Nov 2026):
 # logótipos, favicon e ícone da bolha do widget. Cada visitante descarrega o
 # /client-config em cada página (app e widget), por isso um data URI sem teto
-# pesa em todas as visitas — a DGAEP chegou a 605 KB por página, com um
+# pesa em todas as visitas — um cliente chegou a 605 KB por página, com um
 # logoLight de 427 298 caracteres. 220 000 caracteres ≈ 160 KB de imagem — o
 # máximo que o GAIBO já aceita no upload (160 KiB descodificados = 218 482
 # caracteres com o prefixo de um SVG), para nada que ele grave hoje dar 422. É a
@@ -1844,7 +1844,7 @@ class ProfileFrontendBranding(BaseModel):
     primaryTextColor: Optional[str] = Field(default=None, pattern=_HEX_COLOR_REGEX)
     # logos/favicon: URL https ou data URI (o Studio redimensiona e comprime a
     # imagem anexada). Teto em PUBLIC_IMAGE_MAX_CHARS (v0.1.175): na medição
-    # de 20 Nov 2026 só a DGAEP passava (logoLight 427 298) — recomprimida
+    # de 20 Nov 2026 só um perfil passava (logoLight 427 298) — recomprimida
     # pelo Studio antes de o pin subir; o seguinte da frota tinha 74 050.
     logoLight: str = Field("", max_length=PUBLIC_IMAGE_MAX_CHARS, pattern=PUBLIC_IMAGE_REF_PATTERN)
     logoDark: str = Field("", max_length=PUBLIC_IMAGE_MAX_CHARS, pattern=PUBLIC_IMAGE_REF_PATTERN)
@@ -1997,7 +1997,7 @@ class ProfileFrontendFeatures(BaseModel):
     reviewQueue: bool = False
     # Modo "só fila" (Jul 2026): esconde a navegação de volta ao chat na rota
     # /fila E redireciona o chat para /fila — para perfis de operadores que
-    # devem usar APENAS a fila de revisão (ex.: backoffice Salmon). Só faz
+    # devem usar APENAS a fila de revisão (ex.: um backoffice). Só faz
     # sentido com reviewQueue=true; o fecore ignora-a se a fila estiver off.
     # Flui para o frontend via /client-config como qualquer campo deste bloco.
     reviewQueueOnly: bool = False
@@ -2858,7 +2858,7 @@ class ProfileCompliance(BaseModel):
 # ═════════════════════════════════════════════════════════════════════════════
 # Atendimento / Casos (v0.1.32, Jul 2026) — voz, contactos, ingest e filas de
 # revisão genéricas. TODOS extra="allow" e opcionais: um perfil existente
-# (Salmon) valida sem alteração — o typing é um SUPERSET permissivo. As listas
+# valida sem alteração — o typing é um SUPERSET permissivo. As listas
 # da fila default a None (não []) DE PROPÓSITO: é assim que o caminho LEGADO
 # continua exato (spec_for_queue só ativa a máquina custom com states E actions
 # presentes; ausentes/None ⇒ máquina embutida intocada).
@@ -3106,9 +3106,7 @@ class ProfileVoice(BaseModel):
     # Aviso de IA no início da chamada (EU AI Act Art. 50). Formalizado
     # v0.1.43 (era fantasma; default do core é ligado).
     aiDisclosure: bool = True
-    # Respostas com a FONTE dita em voz alta (Dez 2026; caderno de encargos de
-    # um município, «cada resposta identifica a fonte; sem base suficiente,
-    # abster-se»). Ligado, a voz diz de que documento vem a informação e, sem
+    # Respostas com a FONTE dita em voz alta (Dez 2026). Ligado, a voz diz de que documento vem a informação e, sem
     # fonte, não responde: diz que não tem a informação e oferece registar o
     # pedido ou transferir; com o agente completo, diz os nomes das fontes que
     # ele devolve (precisa de `response.show_sources`; o travão contra conteúdo
@@ -3193,7 +3191,7 @@ class ProfileIngest(BaseModel):
     # Domínios do PRÓPRIO cliente (v0.1.157; core `ingest/customer_mapping.py`,
     # `internal_domains()`, lido do perfil BASE): um endereço destes (ou de um
     # subdomínio) nunca identifica o cliente de uma encomenda — é a casa a
-    # reencaminhar (4 Nov 2026: `encomendas@salmon.pt` foi ao ERP como email
+    # reencaminhar (4 Nov 2026: `encomendas@cliente.pt` foi ao ERP como email
     # do cliente). Normalizado como o core o lê: minúsculas, sem «@» à frente
     # nem «.» no fim. Ausente/null = nenhum (o comportamento de antes).
     internal_domains: Optional[List[str]] = Field(default=None, max_length=50)
@@ -3392,7 +3390,7 @@ class ProfileReviewQueueSla(BaseModel):
 
 class ProfileReviewQueue(BaseModel):
     """Uma fila de revisão human-in-the-loop, genérica e configurável. TUDO
-    opcional; as LISTAS default a None (não []) para o caminho legado (Salmon)
+    opcional; as LISTAS default a None (não []) para o caminho legado
     continuar exato. `onValidate`/`onIngest` e afins ficam em extra="allow"."""
     model_config = ConfigDict(extra="allow")
     label: str = ""

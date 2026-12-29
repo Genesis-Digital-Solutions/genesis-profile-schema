@@ -938,7 +938,7 @@ def test_fundo_e_compliance_por_omissao():
 def test_controlo_de_qualidade_d8():
     d = _definicao()
     m = IntakeDefinition.model_validate(d)
-    assert (m.review.quality.sample_rate, m.review.quality.sample_min) == (0.10, 5)     # caderno D8
+    assert (m.review.quality.sample_rate, m.review.quality.sample_min) == (0.10, 5)
     d["review"] = {"roles": {"view": ["C"], "quality": ["C"]}, "quality": {"sample_rate": 0.2, "sample_min": 3}}
     r = IntakeDefinition.model_validate(d).review
     assert r.roles["quality"] == ["C"] and r.quality.sample_rate == 0.2 and r.quality.sample_min == 3
@@ -1166,7 +1166,7 @@ def test_retencao_limites():
             IntakeRetention(**bad)
 
 
-# ── v0.1.94: aviso da leitura automática dos documentos (caderno C3) ─────────
+# ── v0.1.94: aviso da leitura automática dos documentos ─────────
 
 def test_aviso_dos_documentos_em_todas_as_linguas():
     d = _definicao()

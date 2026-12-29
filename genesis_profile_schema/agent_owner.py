@@ -5,7 +5,7 @@ PORQUÊ
 ──────
 O catálogo de agentes (uma ficha por frente: o que sabe fazer, que regras o limitam, que identidade tem, em que estado
 está) precisa de dizer QUEM responde por cada agente do lado do cliente — a pessoa a quem se pergunta «porque é que o
-agente fez isto?» e que decide desligá-lo. Pedido do RF05 do caderno ARTE 219/26 («responsáveis») e de qualquer cliente
+agente fez isto?» e que decide desligá-lo. Pede-o qualquer cliente
 regulado (supervisão humana do lado de quem usa o sistema). Não existia em lado nenhum do perfil.
 
 DECISÕES (Bruno, 17 Dez 2026)

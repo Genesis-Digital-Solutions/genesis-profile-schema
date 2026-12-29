@@ -33,7 +33,7 @@ REAIS = [
 ]
 
 RECUSADOS = [
-    "ana.silva@remax.pt",            # canário: um email
+    "ana.silva@exemplo.pt",            # canário: um email
     "Ana Silva",                     # canário: um nome
     "João",                          # acentos (texto livre)
     " ref-1", "ref-1 ", "ref-1\n",   # espaços e quebra de linha (fullmatch)
@@ -50,15 +50,15 @@ RECUSADOS = [
 def test_valores_reais_do_gaibo_passam(value):
     assert gi.is_valid_opaque_ref(value)
     req = gi.PublishRequest.model_validate({
-        "request_id": "pr-abcdefgh", "client_id": "remax-v2-dev", "requested_at": NOW,
+        "request_id": "pr-abcdefgh", "client_id": "cliente-exemplo-dev", "requested_at": NOW,
         "requested_by_ref": value,
         "items": [{"source_file": SRC, "action": "remove"}]})
     assert req.requested_by_ref == value
     doc = gi.RunDocument.model_validate({"source_file": SRC, "action": "indexed", "uploaded_by_ref": value})
     assert doc.uploaded_by_ref == value
     inv = gi.InviteRequest.model_validate({
-        "invite_id": "inv-abcdefgh12", "client_id": "remax-v2-dev", "requested_at": NOW,
-        "requested_by_ref": value, "email": "ana@remax.pt"})
+        "invite_id": "inv-abcdefgh12", "client_id": "cliente-exemplo-dev", "requested_at": NOW,
+        "requested_by_ref": value, "email": "ana@exemplo.pt"})
     assert inv.requested_by_ref == value
 
 
@@ -67,15 +67,15 @@ def test_email_nome_e_texto_livre_recusados_nos_tres_campos(value):
     assert not gi.is_valid_opaque_ref(value)
     with pytest.raises(ValidationError):
         gi.PublishRequest.model_validate({
-            "request_id": "pr-abcdefgh", "client_id": "remax-v2-dev", "requested_at": NOW,
+            "request_id": "pr-abcdefgh", "client_id": "cliente-exemplo-dev", "requested_at": NOW,
             "requested_by_ref": value,
             "items": [{"source_file": SRC, "action": "remove"}]})
     with pytest.raises(ValidationError):
         gi.RunDocument.model_validate({"source_file": SRC, "action": "indexed", "uploaded_by_ref": value})
     with pytest.raises(ValidationError):
         gi.InviteRequest.model_validate({
-            "invite_id": "inv-abcdefgh12", "client_id": "remax-v2-dev", "requested_at": NOW,
-            "requested_by_ref": value, "email": "ana@remax.pt"})
+            "invite_id": "inv-abcdefgh12", "client_id": "cliente-exemplo-dev", "requested_at": NOW,
+            "requested_by_ref": value, "email": "ana@exemplo.pt"})
 
 
 def test_uploaded_by_ref_continua_opcional():

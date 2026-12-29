@@ -444,7 +444,7 @@ class MethodologyApproval(BaseModel):
 
 
 class IntakeFxPolicy(BaseModel):
-    """Câmbio das avaliações (v0.1.83, épico Intake B8; caderno A8): taxas de
+    """Câmbio das avaliações (v0.1.83): taxas de
     referência do BCE do dia útil ANTERIOR à data de referência (a submissão),
     fotografadas no processo com a fonte. O BCE não publica todas as moedas
     (ex.: AED, SAR): essas só com `via_usd` — unidades da moeda por 1 USD
@@ -452,9 +452,7 @@ class IntakeFxPolicy(BaseModel):
     metodologia, obriga a subir a versão quando muda. Sem taxa, o montante
     fica POR DETERMINAR e o processo vai a uma pessoa — nunca se adivinha.
     Sem este bloco não há câmbio (o comportamento até à v0.1.82).
-    `via_usd_sources` (v0.1.133; Quadrantis 27 Out 2026: «devendo ficar sempre
-    registadas a taxa aplicada, a respetiva fonte oficial e a data de
-    referência»): a fonte oficial de cada paridade (ex.: «Banco Central do
+    `via_usd_sources` (v0.1.133): a fonte oficial de cada paridade (ex.: «Banco Central do
     Qatar — paridade fixa desde 2001»), que vai para a fotografia do processo
     com a taxa. Só moedas de `via_usd`."""
     model_config = _CLOSED
@@ -522,8 +520,8 @@ class IntakeAccessPolicy(BaseModel):
 
 
 class IntakePresentation(BaseModel):
-    """Como o percurso SE APRESENTA a quem responde (v0.1.81, 3 Out 2026; B5 —
-    maquetas da proposta). Só aparência: nada aqui muda respostas,
+    """Como o percurso SE APRESENTA a quem responde (v0.1.81,
+    3 Out 2026). Só aparência: nada aqui muda respostas,
     visibilidade nem avaliação, por isso fica fora do hash da metodologia
     (como `access`) — a fotografia de cada processo guarda-o na mesma.
     Vazio = o ecrã por omissão do produto."""
@@ -538,10 +536,10 @@ class IntakePresentation(BaseModel):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Textos aprovados do percurso (v0.1.84, 3 Out 2026; Anexo II da Quadrantis)
+# Textos aprovados do percurso (v0.1.84, 3 Out 2026)
 # ─────────────────────────────────────────────────────────────────────────────
 
-MAX_NOTICE = 12000           # a informação sobre dados pessoais do Anexo II tem ~4 500 por língua
+MAX_NOTICE = 12000           # uma informação sobre dados pessoais tem ~4 500 por língua
 I18nNotice = Annotated[Dict[str, str], AfterValidator(_i18n_checker(MAX_NOTICE, True))]
 
 
@@ -552,8 +550,7 @@ class IntakeNotice(BaseModel):
 
 
 class IntakeWarning(BaseModel):
-    """Advertência escrita de um resultado (v0.1.85; Anexos III/IV da
-    Quadrantis): emitida DEPOIS de validado esse resultado e entregue no
+    """Advertência escrita de um resultado (v0.1.85): emitida DEPOIS de validado esse resultado e entregue no
     percurso; quem respondeu confirma a receção escolhendo a Opção A (não
     prossegue) ou B (prossegue), num campo separado da mensagem."""
     model_config = _CLOSED
@@ -577,8 +574,8 @@ class IntakeTexts(BaseModel):
     intro: Optional[IntakeNotice] = None
     privacy: Optional[IntakeNotice] = None
     declaration: Optional[IntakeNotice] = None
-    # Aviso da leitura automática dos documentos carregados (v0.1.94; caderno
-    # C3 — aprovado pela Compliance do cliente): mostrado no passo «Os seus
+    # Aviso da leitura automática dos documentos carregados (v0.1.94;
+    # aprova-o o cliente): mostrado no passo «Os seus
     # documentos»; sem ele, o percurso mostra o texto do produto.
     documents_notice: Optional[IntakeNotice] = None
     incomplete_warning: I18nHelp = Field(default_factory=dict)
@@ -587,7 +584,7 @@ class IntakeTexts(BaseModel):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Comunicações (v0.1.85, 3 Out 2026; épico Intake B8 — caderno D7)
+# Comunicações (v0.1.85, 3 Out 2026)
 # ─────────────────────────────────────────────────────────────────────────────
 
 _EMAIL_RE = r"^[^@\s<>\"',;]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$"
@@ -807,8 +804,7 @@ class IntakeRetention(BaseModel):
     Processos nunca avaliados (cancelados, ou expirados sem submissão)
     apagam-se `unevaluated_days` depois. `years` vazio = nada se apaga
     sozinho (como até aqui). Só operação: fora do hash da metodologia.
-    `unsubmitted_from` (v0.1.133; Quadrantis 27 Out 2026: «30 dias a partir
-    da data de envio do convite»): de onde contam os dias de um processo
+    `unsubmitted_from` (v0.1.133): de onde contam os dias de um processo
     nunca submetido e não cancelado — `link_end` (o fim do link, como até
     aqui) ou `invite` (o envio do convite; nunca antes de o link expirar).
 
@@ -858,7 +854,7 @@ INTAKE_DOCUMENT_KINDS = ("questionnaire", "internal_sheet", "warning", "spreadsh
 _TEMPLATE_RE = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.(docx|xlsx)$"
 
 # ─── Folha de cálculo do cliente como molde (v0.1.92, épico Intake B13) ───────
-# Ex.: a matriz do Anexo V da Quadrantis. O core preenche as células de entrada,
+# Ex.: uma matriz de adequação. O core preenche as células de entrada,
 # a folha recalcula (LibreOffice) e o resultado da célula `result` entra na
 # execução em paralelo. Lista FECHADA de origens dos valores.
 INTAKE_SHEET_SOURCES = (
@@ -882,9 +878,9 @@ class IntakeSheetCell(BaseModel):
     (a ordem do mapa é a prioridade). `not_applicable`: o texto a escrever
     quando a pergunta não se aplica ao processo (ex.: «N/A»); uma pergunta que
     se aplica e ficou por responder deixa a célula vazia. `not_applicable_when`
-    restringe o «N/A» a uma condição (as macros da matriz da Quadrantis só o
+    restringe o «N/A» a uma condição (as macros de uma matriz real só o
     punham no ensino secundário — na habilitação «Outra» a área fica VAZIA e a
-    matriz dá «Informação insuficiente», caderno A7); sem ela, vale sempre que a
+    matriz dá «Informação insuficiente»); sem ela, vale sempre que a
     pergunta não se aplica."""
     model_config = _CLOSED
 
@@ -965,9 +961,8 @@ class IntakeDocumentTemplate(BaseModel):
         return self
 
 
-# ─── Fundos a escolher por processo (v0.1.130; Quadrantis 21 Out 2026) ──
-# «O campo OIC/Fund deverá ser dinâmico e corresponder à designação legal exata
-# do OIC objeto da subscrição em cada processo»: a definição tem a LISTA e quem
+# ─── Fundos a escolher por processo (v0.1.130) ──
+# Cada processo diz o fundo a que respeita, com a designação legal exata: a definição tem a LISTA e quem
 # cria o processo escolhe um (fica no processo; os documentos usam-no). Sem
 # lista, vale o `fund` único, como antes. Operação: fora da impressão da
 # metodologia (como `fund`).
@@ -987,8 +982,7 @@ class IntakeFund(BaseModel):
 
 
 class IntakeMetricTargets(BaseModel):
-    """Metas das métricas de sucesso (v0.1.133; Quadrantis 27 Out 2026: «sugerimos
-    as seguintes metas»): o ecrã das métricas mostra cada uma ao lado do valor
+    """Metas das métricas de sucesso (v0.1.133): o ecrã das métricas mostra cada uma ao lado do valor
     medido, cumprida ou não. Vazio = sem meta. Só operação: fora do hash da
     metodologia.
 
@@ -1023,7 +1017,7 @@ class IntakeDefinition(BaseModel):
     presentation: IntakePresentation = Field(default_factory=IntakePresentation)
     texts: IntakeTexts = Field(default_factory=IntakeTexts)
     communications: IntakeCommunications = Field(default_factory=IntakeCommunications)
-    # Fundo / OIC a que o questionário se aplica (v0.1.85; Anexos III/IV «OIC/Fund»).
+    # Fundo / OIC a que o questionário se aplica (v0.1.85).
     fund: I18nHelp = Field(default_factory=dict)
     # Lista de fundos a escolher em cada processo (v0.1.130); vazia = o `fund` acima.
     funds: List[IntakeFund] = Field(default_factory=list, max_length=MAX_FUNDS)

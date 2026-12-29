@@ -13,7 +13,7 @@ entra num turno que venha de dentro do workspace. Este bloco liga UMA coisa a ma
   login (nunca anónimos nem convidados); a autorização é a da VD a cada chamada (frente visível + `access` da frente
   do caso + papéis de leitura + visibilidade do caso). O índice da VD nunca se liga como base de conhecimento do chat.
 
-`False` por omissão: nenhum cliente muda sem alguém o ligar (a CCDR tem a VD numa Partilhada e não pode passar a ver
+`False` por omissão: nenhum cliente muda sem alguém o ligar (há quem tenha a VD numa Partilhada e não pode passar a ver
 casos no chat principal por acidente). Numa Partilhada o valor do principal herda-se, como o resto de `tools.config`.
 Mora em `_KNOWN_TOOL_CONFIG_MODELS` do `client_profile_schema` (guarda de forma; o blob guarda o dict que chegou).
 """

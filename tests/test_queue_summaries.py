@@ -1,6 +1,6 @@
 """v0.1.157 — `reviewQueues.<fila>.summaryTables`/`summaryTotals`, `actions[].to == "@same"`
-e `ingest.internal_domains`. O caso de referência é a forma REAL gravada no perfil
-`salmon-comercial-dev` (lida a 5 Nov 2026), que tem de continuar a passar."""
+e `ingest.internal_domains`. O caso de referência é a forma gravada num perfil
+em uso (lida a 5 Nov 2026), que tem de continuar a passar."""
 
 import copy
 import unittest
@@ -11,7 +11,7 @@ from genesis_profile_schema import ClientProfileSchema, exposure_of, i18n_field_
 from genesis_profile_schema.client_profile_schema import ProfileIngest, ProfileReviewQueue
 from genesis_profile_schema.queue_summaries import SAME_STATE
 
-SALMON_TABLE = {
+ORDERS_TABLE = {
     "carry": ["taxa_extra_pct"],
     "columnLabels": {"codigo_transporte": {"en": "Service", "pt": "Serviço"},
                      "preco_custo_extra": {"en": "Price/t", "pt": "Preço/t"},
@@ -30,9 +30,9 @@ SALMON_TABLE = {
     "source": "artigos",
     "sum": "toneladas",
     "sumWhenSingle": "total_toneladas",
-    "valueLabels": {"codigo_transporte": {"920306": "920306 Granel", "920307": "920307 Embalados"}},
+    "valueLabels": {"codigo_transporte": {"T1": "T1 Granel", "T2": "T2 Embalados"}},
 }
-SALMON_TOTAL = {
+ORDERS_TOTAL = {
     "add": [{"column": "valor", "label": {"en": "Materials", "pt": "Materiais"}, "source": "artigos"},
             {"label": {"en": "Transport", "pt": "Transporte"}, "summary": "transporte"}],
     "field": "valor_total",
@@ -41,17 +41,17 @@ SALMON_TOTAL = {
 
 
 def _queue(**kw):
-    node = {"summaryTables": [copy.deepcopy(SALMON_TABLE)], "summaryTotals": [copy.deepcopy(SALMON_TOTAL)]}
+    node = {"summaryTables": [copy.deepcopy(ORDERS_TABLE)], "summaryTotals": [copy.deepcopy(ORDERS_TOTAL)]}
     node.update(kw)
     return node
 
 
 class SummaryTablesTest(unittest.TestCase):
-    def test_forma_real_da_salmon_passa_e_volta_igual(self):
+    def test_forma_real_de_um_cliente_passa_e_volta_igual(self):
         q = ProfileReviewQueue.model_validate(_queue())
         out = q.model_dump(mode="json", exclude_none=True)
-        self.assertEqual(out["summaryTables"][0], SALMON_TABLE)
-        self.assertEqual(out["summaryTotals"][0]["add"], SALMON_TOTAL["add"])
+        self.assertEqual(out["summaryTables"][0], ORDERS_TABLE)
+        self.assertEqual(out["summaryTotals"][0]["add"], ORDERS_TOTAL["add"])
 
     def test_null_e_ausente_sao_nenhum(self):
         # Forma do blob gravado pelo core (to_blob_dict não omite nulos).
@@ -67,13 +67,13 @@ class SummaryTablesTest(unittest.TestCase):
 
     def test_obrigatorios(self):
         for k in ("key", "source", "groupBy", "sum"):
-            t = copy.deepcopy(SALMON_TABLE)
+            t = copy.deepcopy(ORDERS_TABLE)
             t.pop(k)
             with self.assertRaises(ValidationError, msg=k):
                 ProfileReviewQueue.model_validate(_queue(summaryTables=[t], summaryTotals=None))
 
     def test_chave_invalida_e_recusada(self):
-        t = copy.deepcopy(SALMON_TABLE)
+        t = copy.deepcopy(ORDERS_TABLE)
         t["groupBy"] = ["código transporte"]
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTables=[t], summaryTotals=None))
@@ -81,23 +81,23 @@ class SummaryTablesTest(unittest.TestCase):
     def test_keys_repetidas_e_limite(self):
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(
-                _queue(summaryTables=[SALMON_TABLE, SALMON_TABLE], summaryTotals=None))
+                _queue(summaryTables=[ORDERS_TABLE, ORDERS_TABLE], summaryTotals=None))
         many = []
         for i in range(6):
-            t = copy.deepcopy(SALMON_TABLE)
+            t = copy.deepcopy(ORDERS_TABLE)
             t["key"] = f"t{i}"
             many.append(t)
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTables=many, summaryTotals=None))
 
     def test_editable_so_groupby_ou_carry(self):
-        t = copy.deepcopy(SALMON_TABLE)
+        t = copy.deepcopy(ORDERS_TABLE)
         t["editable"] = ["toneladas"]
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTables=[t], summaryTotals=None))
 
     def test_rotulo_longo_e_recusado_nao_cortado(self):
-        t = copy.deepcopy(SALMON_TABLE)
+        t = copy.deepcopy(ORDERS_TABLE)
         t["label"] = "x" * 81
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTables=[t], summaryTotals=None))
@@ -109,7 +109,7 @@ class SummaryTotalsTest(unittest.TestCase):
             ProfileReviewQueue.model_validate(_queue(summaryTables=None))
 
     def test_parte_ambigua(self):
-        tot = copy.deepcopy(SALMON_TOTAL)
+        tot = copy.deepcopy(ORDERS_TOTAL)
         tot["add"] = [{"source": "artigos", "column": "valor", "summary": "transporte"}]
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTotals=[tot]))
@@ -118,7 +118,7 @@ class SummaryTotalsTest(unittest.TestCase):
             ProfileReviewQueue.model_validate(_queue(summaryTotals=[tot]))
 
     def test_after_ou_field(self):
-        tot = copy.deepcopy(SALMON_TOTAL)
+        tot = copy.deepcopy(ORDERS_TOTAL)
         tot.pop("field")
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTotals=[tot]))
@@ -126,13 +126,13 @@ class SummaryTotalsTest(unittest.TestCase):
         ProfileReviewQueue.model_validate(_queue(summaryTotals=[tot]))
 
     def test_field_interno_recusado(self):
-        tot = copy.deepcopy(SALMON_TOTAL)
+        tot = copy.deepcopy(ORDERS_TOTAL)
         tot["field"] = "_total"
         with self.assertRaises(ValidationError):
             ProfileReviewQueue.model_validate(_queue(summaryTotals=[tot]))
 
     def test_references(self):
-        tot = copy.deepcopy(SALMON_TOTAL)
+        tot = copy.deepcopy(ORDERS_TOTAL)
         tot["references"] = [{"field": "valor_total_cliente", "label": "Total no pedido"}]
         q = ProfileReviewQueue.model_validate(_queue(summaryTotals=[tot]))
         self.assertEqual(q.summaryTotals[0].references[0].field, "valor_total_cliente")
@@ -150,11 +150,11 @@ class SameStateTest(unittest.TestCase):
 
 class InternalDomainsTest(unittest.TestCase):
     def test_normaliza_como_o_core(self):
-        ing = ProfileIngest.model_validate({"internal_domains": ["@Salmon.PT.", "salmon.pt", " grupo.salmon.pt "]})
-        self.assertEqual(ing.internal_domains, ["salmon.pt", "grupo.salmon.pt"])
+        ing = ProfileIngest.model_validate({"internal_domains": ["@Cliente.PT.", "cliente.pt", " grupo.cliente.pt "]})
+        self.assertEqual(ing.internal_domains, ["cliente.pt", "grupo.cliente.pt"])
 
     def test_invalido_recusado(self):
-        for bad in (["salmon"], ["sal mon.pt"], "salmon.pt", ["https://salmon.pt"]):
+        for bad in (["cliente"], ["cli ente.pt"], "cliente.pt", ["https://cliente.pt"]):
             with self.assertRaises(ValidationError, msg=bad):
                 ProfileIngest.model_validate({"internal_domains": bad})
 
@@ -182,7 +182,7 @@ class FullProfileTest(unittest.TestCase):
     def test_perfil_completo(self):
         ClientProfileSchema.model_validate({
             "reviewQueues": {"encomendas_venda": _queue()},
-            "ingest": {"internal_domains": ["salmon.pt"], "sources": []}})
+            "ingest": {"internal_domains": ["cliente.pt"], "sources": []}})
 
 
 if __name__ == "__main__":

@@ -8,15 +8,15 @@ from genesis_profile_schema.queue_column_display import (
     DISPLAY_MAX_TABLES, LEAD_MAX_COLS, PLACEHOLDER_MAX_COLS, PLACEHOLDER_MAX_LANGS,
     PLACEHOLDER_MAX_TEXT)
 
-SALMON_PH = {"artigos": {"preco_unitario": "6,5", "preco_moeda": "EUR",
+ORDERS_PH = {"artigos": {"preco_unitario": "6,5", "preco_moeda": "EUR",
                          "preco_unidade": {"pt": "1000 KG", "en": "1000 KG"}}}
-SALMON_LEAD = {"artigos": ["material"]}
+ORDERS_LEAD = {"artigos": ["material"]}
 
 
-def test_formas_da_salmon_validas():
-    q = ProfileReviewQueue(columnPlaceholders=SALMON_PH, leadColumns=SALMON_LEAD)
-    assert q.columnPlaceholders == SALMON_PH
-    assert q.leadColumns == SALMON_LEAD
+def test_formas_de_um_cliente_validas():
+    q = ProfileReviewQueue(columnPlaceholders=ORDERS_PH, leadColumns=ORDERS_LEAD)
+    assert q.columnPlaceholders == ORDERS_PH
+    assert q.leadColumns == ORDERS_LEAD
 
 
 def test_ausente_e_null_sao_como_hoje():

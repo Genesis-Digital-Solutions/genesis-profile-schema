@@ -2,7 +2,7 @@
 `logoRail`, `favicon`) — o mesmo do ícone da bolha do widget.
 
 As quatro saem no /client-config público, que cada visitante descarrega em
-cada página (app e widget). A 20 Nov 2026 a DGAEP servia 605 KB por página,
+cada página (app e widget). A 20 Nov 2026 um cliente servia 605 KB por página,
 com um `logoLight` de 427 298 caracteres. O teto trava isso no save; o maior
 valor do resto da frota (74 050) passa com folga."""
 import json
@@ -53,7 +53,7 @@ def test_o_maximo_do_gaibo_passa():
 
 
 def test_valores_de_hoje_continuam_validos():
-    """Vazio, URL https e o maior data URI da frota fora da DGAEP (74 050)."""
+    """Vazio, URL https e o maior data URI do resto da frota (74 050)."""
     b = ProfileFrontendBranding(
         logoLight=_uri(74_050), logoDark="https://exemplo.blob.core.windows.net/branding/x/logo-dark.png",
         logoRail="", favicon=_uri(13_250),
@@ -74,7 +74,7 @@ def test_ajuda_diz_o_limite_nas_duas_linguas():
 BONS = (
     "",
     "https://stx.blob.core.windows.net/branding/x/logo-light.png",
-    "https://www.iefp.pt/image/company_logo?img_id=12309448&t=1779470011880",
+    "https://www.exemplo.pt/image/company_logo?img_id=12345678&t=1700000000000",
     "data:image/png;base64,iVBORw0KGgo=",
     "data:image/svg+xml;base64,PD94bWwg",
     "data:image/webp;base64,UklGR",

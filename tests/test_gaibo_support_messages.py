@@ -13,7 +13,7 @@ MID = "msg-" + "0123456789abcdef" * 2
 
 def _msg(**over):
     base = {"message_id": MID, "client_id": "genesis-ai-dev", "requested_at": NOW.isoformat(),
-            "sender": {"email": "Ana.Silva@Remax.PT", "display_name": "Ana  Silva", "kind": "member"},
+            "sender": {"email": "Ana.Silva@Exemplo.PT", "display_name": "Ana  Silva", "kind": "member"},
             "locale": "pt-PT", "subject": "  A pesquisa não encontra o regulamento  ",
             "description": "Linha 1\r\nLinha 2\n\tcom tab  "}
     base.update(over)
@@ -23,7 +23,7 @@ def _msg(**over):
 def test_mensagem_valida_normaliza():
     m = gi.SupportMessage.model_validate(_msg())
     assert m.schema_version == 1
-    assert m.sender.email == "ana.silva@remax.pt" and m.sender.display_name == "Ana Silva"
+    assert m.sender.email == "ana.silva@exemplo.pt" and m.sender.display_name == "Ana Silva"
     assert m.subject == "A pesquisa não encontra o regulamento"
     assert m.description == "Linha 1\nLinha 2\n\tcom tab"
 
@@ -109,7 +109,7 @@ def test_nomes_exportados_que_o_gaibo_usa():
         assert hasattr(gi, name), name
 
 
-# ── do PR #7 da equipa GAIBO (Giovanni, 2 Nov 2026) ─────────────────────────
+# ── do PR #7 da equipa GAIBO (2 Nov 2026) ─────────────────────────
 
 @pytest.mark.parametrize("cp", [0x202A, 0x202B, 0x202C, 0x202D, 0x202E, 0x2066, 0x2067, 0x2068, 0x2069])
 def test_descricao_recusa_inversao_bidirecional(cp):

@@ -32,7 +32,7 @@ def test_dominio_invalido_recusado(bad):
 def test_emissor_da_equipa_precisa_de_id():
     with pytest.raises(ValidationError, match="precisa de um id"):
         _p(id="", team_email_domains=["acme.pt"])
-    assert _p(id="", team_email_domains=[]).id == ""          # perfis antigos (Indaqua) continuam
+    assert _p(id="", team_email_domains=[]).id == ""          # perfis antigos continuam
 
 
 def test_apps_aceites_validadas():

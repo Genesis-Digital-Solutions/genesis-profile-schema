@@ -25,7 +25,7 @@ def test_tectos_com_piso_1(campo):
 
 
 def test_o_bloco_gravado_fica_byte_a_byte():
-    raw = {"mode": "native", "allowed_domains": ["dgaep.gov.pt"], "read_pages": True}
+    raw = {"mode": "native", "allowed_domains": ["exemplo.gov.pt"], "read_pages": True}
     t = ProfileTools(enabled=["search_web"], config={"search_web": dict(raw)})
     assert t.config["search_web"] == raw
 

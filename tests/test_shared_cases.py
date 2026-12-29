@@ -208,7 +208,7 @@ def test_os_casos_vao_no_pacote():
 
 
 def test_o_repositorio_e_publico_nenhum_identificador_real():
-    """Um GUID de um cliente (o tenant dele) esteve aqui e num repositório público. Os destes ficheiros são inventados: um novo entra na lista."""
+    """Os identificadores e os domínios destes ficheiros são inventados: um novo entra na lista."""
     made_up = re.compile(r"(?i)^(?:([0-9a-f])\1{7}-|0b1c2d3e-|11111111-|aaaaaaaa-|550e8400-e29b-41d4-a716-446655440000$)")
     root = ROOT.parents[1]
     files = [f for d in ("genesis_profile_schema", "tests") for f in (root / d).rglob("*") if f.suffix in (".py", ".json", ".md")]

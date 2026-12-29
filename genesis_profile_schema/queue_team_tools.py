@@ -1,6 +1,6 @@
 """
-genesis_profile_schema/queue_team_tools.py — o que a equipa pode fazer num pedido já criado, por fila (v0.1.239; handoff
-`schema/oaz/2026-12-27-a5-chaves-fila-comentarios-anexos-modelos`; contrato 514):
+genesis_profile_schema/queue_team_tools.py — o que a equipa pode fazer num pedido já criado, por fila (v0.1.239;
+contrato 514):
 
   • `comments`        — comentários internos entre colegas (com autor e hora; não se editam nem apagam);
   • `attachments.add` — juntar um ficheiro a um pedido que já existe;

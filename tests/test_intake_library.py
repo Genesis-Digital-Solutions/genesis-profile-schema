@@ -4,8 +4,7 @@ uma só fonte para o Studio e o GAIBO. Protege: todos os modelos carregam e
 validam como `IntakeDefinition`; são genéricos (nenhum cliente, «[entidade]»
 para trocar); os que têm regras trazem casos de teste; quem chama recebe
 cópias; o pacote instalado leva os JSON; e os modelos de investimento propõem
-a partir do documento de identificação e do CV como a proposta Quadrantis
-(§3.1/§3.2) — nunca nas declarações.
+a partir do documento de identificação e do CV — nunca nas declarações.
 """
 
 from __future__ import annotations
@@ -34,7 +33,6 @@ def test_todos_carregam_por_ordem():
 def test_genericos():
     raw = json.dumps(lib.list_templates(), ensure_ascii=False)
     assert "[entidade]" in raw
-    assert not re.search(r"quadrantis|indaqua|salmon|sodarca|genpolar", raw, re.I)
 
 
 def test_copias():
