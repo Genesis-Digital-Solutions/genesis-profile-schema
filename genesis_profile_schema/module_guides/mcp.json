@@ -7,8 +7,8 @@
     "en": "MCP"
   },
   "summary": {
-    "pt": "Os servidores MCP (Model Context Protocol) que dão ao assistente ferramentas dos sistemas do cliente (ERP, bases de dados, APIs): o interruptor geral, cada servidor com o endereço e a autenticação (segredos só pelo nome, com o valor no Key Vault), o que chega ao chat, o que conta como leitura e confiança, e o que cada variante usa.",
-    "en": "The MCP (Model Context Protocol) servers that give the assistant tools from the client's systems (ERP, databases, APIs): the master switch, each server with its address and authentication (secrets only by name, with the value in Key Vault), what reaches the chat, what counts as read-only and trusted, and what each variant uses."
+    "pt": "Os servidores MCP (Model Context Protocol) que dão ao assistente ferramentas dos sistemas do cliente (ERP, bases de dados, APIs): o interruptor geral, cada servidor com o endereço e a autenticação (segredos só pelo nome, com o valor no Key Vault), o que chega ao chat, o que conta como leitura e confiança, e o que cada variante usa. Fora do Azure (on-prem e Kubernetes) o valor fica no Secret da aplicação, dentro do cluster.",
+    "en": "The MCP (Model Context Protocol) servers that give the assistant tools from the client's systems (ERP, databases, APIs): the master switch, each server with its address and authentication (secrets only by name, with the value in Key Vault), what reaches the chat, what counts as read-only and trusted, and what each variant uses. Outside Azure (on-prem and Kubernetes) the value lives in the application Secret, inside the cluster."
   },
   "scope": "profile",
   "root": "mcp",
@@ -49,8 +49,8 @@
         "en": "Server"
       },
       "purpose": {
-        "pt": "O nome (identificador), o endereço (streamable-HTTP) e se está ativo. «Testar conectividade» liga-se ao servidor e mostra as ferramentas que ele declara e as que não chegam ao assistente.",
-        "en": "The name (identifier), the address (streamable-HTTP) and whether it is active. «Test connectivity» connects to the server and shows the tools it declares and those that do not reach the assistant."
+        "pt": "O nome (identificador), o endereço (streamable-HTTP) e se está ativo. «Testar conectividade» liga-se ao servidor e mostra as ferramentas que ele declara e as que não chegam ao assistente. Fora do Azure (on-prem e Kubernetes) os servidores acrescentam-se só com «+ Adicionar server»: não há «🔌 Ligar ERP» nem «➕ Adaptador MCP», que criam recursos do Azure. O endereço tem de ser público, salvo o do servidor tabular do chart. Num on-prem, «Testar conectividade» não funciona: ver as ferramentas ou o erro no cartão do servidor.",
+        "en": "The name (identifier), the address (streamable-HTTP) and whether it is active. «Test connectivity» connects to the server and shows the tools it declares and those that do not reach the assistant. Outside Azure (on-prem and Kubernetes) servers are added only with «+ Add server»: there is no «🔌 Connect ERP» or «➕ MCP adapter», which create Azure resources. The address must be public, except that of the chart's tabular server. On-prem, «Test connectivity» does not work: see the tools or the error on the server card."
       },
       "when": {
         "pt": "Nome e prefixo só com letras sem acentos, algarismos, _, . e - (até 50, sem espaços): fora disso o backend tira todas as ferramentas do servidor e o Studio recusa gravar. Endereço sempre https:// (exceto o servidor interno do on-prem e localhost em desenvolvimento). Prefixo vazio = o nome. Tempo limite de 5 a 300 s (30). Era do protocolo: Automático, salvo um servidor só-moderno conhecido.",
@@ -85,8 +85,8 @@
         "en": "Authentication"
       },
       "purpose": {
-        "pt": "Nenhuma, Bearer, OAuth 2.1 ou Cabeçalho próprio (ex.: X-API-Key). Os segredos NUNCA vão para o perfil: o valor guarda-se no Key Vault do cliente («🔐 Guardar secret no KV») e o servidor aponta-lhe só pelo nome (token_env, client_id_env, client_secret_env).",
-        "en": "None, Bearer, OAuth 2.1 or Own header (e.g. X-API-Key). Secrets NEVER go into the profile: the value is stored in the client's Key Vault («🔐 Save secret to KV») and the server points to it by name only (token_env, client_id_env, client_secret_env)."
+        "pt": "Nenhuma, Bearer, OAuth 2.1 ou Cabeçalho próprio (ex.: X-API-Key). Os segredos NUNCA vão para o perfil: o valor guarda-se no Key Vault do cliente («🔐 Guardar secret no KV») e o servidor aponta-lhe só pelo nome (token_env, client_id_env, client_secret_env). Fora do Azure esse botão não existe: escreve-se só o nome, com hífenes, MCP-<SERVIDOR>-<PARTE> (no servidor «erp», MCP-ERP-TOKEN; no tabular do chart, TABULAR_MCP_TOKEN), e a chave junta-se com esse nome ao Secret da aplicação no cluster (<cliente>-secrets), sem o substituir, nunca na caixa «Segredos do cluster» da ficha.",
+        "en": "None, Bearer, OAuth 2.1 or Own header (e.g. X-API-Key). Secrets NEVER go into the profile: the value is stored in the client's Key Vault («🔐 Save secret to KV») and the server points to it by name only (token_env, client_id_env, client_secret_env). Outside Azure that button does not exist: enter only the name, with hyphens, MCP-<SERVER>-<PART> (on server «erp», MCP-ERP-TOKEN; on the chart's tabular one, TABULAR_MCP_TOKEN), and add the key under that name to the application Secret in the cluster (<client>-secrets), without replacing it, never in the client page's «Cluster secrets» box."
       },
       "when": {
         "pt": "O backend só aceita nomes MCP-<SERVIDOR>-<PARTE> deste servidor (numa variante, MCP-<SERVIDOR>-<VARIANTE>-<PARTE>) ou o token do adaptador; outro nome deixa o servidor sem credencial. Um token ou client_secret escrito no perfil é recusado ao gravar. OAuth com o Client ID vazio: no «Ligar» o assistente regista-se sozinho no fornecedor (ex.: Atlassian, Notion, Linear). A conta partilhada liga-se com «Ligar» (link de uso único, 5 min).",
@@ -268,8 +268,8 @@
         "en": "Review and test"
       },
       "purpose": {
-        "pt": "No editor MCP: «Testar ligação» (ferramentas descobertas) e, nos OAuth, o estado Ligado; «Verificar tokens MCP» confere o Key Vault com os servidores. No Agent Tester, uma pergunta que use uma leitura e outra que proponha uma escrita: a escrita nunca corre no Tester (ensaio, «🧪 Ensaio»).",
-        "en": "In the MCP editor: «Test connection» (discovered tools) and, for OAuth, the Connected state; «Check MCP tokens» compares Key Vault with the servers. In the Agent Tester, a question that uses a read and another that proposes a write: the write never runs in the Tester (dry run, «🧪 Dry run»)."
+        "pt": "No editor MCP: «Testar ligação» (ferramentas descobertas) e, nos OAuth, o estado Ligado; «Verificar tokens MCP» confere o Key Vault com os servidores. No Agent Tester, uma pergunta que use uma leitura e outra que proponha uma escrita: a escrita nunca corre no Tester (ensaio, «🧪 Ensaio»). Fora do Azure não há «Verificar tokens MCP» e, num on-prem, o teste da ligação também não funciona: ver o cartão do servidor (ferramentas ou erro) e fazer a pergunta de leitura no Agent Tester.",
+        "en": "In the MCP editor: «Test connection» (discovered tools) and, for OAuth, the Connected state; «Check MCP tokens» compares Key Vault with the servers. In the Agent Tester, a question that uses a read and another that proposes a write: the write never runs in the Tester (dry run, «🧪 Dry run»). Outside Azure there is no «Check MCP tokens» and, on-prem, the connection test does not work either: see the server card (tools or error) and ask the read question in the Agent Tester."
       }
     }
   ],
