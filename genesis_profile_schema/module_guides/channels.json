@@ -187,6 +187,29 @@
       }
     },
     {
+      "key": "contact_teams",
+      "level": "optional",
+      "title": {
+        "pt": "Perguntas a colegas no Teams",
+        "en": "Questions to colleagues in Teams"
+      },
+      "purpose": {
+        "pt": "O agente faz perguntas ou envia avisos a um colega da equipa por um cartão no Microsoft Teams, em vez de um email.",
+        "en": "The agent asks or informs a team colleague through a card in Microsoft Teams, instead of an email."
+      },
+      "essential": [
+        "channels.outbound.contact.teams.enabled",
+        "channels.outbound.contact.teams.instruction"
+      ],
+      "advanced": [
+        "channels.outbound.contact.teams.free_text"
+      ],
+      "when": {
+        "pt": "Só liga com a instrução escrita do cliente (quem a deu, o cargo, a data e onde está registada) e com o horário de contacto definido. Precisa também do tipo de saída ligado, de uma regra de ação para o contacto e da app do Teams preparada; sem a app, o colega recebe um email. Nunca numa frente com a triagem de CVs, nem em frentes de recursos humanos, processos disciplinares, denúncias ou saúde. Avançado: deixar responder com texto livre no cartão; desligado, essas perguntas seguem por email.",
+        "en": "It only turns on with the client's written instruction (who gave it, the position, the date and where it is recorded) and with the contact hours set. It also needs the output kind to be on, an action rule for the contact and the Teams app to be prepared; without the app, the colleague gets an email. Never in a front with CV screening, nor in fronts for human resources, disciplinary proceedings, whistleblowing or health. Advanced: allow free text answers on the card; when off, those questions go by email."
+      }
+    },
+    {
       "key": "qualification",
       "level": "optional",
       "title": {

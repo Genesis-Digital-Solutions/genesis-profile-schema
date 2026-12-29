@@ -11,6 +11,7 @@ custava o produto das duas.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Set, Tuple
 
@@ -28,14 +29,19 @@ def on_ingest_channels(queue: Any) -> Optional[List[str]]:
     if not on_ingest.get("extractor"):
         return None
     raw = on_ingest.get("channels")
-    names = [str(c).strip().lower() for c in ([raw] if isinstance(raw, str) else items(raw)) if str(c).strip()]
-    return names or ["email", "manual"]
+    rows = [raw] if isinstance(raw, str) else items(raw)
+    return [str(c).strip().lower() for c in rows if str(c).strip()] if rows else ["email", "manual"]
+
+
+#: A forma de um nome de variante (`profile_scope.normalize_slug` do core): `base`, e o que comece ou acabe por hífen, são nomes do principal.
+_FRONT = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?")
 
 
 def _front_known(profile: Mapping[str, Any], front: str) -> bool:
-    """O core recusa a caixa de uma variante que o cliente não tem (`variant_unknown`, `variant_multiprofile_off`)."""
+    """O core recusa a caixa de uma variante que o cliente não tem (`variant_unknown`, `variant_multiprofile_off`) ou com um nome que não serve
+    (`variant_slug_malformed`)."""
     mp = mapping(profile.get("multiProfile"))
-    return not front or (mp.get("enabled") is True and any(
+    return not front or (mp.get("enabled") is True and front != "base" and _FRONT.fullmatch(front) is not None and any(
         text(s).lower() == front for k in ("slugs", "disabledSlugs") for s in items(mp.get(k))))
 
 

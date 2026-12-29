@@ -7,12 +7,14 @@ Lê o perfil CRU, como o editor do Studio o lê para desenhar a vista guiada (as
 
 from __future__ import annotations
 
-from typing import Any, List, Mapping, Optional, Set
+from typing import Any, Dict, List, Mapping, Optional, Set
 
 from .values import dicts, items, mapping, present, queues_of, text
 
 LEGAL_CASES = frozenset({"municipal", "public_body", "private_body"})
 _MAX_SLA = 8784            # um ano em horas (o teto do editor)
+#: As rotas por rótulo que o core lê (`ingest/routing._MAX_ROUTES`).
+_MAX_LABELS = 50
 
 
 def _n(v: Any) -> bool:
@@ -122,8 +124,8 @@ def source_on(src: Mapping[str, Any]) -> bool:
 
 
 def source_queue(src: Mapping[str, Any]) -> str:
-    """A fila da fonte: `queue`, senão o `id` (core)."""
-    return text(src.get("queue")) or text(src.get("id"))
+    """A fila da fonte: `queue`, senão o `id`. Só com espaços não é o `id`: o core fica sem fila (`pipeline.run_source`)."""
+    return text(src.get("queue") or src.get("id"))
 
 
 def owner_queues(src: Mapping[str, Any], profile: Any, owners: Mapping[str, Any]) -> Optional[Mapping[str, Any]]:
@@ -135,9 +137,13 @@ def owner_queues(src: Mapping[str, Any], profile: Any, owners: Mapping[str, Any]
 
 
 def queues_of_source(src: Mapping[str, Any]) -> List[str]:
-    """Todas as filas que a fonte alimenta: a dela, as das rotas por rótulo e a de triagem."""
-    out = [source_queue(src), *(text(r.get("queue")) for r in dicts(src.get("routes"))), text(src.get("triage_queue"))]
-    return [q for q in out if q]
+    """Todas as filas que a fonte alimenta: a dela, as das rotas por rótulo e a de triagem (`ingest/routing.candidate_queues` do core: uma rota sem
+    rótulo não encaminha, e num rótulo repetido ganha a primeira)."""
+    routes: Dict[str, str] = {}
+    for r in dicts(items(src.get("routes"))[:_MAX_LABELS]):
+        if text(r.get("label")) and text(r.get("queue")):
+            routes.setdefault(text(r.get("label")).lower(), text(r.get("queue")))
+    return [q for q in (source_queue(src), *routes.values(), text(src.get("triage_queue"))) if q]
 
 
 def source_case(src: Mapping[str, Any]) -> str:

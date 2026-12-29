@@ -11,7 +11,7 @@ import pytest
 
 from genesis_profile_schema import ClientProfileSchema
 from genesis_profile_schema import module_guides as mg
-from genesis_profile_schema import module_progress as mp
+from genesis_profile_schema import module_progress as mp, shared_cases
 from genesis_profile_schema.module_progress import Front
 from genesis_profile_schema.module_progress import login as L
 
@@ -228,10 +228,10 @@ def test_anexo_iv_e_o_documento_gerado_e_nao_o_que_vem_ligado():
 
 # ── Autenticação e Pesquisa ──────────────────────────────────────────────────
 
-CASES = json.loads((pathlib.Path(__file__).parent / "fixtures" / "login_check_cases.json").read_text(encoding="utf-8"))
+CASES = shared_cases.load()["login"]                      # o core corre os mesmos (`tests/test_schema_shared_cases.py` lá)
 
 
-@pytest.mark.parametrize("case", CASES["cases"], ids=lambda c: c["name"])
+@pytest.mark.parametrize("case", CASES, ids=lambda c: c["name"])
 def test_login_como_o_core_o_valida(case):
     assert L.login_problem(case["profile"]) == case["expect"]
 

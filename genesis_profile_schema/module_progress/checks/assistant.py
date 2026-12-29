@@ -18,6 +18,9 @@ _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9.\-]{1,190}\.[A-Za-z]{2,
 _URL = re.compile(r"https://[A-Za-z0-9.\-]{1,190}(:[0-9]{2,5})?(/[A-Za-z0-9._~%!$&'*+,;=:@/\-?#]*)?")
 
 
+_LINK = re.compile(r"(?i)(?:https?://|www\.)\S+")
+
+
 def own_name(v: Any) -> bool:
     """Um nome do cliente: escrito e diferente do que vem de origem, que é o da Genesis."""
     return bool(text(v)) and text(v).lower() not in GENESIS_NAMES
@@ -193,7 +196,10 @@ def compliance_data_subject(ctx: Ctx) -> Outcome:
     from ...surveys import has_controller
     rights = mapping(dig(ctx.profile, "compliance.data_subject_rights"))
     bad = []
-    if not has_controller(ctx.profile):
+    # O core tira os endereços de um nome (`clean_name`): um que seja só isso deixa o pedido sem responsável.
+    named = {"compliance": {"data_subject_rights": {"controller_name": _LINK.sub(" ", text(rights.get("controller_name")))}},
+             "identity": {"company_name": _LINK.sub(" ", text(dig(ctx.profile, "identity.company_name")))}}
+    if not has_controller(named):
         bad.append("compliance.data_subject_rights.controller_name")
     if not channel_ok(rights.get("request_channel")) and not channel_ok(dig(ctx.profile, "frontend.privacyPolicyUrl")):
         bad.append("compliance.data_subject_rights.request_channel")

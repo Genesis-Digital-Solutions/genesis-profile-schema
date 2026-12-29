@@ -10,11 +10,11 @@ requires-python = ">=3.10"
 dependencies = ["pydantic>=2,<3"]
 
 [tool.setuptools]
-packages = ["genesis_profile_schema", "genesis_profile_schema.gaibo_index", "genesis_profile_schema.module_progress", "genesis_profile_schema.module_progress.checks"]
+packages = ["genesis_profile_schema", "genesis_profile_schema.gaibo_index", "genesis_profile_schema.module_progress", "genesis_profile_schema.module_progress.checks", "genesis_profile_schema.shared_cases"]
 
 # Os catálogos de texto são dados, não código: sem isto o wheel instala o
 # pacote SEM os JSON e `ui_text.catalogue()` devolve vazio em produção — em
 # silêncio, porque o carregador é deliberadamente tolerante a ficheiro em
 # falta. Verificado com uma instalação real, não só pela presença desta linha.
 [tool.setuptools.package-data]
-genesis_profile_schema = ["ui_text/*.json", "house_rules/*.json", "intake_library/*.json", "minutes_library/*.json", "module_guides/*.json", "module_guides/presets/*.json"]
+genesis_profile_schema = ["ui_text/*.json", "house_rules/*.json", "intake_library/*.json", "minutes_library/*.json", "module_guides/*.json", "module_guides/presets/*.json", "shared_cases/*.json"]

@@ -421,7 +421,7 @@ quatro estados (`done`, `todo`, `decide`, `unknown`) e as notas `default`, `main
 como falta, e só em passos essenciais à vista (`missing_steps`, `summary`). O perfil é sempre o EFETIVO da frente
 (`Front`), como o CORE o serve (Conformidade e `access` incluídos), nunca uma fusão simples: quem chama monta-o; caixas, canais, Intake e variantes vivem no principal, a equipa também, salvo numa
 Separada. O que o perfil não prova vem em `facts`; sem eles é `unknown`, nunca `done`. Só lê e nunca devolve valores.
-Armadilhas: `login.py` é espelho do `config/login_check.py` do core (casos em `tests/fixtures/login_check_cases.json`); um
+Armadilhas: `login.py` é espelho do `config/login_check.py` do core (casos na secção `login` dos `shared_cases`); um
 login validado só pelas variáveis do servidor é `unknown`; sem Client ID, a identidade passada pelo site do cliente
 (`widget_identity` completa) dispensa a app, mas nunca conta como login de conta nos módulos que o exigem (exceção ao `unknown`: com `secret_ref` válido e o servidor por ler dá
 `done`, e só com `widget_env_mode` se vê que as variáveis do servidor têm erros); uma ligação `on` diz que está feita, não que chegam pedidos (a fila
@@ -436,6 +436,12 @@ variante que o core não serve fica por fazer (`variant_not_served`). (4) `tests
 um campo novo de prazo ou conservação sem passo essencial que o peça, nem razão escrita, parte a suite. (5) `ask_for` num passo = o pedido
 mais certo pelo que falta (código do estado ou campo em falta; `{item}` = o nome do item); sem entrada vale o `ask`. Sem o regime, a fila só de
 aprovações responde `approvals_only`, sem estado.
+**Como se mantém atualizado (v0.1.244):** (1) `tests/test_every_field_has_a_step.py`: cada campo do perfil está num passo de um percurso ou em
+`WITHOUT_STEP`, com a razão; um campo novo esquecido parte a suite, também dentro de um bloco que um passo diz por inteiro (`fixtures/step_blocks.json`). Se o passo é essencial decide-o quem desenha. (2) `shared_cases/`: os casos das
+regras que o `module_progress` repete do core (caixas, filas, rotas, prazos, login, isolamento, contactos), no pacote; o schema corre-os contra o
+`module_progress` e o core contra as funções dele (`tests/test_schema_shared_cases.py` lá, contrato 526). `MIRRORS` diz que casos prendem cada
+regra; uma função nova que fale do core sem entrada parte a suite. Uma regra só coberta por uma razão («sem casos: …») continua a depender de quem
+a muda. **Este repositório é público:** os casos e os testes só levam identificadores inventados (trava em `tests/test_shared_cases.py`).
 
 **Por que ordem e quem trata — `guide_order.py` (27 Dez 2026, v0.1.237):** cada percurso tem uma `area` (as cinco de
 `GUIDE_AREAS`, com título e frase PT/EN) e a `order` segue-as, com as filas antes das caixas que entregam nelas; o

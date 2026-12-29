@@ -1,0 +1,209 @@
+{
+  "served": [
+    {"name": "principal", "multiProfile": {}, "slug": "", "expect": true},
+    {"name": "ativa", "multiProfile": {"enabled": true, "slugs": ["loja"]}, "slug": "loja", "expect": true},
+    {"name": "maiusculas_e_espacos", "multiProfile": {"enabled": true, "slugs": ["loja"]}, "slug": " Loja ", "expect": true},
+    {"name": "desativada", "multiProfile": {"enabled": true, "slugs": [], "disabledSlugs": ["loja"]}, "slug": "loja", "expect": true},
+    {"name": "modo_desligado", "multiProfile": {"enabled": false, "slugs": ["loja"]}, "slug": "loja", "expect": false},
+    {"name": "sem_bloco", "multiProfile": {}, "slug": "loja", "expect": false},
+    {"name": "desconhecida", "multiProfile": {"enabled": true, "slugs": ["outra"]}, "slug": "loja", "expect": false},
+    {"name": "nome_reservado", "multiProfile": {"enabled": true, "slugs": ["base"]}, "slug": "base", "expect": false},
+    {"name": "nome_acabado_em_hifen", "multiProfile": {"enabled": true, "slugs": ["loja-"]}, "slug": "loja-", "expect": false},
+    {"name": "nome_com_hifen", "multiProfile": {"enabled": true, "slugs": ["loja-2"]}, "slug": "loja-2", "expect": true},
+    {"name": "nome_mal_formado", "multiProfile": {"enabled": true, "slugs": ["a loja"]}, "slug": "a loja", "expect": false}
+  ],
+  "source_queues": [
+    {"name": "fila_escrita", "source": {"id": "geral", "queue": "pedidos"}, "expect": ["pedidos"]},
+    {"name": "sem_fila_vale_o_id", "source": {"id": "geral"}, "expect": ["geral"]},
+    {"name": "fila_vazia", "source": {"id": "geral", "queue": ""}, "expect": ["geral"]},
+    {"name": "rotulos_e_triagem", "source": {"id": "geral", "queue": "pedidos", "routes": [{"label": "fatura", "queue": "faturas"}, {"label": "outra", "queue": "pedidos"}], "triage_queue": "triagem"}, "expect": ["pedidos", "faturas", "triagem"]},
+    {"name": "rota_sem_rotulo_nao_encaminha", "source": {"id": "geral", "routes": [{"queue": "faturas"}, "lixo", {"label": "x"}]}, "expect": ["geral"]},
+    {"name": "o_primeiro_rotulo_repetido_ganha", "source": {"id": "geral", "routes": [{"label": "Fatura", "queue": "a"}, {"label": "fatura", "queue": "b"}]}, "expect": ["geral", "a"]},
+    {"name": "fila_so_com_espacos_nao_e_o_id", "source": {"id": "geral", "queue": " "}, "expect": []},
+    {"name": "so_os_primeiros_50_rotulos", "source": {"id": "geral", "routes": [{"label": "r0", "queue": "f0"}, {"label": "r1", "queue": "f1"}, {"label": "r2", "queue": "f2"}, {"label": "r3", "queue": "f3"}, {"label": "r4", "queue": "f4"}, {"label": "r5", "queue": "f5"}, {"label": "r6", "queue": "f6"}, {"label": "r7", "queue": "f7"}, {"label": "r8", "queue": "f8"}, {"label": "r9", "queue": "f9"}, {"label": "r10", "queue": "f10"}, {"label": "r11", "queue": "f11"}, {"label": "r12", "queue": "f12"}, {"label": "r13", "queue": "f13"}, {"label": "r14", "queue": "f14"}, {"label": "r15", "queue": "f15"}, {"label": "r16", "queue": "f16"}, {"label": "r17", "queue": "f17"}, {"label": "r18", "queue": "f18"}, {"label": "r19", "queue": "f19"}, {"label": "r20", "queue": "f20"}, {"label": "r21", "queue": "f21"}, {"label": "r22", "queue": "f22"}, {"label": "r23", "queue": "f23"}, {"label": "r24", "queue": "f24"}, {"label": "r25", "queue": "f25"}, {"label": "r26", "queue": "f26"}, {"label": "r27", "queue": "f27"}, {"label": "r28", "queue": "f28"}, {"label": "r29", "queue": "f29"}, {"label": "r30", "queue": "f30"}, {"label": "r31", "queue": "f31"}, {"label": "r32", "queue": "f32"}, {"label": "r33", "queue": "f33"}, {"label": "r34", "queue": "f34"}, {"label": "r35", "queue": "f35"}, {"label": "r36", "queue": "f36"}, {"label": "r37", "queue": "f37"}, {"label": "r38", "queue": "f38"}, {"label": "r39", "queue": "f39"}, {"label": "r40", "queue": "f40"}, {"label": "r41", "queue": "f41"}, {"label": "r42", "queue": "f42"}, {"label": "r43", "queue": "f43"}, {"label": "r44", "queue": "f44"}, {"label": "r45", "queue": "f45"}, {"label": "r46", "queue": "f46"}, {"label": "r47", "queue": "f47"}, {"label": "r48", "queue": "f48"}, {"label": "r49", "queue": "f49"}, {"label": "r50", "queue": "f50"}, {"label": "r51", "queue": "f51"}]}, "expect": ["geral", "f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14", "f15", "f16", "f17", "f18", "f19", "f20", "f21", "f22", "f23", "f24", "f25", "f26", "f27", "f28", "f29", "f30", "f31", "f32", "f33", "f34", "f35", "f36", "f37", "f38", "f39", "f40", "f41", "f42", "f43", "f44", "f45", "f46", "f47", "f48", "f49"]}
+  ],
+  "ingest_channels": [
+    {"name": "omissao", "on_ingest": {"extractor": "x"}, "expect": ["email", "manual"]},
+    {"name": "lista_vazia", "on_ingest": {"extractor": "x", "channels": []}, "expect": ["email", "manual"]},
+    {"name": "so_manual", "on_ingest": {"extractor": "x", "channels": ["Manual "]}, "expect": ["manual"]},
+    {"name": "um_texto", "on_ingest": {"extractor": "x", "channels": "email"}, "expect": ["email"]},
+    {"name": "forma_desconhecida", "on_ingest": {"extractor": "x", "channels": 5}, "expect": ["email", "manual"]},
+    {"name": "lista_sem_nenhum_canal", "on_ingest": {"extractor": "x", "channels": [""]}, "expect": []}
+  ],
+  "routes": [
+    {"name": "sem_rotas", "channels": {}, "source": {"id": "geral"}, "front": "", "expect": null},
+    {"name": "apanha_tudo_para_uma_fila", "channels": {"routes": [{"id": "r", "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral"}, "front": "", "expect": {"module": "queue", "queue": "destino"}},
+    {"name": "apanha_tudo_para_casos", "channels": {"routes": [{"id": "r", "to": {"module": "doc_verification"}}]}, "source": {"id": "geral"}, "front": "", "expect": {"module": "doc_verification", "queue": ""}},
+    {"name": "com_condicao_nao_apanha_tudo", "channels": {"routes": [{"id": "r", "when": {"all": [{"field": "subject", "op": "contains", "value": "nada disto"}]}, "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral"}, "front": "", "expect": null},
+    {"name": "desligada", "channels": {"routes": [{"id": "r", "enabled": false, "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral"}, "front": "", "expect": null},
+    {"name": "a_primeira_ganha", "channels": {"routes": [{"id": "r1", "to": {"module": "queue", "queue": "um"}}, {"id": "r2", "to": {"module": "queue", "queue": "dois"}}]}, "source": {"id": "geral"}, "front": "", "expect": {"module": "queue", "queue": "um"}},
+    {"name": "de_outra_entrada", "channels": {"routes": [{"id": "r", "inputs": ["outra"], "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral"}, "front": "", "expect": null},
+    {"name": "da_entrada_declarada", "channels": {"inputs": [{"id": "correio", "channel": "email", "ingest_source": "geral"}], "routes": [{"id": "r", "inputs": ["correio"], "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral"}, "front": "", "expect": {"module": "queue", "queue": "destino"}},
+    {"name": "entrada_desligada", "channels": {"inputs": [{"id": "correio", "channel": "email", "ingest_source": "geral", "enabled": false}], "routes": [{"id": "r", "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral"}, "front": "", "expect": null},
+    {"name": "sem_entradas_escolhidas_so_o_principal", "channels": {"routes": [{"id": "r", "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral", "variant_slug": "loja"}, "front": "loja", "expect": null},
+    {"name": "a_variante_escolhida_pela_entrada", "channels": {"routes": [{"id": "r", "inputs": ["geral"], "to": {"module": "queue", "queue": "destino"}}]}, "source": {"id": "geral", "variant_slug": "loja"}, "front": "loja", "expect": {"module": "queue", "queue": "destino"}}
+  ],
+  "case_queue": [
+    {"name": "nenhuma", "reviewQueues": {"a": {}}, "expect": null},
+    {"name": "a_que_o_liga", "reviewQueues": {"a": {}, "b": {"onCaseDecided": {"enabled": true}}}, "expect": "b"},
+    {"name": "so_a_primeira", "reviewQueues": {"a": {"onCaseDecided": {"enabled": true}}, "b": {"onCaseDecided": {"enabled": true}}}, "expect": "a"},
+    {"name": "um_texto_nao_liga", "reviewQueues": {"a": {"onCaseDecided": {"enabled": "true"}}}, "expect": null}
+  ],
+  "email_data": [
+    {"name": "fila_com_dados_seus", "queue": {"fields": [{"key": "morada", "type": "text"}]}, "extraction": null, "own": true, "state": null},
+    {"name": "fila_com_estados_seus", "queue": {"states": [{"id": "novo", "kind": "open"}]}, "extraction": null, "own": true, "state": null},
+    {"name": "so_o_modelo_escolhido", "queue": {"fields": [{"key": "morada", "type": "text"}]}, "extraction": {"deployment": "x"}, "own": true, "state": null},
+    {"name": "fila_com_a_sua_extracao", "queue": {"fields": [{"key": "morada", "type": "text"}], "onIngest": {"extractor": "x"}}, "extraction": null, "own": false, "state": null},
+    {"name": "fila_vazia", "queue": {"label": "Pedidos"}, "extraction": null, "own": false, "state": "decide"},
+    {"name": "fila_que_grava_num_sistema", "queue": {"fields": [{"key": "morada", "type": "text"}], "onValidate": {"server": "erp"}}, "extraction": null, "own": false, "state": "decide"},
+    {"name": "campos_da_caixa", "queue": {"fields": [{"key": "morada", "type": "text"}]}, "extraction": {"schema": {"header": [{"key": "nif"}]}}, "own": false, "state": "done"},
+    {"name": "instrucoes_da_caixa", "queue": {"fields": [{"key": "morada", "type": "text"}]}, "extraction": {"prompt": "Lê a morada."}, "own": false, "state": "done"}
+  ],
+  "kept_requests": [
+    {"name": "privada_sem_prazo", "entity": "private", "regime": false, "queue": {}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "privada_com_prazo", "entity": "private", "regime": false, "queue": {"expiry": {"months": 24}}, "months": 24, "schedule": false, "state": "done"},
+    {"name": "privada_prazo_curto_demais", "entity": "private", "regime": false, "queue": {"expiry": {"months": 5}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "privada_prazo_mal_escrito", "entity": "private", "regime": false, "queue": {"expiry": {"months": "24"}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "privada_comercial_sem_originais", "entity": "private", "regime": false, "queue": {"expiry": {"months": 24}, "onValidate": {"server": "erp", "tool": "x"}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "privada_comercial_com_originais", "entity": "private", "regime": false, "queue": {"expiry": {"months": 24, "originals_kept": true}, "onValidate": {"server": "erp", "tool": "x"}}, "months": 24, "schedule": false, "state": "done"},
+    {"name": "privada_comercial_prazo_longo", "entity": "private", "regime": false, "queue": {"expiry": {"months": 132, "commercial": true}}, "months": 132, "schedule": false, "state": "done"},
+    {"name": "por_confirmar_com_prazo", "entity": null, "regime": false, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": null},
+    {"name": "publica_sem_regime", "entity": "public", "regime": false, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "regime_sem_nada", "entity": "public", "regime": true, "queue": {}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "regime_so_com_prazo_em_meses", "entity": "public", "regime": true, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "regime_com_a_classe", "entity": "public", "regime": true, "queue": {"conservation": {"classes": "single", "classification": "150.10.500", "years": 5, "count_from": "close", "destination": "E"}}, "months": null, "schedule": true, "state": "done"},
+    {"name": "regime_varias_classes", "entity": "public", "regime": true, "queue": {"conservation": {"classes": "mixed"}}, "months": null, "schedule": true, "state": "done"},
+    {"name": "regime_incompleto", "entity": "public", "regime": true, "queue": {"conservation": {"classes": "single", "years": 5}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "regime_por_confirmar", "entity": null, "regime": true, "queue": {"conservation": {"classes": "mixed"}}, "months": null, "schedule": true, "state": "done"},
+    {"name": "de_outro_cliente_sem_referencia", "entity": "private", "regime": false, "foreign": true, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": "todo"},
+    {"name": "de_outro_cliente_com_referencia", "entity": "private", "regime": false, "foreign": true, "queue": {"expiry": {"months": 24, "reference": "email de 02/01"}}, "months": 24, "schedule": false, "state": "done"},
+    {"name": "concessionaria_por_decidir", "entity": "private", "subject": {"special_case": "concession"}, "regime": false, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "privada_que_decidiu_conservar", "entity": "private", "subject": {"rule_decisions": {"case_retention": {"value": "public", "decided_on": "2026-01-02", "reason": "Confirmado por escrito pela entidade."}}}, "regime": false, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": "decide"},
+    {"name": "publica_que_decidiu_nao_ter_o_regime", "entity": "public", "subject": {"rule_decisions": {"case_retention": {"value": "private", "decided_on": "2026-01-02", "reason": "Confirmado por escrito pela entidade."}}}, "regime": false, "queue": {"expiry": {"months": 24}}, "months": null, "schedule": false, "state": null},
+    {"name": "de_outro_cliente_desativada", "entity": "private", "regime": false, "foreign": true, "off": true, "queue": {"expiry": {"months": 24, "reference": "email de 02/01"}}, "months": null, "schedule": false, "state": "done"}
+  ],
+  "rule_fronts": [
+    {"name": "todas", "variants": null, "slug": "loja", "expect": true},
+    {"name": "lista_vazia", "variants": [], "slug": "", "expect": true},
+    {"name": "asterisco", "variants": ["*"], "slug": "loja", "expect": true},
+    {"name": "so_o_principal", "variants": ["_base"], "slug": "", "expect": true},
+    {"name": "so_o_principal_numa_variante", "variants": ["_base"], "slug": "loja", "expect": false},
+    {"name": "a_variante", "variants": [" Loja"], "slug": "loja", "expect": true},
+    {"name": "outra_variante", "variants": ["outra"], "slug": "loja", "expect": false},
+    {"name": "forma_invalida", "variants": "loja", "slug": "loja", "expect": false}
+  ],
+  "capture": [
+    {"name": "sem_nada", "config": {}, "expect": false},
+    {"name": "so_campos", "config": {"fields": [{"key": "nome"}]}, "expect": false},
+    {"name": "so_fundamento", "config": {"legal_basis": "consent"}, "expect": false},
+    {"name": "campo_sem_chave", "config": {"fields": [{"label": "Nome"}], "legal_basis": "consent"}, "expect": false},
+    {"name": "completa", "config": {"fields": [{"key": "nome"}], "legal_basis": "consent"}, "expect": true}
+  ],
+  "rights_channel": [
+    {"name": "email", "value": "dados@exemplo.pt", "expect": true},
+    {"name": "mailto", "value": "mailto:dados@exemplo.pt", "expect": true},
+    {"name": "https", "value": "https://exemplo.pt/privacidade", "expect": true},
+    {"name": "http", "value": "http://exemplo.pt/privacidade", "expect": false},
+    {"name": "texto", "value": "no balcão", "expect": false},
+    {"name": "vazio", "value": "", "expect": false}
+  ],
+  "candidate_contact": [
+    {"name": "email", "value": "rh@exemplo.pt", "expect": true},
+    {"name": "https", "value": "https://exemplo.pt/rh", "expect": true},
+    {"name": "http", "value": "http://exemplo.pt/rh", "expect": false},
+    {"name": "telefone", "value": "210000000", "expect": false},
+    {"name": "vazio", "value": "", "expect": false}
+  ],
+  "server_address": [
+    {"name": "igual_sem_esquema", "a": "https://erp.exemplo.pt/mcp", "b": "erp.exemplo.pt/mcp/", "same": true},
+    {"name": "porta_de_origem", "a": "https://erp.exemplo.pt:443/mcp", "b": "https://ERP.exemplo.pt/mcp", "same": true},
+    {"name": "outra_porta", "a": "https://erp.exemplo.pt:8443/mcp", "b": "https://erp.exemplo.pt/mcp", "same": false},
+    {"name": "caminho_codificado", "a": "https://erp.exemplo.pt/a/%2e%2e/mcp", "b": "https://erp.exemplo.pt/mcp", "same": true},
+    {"name": "outro_caminho", "a": "https://erp.exemplo.pt/a", "b": "https://erp.exemplo.pt/b", "same": false}
+  ],
+  "person_name": [
+    {"name": "acentos_e_espacos", "a": "Luís  Reis", "b": "luis reis", "same": true},
+    {"name": "outra_pessoa", "a": "Luís Reis", "b": "Luísa Reis", "same": false}
+  ],
+  "rights_contact": [
+    {"name": "sem_nada", "profile": {}, "controller": false, "channel": false},
+    {"name": "nome_da_empresa_e_politica", "profile": {"identity": {"company_name": "Exemplo"}, "frontend": {"privacyPolicyUrl": "https://exemplo.pt/privacidade"}}, "controller": true, "channel": true},
+    {"name": "campos_proprios", "profile": {"compliance": {"data_subject_rights": {"controller_name": "Exemplo, Lda.", "request_channel": "dados@exemplo.pt"}}}, "controller": true, "channel": true},
+    {"name": "o_nome_que_vem_de_origem_nao_conta", "profile": {"identity": {"company_name": "Genesis Digital Solutions"}}, "controller": false, "channel": false},
+    {"name": "politica_sem_https", "profile": {"identity": {"company_name": "Exemplo"}, "frontend": {"privacyPolicyUrl": "http://exemplo.pt"}}, "controller": true, "channel": false},
+    {"name": "um_endereco_nao_e_um_nome", "profile": {"identity": {"company_name": "www.exemplo.pt"}}, "controller": false, "channel": false}
+  ],
+  "login": [
+    {"name": "sem_login_none", "profile": {"frontend": {"auth": {"mode": "none", "clientId": "x"}}}, "expect": null},
+    {"name": "sem_client_id_demos", "profile": {"frontend": {"auth": {"mode": "required", "clientId": ""}}}, "expect": null},
+    {"name": "msal_simples_ok", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantId": "11111111-2222-3333-4444-555555555555", "apiScopes": ["api://x/a"]}}}, "expect": null},
+    {"name": "msal_tenant_dominio", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantId": "contoso.onmicrosoft.com", "apiScopes": ["api://x/a"]}}}, "expect": "login_not_validatable"},
+    {"name": "msal_multi_organizations", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantMode": "multi", "tenantId": "organizations", "apiScopes": ["api://x/a"]}}}, "expect": "login_not_validatable"},
+    {"name": "msal_multi_com_guid_vale_para_esse_tenant", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantMode": "multi", "tenantId": "11111111-2222-3333-4444-555555555555", "apiScopes": ["api://x/a"]}}}, "expect": null},
+    {"name": "msal_ciam_sem_emissores", "profile": {"frontend": {"auth": {"mode": "required", "clientId": "x", "tenantMode": "ciam", "tenantId": "11111111-2222-3333-4444-555555555555", "apiScopes": ["api://x/a"]}}}, "expect": "login_not_validatable"},
+    {"name": "msal_sem_scope", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantId": "11111111-2222-3333-4444-555555555555"}}}, "expect": "login_not_validatable"},
+    {"name": "msal_multi_com_emissores", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantMode": "multi", "providers": [{"type": "entra", "tenant_id": "11111111-2222-3333-4444-555555555555", "audience": "api://x"}]}}}, "expect": null},
+    {"name": "emissor_sem_audience_nao_conta", "profile": {"frontend": {"auth": {"mode": "optional", "clientId": "x", "tenantMode": "multi", "providers": [{"issuer": "https://i", "audience": ""}]}}}, "expect": "login_not_validatable"},
+    {"name": "oidc_sem_authority", "profile": {"frontend": {"auth": {"mode": "optional", "provider": "oidc", "clientId": "x"}}}, "expect": "oidc_without_authority"},
+    {"name": "oidc_sem_emissores", "profile": {"frontend": {"auth": {"mode": "optional", "provider": "oidc", "clientId": "x", "authority": "https://idp"}}}, "expect": "login_not_validatable"},
+    {"name": "oidc_com_emissor", "profile": {"frontend": {"auth": {"mode": "optional", "provider": "oidc", "clientId": "x", "authority": "https://idp", "providers": [{"issuer": "https://idp", "audience": "a", "allowed_client_ids": ["x"]}]}}}, "expect": null},
+    {"name": "oidc_sem_allowed_client_ids", "profile": {"frontend": {"auth": {"provider": "oidc", "mode": "required", "clientId": "chat", "authority": "https://kc.empresa.pt/realms/a", "providers": [{"type": "oidc", "issuer": "https://kc.empresa.pt/realms/a", "audience": "account"}]}}}, "expect": "oidc_without_client_ids"},
+    {"name": "oidc_com_allowed_client_ids", "profile": {"frontend": {"auth": {"provider": "oidc", "mode": "required", "clientId": "chat", "authority": "https://kc.empresa.pt/realms/a", "providers": [{"type": "oidc", "issuer": "https://kc.empresa.pt/realms/a", "audience": "account", "allowed_client_ids": ["chat"]}]}}}, "expect": null},
+    {"name": "oidc_sem_type_fora_da_microsoft", "profile": {"frontend": {"auth": {"provider": "oidc", "mode": "required", "clientId": "chat", "authority": "https://kc.empresa.pt/realms/a", "providers": [{"issuer": "https://kc.empresa.pt/realms/a", "audience": "account"}]}}}, "expect": "oidc_without_client_ids"},
+    {"name": "oidc_com_id_invalido", "profile": {"frontend": {"auth": {"provider": "oidc", "mode": "required", "clientId": "chat", "authority": "https://kc.empresa.pt/realms/a", "providers": [{"type": "oidc", "issuer": "https://kc.empresa.pt/realms/a", "audience": "account", "allowed_client_ids": ["chat app"]}]}}}, "expect": "oidc_without_client_ids"},
+    {"name": "type_oidc_com_emissor_entra_fica_isento", "profile": {"frontend": {"auth": {"provider": "msal", "mode": "required", "clientId": "x", "providers": [{"type": "oidc", "issuer": "https://login.microsoftonline.com/0b1c2d3e-0000-4000-8000-0000000000aa/v2.0", "tenant_id": "0b1c2d3e-0000-4000-8000-0000000000aa", "audience": "api://x"}]}}}, "expect": null},
+    {"name": "entra_em_http_sem_tenant_nao_fica_isento", "profile": {"frontend": {"auth": {"provider": "oidc", "mode": "required", "clientId": "x", "authority": "https://kc.empresa.pt/realms/a", "providers": [{"type": "oidc", "issuer": "http://login.microsoftonline.com/common/v2.0", "audience": "api://x"}]}}}, "expect": "oidc_without_client_ids"},
+    {"name": "entrada_microsoft_com_emissor_de_outro_sem_tenant", "profile": {"frontend": {"auth": {"mode": "required", "clientId": "x", "tenantMode": "multi", "providers": [{"type": "msal", "audience": "api://x", "issuer": "https://idp.exemplo.pt"}]}}}, "expect": "login_not_validatable"},
+    {"name": "entrada_microsoft_com_emissor_de_outro_e_tenant_dominio", "profile": {"frontend": {"auth": {"mode": "required", "clientId": "x", "tenantMode": "multi", "providers": [{"type": "msal", "audience": "api://x", "issuer": "https://idp.exemplo.pt", "tenant_id": "exemplo.pt"}]}}}, "expect": "login_not_validatable"},
+    {"name": "entrada_microsoft_com_emissor_de_outro_e_tenant_guid", "profile": {"frontend": {"auth": {"mode": "required", "clientId": "x", "tenantMode": "multi", "providers": [{"type": "msal", "audience": "api://x", "issuer": "https://idp.exemplo.pt", "tenant_id": "11111111-2222-3333-4444-555555555555"}]}}}, "expect": null},
+    {"name": "entrada_microsoft_com_emissor_da_microsoft", "profile": {"frontend": {"auth": {"mode": "required", "clientId": "x", "tenantMode": "multi", "providers": [{"type": "msal", "audience": "api://x", "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"}]}}}, "expect": null},
+    {"name": "entrada_microsoft_com_emissor_ciam", "profile": {"frontend": {"auth": {"mode": "required", "clientId": "x", "tenantMode": "multi", "providers": [{"type": "msal", "audience": "api://x", "issuer": "https://exemplo.ciamlogin.com/11111111-2222-3333-4444-555555555555/v2.0"}]}}}, "expect": null}
+  ],
+  "login_mode": [
+    {"name": "do_perfil", "mode": "required", "server": "none", "separate": false, "team_only": false, "required": true},
+    {"name": "o_do_perfil_ganha_ao_do_servidor", "mode": "optional", "server": "required", "separate": false, "team_only": false, "required": false},
+    {"name": "sem_nada_no_perfil_vale_o_do_servidor", "mode": "", "server": " Required ", "separate": false, "team_only": false, "required": true},
+    {"name": "sem_nada_em_lado_nenhum", "mode": "", "server": "", "separate": false, "team_only": false, "required": false},
+    {"name": "uma_separada_nunca_usa_o_do_servidor", "mode": "", "server": "required", "separate": true, "team_only": false, "required": false},
+    {"name": "so_a_equipa_obriga", "mode": "optional", "server": "", "separate": false, "team_only": true, "required": true},
+    {"name": "so_a_equipa_nao_toca_numa_separada", "mode": "optional", "server": "", "separate": true, "team_only": true, "required": false}
+  ],
+  "server_login": [
+    {"name": "msal_sem_tenant", "auth": {"clientId": "x"}, "serves": true},
+    {"name": "msal_com_emissor_proprio", "auth": {"clientId": "x", "tenantId": "contoso.com", "apiScopes": ["api://x/a"]}, "serves": false},
+    {"name": "msal_ciam", "auth": {"clientId": "x", "tenantMode": "ciam"}, "serves": false},
+    {"name": "msal_com_authority_ciam", "auth": {"clientId": "x", "authority": "https://exemplo.ciamlogin.com/"}, "serves": false},
+    {"name": "oidc_do_entra", "auth": {"clientId": "x", "provider": "oidc", "authority": "https://login.microsoftonline.com/contoso.com/v2.0"}, "serves": true},
+    {"name": "oidc_de_outro", "auth": {"clientId": "x", "provider": "oidc", "authority": "https://login.exemplo.pt"}, "serves": false},
+    {"name": "fornecedor_desconhecido", "auth": {"clientId": "x", "provider": "outro"}, "serves": false}
+  ],
+  "widget_secret": [
+    {"name": "a_familia", "value": "WIDGET-IDENTITY-SECRET", "expect": true},
+    {"name": "com_sufixo", "value": "WIDGET-IDENTITY-SECRET-LOJA", "expect": true},
+    {"name": "outro_segredo", "value": "ERP-TOKEN", "expect": false},
+    {"name": "sufixo_em_minusculas", "value": "WIDGET-IDENTITY-SECRET-loja", "expect": false},
+    {"name": "vazio", "value": "", "expect": false}
+  ],
+  "server_scheme": [
+    {"name": "https", "url": "https://erp.exemplo.pt/mcp", "expect": true},
+    {"name": "http_na_internet", "url": "http://erp.exemplo.pt/mcp", "expect": false},
+    {"name": "outro_esquema", "url": "ftp://erp.exemplo.pt", "expect": false},
+    {"name": "sem_esquema", "url": "erp.exemplo.pt/mcp", "expect": false},
+    {"name": "porta_que_nao_existe", "url": "https://erp.exemplo.pt:99999/mcp", "expect": false},
+    {"name": "vazio", "url": "", "expect": false}
+  ],
+  "separate_front": [
+    {"name": "isolada", "variant": {"retrieval": {"search_index_names": ["loja"]}, "mcp": {"servers": [{"name": "e", "url": "https://loja.exemplo.pt/mcp"}]}}, "base": {"retrieval": {"search_index_names": ["principal"]}, "mcp": {"servers": [{"name": "e", "url": "https://erp.exemplo.pt/mcp"}]}}, "problem": null},
+    {"name": "indice_do_principal", "variant": {"retrieval": {"search_index_names": ["principal"]}}, "base": {"retrieval": {"search_index_names": ["principal"]}}, "problem": "separate_uses_base_index"},
+    {"name": "servidor_do_principal", "variant": {"mcp": {"servers": [{"name": "e", "url": "https://erp.exemplo.pt/mcp/"}]}}, "base": {"mcp": {"servers": [{"name": "x", "url": "https://erp.exemplo.pt/mcp"}]}}, "problem": "separate_uses_base_mcp"},
+    {"name": "segredo_do_principal", "variant": {"mcp": {"servers": [{"name": "e", "url": "https://loja.exemplo.pt/mcp", "auth": {"type": "bearer", "token_env": "ERP_TOKEN"}}]}}, "base": {"mcp": {"servers": [{"name": "x", "url": "https://erp.exemplo.pt/mcp", "auth": {"type": "bearer", "token_env": "ERP_TOKEN"}}]}}, "problem": "separate_uses_base_mcp_secret"}
+  ],
+  "who_presides": [
+    {"name": "presidente", "minutes": {"organ_type": "camara_municipal", "members": [{"name": "Ana", "role": "Presidente"}]}, "expect": true},
+    {"name": "com_complemento", "minutes": {"organ_type": "camara_municipal", "members": [{"name": "Ana", "role": "Presidente da Câmara"}]}, "expect": true},
+    {"name": "vice_nao_preside", "minutes": {"organ_type": "camara_municipal", "members": [{"name": "Ana", "role": "Vice-Presidente"}]}, "expect": false},
+    {"name": "presidente_de_junta_na_assembleia", "minutes": {"organ_type": "assembleia_municipal", "members": [{"name": "Ana", "role": "Presidente de Junta"}]}, "expect": false},
+    {"name": "sem_membros", "minutes": {"organ_type": "camara_municipal", "members": []}, "expect": false}
+  ],
+  "mailbox_reading": {"message": "Ingestão concluída: ", "refused": [401, 403], "refused_code": "graph_access_denied", "other": [429, 500, 503], "keys": ["source", "fetched", "errors"], "variant_key": "variant", "rows": [{"source": "geral", "fetched": 2, "errors": 0}, {"source": "loja", "variant": "loja", "fetched": 0, "errors": 1, "skipped": "graph_access_denied"}], "read": {"geral": true, "loja": false}}
+}
