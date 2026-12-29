@@ -156,9 +156,14 @@ def problems(queues: Any, definitions: Any, *, team_managed: bool, foreign: bool
 BLOCKING = frozenset({"other_client", "twice", "reference_only", "team_needed", "needs_decision", "positive_only", "question_kind"})
 
 
+#: Todos os códigos de `problems`.
+CODES = ("other_client", "twice", "definition_missing", "reference_only", "team_needed", "needs_decision", "no_outcome", "outcome_missing",
+         "positive_only", "question_missing", "question_kind", "field_missing")
+
+
 def blocking(found: Iterable[Problem]) -> List[Problem]:
     return [p for p in found if p.code in BLOCKING]
 
 
-__all__ = ["BLOCKING", "DECIDED", "MAX_ANSWERS", "MAX_QUESTIONNAIRES", "OWN_FIELDS", "POSITIVE_ONLY", "Problem", "QueueQuestionnaire",
+__all__ = ["BLOCKING", "CODES", "DECIDED", "MAX_ANSWERS", "MAX_QUESTIONNAIRES", "OWN_FIELDS", "POSITIVE_ONLY", "Problem", "QueueQuestionnaire",
            "REFERENCE_ONLY", "SUBMITTED", "blocking", "entries", "one_each", "outcomes_of", "problems", "queues_managed"]

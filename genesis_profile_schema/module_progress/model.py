@@ -37,6 +37,9 @@ class Front:
     #: Uma Separada que liga a pesquisa no conhecimento sem índice próprio: o core tira-lhe a ferramenta, por isso o perfil
     #: efetivo já não a mostra.
     kb_dropped: bool = False
+    #: Só no principal: `{variante: perfil efetivo}` das donas das caixas de email, que vivem aqui e entregam na fila delas. A que
+    #: não se leu, ou é de outro cliente, não vem: a caixa fica por confirmar.
+    owners: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
 
     @property
     def variant(self) -> bool:

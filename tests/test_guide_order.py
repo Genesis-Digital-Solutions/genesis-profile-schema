@@ -40,14 +40,23 @@ def test_o_que_nao_e_da_genesis_e_pode_faltar_tem_pedido_nas_duas_linguas():
 
 def test_um_pedido_nao_leva_nomes_nossos_nem_pede_segredos():
     """Quem recebe não conhece o Studio, o perfil nem os nomes internos."""
-    ours = ("Studio", "GAIBO", "perfil", "profile", "tab ", "MCP", "Genesis", "core", "Key Vault", "slug", "«")
+    ours = ("Studio", "GAIBO", "perfil", "profile", "tab ", "MCP", "Genesis", "core", "Key Vault", "slug", "«", "“", "\"")          # as aspas são de quem cita o pedido noutro
     for ref, s in _refs().items():
-        for lang, text in (s.get("ask") or {}).items():
-            assert not [w for w in ours if w in text], (ref, lang)
+        for ask in [s.get("ask") or {}, *(s.get("ask_for") or {}).values()]:
+            assert not [w for w in ours for text in ask.values() if w in text], ref
     for bad in ("a palavra-passe da caixa", "as palavras passe", "a senha", "as credenciais", "the client secret", "a cadeia de ligação",
                 "the connection string", "uma chave de acesso", "o token"):
         with pytest.raises(ValueError, match="pede um segredo"):
             go.check_ask({"pt": f"Envie-nos {bad}.", "en": "x"})
+
+
+def test_o_pedido_afinado_e_do_que_o_passo_pode_dizer():
+    """`ask_for` responde por um código ou por um campo que a regra do passo dá mesmo: uma chave com gralha nunca se usava."""
+    from pathlib import Path
+    src = "".join(p.read_text(encoding="utf-8") for p in (Path(mg.__file__).parent / "module_progress").rglob("*.py"))
+    found = {(ref, k) for ref, s in _refs().items() for k in s.get("ask_for") or {}}
+    assert {("ingest.connection", "connection_failed"), ("review_queues.retention", "expiry_reference"), ("review_queues.retention", "expiry"), ("review_queues.retention", "conservation")} <= found
+    assert not [k for _ref, k in found if f'"{k}"' not in src]
 
 
 def test_as_areas_seguem_a_ordem_e_as_filas_vem_antes_das_caixas():
@@ -64,6 +73,7 @@ def test_as_areas_seguem_a_ordem_e_as_filas_vem_antes_das_caixas():
     ("auth", "mode", lambda s: s.pop("who"), "quem o trata"),
     ("auth", "mode", lambda s: s.pop("ask"), "texto do pedido"),
     ("auth", "publish", lambda s: s.update(ask={"pt": "a", "en": "b"}), "pedido ao cliente"),
+    ("auth", "publish", lambda s: s.update(ask_for={"x": {"pt": "a", "en": "b"}}), "precisa do `ask`"),
     ("auth", "app", lambda s: s.update(after=["auth"]), "módulo.passo"),
     ("auth", "app", lambda s: s.update(after=["auth.mode", "auth.mode"]), "repetições"),
 ])

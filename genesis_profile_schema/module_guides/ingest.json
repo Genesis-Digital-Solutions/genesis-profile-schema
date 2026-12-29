@@ -114,6 +114,12 @@
       "level": "essential",
       "who": "client_it",
       "ask": {"pt": "Permissão de leitura para a caixa de correio que o assistente vai acompanhar.", "en": "Read permission for the mailbox the assistant will watch."},
+      "ask_for": {
+        "connection_failed": {
+          "pt": "O assistente não consegue ler esta caixa de correio: {item}. Na última leitura, o acesso foi recusado. Pedimos que autorizem a aplicação do assistente a lê-la ou, se já o fizeram, que confirmem se a autorização continua válida.",
+          "en": "The assistant cannot read this mailbox: {item}. At the last reading, access was refused. Please authorise the assistant's application to read it or, if you have already done so, confirm that the authorisation is still valid."
+        }
+      },
       "after": ["ingest.mailbox"],
       "done": {"check": "ingest_connection"},
       "title": {

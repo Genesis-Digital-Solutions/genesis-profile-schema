@@ -11,7 +11,7 @@ custava o produto das duas.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Set, Tuple
 
 from ..channels import MAX_ROUTES
@@ -55,6 +55,8 @@ class Entries:
     routed: FrozenSet[Tuple[str, str]]         # rotas para a fila por onde uma caixa viva passa
     cases: FrozenSet[str]                      # frentes onde uma rota abre casos da Verificação Documental
     any_live: bool
+    #: `{id da caixa: (módulo, fila)}` das caixas vivas em que uma rota sem condições apanha todos os emails: a fila delas não se usa.
+    caught: Mapping[str, Tuple[str, str]] = field(default_factory=dict)
 
 
 def _entries(profile: Mapping[str, Any]) -> Entries:
@@ -69,6 +71,7 @@ def _entries(profile: Mapping[str, Any]) -> Entries:
     live: Set[Tuple[str, str]] = set()
     routed: Set[Tuple[str, str]] = set()
     cases: Set[str] = set()
+    caught: Dict[str, Tuple[str, str]] = {}
     any_live = False
     for src in dicts(mapping(profile.get("ingest")).get("sources")):
         front, sid = text(src.get("variant_slug")).lower(), text(src.get("id"))
@@ -92,10 +95,11 @@ def _entries(profile: Mapping[str, Any]) -> Entries:
             elif to.get("module") == DOCVER:
                 cases.add(text(to.get("front")) or front)
             if not items(when.get("all")) and not items(when.get("any")):
+                caught[sid] = (text(to.get("module")), text(to.get("queue")))
                 break                                        # apanha tudo: nem as seguintes nem a fila da caixa a veem
         else:
             live |= into
-    return Entries(frozenset(fed), frozenset(live), frozenset(routed), frozenset(cases), any_live)
+    return Entries(frozenset(fed), frozenset(live), frozenset(routed), frozenset(cases), any_live, caught)
 
 
 def entries_of(ctx: Ctx) -> Optional[Entries]:
@@ -108,4 +112,17 @@ def entries_of(ctx: Ctx) -> Optional[Entries]:
     return ctx.memo["entries"]
 
 
-__all__ = ["DOCVER", "Entries", "entries_of", "on_ingest_channels"]
+def served(ctx: Ctx, src: Mapping[str, Any]) -> bool:
+    """A variante dona desta caixa existe, com o modo ligado? Uma caixa do principal é sempre servida."""
+    return _front_known(ctx.profile, text(src.get("variant_slug")).lower())
+
+
+def queue_used(ctx: Ctx, src: Mapping[str, Any]) -> Optional[str]:
+    """A fila onde os emails desta caixa acabam: a dela, ou a da rota que os apanha todos. None = vão todos para a Verificação Documental,
+    e nenhuma fila se usa."""
+    entries = entries_of(ctx)
+    module, queue = (entries.caught if entries else {}).get(text(src.get("id")), ("queue", ""))
+    return None if module == DOCVER else queue or source_queue(src)
+
+
+__all__ = ["DOCVER", "Entries", "entries_of", "on_ingest_channels", "queue_used", "served"]

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, List, Mapping, Optional, Set
 
-from .values import dicts, items, mapping, present, text
+from .values import dicts, items, mapping, present, queues_of, text
 
 LEGAL_CASES = frozenset({"municipal", "public_body", "private_body"})
 _MAX_SLA = 8784            # um ano em horas (o teto do editor)
@@ -126,6 +126,14 @@ def source_queue(src: Mapping[str, Any]) -> str:
     return text(src.get("queue")) or text(src.get("id"))
 
 
+def owner_queues(src: Mapping[str, Any], profile: Any, owners: Mapping[str, Any]) -> Optional[Mapping[str, Any]]:
+    """As filas onde a caixa entrega: as do principal, ou as da variante dona (`owners` = os perfis delas que se leram). None = por ler."""
+    slug = text(src.get("variant_slug")).lower()
+    if not slug:
+        return queues_of(profile)
+    return queues_of(owners[slug]) if isinstance(owners.get(slug), Mapping) else None
+
+
 def queues_of_source(src: Mapping[str, Any]) -> List[str]:
     """Todas as filas que a fonte alimenta: a dela, as das rotas por rótulo e a de triagem."""
     out = [source_queue(src), *(text(r.get("queue")) for r in dicts(src.get("routes"))), text(src.get("triage_queue"))]
@@ -192,5 +200,5 @@ def docver_cases(profile: Any) -> Set[str]:
     return {p["case"] for p in list_presets("doc_verification") if mapping(p.get("config")).get("scheme") == base}
 
 
-__all__ = ["LEGAL_CASES", "approval_queues", "definition_has", "docver_cases", "intake_case", "meetings_cases", "minutes_of", "queue_case",
-           "queue_has", "queues_of_source", "source_case", "source_has", "source_on", "source_queue"]
+__all__ = ["LEGAL_CASES", "approval_queues", "definition_has", "docver_cases", "intake_case", "meetings_cases", "minutes_of", "owner_queues",
+           "queue_case", "queue_has", "queues_of_source", "source_case", "source_has", "source_on", "source_queue"]

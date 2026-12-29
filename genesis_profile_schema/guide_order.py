@@ -56,6 +56,8 @@ def check_step_owner(step: Any) -> None:
         raise ValueError(f"passo {step.key!r}: falta dizer quem o trata (`who`)")
     if step.ask is not None and step.who in (None, "genesis"):
         raise ValueError(f"passo {step.key!r}: `ask` é um pedido ao cliente ou ao IT dele")
+    if step.ask_for and step.ask is None:
+        raise ValueError(f"passo {step.key!r}: `ask_for` afina o pedido e precisa do `ask`")
     never_missing = step.done is not None and (step.done.default_ok or step.done.follows is not None)
     if step.level == "essential" and step.who in ("client", "client_it") and step.ask is None and not never_missing:
         raise ValueError(f"passo {step.key!r}: falta o texto do pedido a quem o trata (`ask`)")

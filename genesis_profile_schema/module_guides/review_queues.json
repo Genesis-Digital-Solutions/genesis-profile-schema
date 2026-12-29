@@ -137,8 +137,8 @@
         "en": "Where requests come from"
       },
       "purpose": {
-        "pt": "Uma fila sem entrada fica vazia. Liga um ou mais canais: email, chat, telefone, captura de contactos, atas, regras de ação, um questionário respondido, a triagem de CVs — ou carregar um documento à mão.",
-        "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes, action rules, an answered questionnaire, CV screening — or uploading a document by hand."
+        "pt": "Uma fila sem entrada fica vazia. Liga um ou mais canais: email, chat, telefone, captura de contactos, atas e regras de ação. Em «Avançado»: um questionário respondido, a triagem de CVs, um caso decidido ou um documento carregado à mão.",
+        "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes and action rules. Under «Advanced»: an answered questionnaire, CV screening, a decided case or a document uploaded by hand."
       },
       "advanced": [
         "onIngest",
@@ -289,9 +289,7 @@
       },
       "advanced": [
         "citizenMessages",
-        "documents",
-        "conservation",
-        "expiry"
+        "documents"
       ],
       "when": {
         "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis). Avançado: a equipa escrever a quem fez o pedido com modelos aprovados; sem isso, um aviso com modelo não sai.",
@@ -306,6 +304,107 @@
       "essential": [
         "notifications",
         "sla"
+      ]
+    },
+    {
+      "key": "retention",
+      "level": "essential",
+      "who": "client",
+      "ask": {
+        "pt": "Durante quanto tempo devem ser guardados os pedidos, depois de concluídos? Se houver vários tipos de pedido, indiquem o prazo de cada um. Se não indicarem um prazo, nenhum pedido será apagado. Se a vossa entidade aplicar uma tabela de seleção, indiquem, por favor, a classe, o prazo de conservação e o destino final, de acordo com o vosso serviço de arquivo.",
+        "en": "For how long should requests be kept after they are completed? If there are several types of request, please give the period for each one. If you do not give a period, no request will be deleted. If your organisation applies a records retention schedule, please give the class, the retention period and the final disposal, as advised by your records service."
+      },
+      "ask_for": {
+        "expiry_originals": {
+          "pt": "O prazo que indicaram para os pedidos concluídos é inferior ao que em regra se aplica a faturas, encomendas e outros documentos comerciais, que é de 10 anos. Confirmam que guardam os originais noutro arquivo vosso durante esse prazo?",
+          "en": "The period you gave for completed requests is shorter than the one that as a rule applies to invoices, orders and other commercial documents, which is 10 years. Can you confirm that you keep the originals in another archive of yours for that period?"
+        },
+        "expiry_reference": {
+          "pt": "Pedimos que nos confirmem por escrito durante quanto tempo devem ser guardados os pedidos, depois de concluídos. Enquanto não tivermos essa indicação escrita, nenhum pedido será apagado.",
+          "en": "Please confirm in writing for how long requests should be kept after they are completed. Until we have that written instruction, no request will be deleted."
+        },
+        "expiry": {
+          "pt": "Durante quanto tempo devem ser guardados os pedidos, depois de concluídos? Se houver vários tipos de pedido, indiquem o prazo de cada um. Se receberem faturas, encomendas ou outros documentos comerciais, que em regra têm de ser guardados durante 10 anos, indiquem também se os originais ficam noutro arquivo vosso. Se não indicarem um prazo, nenhum pedido será apagado.",
+          "en": "For how long should requests be kept after they are completed? If there are several types of request, please give the period for each one. If you receive invoices, orders or other commercial documents, which as a rule have to be kept for 10 years, please also say whether the originals are kept in another archive of yours. If you do not give a period, no request will be deleted."
+        },
+        "conservation": {
+          "pt": "De acordo com a vossa tabela de seleção, qual é a classe dos pedidos recebidos, durante quanto tempo devem ser guardados depois de concluídos e qual é o destino final (conservação ou eliminação)? Se houver vários tipos de pedido, indiquem estes dados para cada um. O vosso serviço de arquivo poderá ajudar. Enquanto não os indicarem, nenhum pedido será apagado.",
+          "en": "According to your records retention schedule, what is the class of the requests received, for how long should they be kept after they are completed and what is the final disposal (preservation or destruction)? If there are several types of request, please give this information for each one. Your records service may be able to help. Until you do, no request will be deleted."
+        }
+      },
+      "after": ["compliance.entity_type"],
+      "done": {"check": "queue_retention"},
+      "decision": {
+        "key": "queue_retention",
+        "question": {
+          "pt": "Durante quanto tempo se guardam os pedidos concluídos desta fila?",
+          "en": "For how long are this queue's completed requests kept?"
+        },
+        "rule": {
+          "pt": "Decisão do cliente (responsável pelo tratamento), sem prazo sugerido. Pergunta-se depois de confirmado o tipo de entidade, porque é dele que depende a resposta. O prazo tem de ser o que o cliente dá a conhecer a quem faz pedidos.",
+          "en": "The client's decision (the controller), with no suggested period. It is asked once the entity type is confirmed, because the answer depends on it. The period has to be the one the client makes known to the people who make requests."
+        },
+        "options": [
+          {
+            "key": "months",
+            "title": {
+              "pt": "Um prazo em meses",
+              "en": "A period in months"
+            },
+            "when": {
+              "pt": "Entidade privada. De 6 a 240 meses, a contar do último ato do pedido concluído; no fim, o pedido apaga-se com os ficheiros, depois de um aviso com 45 dias. Numa fila que recebe faturas, encomendas ou outros documentos comerciais, um prazo inferior a 132 meses (10 anos civis completos, a contar de qualquer dia) só se grava se o cliente confirmar que guarda os originais noutro arquivo.",
+              "en": "Private entity. From 6 to 240 months, counted from the last act of the completed request; at the end, the request is deleted with its files, after a 45-day notice. In a queue that receives invoices, orders or other commercial documents, a period under 132 months (10 full calendar years, counted from any day) is only saved if the client confirms that it keeps the originals in another archive."
+            }
+          },
+          {
+            "key": "records_schedule",
+            "title": {
+              "pt": "Classe, prazo e destino final",
+              "en": "Class, period and final disposal"
+            },
+            "when": {
+              "pt": "Entidade com o regime arquivístico da Administração Pública ligado. Os dados são os da tabela de seleção e indica-os o serviço de arquivo; nenhum pedido se apaga sozinho.",
+              "en": "Entity with the Public Administration records regime on. The data comes from the retention schedule and is given by the records service; no request is deleted by itself."
+            }
+          },
+          {
+            "key": "none",
+            "title": {
+              "pt": "Ainda não se sabe",
+              "en": "Not known yet"
+            },
+            "when": {
+              "pt": "Nada se apaga. É o que acontece enquanto ninguém decidir, e o passo continua à espera da resposta.",
+              "en": "Nothing is deleted. This is what happens until someone decides, and the step keeps waiting for the answer."
+            }
+          }
+        ]
+      },
+      "title": {
+        "pt": "Conservação dos pedidos",
+        "en": "Retention of requests"
+      },
+      "purpose": {
+        "pt": "Durante quanto tempo se guardam os pedidos concluídos desta fila e o que lhes acontece no fim. Sem esta decisão, nada se apaga.",
+        "en": "For how long this queue's completed requests are kept and what happens to them at the end. Without this decision, nothing is deleted."
+      },
+      "essential": [
+        "expiry",
+        "conservation"
+      ],
+      "when": {
+        "pt": "Antes de o cliente usar a fila com dados reais. Preenche-se um dos dois, conforme o tipo de entidade: o prazo em meses numa privada, a classe, o prazo e o destino final com o regime arquivístico ligado. Sem o regime ligado, uma fila onde só entram aprovações não precisa: o prazo é o do registo de ações.",
+        "en": "Before the client uses the queue with real data. One of the two is filled in, depending on the entity type: the period in months for a private entity; the class, period and final disposal with the records regime on. With the regime off, a queue that only receives approvals does not need it: the period is that of the action record."
+      },
+      "examples": [
+        {
+          "pt": "Pedidos de informação de uma empresa: o prazo que o cliente indicar, com a referência do email em que o indicou.",
+          "en": "A company's information requests: the period the client gives, with the reference of the email where it was given."
+        },
+        {
+          "pt": "Pedidos dos munícipes: a classe da tabela de seleção (o tipo de processo), o prazo dela e se no fim se conservam ou se eliminam.",
+          "en": "Citizens' requests: the class in the retention schedule (the type of record), its period and whether they are preserved or destroyed at the end."
+        }
       ]
     },
     {

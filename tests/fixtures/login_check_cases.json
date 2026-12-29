@@ -340,6 +340,108 @@
     }
    },
    "expect": "oidc_without_client_ids"
+  },
+  {
+   "name": "entrada_microsoft_com_emissor_de_outro_sem_tenant",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "type": "msal",
+        "audience": "api://x",
+        "issuer": "https://idp.exemplo.pt"
+       }
+      ]
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "entrada_microsoft_com_emissor_de_outro_e_tenant_dominio",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "type": "msal",
+        "audience": "api://x",
+        "issuer": "https://idp.exemplo.pt",
+        "tenant_id": "exemplo.pt"
+       }
+      ]
+     }
+    }
+   },
+   "expect": "login_not_validatable"
+  },
+  {
+   "name": "entrada_microsoft_com_emissor_de_outro_e_tenant_guid",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "type": "msal",
+        "audience": "api://x",
+        "issuer": "https://idp.exemplo.pt",
+        "tenant_id": "11111111-2222-3333-4444-555555555555"
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "entrada_microsoft_com_emissor_da_microsoft",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "type": "msal",
+        "audience": "api://x",
+        "issuer": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
+  },
+  {
+   "name": "entrada_microsoft_com_emissor_ciam",
+   "profile": {
+    "frontend": {
+     "auth": {
+      "mode": "required",
+      "clientId": "x",
+      "tenantMode": "multi",
+      "providers": [
+       {
+        "type": "msal",
+        "audience": "api://x",
+        "issuer": "https://exemplo.ciamlogin.com/11111111-2222-3333-4444-555555555555/v2.0"
+       }
+      ]
+     }
+    }
+   },
+   "expect": null
   }
  ]
 }

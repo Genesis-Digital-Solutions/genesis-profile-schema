@@ -19,6 +19,10 @@ from pydantic import BaseModel, ConfigDict, StrictBool
 OWN_FIELDS = ("category", "description", "referencia", "triagem", "decidido_em")
 
 
+#: Todos os códigos de `problems`.
+CODES = ("twice", "public_entity", "entity_unconfirmed", "team_needed", "role_needed")
+
+
 class QueueCandidate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     enabled: StrictBool = False
@@ -65,4 +69,4 @@ def problems(queues: Any, *, entity: Any, team_managed: bool) -> List[tuple]:
     return out
 
 
-__all__ = ["OWN_FIELDS", "QueueCandidate", "is_on", "problems"]
+__all__ = ["CODES", "OWN_FIELDS", "QueueCandidate", "is_on", "problems"]

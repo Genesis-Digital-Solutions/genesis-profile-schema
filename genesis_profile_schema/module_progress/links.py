@@ -12,8 +12,8 @@ from __future__ import annotations
 from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Optional, Tuple
 
 from . import login as L
-from .cases import source_queue
-from .mailboxes import DOCVER, entries_of
+from .cases import owner_queues, source_queue
+from .mailboxes import DOCVER, entries_of, queue_used
 from .model import Ctx, Front
 from .values import dicts, feature_on, mapping, queues_of, text, tool_config, tools_on
 
@@ -145,9 +145,10 @@ def _docver_email(ctx: Ctx) -> str:
 
 def _queue_email(ctx: Ctx) -> str:
     if ctx.module == "ingest" and ctx.item is not None:       # vista da caixa: a fila de destino existe?
-        if text(ctx.item.get("variant_slug")):
-            return UNKNOWN
-        return ON if source_queue(ctx.item) in queues_of(ctx.profile) else BROKEN
+        if queue_used(ctx, ctx.item) != source_queue(ctx.item):    # uma rota leva todos os emails para outro sítio
+            return OFF
+        queues = owner_queues(ctx.item, ctx.profile, ctx.front.owners)
+        return UNKNOWN if queues is None else ON if source_queue(ctx.item) in queues else BROKEN
     entries = entries_of(ctx)
     return UNKNOWN if entries is None else _on((ctx.front.slug, ctx.item_key) in entries.fed)
 

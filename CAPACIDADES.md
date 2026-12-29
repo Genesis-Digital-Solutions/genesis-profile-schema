@@ -422,6 +422,15 @@ login validado só pelas variáveis do servidor é `unknown`; sem Client ID, a i
 `done`, e só com `widget_env_mode` se vê que as variáveis do servidor têm erros); uma ligação `on` diz que está feita, não que chegam pedidos (a fila
 só fica feita com uma entrada viva, `mailboxes.entries_of`); o que não depende do item calcula-se uma vez (`Ctx.memo`); os nomes da Genesis que vêm de origem não contam como feitos.
 Regras aprovadas pelo Bruno: `codigo/CONTEXT_PACK_F6_cliente_novo.md`, §4.5; uma que mude volta a ele.
+**v0.1.243 (29 Dez 2026):** (1) o passo essencial `retention` das filas pede ao cliente quanto tempo se guardam os pedidos concluídos: com o
+regime arquivístico, `conservation`; numa privada, um `expiry` que o core aplique (`months_of`); com o tipo de entidade por confirmar sai
+desse passo (`follows`) e não conta como falta; sem o regime, uma fila onde só entram aprovações não o pede. (2) `sources` diz todas as entradas que se podem escolher e,
+numa que está escolhida e não funciona, qual é o problema (`ORIGIN_CODES`), também com a fila feita por outra entrada. (3) `Front.owners` =
+os perfis das variantes donas das caixas de email, para as avaliar no principal; a de outro cliente nunca vem; uma rota que leva todos os emails dispensa a fila da caixa (`mailboxes.queue_used`), e a caixa de uma
+variante que o core não serve fica por fazer (`variant_not_served`). (4) `tests/test_retention_fields_are_asked.py`:
+um campo novo de prazo ou conservação sem passo essencial que o peça, nem razão escrita, parte a suite. (5) `ask_for` num passo = o pedido
+mais certo pelo que falta (código do estado ou campo em falta; `{item}` = o nome do item); sem entrada vale o `ask`. Sem o regime, a fila só de
+aprovações responde `approvals_only`, sem estado.
 
 **Por que ordem e quem trata — `guide_order.py` (27 Dez 2026, v0.1.237):** cada percurso tem uma `area` (as cinco de
 `GUIDE_AREAS`, com título e frase PT/EN) e a `order` segue-as, com as filas antes das caixas que entregam nelas; o

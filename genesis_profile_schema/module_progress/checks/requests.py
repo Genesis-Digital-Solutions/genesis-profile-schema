@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
-from typing import Any, List, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
-from ... import queue_candidate as QC, queue_questionnaire as QQ
-from ...entity_type import entity_type
-from ..cases import definition_has, source_queue
-from ..links import MAIN as IN_MAIN, ON, step_links_state, tool_on
-from ..mailboxes import entries_of, on_ingest_channels
-from ..model import DEFAULT, DONE, MAIN, NOTE_DEFAULT, NOTHING, Ctx, Outcome, decide, done, todo, unknown
+from pydantic import ValidationError
+
+from ... import queue_candidate as QC, queue_expiry as QE, queue_questionnaire as QQ
+from ...capture_archive import regime_on
+from ...entity_type import PUBLIC, entity_type, retention_hold
+from ...queue_conservation import QueueConservation
+from ..cases import definition_has, owner_queues, source_queue
+from ..links import MAIN as IN_MAIN, ON, link_state, tool_on
+from ..mailboxes import entries_of, on_ingest_channels, queue_used, served
+from ..model import DEFAULT, DONE, MAIN, NOTE_DEFAULT, NOTE_FOLLOWS, NOTHING, Ctx, Outcome, decide, done, todo, unknown
 from ..values import dicts, dig, items, mapping, queues_of, text, tool_config
 
 
@@ -19,14 +23,25 @@ def _src(ctx: Ctx) -> Mapping[str, Any]:
     return ctx.item or {}
 
 
+def _src_queues(ctx: Ctx) -> Optional[Mapping[str, Any]]:
+    return owner_queues(_src(ctx), ctx.profile, ctx.front.owners)
+
+
 def ingest_mailbox(ctx: Ctx) -> Outcome:
     src = _src(ctx)
     bad = [k for k in ("id", "mailbox") if not text(src.get(k))]
     if bad:
         return todo(*bad)
-    if text(src.get("variant_slug")):                        # a fila é da variante dona, que este perfil não tem
+    if not served(ctx, src):                                 # o core não corre a caixa (`variant_unknown`, `variant_multiprofile_off`)
+        return todo("variant_slug", code="variant_not_served")
+    # Um email que o IMAP não consegue ler vai sempre para a fila da própria caixa, mesmo com uma rota que apanha tudo.
+    needed = {queue_used(ctx, src), source_queue(src) if text(src.get("transport")).lower() == "imap" else None} - {None}
+    if not needed:                                           # uma rota leva todos os emails para a Verificação Documental
+        return done()
+    queues = _src_queues(ctx)
+    if queues is None:                                       # a fila é da variante dona, que não se leu
         return unknown("queue_in_variant")
-    return done() if source_queue(src) in queues_of(ctx.profile) else todo("queue", code="queue_missing")
+    return done() if needed <= set(queues) else todo("queue", code="queue_missing")
 
 
 def ingest_connection(ctx: Ctx) -> Outcome:
@@ -51,9 +66,12 @@ def ingest_extraction(ctx: Ctx) -> Outcome:
     schema = mapping(ext.get("schema"))
     if text(ext.get("prompt")) or any(text(f.get("key")) for k in ("header", "artigos") for f in dicts(schema.get(k))):
         return done()
-    if text(_src(ctx).get("variant_slug")):                  # a fila é da variante dona, que este perfil não tem
+    used, queues = queue_used(ctx, _src(ctx)), _src_queues(ctx)
+    if used is None:                                         # a Verificação Documental lê os documentos pelas regras dela
+        return DEFAULT
+    if queues is None:                                       # a fila é da variante dona, que não se leu
         return unknown("queue_in_variant")
-    queue = mapping(queues_of(ctx.profile).get(source_queue(_src(ctx))))
+    queue = mapping(queues.get(used))
     configured = any(v for k, v in ext.items() if k not in _NEUTRAL)
     own = mapping(queue.get("onIngest")).get("extractor") or (
         (items(queue.get("fields")) or items(queue.get("states")))
@@ -88,52 +106,144 @@ def _managed(ctx: Ctx) -> bool:
     return QQ.queues_managed(ctx.front.base if ctx.front.variant else ctx.profile)
 
 
-def _questionnaire_queues(ctx: Ctx) -> Optional[set]:
-    """As filas que recebem pedidos de um questionário que funciona. None = os questionários são do principal, e não se leu."""
-    if "questionnaire_queues" not in ctx.memo:
+def _questionnaires(ctx: Ctx) -> Optional[Tuple[set, Dict[str, str]]]:
+    """(as filas que recebem de um questionário que funciona, {fila: o que impede o primeiro que não funciona}). None = os questionários
+    são do principal, e não se leu."""
+    if "questionnaires" not in ctx.memo:
         main = ctx.front.base if ctx.front.variant else ctx.profile
         found = None
         if main is not None:
             queues = queues_of(ctx.profile)
-            bad = {(p.queue, p.definition) for p in QQ.problems(queues, mapping(main.get("intake")).get("definitions"), team_managed=_managed(ctx),
-                                                                         foreign=ctx.front.separate and ctx.front.foreign is not False)}
-            found = {str(q) for q, cfg in queues.items() for e in QQ.entries(cfg) if (str(q), str(e["definition"])) not in bad}
-        ctx.memo["questionnaire_queues"] = found
-    return ctx.memo["questionnaire_queues"]
+            bad: Dict[Tuple[str, str], str] = {}
+            for p in QQ.problems(queues, mapping(main.get("intake")).get("definitions"), team_managed=_managed(ctx),
+                                 foreign=ctx.front.separate and ctx.front.foreign is not False):
+                bad.setdefault((p.queue, p.definition), p.code)
+            why: Dict[str, str] = {}
+            for (queue, _definition), code in bad.items():
+                why.setdefault(queue, code)
+            found = ({str(q) for q, cfg in queues.items() for e in QQ.entries(cfg) if (str(q), str(e["definition"])) not in bad}, why)
+        ctx.memo["questionnaires"] = found
+    return ctx.memo["questionnaires"]
 
 
-def _candidate_queue(ctx: Ctx) -> Optional[str]:
-    """A fila que recebe os candidatos marcados com «Avança»: só a primeira que o ligue, e só se nada o impedir."""
-    if not tool_on(ctx.profile, "analyse_cv"):
-        return None
-    queues = queues_of(ctx.profile)
-    first = next((str(q) for q, cfg in queues.items() if QC.is_on(cfg)), None)
-    bad = {q for q, _code, _detail in QC.problems(queues, entity=entity_type(ctx.profile), team_managed=_managed(ctx))}
-    return first if first not in bad else None
+def _candidates(ctx: Ctx) -> Dict[str, str]:
+    """{fila com a entrada dos candidatos ligada: o que a impede}; '' = recebe-os mesmo (só a primeira que a ligue)."""
+    if "candidates" not in ctx.memo:
+        queues = queues_of(ctx.profile)
+        found = {str(q): "" for q, cfg in queues.items() if QC.is_on(cfg)}
+        for q, code, _detail in reversed(QC.problems(queues, entity=entity_type(ctx.profile), team_managed=_managed(ctx))):
+            found[q] = code                                      # fica o primeiro de cada fila
+        if not tool_on(ctx.profile, "analyse_cv"):
+            found = {q: "tool_off" for q in found}
+        ctx.memo["candidates"] = found
+    return ctx.memo["candidates"]
+
+
+#: Tudo o que `_broken_origin` pode dizer: quem mostra o porquê tem de ter uma frase para cada um.
+ORIGIN_CODES = ("case_tool_off", "case_twice", *(f"questionnaire_{c}" for c in QQ.CODES), *(f"candidate_{c}" for c in (*QC.CODES, "tool_off")))
+
+
+def _broken_origin(ctx: Ctx) -> Optional[Tuple[str, str]]:
+    """(campo, código) da primeira entrada desta fila que está escolhida e não entrega nada: um caso decidido, um questionário ou um
+    candidato. Os códigos são os do `queue_questionnaire` e do `queue_candidate`, com o nome da entrada à frente."""
+    if mapping((ctx.item or {}).get("onCaseDecided")).get("enabled") is True:
+        if not tool_on(ctx.profile, "verify_documents"):
+            return "onCaseDecided", "case_tool_off"
+        if _case_queue(ctx) != ctx.item_key:
+            return "onCaseDecided", "case_twice"
+    forms = _questionnaires(ctx)
+    if forms and ctx.item_key in forms[1]:
+        return "onQuestionnaire", f"questionnaire_{forms[1][ctx.item_key]}"
+    candidate = _candidates(ctx).get(ctx.item_key)
+    return ("onCandidate", f"candidate_{candidate}") if candidate else None
+
+
+def _other_ways(ctx: Ctx) -> List[str]:
+    """As entradas que se escolhem na própria fila: carregar à mão, um caso decidido, um questionário e um candidato, que numa entidade
+    pública não existe."""
+    return ["onIngest", "onCaseDecided", "onQuestionnaire", *([] if entity_type(ctx.profile) == PUBLIC else ["onCandidate"])]
+
+
+def _live_inputs(ctx: Ctx, states: Mapping[str, str]) -> set:
+    """Por onde chegam MESMO pedidos a esta fila. `states` = as ligações dela que entregam pedidos."""
+    forms, entries, here = _questionnaires(ctx), entries_of(ctx), (ctx.front.slug, ctx.item_key)
+    out = {k for k, s in states.items() if s == ON} - {"ingest_email", "channel_route"}
+    if "capture_lead" in out and not _captures(ctx):
+        out.discard("capture_lead")
+    if "manual" in (on_ingest_channels(ctx.item) or []):
+        out.add("manual")
+    if _case_queue(ctx) == ctx.item_key and tool_on(ctx.profile, "verify_documents"):
+        out.add("case")
+    if forms and ctx.item_key in forms[0]:
+        out.add("questionnaire")
+    if _candidates(ctx).get(ctx.item_key) == "":
+        out.add("candidate")
+    if entries is not None and (here in entries.live or here in entries.routed):
+        out.add("email")
+    return out
+
+
+def _request_links(ctx: Ctx) -> Dict[str, str]:
+    """As ligações do passo «De onde chegam os pedidos» que entregam pedidos (ler o email original não entrega)."""
+    from ...module_guides import loaded_guides
+    guide = next(g for g in loaded_guides() if g["module"] == ctx.module)
+    links = {lk["key"]: lk for lk in guide["links"]}
+    keys = next(s for s in guide["steps"] if s["key"] == "sources")["links"]
+    return {k: link_state(ctx.module, links[k], ctx) for k in keys if k != "email_content"}
 
 
 def queue_sources(ctx: Ctx) -> Outcome:
     """Chega MESMO algum pedido a esta fila? Uma entrada a funcionar, o carregamento à mão, um caso decidido na Verificação
-    Documental, um questionário respondido ou um candidato marcado com «Avança». Uma ligação feita a uma entrada parada (caixa desligada, rota sem caixa) não chega."""
-    q = ctx.item or {}
-    if "manual" in (on_ingest_channels(q) or []):
-        return done()
-    if _case_queue(ctx) == ctx.item_key and tool_on(ctx.profile, "verify_documents"):
-        return done()
-    if ctx.item_key in (_questionnaire_queues(ctx) or ()) or _candidate_queue(ctx) == ctx.item_key:
-        return done()
-    states = step_links_state(ctx, "email_content")          # essa ligação lê a fila, não lhe entrega pedidos
-    entries, here = entries_of(ctx), (ctx.front.slug, ctx.item_key)
-    alive = {k for k, s in states.items() if s == ON} - {"ingest_email", "channel_route"}
-    if "capture_lead" in alive and not _captures(ctx):
-        alive.discard("capture_lead")
-    if alive or (entries is not None and (here in entries.live or here in entries.routed)):
-        return done()
-    if entries is None:
+    Documental, um questionário respondido ou um candidato marcado com «Avança». Uma ligação feita a uma entrada parada (caixa desligada, rota sem caixa) não chega.
+    Uma entrada escolhida que não funciona diz-se pelo código, mesmo que a fila receba por outra."""
+    broken, states = _broken_origin(ctx), _request_links(ctx)
+    if _live_inputs(ctx, states):
+        return done(broken[1] if broken else None)
+    if entries_of(ctx) is None:
         return unknown("main_not_read")
     if ctx.front.shared and ctx.item_key in queues_of(ctx.front.base):       # a fila é a do principal: é lá que recebe
         return MAIN
-    return todo(*(f"link:{k}" for k, s in states.items() if s != IN_MAIN), code="input_off" if ON in states.values() else None)
+    if broken:
+        return todo(broken[0], code=broken[1])
+    return todo(*(f"link:{k}" for k, s in states.items() if s != IN_MAIN), *_other_ways(ctx),
+                code="input_off" if ON in states.values() else None)
+
+
+def queue_retention(ctx: Ctx) -> Outcome:
+    """Durante quanto tempo se guardam os pedidos concluídos. Decide-o o cliente e não há valor por omissão: enquanto ninguém o disser,
+    nada se apaga. Com o regime arquivístico ligado são a classe, o prazo e o destino final (`conservation`); numa entidade privada, um
+    prazo em meses (`expiry`). Com o tipo de entidade por confirmar o core não aplica nenhum dos dois: a pergunta espera por esse passo.
+    Sem o regime, uma fila onde só entram aprovações não pergunta nada: a prova do que se aprovou tem o prazo do registo dela. Com o regime,
+    também uma aprovação é documento de arquivo (`queue_archive/state.is_record` do core)."""
+    q = ctx.item or {}
+    if regime_on(ctx.profile):
+        if not mapping(q.get("conservation")):
+            return decide("conservation")
+        try:
+            QueueConservation.model_validate(dict(q["conservation"]))
+        except ValidationError:                              # incompleta: o core não conta prazo nenhum
+            return decide("conservation", code="invalid")
+        return done()
+    if entries_of(ctx) is not None and _live_inputs(ctx, _request_links(ctx)) == {"action_approval"}:
+        return Outcome(code="approvals_only")
+    unread = _entity_unread(ctx)
+    if unread:
+        return unknown(unread)
+    who = _entity(ctx)
+    if entity_type(who) is None:
+        return Outcome(note=NOTE_FOLLOWS, code="compliance.entity_type")
+    if retention_hold(who):                                  # pública ou concessionária sem o regime: nem prazo nem destino final valem
+        return decide("conservation", code="archival_regime_off")
+    if entity_type(who) == PUBLIC:                           # decidiu-se por escrito que não tem o regime: o core não apaga pedidos
+        return DEFAULT
+    period = mapping(q.get("expiry"))
+    if not period:
+        return decide("expiry")
+    if QE.months_of(q) is None:
+        return decide("expiry", code="expiry_originals" if QE.problem(q) else "invalid")
+    if ctx.front.separate and ctx.front.foreign and not text(period.get("reference")):
+        return todo("expiry", code="expiry_reference")       # sem a indicação escrita desse cliente, o core não apaga
+    return done()
 
 
 def queue_erp(ctx: Ctx) -> Outcome:
@@ -273,6 +383,6 @@ def voice_phone(ctx: Ctx) -> Outcome:
 
 
 CHECKS = {f.__name__: f for f in (
-    ingest_mailbox, ingest_connection, ingest_extraction, channels_inputs, queue_sources, queue_erp,
+    ingest_mailbox, ingest_connection, ingest_extraction, channels_inputs, queue_sources, queue_retention, queue_erp,
     intake_started, intake_texts, intake_retention, capture_fields, capture_legal_basis, capture_retention,
     surveys_questions, surveys_conditions, voice_phone)}

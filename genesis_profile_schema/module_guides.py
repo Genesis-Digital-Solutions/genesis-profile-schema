@@ -211,6 +211,9 @@ class GuideStep(BaseModel):
     who: Optional[Literal["genesis", "client", "client_it"]] = None
     #: O pedido a enviar ao cliente ou ao IT dele, em linguagem de quem o recebe.
     ask: Optional[Text] = None
+    #: O pedido mais certo quando se sabe o que falta: pelo código do estado ou pelo campo em falta (v0.1.243). Sem entrada vale o `ask`.
+    #: `{item}` = o nome do item (a caixa, a fila).
+    ask_for: Dict[str, Text] = Field(default_factory=dict, max_length=6)
     #: Os passos (`módulo.passo`) que têm de estar feitos antes deste.
     after: List[str] = Field(default_factory=list, max_length=4)
     title: Text
@@ -251,6 +254,11 @@ class GuideStep(BaseModel):
     @classmethod
     def _ask(cls, v):
         return None if v is None else check_ask(_text(v))
+
+    @field_validator("ask_for")
+    @classmethod
+    def _ask_for(cls, v):
+        return {k: check_ask(_text(t)) for k, t in v.items()}
 
     @field_validator("after")
     @classmethod
