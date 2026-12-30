@@ -117,8 +117,8 @@
         "businessKey"
       ],
       "when": {
-        "pt": "Numeração dos pedidos (Avançado): liga-a quando a equipa ou o cliente precisam de uma referência para falar de um pedido (ex.: T-2026-0001).",
-        "en": "Request numbering (Advanced): turn it on when the team or the customer need a reference to talk about a request (e.g. T-2026-0001)."
+        "pt": "Numeração dos pedidos: liga-a quando a equipa ou o cliente precisam de uma referência para falar de um pedido (ex.: T-2026-0001).",
+        "en": "Request numbering: turn it on when the team or the customer need a reference to talk about a request (e.g. T-2026-0001)."
       },
       "examples": [
         {
@@ -137,8 +137,8 @@
         "en": "Where requests come from"
       },
       "purpose": {
-        "pt": "Uma fila sem entrada fica vazia. Liga um ou mais canais: email, chat, telefone, captura de contactos, atas e regras de ação. Em «Avançado»: um questionário respondido, a triagem de CVs, um caso decidido ou um documento carregado à mão.",
-        "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes and action rules. Under «Advanced»: an answered questionnaire, CV screening, a decided case or a document uploaded by hand."
+        "pt": "Uma fila sem entrada fica vazia. Liga um ou mais canais: email, chat, telefone, captura de contactos, atas e regras de ação. Também pode ser um questionário respondido, a triagem de CVs, um caso decidido ou um documento carregado à mão. Na tab Filas, em «Entrada de documentos».",
+        "en": "A queue with no input stays empty. Connect one or more channels: email, chat, phone, contact capture, minutes and action rules. It can also be an answered questionnaire, CV screening, a decided case or a document uploaded by hand. On the Queues tab, under «Document intake»."
       },
       "advanced": [
         "onIngest",
@@ -157,13 +157,13 @@
         "email_content"
       ],
       "when": {
-        "pt": "Entrada automática (Avançado): o que o assistente extrai de cada email ou documento, e se guarda o original para auditoria.",
-        "en": "Automatic input (Advanced): what the assistant extracts from each email or document, and whether the original is kept for audit."
+        "pt": "Entrada automática: o que o assistente extrai de cada email ou documento, e se guarda o original para auditoria.",
+        "en": "Automatic input: what the assistant extracts from each email or document, and whether the original is kept for audit."
       },
       "examples": [
         {
-          "pt": "Encomendas: a caixa encomendas@cliente.pt entra nesta fila e o assistente lê cliente, linhas e data de entrega.",
-          "en": "Orders: the orders@customer.com mailbox feeds this queue and the assistant reads customer, lines and delivery date."
+          "pt": "Encomendas: a caixa encomendas@example.com entra nesta fila e o assistente lê cliente, linhas e data de entrega.",
+          "en": "Orders: the orders@example.com mailbox feeds this queue and the assistant reads customer, lines and delivery date."
         },
         {
           "pt": "Município: o telefone e o chat registam pedidos aqui.",
@@ -192,8 +192,8 @@
         "stepGroups"
       ],
       "when": {
-        "pt": "Mais estados só quando alguém tem mesmo de passar o pedido a outra pessoa (ex.: «Triado» antes de «Em curso»). Para encomendas, três chegam. Avançado: com muitos passos, juntá-los em fases (ex.: «Entrega e transporte») arruma a lista de pedidos.",
-        "en": "Add states only when someone really hands the request over (e.g. «Triaged» before «In progress»). For orders, three are enough. Advanced: with many steps, grouping them into phases (e.g. «Delivery and transport») keeps the request list tidy."
+        "pt": "Mais estados só quando alguém tem mesmo de passar o pedido a outra pessoa (ex.: «Triado» antes de «Em curso»). Para encomendas, três chegam. Com muitos passos, juntá-los em fases (ex.: «Entrega e transporte») arruma a lista de pedidos.",
+        "en": "Add states only when someone really hands the request over (e.g. «Triaged» before «In progress»). For orders, three are enough. With many steps, grouping them into phases (e.g. «Delivery and transport») keeps the request list tidy."
       },
       "examples": [
         {
@@ -235,8 +235,8 @@
         "display"
       ],
       "when": {
-        "pt": "Sem campos declarados a fila mostra os dados com o nome técnico. Avançado: observações da equipa (uma nota por pedido), comentários entre colegas (não se editam nem apagam), juntar ficheiros, colunas numéricas (gravadas como número), tabelas-resumo e totais das linhas, o valor de cada linha calculado a partir do preço e da quantidade, as colunas que abrem cada tabela, um exemplo de formato nas células vazias (ex.: «1000 KG»), e os nomes e destaques do ecrã: como se chama um pedido («Encomenda») e o sistema onde se grava («SAP»), os dados do topo e as colunas em «Mais dados».",
-        "en": "Without declared fields the queue shows the data with technical names. Advanced: team notes (one per request), comments between colleagues (they cannot be edited or deleted), adding files, numeric columns (saved as numbers), summary tables and line totals, each line's value computed from its price and quantity, the columns that open each table, a format example in empty cells (e.g. «1000 KG»), and the names and highlights on screen: what a request («Order») and the system records are posted to («SAP») are called, the data at the top and the columns under «More data»."
+        "pt": "Sem campos declarados a fila mostra os dados com o nome técnico. Opcional: observações da equipa (uma nota por pedido), comentários entre colegas (não se editam nem apagam), juntar ficheiros, colunas numéricas (gravadas como número), tabelas-resumo e totais das linhas, o valor de cada linha calculado a partir do preço e da quantidade, as colunas que abrem cada tabela, um exemplo de formato nas células vazias (ex.: «1000 KG»), e os nomes e destaques do ecrã: como se chama um pedido («Encomenda») e o sistema onde se grava («SAP»), os dados do topo e as colunas em «Mais dados».",
+        "en": "Without declared fields the queue shows the data with technical names. Optional: team notes (one per request), comments between colleagues (they cannot be edited or deleted), adding files, numeric columns (saved as numbers), summary tables and line totals, each line's value computed from its price and quantity, the columns that open each table, a format example in empty cells (e.g. «1000 KG»), and the names and highlights on screen: what a request («Order») and the system records are posted to («SAP») are called, the data at the top and the columns under «More data»."
       },
       "examples": [
         {
@@ -296,8 +296,8 @@
         "documents"
       ],
       "when": {
-        "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis). Avançado: a equipa escrever a quem fez o pedido com modelos aprovados; sem isso, um aviso com modelo não sai.",
-        "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days). Advanced: the team writing to the requester with approved templates; without it, a notice that uses a template is not sent."
+        "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis). Opcional: a equipa escrever a quem fez o pedido com modelos aprovados; sem isso, um aviso com modelo não sai.",
+        "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days). Optional: the team writing to the requester with approved templates; without it, a notice that uses a template is not sent."
       },
       "examples": [
         {
@@ -440,8 +440,8 @@
         "en": "Agent routine"
       },
       "purpose": {
-        "pt": "A horas certas, o agente trata os pedidos que precisam de atenção (ex.: parados há 48 h) e manda um relatório. Cria-se nas Automações da fila: «Adicionar automação», tipo «rotina do agente», e «Começar de um modelo». Escolhem-se os dias, a hora, que pedidos, quantos por execução, o teto mensal e quem recebe o relatório.",
-        "en": "At set times, the agent handles the requests that need attention (e.g. stalled for 48 h) and sends a report. Created in the queue's Automations: «Add automation», type «agent routine», and «Start from a template». Choose the days, the time, which requests, how many per run, the monthly cap and who receives the report."
+        "pt": "A horas certas, o agente trata os pedidos que precisam de atenção (ex.: parados há 48 h) e manda um relatório. Cria-se na tab Filas, em «Automatismos»: «Acrescentar automatismo», «A uma hora certa, pelo agente», e «Começar de um modelo». Escolhem-se os dias, a hora, que pedidos, quantos por execução, o teto mensal e quem recebe o relatório.",
+        "en": "At set times, the agent handles the requests that need attention (e.g. stalled for 48 h) and sends a report. Created on the Queues tab, under «Automations»: «Add automation», «At a set time, by the agent», and «Start from a template». Choose the days, the time, which requests, how many per run, the monthly cap and who receives the report."
       },
       "when": {
         "pt": "Precisa dos estados próprios da fila e das Tarefas do agente ligadas na frente. As escritas seguem as Regras de ações; o relatório e as perguntas a pessoas precisam do tipo ligado nas Saídas (Canais) e, para contactar pessoas, da base legal. Nasce em pausa: usar «Testar agora (pré-visualização)» e só depois ligar. 3 falhas seguidas põem-na em pausa automática. O assistente do Studio lê o estado com get_agent_work.",

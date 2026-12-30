@@ -246,3 +246,27 @@ def test_uma_rota_que_leva_todos_os_emails_dispensa_a_fila_da_caixa():
     assert look(other, "mailbox", {"loja": {"reviewQueues": {"outra": {}}}})["state"] == "done"
     assert look(other, "mailbox", {"loja": _queue()}, queue="pedidos")["code"] == "queue_missing"      # a da rota é que tem de existir
     assert look(other, "extraction", {"loja": {"reviewQueues": {"outra": {"fields": [{"key": "a"}]}}}})["note"] == "default"
+
+
+# ── gravar noutro sistema ────────────────────────────────────────────────────
+
+def _erp(servers, **mcp):
+    ov = {"server": "erp", "tool": "criar"}
+    s = _step("review_queues", "erp", {"mcp": {"enabled": True, "servers": servers, **mcp}, **_queue(onValidate=ov)}, "pedidos")
+    return s["state"], s.get("code")
+
+
+def test_a_gravacao_so_esta_feita_com_o_servidor_ligado():
+    on = {"name": "erp", "url": "https://erp.example.com/mcp"}
+    assert _erp([on]) == ("done", None)
+    assert _erp([{**on, "enabled": False}]) == ("todo", "erp_server_off")
+    assert _erp([on], enabled=False) == ("todo", "erp_server_off")
+    assert _erp([{**on, "auth": {"type": "oauth2", "per_user": True}}]) == ("todo", "erp_server_per_user")
+    assert _erp([{**on, "auth": {"type": "bearer", "per_user": True}}])[0] == "done"            # só o `oauth2` o usa
+    assert _erp([{**on, "name": "outro"}]) == ("todo", "erp_server_unknown")
+
+
+def test_uma_gravacao_comecada_sem_servidor_conta_como_falta():
+    """Antes o passo desaparecia, e a página dava a fila como completa."""
+    s = _step("review_queues", "erp", _queue(onValidate={"mapping": {"items": "payload.artigos"}}), "pedidos")
+    assert (s["state"], s["code"], s["missing"]) == ("todo", "erp_no_server", ["onValidate.server"])

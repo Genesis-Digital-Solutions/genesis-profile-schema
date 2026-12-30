@@ -246,8 +246,34 @@ def queue_retention(ctx: Ctx) -> Outcome:
     return done()
 
 
+def _writes_on(ov: Mapping[str, Any]) -> List[str]:
+    """As ações que gravam (`onValidate.action`: um id ou uma lista)."""
+    raw = ov.get("action")
+    return [t for t in (text(x) for x in (raw if isinstance(raw, list) else [raw])) if t]
+
+
 def queue_erp(ctx: Ctx) -> Outcome:
-    return done() if text(mapping((ctx.item or {}).get("onValidate")).get("server")) else todo("onValidate")
+    """A gravação chega MESMO a fazer-se? O core precisa do servidor (ligado, entre os do cliente) e da ferramenta e, numa fila com passos
+    próprios, de uma ação que leve a `validated`: sem ela nunca grava, sem erro nenhum."""
+    q = ctx.item or {}
+    ov = mapping(q.get("onValidate"))
+    server = text(ov.get("server"))
+    if not server:
+        return todo("onValidate.server", code="erp_no_server")
+    if not text(ov.get("tool")):                                 # sem ferramenta o core trata a fila como se não gravasse
+        return todo("onValidate.tool", code="erp_no_tool")
+    known = [s for s in dicts(dig(ctx.profile, "mcp.servers")) if text(s.get("name")) == server]
+    if dig(ctx.profile, "mcp.enabled") is not True or not known or all(s.get("enabled") is False for s in known):
+        return todo("onValidate.server", code="erp_server_off" if known else "erp_server_unknown")
+    # A fila não leva a identidade de ninguém: com o token de cada utilizador (só existe em `oauth2`), a chamada nunca é autorizada.
+    if any(a.get("type") == "oauth2" and a.get("per_user") is True for a in (mapping(s.get("auth")) for s in known)):
+        return todo("onValidate.server", code="erp_server_per_user")
+    actions = dicts(q.get("actions"))
+    if dicts(q.get("states")) and actions:
+        writes = _writes_on(ov)
+        if not any(text(a.get("id")) in writes and text(a.get("to")) == "validated" for a in actions):
+            return todo("onValidate.action", code="erp_never_writes")
+    return done()
 
 
 # ── Intake (o item é um questionário) ────────────────────────────────────────

@@ -64,6 +64,7 @@ MIRRORS: Dict[str, str] = {
     "checks/requests.py:ingest_extraction": "email_data",
     "checks/requests.py:ingest_mailbox": "served",
     "checks/requests.py:intake_retention": "sem casos: um questionário sem prazo não se grava, pela validação deste pacote",
+    "checks/requests.py:queue_erp": "erp_writes",
     "checks/requests.py:queue_retention": "kept_requests",
     "checks/requests.py:surveys_conditions": "sem casos: a regra é a `surveys.py` deste pacote, que o core também usa",
     "checks/requests.py:surveys_questions": "sem casos: a regra é a `surveys.py` deste pacote, que o core também usa",

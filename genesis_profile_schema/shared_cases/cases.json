@@ -59,6 +59,15 @@
     {"name": "campos_da_caixa", "queue": {"fields": [{"key": "morada", "type": "text"}]}, "extraction": {"schema": {"header": [{"key": "nif"}]}}, "own": false, "state": "done"},
     {"name": "instrucoes_da_caixa", "queue": {"fields": [{"key": "morada", "type": "text"}]}, "extraction": {"prompt": "Lê a morada."}, "own": false, "state": "done"}
   ],
+  "erp_writes": [
+    {"name": "sem_passos_proprios", "queue": {"onValidate": {"server": "erp", "tool": "criar"}}, "expect": true},
+    {"name": "sem_ferramenta", "queue": {"onValidate": {"server": "erp"}}, "expect": false},
+    {"name": "com_a_acao_que_leva_a_validado", "queue": {"states": [{"id": "novo", "kind": "open"}, {"id": "validated", "kind": "parked"}, {"id": "feito", "kind": "final"}], "actions": [{"id": "gravar", "from": ["novo"], "to": "validated"}, {"id": "fechar", "from": ["novo"], "to": "feito"}], "onValidate": {"server": "erp", "tool": "criar", "action": "gravar"}}, "expect": true},
+    {"name": "com_uma_lista_de_acoes", "queue": {"states": [{"id": "novo", "kind": "open"}, {"id": "validated", "kind": "parked"}, {"id": "feito", "kind": "final"}], "actions": [{"id": "gravar", "from": ["novo"], "to": "validated"}, {"id": "fechar", "from": ["novo"], "to": "feito"}], "onValidate": {"server": "erp", "tool": "criar", "action": ["outra", "gravar"]}}, "expect": true},
+    {"name": "sem_dizer_que_acao_grava", "queue": {"states": [{"id": "novo", "kind": "open"}, {"id": "validated", "kind": "parked"}, {"id": "feito", "kind": "final"}], "actions": [{"id": "gravar", "from": ["novo"], "to": "validated"}, {"id": "fechar", "from": ["novo"], "to": "feito"}], "onValidate": {"server": "erp", "tool": "criar"}}, "expect": false},
+    {"name": "a_acao_leva_a_outro_passo", "queue": {"states": [{"id": "novo", "kind": "open"}, {"id": "validated", "kind": "parked"}, {"id": "feito", "kind": "final"}], "actions": [{"id": "gravar", "from": ["novo"], "to": "validated"}, {"id": "fechar", "from": ["novo"], "to": "feito"}], "onValidate": {"server": "erp", "tool": "criar", "action": "fechar"}}, "expect": false},
+    {"name": "a_acao_ja_nao_existe", "queue": {"states": [{"id": "novo", "kind": "open"}, {"id": "validated", "kind": "parked"}, {"id": "feito", "kind": "final"}], "actions": [{"id": "gravar", "from": ["novo"], "to": "validated"}, {"id": "fechar", "from": ["novo"], "to": "feito"}], "onValidate": {"server": "erp", "tool": "criar", "action": "antiga"}}, "expect": false}
+  ],
   "kept_requests": [
     {"name": "privada_sem_prazo", "entity": "private", "regime": false, "queue": {}, "months": null, "schedule": false, "state": "decide"},
     {"name": "privada_com_prazo", "entity": "private", "regime": false, "queue": {"expiry": {"months": 24}}, "months": 24, "schedule": false, "state": "done"},

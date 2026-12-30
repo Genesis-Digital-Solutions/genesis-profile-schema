@@ -57,6 +57,12 @@ def test_a_fila_dos_casos_decididos(case):
     assert RQ._case_queue(Ctx(module="review_queues", step="sources", profile={"reviewQueues": case["reviewQueues"]})) == case["expect"]
 
 
+@each("erp_writes")
+def test_a_fila_grava_mesmo_noutro_sistema(case):
+    profile = {"mcp": {"enabled": True, "servers": [{"name": "erp", "url": "https://erp.example.com/mcp"}]}, "reviewQueues": {"a": case["queue"]}}
+    assert (_step("review_queues", "erp", profile, "a")["state"] == "done") is case["expect"]
+
+
 @each("email_data")
 def test_o_que_se_le_de_um_email(case):
     src = {"id": "cx", "mailbox": "a@exemplo.pt", "queue": "pedidos", **({"extraction": case["extraction"]} if case["extraction"] else {})}

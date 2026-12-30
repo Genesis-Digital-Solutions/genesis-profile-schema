@@ -37,8 +37,8 @@
       },
       "examples": [
         {
-          "pt": "Câmara municipal: preset «🏛️ Tickets municipais» (tab Filas), que traz o telefone ligado, a fila, as categorias e a transferência.",
-          "en": "Municipality: the «🏛️ Municipal tickets» preset (Queues tab), which brings the phone on, the queue, the categories and the transfer."
+          "pt": "Câmara municipal: na tab Filas, o modelo «Atendimento municipal» cria a fila com os passos e os SMS a quem pediu. O telefone nasce desligado: liga-se aqui, com as categorias e a transferência.",
+          "en": "Municipality: on the Queues tab, the «Municipal requests» model creates the queue with its steps and the SMS to the requester. The phone starts off: turn it on here, with the categories and the transfer."
         }
       ]
     },
@@ -85,8 +85,8 @@
         "voice.category_hints"
       ],
       "when": {
-        "pt": "A fila tem de existir na tab Filas com Ciclo de vida (estados e SMS) e a feature «Fila de revisão» ligada para os operadores — o ecrã avisa do que falta. Sem categorias o modelo inventa-as; só contam com fila.",
-        "en": "The queue must exist in the Queues tab with Lifecycle (states and SMS) and the «Review queue» feature on for operators — the screen warns what is missing. Without categories the model invents them; they only count with a queue."
+        "pt": "A fila tem de existir na tab Filas com passos próprios (e SMS) e a feature «Fila de revisão» ligada para os operadores — o ecrã avisa do que falta. Sem categorias o modelo inventa-as; só contam com fila.",
+        "en": "The queue must exist in the Queues tab with its own steps (and SMS) and the «Review queue» feature on for operators — the screen warns what is missing. Without categories the model invents them; they only count with a queue."
       }
     },
     {

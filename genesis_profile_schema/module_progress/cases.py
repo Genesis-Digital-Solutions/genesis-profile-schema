@@ -64,7 +64,9 @@ def queue_has(q: Mapping[str, Any], field: str) -> bool:
     if field == "numberFields":
         return any(text(x) for x in items(v))
     if field == "onValidate":
-        return bool(text(mapping(v).get("server")))
+        # Também a meio (sem servidor): quem a começou a configurar quer gravar, e o passo diz o que falta.
+        ov = mapping(v)
+        return bool(text(ov.get("server")) or mapping(ov.get("mapping")) or ov.get("action"))
     if field == "onIngest":
         return bool(mapping(v).get("extractor"))
     if field in ("notifications", "gates", "triggers"):
