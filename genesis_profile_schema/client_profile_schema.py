@@ -704,6 +704,7 @@ from genesis_profile_schema.queue_summaries import (  # noqa: E402
     QueueSummaryTables, QueueSummaryTotals, check_summary_references)
 from genesis_profile_schema.queue_line_amounts import QueueLineAmounts  # noqa: E402
 from genesis_profile_schema.queue_column_display import QueueColumnPlaceholders, QueueLeadColumns  # noqa: E402
+from genesis_profile_schema.queue_desk import QueueDisplay, QueueStepGroups, RequiredFields, TableColumns, check_call_options  # noqa: E402
 from genesis_profile_schema.queue_action_decision import QueueActionDecision  # noqa: E402
 from genesis_profile_schema.queue_case_decided import QueueCaseDecided  # noqa: E402
 from genesis_profile_schema.queue_candidate import QueueCandidate  # noqa: E402
@@ -3237,6 +3238,8 @@ class ProfileReviewQueueState(BaseModel):
     id: str = ""
     kind: Literal["open", "parked", "final"] = "open"
     label: str = ""
+    # Colunas de uma tabela que o passo pede (v0.1.246; ver queue_desk.py). Null/ausente = nenhuma.
+    attentionColumns: Optional[TableColumns] = None
 
 
 class ProfileReviewQueueAction(BaseModel):
@@ -3253,6 +3256,9 @@ class ProfileReviewQueueAction(BaseModel):
     label: str = ""
     # O que a ação decide para fora (v0.1.235; ver queue_action_decision.py). Null/ausente = por classificar, como antes.
     decision: Optional[QueueActionDecision] = None
+    # Dados que têm de estar preenchidos para a ação se fazer (v0.1.246; ver queue_desk.py). Null/ausente = nenhum.
+    requires: Optional[RequiredFields] = None
+    requiresColumns: Optional[TableColumns] = None
 
 
 #: Para onde vai um email da fila: `requester` (quem fez o pedido, pelo login ou por um email de remetente provado), um dado
@@ -3310,8 +3316,13 @@ class ProfileReviewQueueGate(BaseModel):
     # «Confirmar o cliente no ERP». Só apresentação (o desenho do fluxo e a recusa sem mensagem da tool); o motor
     # nunca decide por ele. Vazio = tudo como antes.
     label: str = ""
-    call: Optional[Dict[str, Any]] = None    # {server, tool, mapping, writes}
+    call: Optional[Dict[str, Any]] = None    # {server, tool, mapping, writes, options}
     decide: Optional[Dict[str, str]] = None  # resultado → consequência
+
+    @model_validator(mode="after")
+    def _options(self):
+        check_call_options(self.call)
+        return self
 
 
 class ProfileReviewQueueTrigger(BaseModel):
@@ -3431,6 +3442,9 @@ class ProfileReviewQueue(BaseModel):
     # tabela. Só ecrã. Null/ausente = como hoje.
     columnPlaceholders: Optional[QueueColumnPlaceholders] = None
     leadColumns: Optional[QueueLeadColumns] = None
+    # Fases da fila, e nomes e destaques do ecrã (v0.1.246; ver queue_desk.py). Null/ausente = como hoje.
+    stepGroups: Optional[QueueStepGroups] = None
+    display: Optional[QueueDisplay] = None
     # Documentos que uma ação faz (v0.1.233; ver queue_documents.py). Null/ausente = nenhum.
     documents: Optional[QueueDocuments] = None
     # Um caso decidido na Verificação Documental cria um pedido (v0.1.234; ver queue_case_decided.py). Null/ausente = não.

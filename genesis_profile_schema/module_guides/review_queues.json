@@ -188,9 +188,12 @@
         "states",
         "actions"
       ],
+      "advanced": [
+        "stepGroups"
+      ],
       "when": {
-        "pt": "Mais estados só quando alguém tem mesmo de passar o pedido a outra pessoa (ex.: «Triado» antes de «Em curso»). Para encomendas, três chegam.",
-        "en": "Add states only when someone really hands the request over (e.g. «Triaged» before «In progress»). For orders, three are enough."
+        "pt": "Mais estados só quando alguém tem mesmo de passar o pedido a outra pessoa (ex.: «Triado» antes de «Em curso»). Para encomendas, três chegam. Avançado: com muitos passos, juntá-los em fases (ex.: «Entrega e transporte») arruma a lista de pedidos.",
+        "en": "Add states only when someone really hands the request over (e.g. «Triaged» before «In progress»). For orders, three are enough. Advanced: with many steps, grouping them into phases (e.g. «Delivery and transport») keeps the request list tidy."
       },
       "examples": [
         {
@@ -228,11 +231,12 @@
         "summaryTotals",
         "lineAmounts",
         "leadColumns",
-        "columnPlaceholders"
+        "columnPlaceholders",
+        "display"
       ],
       "when": {
-        "pt": "Sem campos declarados a fila mostra os dados com o nome técnico. Avançado: as observações da equipa (uma nota por pedido), os comentários entre colegas (a equipa não os edita nem apaga), juntar ficheiros a um pedido já criado, as colunas numéricas (convertidas em número ao gravar), as tabelas-resumo e os totais das linhas (ex.: total da encomenda com o transporte), o valor de cada linha calculado a partir do preço e da quantidade, as colunas que abrem cada tabela (ex.: o material primeiro) e um exemplo de formato nas células vazias (ex.: «1000 KG» na unidade do preço).",
-        "en": "Without declared fields the queue shows the data with technical names. Advanced: team notes (one note per request), comments between colleagues (the team cannot edit or delete them), adding files to an existing request, numeric columns (converted to numbers on save), summary tables and line totals (e.g. order total with transport), each line's value computed from its price and quantity, the columns that open each table (e.g. the material first) and a format example in empty cells (e.g. «1000 KG» in the price unit)."
+        "pt": "Sem campos declarados a fila mostra os dados com o nome técnico. Avançado: observações da equipa (uma nota por pedido), comentários entre colegas (não se editam nem apagam), juntar ficheiros, colunas numéricas (gravadas como número), tabelas-resumo e totais das linhas, o valor de cada linha calculado a partir do preço e da quantidade, as colunas que abrem cada tabela, um exemplo de formato nas células vazias (ex.: «1000 KG»), e os nomes e destaques do ecrã: como se chama um pedido («Encomenda») e o sistema onde se grava («SAP»), os dados do topo e as colunas em «Mais dados».",
+        "en": "Without declared fields the queue shows the data with technical names. Advanced: team notes (one per request), comments between colleagues (they cannot be edited or deleted), adding files, numeric columns (saved as numbers), summary tables and line totals, each line's value computed from its price and quantity, the columns that open each table, a format example in empty cells (e.g. «1000 KG»), and the names and highlights on screen: what a request («Order») and the system records are posted to («SAP») are called, the data at the top and the columns under «More data»."
       },
       "examples": [
         {

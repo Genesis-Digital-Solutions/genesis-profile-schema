@@ -47,8 +47,10 @@ def queue_has(q: Mapping[str, Any], field: str) -> bool:
         return _n(v) or (v is not None and not isinstance(v, list))
     if field in ("summaryTables", "summaryTotals", "lineAmounts"):
         return bool(dicts(v)) if isinstance(v, list) else v is not None
-    if field in ("leadColumns", "columnPlaceholders"):
+    if field in ("leadColumns", "columnPlaceholders", "display"):
         return len(v) > 0 if isinstance(v, Mapping) else v is not None
+    if field == "stepGroups":
+        return lifecycle and _n(v)
     if field in ("documents", "conservation", "expiry"):
         return v is not None
     if field == "onQuestionnaire":

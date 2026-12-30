@@ -207,6 +207,8 @@ def validate_field_value(fd: FieldDefinition, value: Any) -> Any:
                 fd.max if fd.max is not None else _DEFAULT_YEAR_MAX, what)
         return y
     if t == "money":
+        # `min`/`max` de um montante NÃO se verificam aqui: há definições de questionários gravadas com casos de referência e
+        # respostas fora deles, e deixavam de abrir. Quem edita um valor novo verifica-os (core `review_queue_fields`).
         return _money(value, fd.currencies, what)
     if t in ("date", "datetime"):
         return _iso(value, t, what)
