@@ -39,8 +39,10 @@ _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f\u200b-\u200f\u2028-\u202e\u2066-\u2069
 #: Email simples: parte local só com letras, dígitos e `._%+-`; domínio que acaba em letras.
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9-]{1,63})*"
                        r"\.[A-Za-z]{2,63}")
-#: Endereço https sem credenciais (`@`), sem query nem fragmento (`?`, `#`): o valor sai no catálogo e na exportação.
-_HTTPS_RE = re.compile(r"https://[^\s<>\"'`@?#]{3,190}")
+#: Endereço https com site (`https:///contactos` não leva a lado nenhum), sem credenciais (`@`), sem query nem
+#: fragmento (`?`, `#`): o valor sai no catálogo e na exportação. O ecrã do Studio e o core têm a mesma expressão.
+_HTTPS_RE = re.compile(r"https://(?=.{3,190}$)[^\s<>\"'`@?#/\\:]+(?::[0-9]{1,5})?"
+                       r"(?:/[^\s<>\"'`@?#\\]*)?")
 _PHONE_RE = re.compile(r"\+?[0-9][0-9 ()-]{5,24}")
 
 
@@ -97,7 +99,7 @@ class ProfileAgentOwner(BaseModel):
     def _contact(cls, v: Any) -> str:
         s = _clean(v, "contact", CONTACT_MAX)
         if s and not contact_kind(s):
-            raise ValueError("compliance.agent_owner.contact: um email, um endereço https:// (sem credenciais nem "
+            raise ValueError("compliance.agent_owner.contact: um email, um endereço https:// com site (sem credenciais nem "
                              "parâmetros) ou um telefone")
         return s
 

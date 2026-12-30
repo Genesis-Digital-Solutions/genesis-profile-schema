@@ -29,7 +29,8 @@ def test_valor_guardado_e_devolvido():
 
 
 @pytest.mark.parametrize("contact,kind", [
-    ("ana@exemplo.pt", "email"), ("https://exemplo.pt/contactos", "url"), ("+351 912 345 678", "phone"),
+    ("ana@exemplo.pt", "email"), ("https://exemplo.pt/contactos", "url"), ("https://exemplo.pt", "url"),
+    ("https://apoio.exemplo.pt:8443/a/b", "url"), ("https://município.pt/contactos", "url"), ("+351 912 345 678", "phone"),
     ("", ""),
 ])
 def test_contactos_aceites(contact, kind):
@@ -41,6 +42,9 @@ def test_contactos_aceites(contact, kind):
     "http://exemplo.pt", "javascript:alert(1)", "ana", "12", "ana@", "<b>ana@exemplo.pt</b>",
     "https://u:p@exemplo.pt/x", "https://exemplo.pt/?token=abc", "https://exemplo.pt/#t=1", "javascript:x@exemplo.pt",
     "ana@exemplo.12",
+    # Sem site, ou com um site que o browser leria de outra maneira.
+    "https:///contactos", "https://:443/x", "https://\\exemplo.pt", "https://exemplo.pt\\x", "https://exemplo.pt:abc/x",
+    "https://" + "a" * 191,
 ])
 def test_contactos_recusados(contact):
     with pytest.raises(ValueError):
