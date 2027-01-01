@@ -51,8 +51,8 @@
         "en": "Urban-planning preliminary check"
       },
       "description": {
-        "pt": "Quem recebe pedidos de operações urbanísticas (licenças, comunicações prévias, informação prévia, legalizações) e faz o saneamento liminar: cada documento exigido confrontado com a lei nacional e com as normas do município, os prazos do procedimento e a proposta de seguimento, aperfeiçoamento ou rejeição, com a minuta. No ecrã: Documentos, Decisão e Histórico. Esquema de dossiê «rjue_pt»: a lei vem do backend e o município acrescenta as suas regras; a decisão é sempre de quem verifica.",
-        "en": "Whoever receives urban-planning requests (licences, prior communications, prior information, legalisations) and carries out the preliminary screening: each required document checked against the national law and the municipality's rules, the procedure deadlines and the proposal to proceed, to correct or to reject, with the draft. On screen: Documents, Decision and History. Dossier scheme «rjue_pt»: the law comes from the backend and the municipality adds its own rules; the decision always rests with the person checking."
+        "pt": "Quem recebe pedidos de operações urbanísticas (licenças, comunicações prévias, informação prévia, legalizações) e faz o saneamento liminar: cada documento exigido confrontado com a lei nacional e com as normas do município, os prazos do procedimento e a proposta de seguimento, aperfeiçoamento ou rejeição, com a minuta. No ecrã: Peças, Checklist, Decisão e Histórico. Esquema de dossiê «rjue_pt»: a lei vem do backend e o município acrescenta as suas regras; a decisão é sempre de quem verifica.",
+        "en": "Whoever receives urban-planning requests (licences, prior communications, prior information, legalisations) and carries out the preliminary screening: each required document checked against the national law and the municipality's rules, the procedure deadlines and the proposal to proceed, to correct or to reject, with the draft. On screen: Documents, Checklist, Decision and History. Dossier scheme «rjue_pt»: the law comes from the backend and the municipality adds its own rules; the decision always rests with the person checking."
       },
       "when": {
         "pt": "Uma câmara municipal (ou quem a apoia) que verifica a instrução dos pedidos antes da apreciação técnica e quer saber, dentro do prazo do saneamento, o que falta ou tem de ser corrigido.",
@@ -265,8 +265,8 @@
         "tools.config.verify_documents.document_templates"
       ],
       "when": {
-        "pt": "O documento e o seu conteúdo vêm do esquema do caso de uso e saem no molde base da Genesis. Quando o cliente envia o modelo dele, carrega-se aqui e passa a ser o usado nesse documento; retirá-lo volta ao base.",
-        "en": "The document and its content come from the use case's scheme and come out in the Genesis base template. When the client sends their own, upload it here and it becomes the one used for that document; removing it goes back to the base."
+        "pt": "O documento e o seu conteúdo vêm do esquema do caso de uso e saem no molde base da Genesis. Quando o cliente envia o modelo dele, carrega-se aqui e passa a ser o usado nesse documento; retirá-lo volta ao base. Exceção: os ofícios da verificação liminar urbanística não têm molde base e só se geram com o Word do município.",
+        "en": "The document and its content come from the use case's scheme and come out in the Genesis base template. When the client sends their own, upload it here and it becomes the one used for that document; removing it goes back to the base. Exception: the letters of the urban-planning preliminary check have no base template and are only generated with the municipality's Word file."
       }
     },
     {

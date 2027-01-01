@@ -54,8 +54,8 @@
       "kind": "screen",
       "title": {"pt": "Curadoria dos datasets", "en": "Dataset curation"},
       "purpose": {
-        "pt": "Ensina ao bot que tabela e que coluna respondem a cada pergunta: descrição, «Preferir para»/«Evitar para», sinónimos, entidade, colunas e métricas nomeadas. A curadoria automática corre depois de cada indexação e em «✨ Curar automaticamente»; a pessoa trata só as exceções, grava e corre «Verificar todas».",
-        "en": "Teaches the bot which table and column answer each question: description, «Prefer for»/«Avoid for», synonyms, entity, columns and named metrics. Automatic curation runs after each indexing run and with «✨ Curate automatically»; the person only handles the exceptions, saves and runs «Verify all»."
+        "pt": "Ensina ao bot que tabela e que coluna respondem a cada pergunta: descrição, «Preferir para»/«Evitar para», sinónimos, entidade, colunas e métricas nomeadas. «Listas independentes» marca uma tabela em que os valores da mesma linha não têm relação entre si. A curadoria automática corre depois de cada indexação e em «✨ Curar automaticamente»; a pessoa trata só as exceções, grava e corre «Verificar todas».",
+        "en": "Teaches the bot which table and column answer each question: description, «Prefer for»/«Avoid for», synonyms, entity, columns and named metrics. «Independent lists» marks a table in which the values of the same row are unrelated. Automatic curation runs after each indexing run and with «✨ Curate automatically»; the person only handles the exceptions, saves and runs «Verify all»."
       },
       "screen": {
         "where": {

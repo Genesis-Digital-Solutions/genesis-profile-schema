@@ -296,8 +296,8 @@
         "documents"
       ],
       "when": {
-        "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis). Opcional: a equipa escrever a quem fez o pedido com modelos aprovados; sem isso, um aviso com modelo não sai.",
-        "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days). Optional: the team writing to the requester with approved templates; without it, a notice that uses a template is not sent."
+        "pt": "Avisos: quando há um telefone de quem pediu (atendimento ao público). Prazos: quando há um compromisso de resposta (ex.: 2 dias úteis).",
+        "en": "Notices: when there is a requester phone number (public service). Deadlines: when there is a response commitment (e.g. 2 business days)."
       },
       "examples": [
         {
